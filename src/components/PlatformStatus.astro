@@ -1,0 +1,284 @@
+---
+// Live platform status, read in the visitor's browser from a JSON file that a scheduled job
+// (finwave-status-publisher, FinwaveWorkers infra/status-publisher) writes every 15 minutes to
+// public Azure Blob Storage. The docs site, the status file and the uptime checks do not depend
+// on the finwave web platform, so this page keeps working when the platform is down.
+const STATUS_URL = 'https://finwavepublic.blob.core.windows.net/status/status.json';
+---
+
+<div class="fw-status" data-url={STATUS_URL}>
+  <div class="fw-status-banner" data-state="loading" role="status" aria-live="polite">
+    <span class="fw-status-icon" aria-hidden="true">…</span>
+    <div>
+      <p class="fw-status-title">Loading status…</p>
+      <p class="fw-status-sub"></p>
+    </div>
+  </div>
+  <p class="fw-status-stale" hidden></p>
+
+  <div class="fw-status-section">
+    <div class="fw-status-heading">
+      <h2>Last 90 days</h2>
+      <p class="fw-status-kpis"></p>
+    </div>
+    <div class="fw-status-bars" role="list" aria-label="Daily availability, last 90 days"></div>
+    <div class="fw-status-axis"><span>90 days ago</span><span>Today</span></div>
+    <ul class="fw-status-legend">
+      <li><span class="sw" data-state="up"></span>No outage</li>
+      <li><span class="sw" data-state="partial"></span>Outage on part of the day</li>
+      <li><span class="sw" data-state="nodata"></span>No data (monitoring started 30 November 2026)</li>
+    </ul>
+  </div>
+
+  <div class="fw-status-section">
+    <h2>Monthly availability</h2>
+    <p>Our commitment is at least 99.5% availability every month.</p>
+    <div class="fw-status-table-wrap">
+    <table class="fw-status-months">
+      <thead><tr><th>Month</th><th>Availability</th><th>Target met</th><th>Measured by</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="fw-status-section">
+    <h2>Incidents</h2>
+    <ul class="fw-status-incidents"></ul>
+  </div>
+
+  <div class="fw-status-section">
+    <h2>Backup restore tests</h2>
+    <p>Every week the production database is restored from its backups to a separate server and checked against the live data.</p>
+    <ul class="fw-status-restores"></ul>
+  </div>
+
+  <p class="fw-status-foot"></p>
+</div>
+
+<script>
+  type Day = { date: string; rounds: number; down: number; degraded: number; availability: number | null };
+  type Status = {
+    generated_at: string; status: string; last_check: string | null;
+    check: { endpoint: string; interval_minutes: number; locations: string[]; meaning: string };
+    target_monthly_availability: number; availability_30d: number | null; availability_90d: number | null;
+    days: Day[]; months: { month: string; availability: number; source: string }[];
+    incidents: { start: string; end: string; minutes: number }[];
+    restore_tests: { date: string; status: string; duration_minutes: number }[];
+  };
+
+  const STATES: Record<string, { icon: string; title: string }> = {
+    operational: { icon: '✓', title: 'All systems operational' },
+    degraded: { icon: '!', title: 'Degraded: one monitoring location cannot reach finwave' },
+    down: { icon: '✕', title: 'Outage: finwave is not reachable' },
+    unknown: { icon: '?', title: 'Status unknown: monitoring results are delayed' },
+    error: { icon: '?', title: 'Status could not be loaded' },
+  };
+
+  const fmtTime = (iso: string) =>
+    new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmtDate = (d: string) =>
+    new Date(d + 'T12:00:00Z').toLocaleDateString(undefined, { dateStyle: 'medium' });
+  const fmtMonth = (m: string) =>
+    new Date(m + '-15T12:00:00Z').toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const pct = (n: number | null | undefined) => (n == null ? '–' : `${n.toFixed(n === 100 ? 0 : 2)}%`);
+  const minutesAgo = (iso: string) => Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, attrs: Record<string, string> = {}) {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    return e;
+  }
+
+  function render(root: HTMLElement, s: Status) {
+    const q = <T extends Element>(sel: string) => root.querySelector(sel) as T;
+    const stale = minutesAgo(s.generated_at) > 45;
+    const state = stale ? 'unknown' : s.status in STATES ? s.status : 'unknown';
+
+    const banner = q<HTMLElement>('.fw-status-banner');
+    banner.dataset.state = state;
+    q('.fw-status-icon').textContent = STATES[state].icon;
+    q('.fw-status-title').textContent = STATES[state].title;
+    q('.fw-status-sub').textContent = s.last_check
+      ? `Last checked ${fmtTime(s.last_check)} (${minutesAgo(s.last_check)} min ago), from ${s.check.locations.length} locations every ${s.check.interval_minutes} minutes.`
+      : 'No checks recorded yet.';
+    const staleEl = q<HTMLElement>('.fw-status-stale');
+    if (stale) {
+      staleEl.hidden = false;
+      staleEl.textContent = `This status was last updated ${minutesAgo(s.generated_at)} minutes ago. Our monitoring may be delayed; the platform itself may be working normally.`;
+    }
+
+    q('.fw-status-kpis').textContent =
+      `${pct(s.availability_30d)} over 30 days · ${pct(s.availability_90d)} over 90 days`;
+
+    const bars = q<HTMLElement>('.fw-status-bars');
+    bars.replaceChildren(
+      ...s.days.map((d) => {
+        const kind = d.rounds === 0 ? 'nodata' : d.down > 0 ? 'partial' : 'up';
+        const label =
+          d.rounds === 0
+            ? `${fmtDate(d.date)}: no data`
+            : `${fmtDate(d.date)}: ${pct(d.availability)} available` +
+              (d.down ? `, about ${d.down * 15} minutes of outage` : '') +
+              (d.degraded ? `, ${d.degraded} check(s) failed from one location` : '');
+        return el('span', undefined, { role: 'listitem', class: 'bar', 'data-state': kind, title: label, 'aria-label': label });
+      }),
+    );
+
+    const tbody = q('.fw-status-months tbody');
+    tbody.replaceChildren(
+      ...[...s.months].reverse().map((m) => {
+        const tr = el('tr');
+        const met = m.availability >= s.target_monthly_availability;
+        tr.append(el('td', fmtMonth(m.month)), el('td', pct(m.availability)),
+          el('td', met ? '✓ Yes' : '✕ No'), el('td', m.source));
+        return tr;
+      }),
+    );
+
+    const inc = q('.fw-status-incidents');
+    inc.replaceChildren(
+      ...(s.incidents.length
+        ? s.incidents.map((i) => el('li', `${fmtTime(i.start)}: unavailable for about ${i.minutes} minutes`))
+        : [el('li', 'No outages recorded in the last 90 days.')]),
+    );
+
+    const rest = q('.fw-status-restores');
+    rest.replaceChildren(
+      ...(s.restore_tests.length
+        ? s.restore_tests.map((r) =>
+            el('li', `${fmtDate(r.date)}: ${r.status === 'PASS' ? '✓ Passed' : '✕ Failed'} (${r.duration_minutes} min)`))
+        : [el('li', 'No restore tests recorded yet.')]),
+    );
+
+    q('.fw-status-foot').textContent =
+      `Checks call ${s.check.endpoint}, which answers only when the ${s.check.meaning}. ` +
+      `This page is served separately from the platform and updates every 15 minutes. Updated ${fmtTime(s.generated_at)}.`;
+  }
+
+  async function load(root: HTMLElement) {
+    try {
+      const res = await fetch(`${root.dataset.url}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(String(res.status));
+      render(root, await res.json());
+    } catch {
+      const banner = root.querySelector('.fw-status-banner') as HTMLElement;
+      banner.dataset.state = 'error';
+      root.querySelector('.fw-status-icon')!.textContent = STATES.error.icon;
+      root.querySelector('.fw-status-title')!.textContent = STATES.error.title;
+      root.querySelector('.fw-status-sub')!.textContent =
+        'Please try again in a few minutes. If finwave is not working for you, email info@finwave.io.';
+    }
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('.fw-status')) {
+    load(root);
+    setInterval(() => load(root), 5 * 60 * 1000);
+  }
+</script>
+
+<style is:global>
+  /* Global (prefixed) so it applies to the rows and bars the script creates. */
+  .fw-status {
+    --ok: #2f9e44;
+    --warn: #e67700;
+    --bad: #e03131;
+    --none: var(--sl-color-gray-5);
+  }
+  [data-theme='dark'] .fw-status {
+    --ok: #51cf66;
+    --warn: #ffa94d;
+    --bad: #ff6b6b;
+    --none: var(--sl-color-gray-5);
+  }
+  .fw-status-banner {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-left: 6px solid var(--none);
+  }
+  .fw-status-banner[data-state='operational'] { border-left-color: var(--ok); }
+  .fw-status-banner[data-state='degraded'] { border-left-color: var(--warn); }
+  .fw-status-banner[data-state='down'] { border-left-color: var(--bad); }
+  .fw-status-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--sl-color-black);
+    background: var(--none);
+  }
+  [data-state='operational'] .fw-status-icon { background: var(--ok); }
+  [data-state='degraded'] .fw-status-icon { background: var(--warn); }
+  [data-state='down'] .fw-status-icon { background: var(--bad); }
+  .fw-status-banner p { margin: 0; }
+  .fw-status-title { font-weight: 600; font-size: var(--sl-text-lg); color: var(--sl-color-white); }
+  .fw-status-sub { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+  .fw-status-stale {
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    background: var(--sl-color-gray-6);
+    font-size: var(--sl-text-sm);
+  }
+  .fw-status-section { margin-top: 2rem; }
+  .fw-status-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .fw-status-heading h2, .fw-status-heading p { margin: 0; }
+  .fw-status-kpis { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+  .fw-status-bars {
+    display: flex;
+    gap: 2px;
+    height: 2.25rem;
+    margin-top: 0.75rem;
+  }
+  .fw-status-bars .bar {
+    flex: 1 1 0;
+    min-width: 2px;
+    border-radius: 2px;
+    background: var(--none);
+  }
+  .fw-status-bars .bar[data-state='up'] { background: var(--ok); }
+  .fw-status-bars .bar[data-state='partial'] { background: var(--bad); }
+  .fw-status-bars .bar:hover { opacity: 0.7; }
+  .fw-status-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    margin-top: 0.25rem;
+  }
+  .fw-status-legend {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .fw-status-legend li { margin: 0; display: flex; align-items: center; gap: 0.4rem; }
+  .fw-status-legend .sw { width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--none); }
+  .fw-status-legend .sw[data-state='up'] { background: var(--ok); }
+  .fw-status-legend .sw[data-state='partial'] { background: var(--bad); }
+  .fw-status-table-wrap { overflow-x: auto; max-width: 100%; }
+  .fw-status-months { width: 100%; display: table; }
+  @media (max-width: 40rem) {
+    .fw-status-months th:nth-child(4), .fw-status-months td:nth-child(4) { display: none; }
+  }
+  .fw-status-foot { margin-top: 2rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  @media (forced-colors: active) {
+    .fw-status-bars .bar[data-state='partial'] { background: Mark; }
+  }
+</style>
