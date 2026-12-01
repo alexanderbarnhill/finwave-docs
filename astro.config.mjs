@@ -17,6 +17,7 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
       },
       sidebar: [
+        { label: 'Platform status', slug: 'status' },
         {
           label: 'Onboarding',
           autogenerate: { directory: 'onboarding' },
