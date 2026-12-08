@@ -5,7 +5,7 @@ quickRef:
   - "Report to info@finwave.io — DO NOT open public issues or post on social media. Mark [URGENT] in subject for active exploitation"
   - "Include: description, exact reproduction steps / proof-of-concept, URLs/roles/data accessed, your severity assessment"
   - "Severity SLAs: Critical 24h ack + 24h fix, High 48h + 7d, Medium 1w + 30d, Low 2w + 90d"
-  - "In scope: app.finwave.io, api.finwave.io (incl. /api/v1/), Azure-hosted workers, desktop client sync + auth"
+  - "In scope: app.finwave.io, api.finwave.io (incl. /api/trax/v1/), Azure-hosted workers, finlaunch desktop client (sync + auth paths)"
   - "Out of scope: production DoS testing, social engineering of staff/users, third-party services (Azure, Postgres), already-compromised admin accounts"
   - "Customer notification: if a vuln has been used to access data, we notify affected customers directly without waiting for public disclosure"
   - "Public credit on the acknowledgements list is opt-in once a fix has shipped — anonymity also honored"
@@ -48,9 +48,9 @@ If a vulnerability has been used to access customer data, we will notify the aff
 
 **In scope:**
 - The web application at `app.finwave.io`
-- The public API at `api.finwave.io` (including the frozen `/api/v1/...` surface)
+- The API at `api.finwave.io`, including the `/api/trax/v1/...` endpoints
 - The Azure-hosted workers that process background jobs
-- The desktop client — sync and authentication paths
+- The finlaunch desktop client — sync and authentication paths (see [Security Model](/desktop/it-security/security-model/))
 
 **Out of scope:**
 - Denial-of-service testing on production. Test against staging only, and coordinate first.

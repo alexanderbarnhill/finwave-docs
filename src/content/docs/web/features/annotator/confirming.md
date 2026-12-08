@@ -4,70 +4,77 @@ description: "Confirm a machine-generated annotation as a human-verified record"
 sidebar:
   order: 2
 quickRef:
-  - "Confirm button (check_circle icon) appears only on machine-generated annotations that haven't been confirmed yet"
-  - "Disabled when the annotation has no animal assigned — you can't confirm an annotation without an identity"
-  - "Confirm sets confirmed=true and records you as the annotatedByUser on the annotation record"
-  - "Fires an annotation_confirmed usage event (used by ML Center metrics to track human review activity)"
-  - "Set as Profile (separate button) requires the annotation to be confirmed AND have a known side (Left/Right) AND a specific category"
-  - "No bulk-confirm in the annotator — every confirm is per-annotation. The Confirmation Queue is the prioritised review surface for batches"
-  - "No Reject or Skip buttons in the annotator — Delete (warn-coloured trash) removes an annotation entirely"
+  - "Confirm (check_circle) appears only on machine-generated boxes that aren't confirmed yet; it's disabled until the box has an individual"
+  - "Confirming marks the box confirmed and credits you; the list then shows 'by {name}' with a timestamp"
+  - "After confirming, an inert check mark holds the Confirm slot — a stray second click does nothing"
+  - "Relabelling a machine box (pencil) also confirms it in the same step"
+  - "Set as profile image lives in the row's ⋮ menu; needs a confirmed box with an individual, Left or Right side"
+  - "No bulk confirm in the annotator — use the Confirmation Queue for batches"
+  - "No Reject button — use ⋮ → Remove identification (keeps the box) or ⋮ → Delete (removes it)"
 ---
 
 ## What you'll learn
 
 - When the Confirm button is offered and when it isn't
-- What confirming actually does to the annotation record
-- The Set-as-Profile button next to it and how its rules differ
+- What confirming does
+- How to set a confirmed box as an individual's profile image
 - Where bulk review lives (it's not in the annotator)
+
+## Reading the annotation list
+
+The **Annotate** tab lists the photo's annotations grouped by individual (with alternate IDs after the primary identifier). Each row shows:
+
+- A **category** pill (Dorsal fin, Eye patch, Head, Fluke, Body, Other)
+- For confirmed boxes, who confirmed or created it — "by {name}", plus "updated by {name}" if someone changed it later. This shows for confirmed model boxes too, not only hand-drawn ones
+- **Machine-generated** for model boxes nobody has confirmed yet
+- A clock icon with the creation (or last update) time; hover for details
+- A small loader while the box's crop is still being extracted
+
+Rows also carry action buttons if you can annotate (see below).
 
 ## When the Confirm button appears
 
-Each annotation in the right-hand list has a row of action buttons. The Confirm button — a `check_circle` icon — only renders when both of the following are true on the annotation:
+The Confirm button — a `check_circle` icon at the start of the row's actions — only shows when the annotation is:
 
-- It is **machine-generated** (`isMachine` is `true`)
-- It is **not already confirmed** (`confirmed` is `false`)
+- **Machine-generated**, and
+- **Not yet confirmed**
 
-That means: a fresh ML detection that no human has reviewed yet. Manually drawn annotations are confirmed at create time, so they never show this button. Already-confirmed annotations also don't show it.
+In other words, a fresh model suggestion no human has reviewed. Hand-drawn annotations are confirmed when you save them, so they never show it.
 
-The button is **disabled** when the annotation has no animal assigned to it. You can't confirm an unidentified box — confirm it as *what*? Pick an animal first via the Edit (relabel) action, then return to confirm.
+The button is **disabled** when the box has no individual assigned — there's nothing to confirm. Use the pencil (**Relabel**) to pick an individual first; saving a relabel confirms the box in the same step, so you don't need to return to Confirm.
+
+Once a box is confirmed, an inert check mark takes the Confirm button's place. It's deliberately not clickable, so a quick double-click on Confirm can't trigger anything else.
 
 ## What confirming does
 
-Clicking Confirm runs `onListConfirm(id)` in the workspace. The annotation record gets two field updates:
+Clicking Confirm marks the annotation **confirmed** and records you as the person who confirmed it. The change saves automatically (see [How saving works](/web/features/annotator/overview/#how-saving-works)) and the row updates to show your name.
 
-- `confirmed` is set to `true`
-- `annotatedByUser` is set to your user record
+On the server, a confirmed box becomes evidence that the individual was present in the encounter: the encounter's sightings are updated and the box's crop is attached to that individual. See [Evidence Tiers](/web/core-concepts/evidence-tiers/) for how confirmed annotations fit the evidence model.
 
-The change is persisted via the annotation store's `updateMeta` mutation, which the persistence service batches and ships to the server. A `annotation_confirmed` usage event fires for ML Center metrics, the annotation list re-renders to reflect the new state, and selection / hover styles are reapplied.
+## Set as profile image
 
-That's it on the client. Whatever evidence-tier promotion or downstream effects happen are server-side and aren't documented here — see the [Evidence Tiers](/web/core-concepts/evidence-tiers/) page for the conceptual model.
-
-## Set as Profile (the button next to Confirm)
-
-There's a separate `portrait` icon button — Set as Profile — that picks the annotation's image as the active profile crop for that animal. Its visibility rules are stricter than Confirm:
+The row's **⋮** (More actions) menu has **Set as profile image**, which makes this box's crop the individual's profile image for its side and category. It only appears when the annotation:
 
 | Requirement | Why |
 |---|---|
-| Annotation has an animal id | Profile images belong to an animal |
-| `confirmed` is `true` | Only confirmed annotations are promoted to profile |
-| Side is `Left` or `Right` (not Unknown) | Profile images are bucketed by side |
-| Category is not `unknown` | Profile images are bucketed by category (dorsal fin, fluke, etc.) |
+| Has an individual | Profile images belong to an individual |
+| Is confirmed | Only confirmed crops become profile images |
+| Has side **Left** or **Right** | Profile images are kept per side |
+| Has a known category | Profile images are kept per category (dorsal fin, eye patch, etc.) |
 
-If the annotation fails any of those, the Set as Profile button doesn't render.
+If the crop is ready, you'll see "Profile image updated." If the box was just created and its crop is still being extracted, you'll see "Profile selection saved. It will take effect once annotation jobs finish."
+
+Set as profile image sits in the overflow menu on purpose, so it can't land under your cursor right after you click Confirm.
 
 ## What's not in the annotator
 
-The annotator deliberately does not include:
-
-- **Bulk confirm** — there's no select-multiple-and-confirm here. Each annotation is confirmed individually.
-- **Reject / Skip / Mark as disputed** — those are review affordances on the [Confirmation Queue](/web/features/confirmation-queue/), not in the annotator. The annotator's nearest equivalent is the **Delete** button (warn-coloured trash icon), which removes the annotation entirely rather than marking it for later review.
-
-If you're working through a queue of annotations across many encounters, use the Confirmation Queue. The annotator is for reviewing the annotations on a single photo or encounter you're already looking at.
+- **Bulk confirm** — each annotation is confirmed individually here. For working through many suggestions across encounters, use the [Confirmation Queue](/web/features/confirmation-queue/).
+- **Reject** — the nearest equivalents are in the **⋮** menu: **Remove identification** keeps the box but takes the individual off it, and **Delete** removes the box entirely. See [Editing Annotations](/web/features/annotator/editing/).
 
 ## Related
 
-- [Annotator Overview](/web/features/annotator/overview/) — layout, navigation, and permission gates
-- [Editing Annotations](/web/features/annotator/editing/) — change identity, side, category, or box; delete
+- [Annotator Overview](/web/features/annotator/overview/) — layout, navigation, and permissions
+- [Editing Annotations](/web/features/annotator/editing/) — change identity, side, category, or box; remove an ID; delete
 - [Manual Annotations](/web/features/annotator/manual-annotations/) — drawing a fresh box when the model missed something
-- [Evidence Tiers](/web/core-concepts/evidence-tiers/) — how confirmed annotations relate to the four-tier model
+- [Evidence Tiers](/web/core-concepts/evidence-tiers/) — how confirmed annotations relate to the evidence model
 - [Confirmation Queue](/web/features/confirmation-queue/) — the prioritised review surface across the population

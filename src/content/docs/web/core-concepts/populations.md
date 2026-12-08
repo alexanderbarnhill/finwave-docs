@@ -1,92 +1,106 @@
 ---
 title: "Populations"
-description: "What a population is, including species and regions"
+description: "What a population is, including species, regions, joining and visibility"
 sidebar:
   order: 3
 quickRef:
   - "What it is: the primary scoping unit. Encounters, individuals, annotations, and analyses all belong to one population"
-  - "Maps to a real-world study population: species + region + identified animals"
-  - "Browse + join populations at /populations — every population on finwave is listed there with a state badge per card"
-  - "Four states: Member (green) / Open to join (blue, one click) / Request to join (amber, admin approves) / Request pending (grey, awaiting review)"
-  - "Don't 'Create a new population' to join an existing study — that creates a brand-new one. Use Join / Request to join on the existing card instead"
-  - "Anyone can request to create one. System admin approval required. Requester becomes first population admin"
-  - "Four population roles: Viewer, Expert, Professional, Administrator. Each inherits everything below"
-  - "Users can be in multiple populations with different roles in each — no cross-pollination"
-  - "ML models are trained and evaluated per-population — moving an encounter cross-population doesn't carry annotations the same way"
+  - "Maps to a real-world study population: species + study area + catalog of identified animals"
+  - "Browse + join at /populations (or population switcher → Browse all populations). Search by name, species or region; filter by species, region and joining"
+  - "Card buttons: Join population (badge Open, instant) / Request to join (badge Request, admin approves) / Request pending (Pending) / Open population (Member)"
+  - "'In preparation' = listed but not open to join yet. 'Members only' = hidden from everyone except members"
+  - "Don't 'Create a new population' to join an existing study — use Join / Request to join on the existing card"
+  - "Creating one: application with species, location and study area; a platform administrator approves it and you become its first administrator"
+  - "Four roles: Novice, Expert, Professional, Administrator. New members start as Novice"
+  - "Roles are per population — your role in one has no bearing on another"
+  - "ML Center, analyses and population administration are for members only (administration: Administrators)"
 ---
 
 ## What you'll learn
 
 - What a population represents in finwave
-- How populations are created and managed
-- How population membership works
+- How populations are created
+- How to join a population and what the card badges mean
 - How populations relate to organizations and encounters
 
 ## What is a population?
 
 A population in finwave represents a defined group of individuals of a species that researchers study and track over time. It is the primary organizational unit for all data -- encounters, individuals, annotations, and analyses are all scoped to a population.
 
-A population typically corresponds to a real-world study population: bottlenose dolphins in a specific bay, humpback whales in a breeding ground, or orcas in a particular region. The population defines the species, the geographic scope, and the catalog of known individuals.
+A population typically corresponds to a real-world study population: bottlenose dolphins in a specific bay, humpback whales in a breeding ground, or orcas in a particular region. The population defines the species, the geographic study area, and the catalog of known individuals.
 
 ## Creating a population
 
-Any registered user can request to create a new population. The request includes basic information about the species, location, and purpose of the study. A system administrator reviews and approves the request.
+Any signed-in user can apply to create a new population with **Create a new population** on the populations page. The application asks about the species, the location and the purpose of the study, and lets you outline the **study area** on a map. A platform administrator reviews the application — including any overlap with existing populations' study areas — and approves or declines it.
 
-Once approved, the requesting user becomes the population's first administrator and can begin configuring settings, inviting members, and uploading data.
+Once approved, you become the population's first administrator and can configure settings, invite members and start uploading data.
 
 ## Joining a population
 
-Every population on finwave is listed at **[/populations](/web/getting-started/welcome/)** -- the populations index page. Each card shows a **state badge** in the top-right corner indicating your current relationship to that population, plus a primary action button driven by that state.
+Open the **populations page** (`/populations`) from the population switcher → **Browse all populations**. Every population you are allowed to see is listed as a card with its banner, species, region and numbers of individuals, photos, encounters and contributors. Use the search box (name, species or region) and the species, region and joining filters to narrow the list.
 
-### The four states
+### Card badges and buttons
 
-| Badge | What it means | What to click |
+| Badge | What it means | Button |
 |---|---|---|
-| 🟢 **Member** | You're already a member. | **Open population** — switches your workspace into it. |
-| 🔵 **Open to join** | The population accepts public sign-ups; no admin approval needed. | **Join population** — one click and you're in. |
-| 🟠 **Request to join** | Admin-gated: an administrator has to approve you. | **Request to join** — opens a short form for an optional message. |
-| ⚪ **Request pending** | You've already submitted a request and it's awaiting review. | Disabled. Wait for the admin to respond. |
+| **Member** | You're already a member. | **Open population** — switches your workspace into it. |
+| **Open** | Anyone can join; no approval needed. | **Join population** — one click and you're in. |
+| **Request** | An administrator has to approve you. | **Request to join** — sends a request, with an optional message, to the population's administrators. |
+| **Pending** | You've already asked and are waiting for a decision. | **Request pending** (disabled). |
 
-### What happens after submitting a request
+Two more badges describe the population itself:
 
-For request-gated populations, the population's administrators receive a notification with your message. They review and either approve (you become a member with a Viewer role by default) or reject. You'll get an email either way. If you don't hear back within a few days, contact the population administrator directly — there's no auto-escalation.
+- **In preparation** — the population is still being set up. It is listed, but the button reads **Not open to join yet** and joining is refused.
+- **Members only** — the population is hidden from everyone who isn't a member. Members see this badge on their own card.
+
+### What happens after you request to join
+
+The population's administrators get a notification and an email with your message. They approve or decline the request; you are notified either way. If you're approved you join with the **Novice** role. If you don't hear back within a few days, contact the population administrator directly — there's no automatic escalation.
+
+A population that takes join requests cannot be joined directly — membership always goes through an administrator's approval.
 
 :::caution[Don't create a new population to join an existing study]
-Creating a population is for starting a **brand-new** tracked population (new species, new region, etc.). If the working group you want to contribute to already has a population on finwave, find their card on the `/populations` page and use **Join** or **Request to join** instead. Creating a duplicate splits the catalog and the encounters across two populations that researchers then have to merge.
+Creating a population is for starting a **brand-new** tracked population (new species, new region, etc.). If the working group you want to contribute to already has a population on finwave, find their card on the `/populations` page and use **Join population** or **Request to join** instead. Creating a duplicate splits the catalog and the encounters across two populations that researchers then have to merge.
 :::
 
 ### Other ways to become a member
 
-- **Direct invitation** — a population administrator adds you. You'll receive an email and the population shows up immediately under "Your populations" in the workspace switcher (top-left of the sidebar).
-- **Role assignment** — when an administrator adds you (via invite or by approving a request), they pick a role: Viewer, Expert, Professional, or Administrator. See [Roles & Permissions](/web/core-concepts/roles-permissions/) for what each role can do.
+An administrator can add you directly. The population then appears in your population switcher straight away. The administrator picks your role: Novice, Expert, Professional, or Administrator. Each person has exactly one membership — and one role — per population.
 
 ### Switching between your populations
 
-Once you're a member of one or more populations, the **workspace switcher** in the top-left corner of the app lets you flip between them. Almost every screen in finwave is scoped to the active population, so the switcher is the single most important navigation control.
+The **population switcher** next to the finwave logo lists your populations with their species and your role in each. Almost every page in finwave is scoped to the active population, so the switcher is the single most important navigation control. Opening an encounter from a link switches you to that encounter's population automatically.
 
-## Population membership and roles
+## Population roles
 
-Every member of a population has one of four roles: Viewer, Expert, Professional, or Population Administrator. These roles determine what the member can see and do within the population. See [Roles & Permissions](/web/core-concepts/roles-permissions/) for the full breakdown.
+Every member of a population has one of four roles: **Novice**, **Expert**, **Professional**, or **Administrator**. Roles determine what the member can see and do within the population, and administrators can fine-tune several permissions per population. See [Roles & Permissions](/web/core-concepts/roles-permissions/).
 
-## Population settings
+## Stewards and beneficiaries
 
-Population administrators configure the population through the settings interface, which includes modules for general settings, individuals management, ML configuration, data access, public pages, community management, and more. See [Population Settings](/web/administration/population-settings/) for a full guide.
+A population can name **stewards** — the organizations responsible for it — and **beneficiaries**. Stewards' logos appear at the foot of the population's pages. Population administrators manage them under **Relationships → Stewards & Beneficiaries**.
+
+## Population administration
+
+Population administrators manage the population from **Administration** in the user menu. The left-hand menu is grouped by task: **Catalog** (individuals, review animals, review tasks, profile analysis), **Data Sources** (catalog onboarding, finlaunch, sighting intelligence), **Maintenance** (caption integrity, deleted encounters), **Analysis & ML** (analysis, population data, ML Center, training data), **Community** (members, requests, news), **Public Page**, and **Configuration** (settings, relationships). Some items need finwave Pro. See [Population Settings](/web/administration/population-settings/).
+
+If you open administration for a population you don't administer, finwave explains your current role and offers to switch population or request administrator access.
 
 ## How populations connect to the rest of finwave
 
 - **Encounters** are submitted to a population and contain the raw photographic observations
 - **Individuals** are cataloged within a population and identified across encounters
 - **Organizations** contribute data to populations but are managed independently
-- **Analyses** (discovery curves, composition breakdowns, capture histories, social networks) are all scoped to a single population
-- **ML models** are trained and evaluated per population
+- **Analyses** (discovery curves, composition breakdowns, capture histories, social networks) are scoped to a single population and can only be run by its members
+- **ML models** are configured and evaluated per population; a population's ML Center is open to its members only
 
 :::note
-A user can be a member of multiple populations, potentially with different roles in each. Your role in one population has no bearing on your role in another.
+A user can be a member of multiple populations, with a different role in each. Your role in one population has no bearing on your role in another.
 :::
 
 ## Related
 
 - [Population Settings](/web/administration/population-settings/) -- configuring your population
+- [Member Management](/web/administration/member-management/) -- adding members and handling requests
 - [Roles & Permissions](/web/core-concepts/roles-permissions/) -- what each role can do
 - [Organizations](/web/core-concepts/organizations/) -- how organizations relate to populations
 - [Encounters](/web/core-concepts/encounters/) -- the data that lives within populations

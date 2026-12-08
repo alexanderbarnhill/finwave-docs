@@ -1,84 +1,70 @@
 ---
 title: "Datasets API"
-description: "External API for downloading frozen detector dataset versions — handshake auth, content fingerprints, and per-user grants"
+description: "External API for downloading shared dataset versions — handshake auth, content fingerprints, and per-user grants"
 sidebar:
   order: 12
 quickRef:
-  - "Platform-admin only — manage at Platform Administration → Datasets"
-  - "Three independent kill-switches gate every download: feature flag, API key, per-dataset grant. Revoking any one immediately blocks new downloads."
-  - "Auth is the standard X-API-KEY header. Each user gets one key minted automatically when they're granted their first dataset; visible in /settings → API Keys."
-  - "Handshake URL: GET /api/datasets-api/{versionId}?format=Coco — returns a short-lived SAS URL + content fingerprint. Default SAS lifetime: 4 hours."
-  - "Each handshake call mints a fresh SAS — re-call when it expires. Existing SAS URLs may complete in flight after revocation (worst case: SAS lifetime tail)."
-  - "Fingerprint is SHA-256 over canonical version content. The export zip embeds the same fingerprint in manifest.json so you can verify the bytes."
-  - "Revocation: rotate the key, revoke the per-dataset grant, or flip the feature flag. Pick the smallest hammer."
-  - "Sample Python downloader at /code-samples/datasets-api-downloader.py"
+  - "Platform admins share datasets from Platform tools → Datasets (detector and identification / re-ID datasets)"
+  - "Share: pick a person → they get workbench access, an API key and an e-mail linking to the dataset in their Workbench"
+  - "Recipients see their key and downloads under Workbench → Datasets ('Show a new key' replaces the old key)"
+  - "Auth: X-API-KEY header with a key that has the dataset:download scope, plus an active grant for that dataset"
+  - "Handshake: GET /api/datasets-api/{versionId}?format=Coco — returns a short-lived download link (default 4 h, 1–24) + fingerprint"
+  - "Exports are manifests (JSON lists of files with links), not a zip. Re-handshake when links expire; don't store them"
+  - "Grants default to 30 days. Revoke a grant, or invalidate the key in System Settings → API Keys"
+  - "Every download is recorded: who, when, how (in finwave, copied link, API key, administrator), and from where"
+  - "Sample Python downloader at /code-samples/datasets-api-downloader.py handles both zip and manifest datasets"
 ---
 
 ## What is the Datasets API?
 
-A small external API that lets approved partners download frozen finwave datasets — initially detector training datasets, with room to grow. It's deliberately separate from the V1 partner API at `/api/v1/...` because the threat model is different: V1 is read-only access to your population's data; this is bulk transfer of training-grade artifacts that took real human labour to assemble.
+A small external API that lets approved partners download frozen finwave datasets: **detector** datasets (annotated full-scene images with boxes) and **identification (re-ID)** datasets (confirmed crops labelled by individual, including training data registered by population administrators). It is separate from finwave's other APIs because it is about bulk transfer of training-grade data that took real human labour to assemble.
 
 The flow has three steps:
 
-1. **Handshake.** Caller hits `/api/datasets-api/{versionId}` with their `X-API-KEY` header. The Hub validates three gates (feature flag, key, per-dataset grant), bumps a download counter, and returns a short-lived SAS URL pointing at Azure Blob Storage along with the dataset's content fingerprint.
-2. **Download.** Caller fetches the bytes directly from Azure using the SAS URL. The Hub is not in the byte path — your bandwidth, Azure's CDN, your wallet (well, ours).
-3. **Verify.** Caller re-reads the fingerprint from the `manifest.json` inside the downloaded zip and confirms it matches what the handshake returned. If they match, the zip is the dataset the admin intended you to receive.
+1. **Handshake.** The caller hits `/api/datasets-api/{versionId}` with their `X-API-KEY` header. finwave checks the key and the caller's grant for that dataset, records the download, and returns short-lived download information along with the dataset's content fingerprint.
+2. **Download.** The caller fetches the files directly from storage using the returned links. finwave is not in the byte path.
+3. **Verify.** The caller compares the fingerprint with the one in the downloaded manifest.
 
-## Three independent kill-switches
+## Sharing a dataset
 
-Access requires *all three* of these to be true. An admin can pull any one immediately to revoke access without touching the others:
+Platform administrators manage datasets on **Platform tools → Datasets** (`/administration/datasets`). The page lists detector and identification datasets separately, with filters for population, stage and "Out of date", and a **New dataset** wizard. Population administrators can also register a population's training data as an identification dataset (see [Population Data](/web/administration/population-data/#training-data)), which then appears here.
 
-| Switch | Scope | Revoke when |
-|---|---|---|
-| **`dataset.api` feature flag** | Global | You want to lock everyone out of the API at once (incident response, maintenance) |
-| **API key** (`Invalid=true`) | Per-user | A specific user's key is compromised — they lose access to *every* dataset |
-| **`DatasetAccessGrant.RevokedAt`** | Per `(user, version)` | A specific user shouldn't have access to a specific dataset anymore |
+To give someone access, open the dataset and click **Share**:
 
-The handshake checks all three on every call. SAS URLs already issued can complete in flight (worst case: the per-grant SAS lifetime, default 4 hours).
+1. Find the person under **Name or e-mail**.
+2. Optionally set **Access until** (empty: 30 days from today) and **Link lifetime (hours)** -- how long each download link works, 1 to 24 (empty: 4).
+3. Click **Share**.
 
-> **Why not instant SAS revocation?** Azure can only revoke individual user-delegation SAS URLs by rotating the underlying user delegation key, which would invalidate *every* SAS we've issued — including for unrelated features. Per-grant short SAS lifetimes (4h default, 1–24h configurable) are the right tradeoff: you accept a small window for in-flight downloads in exchange for blast radius isolation. Don't store the SAS URL — re-handshake each time.
+The person gets workbench access, an API key (if they don't have one with the `dataset:download` scope; it is valid for one year) and an e-mail with a link to the dataset in their Workbench. Recipients don't need to belong to any population.
 
-## Granting a user access
+### What recipients see
 
-Platform admins go to **Platform Administration → Datasets**, click the dataset, and use **Grant access**:
-
-1. Search for the user by email or name.
-2. Optionally override the expiry (default 30 days from now) or the SAS lifetime (default 4 hours).
-3. Click **Grant access**.
-
-What happens server-side:
-
-- If the user has no API key with the `dataset:download` scope, one is minted with that scope and a 1-year expiry.
-- A user-level `dataset.api` feature grant is added (so they pass the global gate).
-- A `DatasetAccessGrant` row is created (or refreshed if a revoked one existed).
-
-The user can immediately see their key in **/settings → API Keys**, copy it, and start calling the API.
+Shared datasets appear in the recipient's **Workbench → Datasets** under "Shared with you", with one-click **Download** and a copyable download link per format. The **Scripted downloads** panel shows the last characters of their API key; **Show a new key** creates a new key and replaces the old one. Their own download history is listed there too. See [Datasets in the Workbench](/web/workbench/datasets/).
 
 ## Auditing
 
-The dataset detail page shows every grant ever issued for the dataset, with:
+Each dataset's detail page lists everyone with access: user, status (Active, Inactive or Revoked), who granted it and when, number of downloads and last download, with **Revoke access** in the row menu.
 
-- Who granted it, when, and to whom.
-- Effective status (Active / Inactive / Revoked). "Inactive" means a higher gate is blocking — usually the user invalidated their own key, or the feature flag is off.
-- Per-grant download count + last download timestamp + last download IP.
-- A revoke action.
+**Download history** records every download from 25 November 2026 onwards -- when, who, how ("Download in finwave", "Copied link", "API key" or "Administrator"), what was downloaded, and from which IP address -- and can be filtered by person.
 
-The download count is a *handshake count*, not a byte-count of completed downloads — it tells you how many times the user pulled a fresh SAS, which is the meaningful audit signal.
+The download count is a count of handshakes (fresh links handed out), not of completed transfers.
+
+## Revoking access
+
+| You want to… | Do this |
+|---|---|
+| Take one person off one dataset | **Revoke access** on the dataset's detail page |
+| Stop a compromised key | Invalidate it in **System Settings → API Keys**, or have the person use **Show a new key** |
+| Wind down a partnership | Revoke all of that person's grants and invalidate their key |
+
+Download links already handed out keep working until they expire (by default 4 hours). That short lifetime is why callers should re-handshake for every download rather than storing links.
 
 ## Sample downloader
 
-A Python reference implementation is published at [`/code-samples/datasets-api-downloader.py`](/code-samples/datasets-api-downloader.py). It handles the full flow: handshake, streaming download, manifest fingerprint verification.
+A Python reference implementation is published at [`/code-samples/datasets-api-downloader.py`](/code-samples/datasets-api-downloader.py). It handles the handshake and both delivery shapes: a single zip (`downloadUrl`), or a manifest (`manifestJson`), in which case it saves `manifest.json` and downloads every listed item beside it. Re-running it after the links expire resumes where it stopped.
 
-```bash
-python datasets-api-downloader.py \
-    --base-url https://app.finwave.io \
-    --api-key fwds_... \
-    --dataset-version-id 8b91... \
-    --format Coco \
-    --output ./dataset.zip
-```
-
-Requires only `requests` (otherwise standard library).
+:::note
+:::
 
 ## API reference
 
@@ -89,7 +75,7 @@ Headers:
 - `Accept: application/json`
 
 Query parameters:
-- `format` — `Coco` or `Yolo` (default `Coco`)
+- `format` — export format for detector datasets: `Coco` (default), `Yolo` or `PascalVoc`. The format must have been exported.
 
 Success (`200 OK`):
 ```json
@@ -100,25 +86,29 @@ Success (`200 OK`):
   "versionNumber": 3,
   "fingerprint": "ad5e3b...",
   "format": "Coco",
-  "downloadUrl": "https://...blob.core.windows.net/...?<SAS>",
-  "sasExpiresAt": "2026-05-05T17:00:00Z",
-  "grantExpiresAt": "2026-06-04T13:00:00Z"
+  "downloadUrl": "https://...",
+  "manifestJson": null,
+  "sasExpiresAt": "2026-12-08T17:00:00Z",
+  "grantExpiresAt": "2027-01-07T13:00:00Z"
 }
 ```
+
+- For a single-file export, `downloadUrl` is the link to fetch.
+- For a **manifest export** (identification datasets and registered training data), `downloadUrl` is empty and `manifestJson` holds the manifest, in which each item carries its own pre-signed `Url`.
 
 Error responses:
 
 | Status | Meaning |
 |---|---|
 | `401` | Missing or invalid `X-API-KEY` |
-| `403` | Key valid but missing `dataset:download` scope, *or* no grant on this dataset |
+| `403` | Key valid but missing the `dataset:download` scope, *or* no grant on this dataset |
 | `404` | Dataset version doesn't exist, *or* the requested format hasn't been exported yet |
-| `410` | Grant has expired |
-| `503` | The `dataset.api` feature flag is globally disabled |
+| `410` | Grant has expired, *or* the dataset was unregistered or deleted after it was shared (`DATASET_UNAVAILABLE`) |
+| `503` | Datasets API access is restricted and you have no access to it |
 
-### `GET /api/datasets-api/{versionId}/manifest` — manifest only
+### `GET /api/datasets-api/{versionId}/manifest` — metadata only
 
-Same auth as the handshake. Returns the version's metadata + fingerprint + list of available formats *without* minting a SAS URL. Use as a cheap preflight check.
+Same auth as the handshake. Returns the version's metadata, fingerprint and available formats *without* creating download links. Use it as a cheap preflight check.
 
 ```json
 {
@@ -130,35 +120,20 @@ Same auth as the handshake. Returns the version's metadata + fingerprint + list 
   "sampleCount": 5000,
   "annotationCount": 9821,
   "includesNegatives": false,
-  "frozenAt": "2026-05-01T08:30:00Z",
+  "frozenAt": "2026-12-01T08:30:00Z",
   "availableFormats": ["Coco", "Yolo"]
 }
 ```
 
 ## Verifying the download
 
-The handshake returns a **content fingerprint** — SHA-256 over the canonical version content (sorted classes, sorted samples with rounded box coordinates). It is *not* the same as the SHA-256 of the export zip's bytes — the zip adds a wrapping format (file names, JSON whitespace, image filenames) that's reproducible but not byte-identical to the canonical input.
+The handshake returns a **content fingerprint** -- SHA-256 over the canonical version content (sorted classes, sorted samples with rounded box coordinates). It identifies the dataset version, not the bytes of any particular file.
 
-Practical verification: the export zip embeds a `manifest.json` at its root containing the same fingerprint. Compare the two:
+Exports are delivered as **manifests**: JSON documents listing every file with its path and, for detector datasets, its boxes. A detector export manifest carries the same value in its top-level `Fingerprint` field. If the two match, you have the version the administrator shared with you.
 
-```python
-import zipfile, json
+Older detector exports were a zip with a `manifest.json` inside; for those, compare `manifest["version"]["fingerprint"]` instead.
 
-with zipfile.ZipFile("dataset.zip") as zf:
-    manifest = json.loads(zf.read("manifest.json"))
+## Related
 
-assert manifest["version"]["fingerprint"] == handshake_response["fingerprint"]
-```
-
-If the two match, the zip is the version the admin granted you, with no tampering in flight.
-
-## Choosing the right revocation
-
-| You want to… | Pull this switch |
-|---|---|
-| Lock everyone out of the API for incident response | Disable the `dataset.api` feature flag |
-| Rotate a single user's compromised key | Have them rotate it from /settings, or invalidate from the admin user-management page |
-| Take one user off one dataset | Revoke the per-dataset grant from the dataset detail page |
-| Wind down a partnership | Revoke all of that user's per-dataset grants and invalidate their key |
-
-Picking the smallest hammer keeps blast radius proportional to the threat.
+- [Datasets in the Workbench](/web/workbench/datasets/) -- what recipients see
+- [Population Data](/web/administration/population-data/) -- creating and registering a population's training data

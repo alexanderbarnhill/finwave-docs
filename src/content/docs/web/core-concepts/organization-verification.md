@@ -16,7 +16,7 @@ quickRef:
 
 ## What you'll learn
 
-- What the verified badge on an [organization](./organizations/) profile means
+- What the verified badge on an [organization](/web/core-concepts/organizations/) profile means
 - The stages of verification — acknowledgement, decision, and ongoing status
 - What verification does *not* imply
 
@@ -29,6 +29,8 @@ When you see a verified badge next to an organization name on finwave, it means 
 3. Recorded the verification on an auditable record that includes who performed the review and when.
 
 Verification is a lightweight confirmation of identity and registration — nothing more. It is **not** an endorsement of the organization's research quality, data practices, or scientific claims.
+
+In the organization directory (`/organizations`), verified organizations carry a **Verified** chip, and you can filter the list to verified organizations only.
 
 ## How verification works
 
@@ -65,7 +67,7 @@ All notifications in the verification workflow respect each recipient's notifica
 ## Frequently asked
 
 **Does my organization have to be a research organization to be verified?**
-No — verification confirms that the entity is real and registered. A separate "Verified Research Organization" status is granted when finwave has also verified an active research permit for the organization.
+No — verification confirms that the entity is real and registered. A separate "Verified Research Organization" status is granted when finwave has also verified an active research permit for the organization. Organization administrators add permits under **Research Permits** in the organization's settings; a newly added permit starts unverified until a finwave administrator verifies it.
 
 **How long does verification take?**
 There is no fixed SLA. Most reviews are completed within a few business days once the organization's profile is complete.

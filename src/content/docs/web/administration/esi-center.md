@@ -1,150 +1,135 @@
 ---
-title: "External Sighting Intelligence"
-description: "Import and manage external sighting data from public databases like OBIS-SEAMAP and GBIF"
+title: "Sighting Intelligence"
+description: "Import and manage external sighting data from public databases like OBIS-SEAMAP, GBIF and OBIS"
 sidebar:
   order: 7
 quickRef:
-  - "What it does: imports public sighting metadata as a contextual overlay — never as encounters"
-  - "External data is metadata only. No images. Photos stay on the source platform"
-  - "External records are excluded from your encounter list, stats, exports, and analyses by design"
-  - "Sources: OBIS-SEAMAP (CSV upload), GBIF (API), OBIS (API). Most marine-mammal data lives in OBIS-SEAMAP"
-  - "GBIF imports run async — large datasets can take minutes; finwave polls the bulk-download API"
-  - "Deduplication runs in 4 tiers (exact / probable / possible / new) by date + distance + group-size"
-  - "Individual mapping links external IDs (e.g. Happywhale HW-MN0001) to your finwave individuals; auto-applies to future imports"
-  - "Gap analysis surfaces spatial + temporal coverage holes between your encounters and the external layer"
-  - "Most external data is CC BY-NC — attribution is auto-tracked per-record and rendered on every view"
+  - "Where: population administration → Data Sources → Sighting Intelligence. Sections: Overview, Sightings, Map, Imports, Cross-References, Gap Analysis"
+  - "Imports public sighting metadata as context — never as encounters, never images. Excluded from your stats and exports"
+  - "Import sighting data: Upload CSV (OBIS-SEAMAP, GBIF or OBIS) or Sync GBIF + OBIS in the background"
+  - "Syncs search ±10° around the population location; 'Choose taxon' picks the exact GBIF / OBIS taxon"
+  - "Duplicates: same source record, or another source's record on the same day within 0.5 km"
+  - "Each sighting is linked to the nearest finwave encounter within 25 km and ±1 day — never to an individual by proximity alone"
+  - "Cross-references link an external individual ID (e.g. Happywhale) to a finwave individual; existing and future sightings follow"
+  - "Gap analysis: external sightings with no finwave encounter nearby (±1 day, 5 km), by area and by month"
+  - "Attribution and licence are kept per record; most data is CC BY-NC"
 ---
 
 ## What you'll learn
 
-- What External Sighting Intelligence (ESI) is and why it matters
-- How to import sighting data from OBIS-SEAMAP, GBIF, and OBIS
-- How to map external individuals to your finwave catalog
-- How gap analysis highlights areas your population data does not cover
-- What data is imported and what is not
+- What Sighting Intelligence is and why it matters
+- How to import sighting data from OBIS-SEAMAP, GBIF and OBIS
+- How external sightings are linked to your encounters and individuals
+- How gap analysis highlights areas and periods your data does not cover
 
-## What is External Sighting Intelligence?
+## What is Sighting Intelligence?
 
-External Sighting Intelligence (ESI) is a population administration feature that brings public cetacean sighting data from external databases into finwave as a **contextual overlay**. It answers the question: "What sightings of this species exist outside of what we have collected ourselves?"
+Sighting Intelligence (formerly the ESI Center) brings public cetacean sighting data from external databases into finwave as a **contextual overlay**. It answers the question: "What sightings of this species exist outside of what we have collected ourselves?"
 
-External sightings are kept strictly separate from your population's encounter data. They never appear in your encounter list, statistics, or exports. Instead, they provide geographic and temporal context that helps you understand coverage gaps, discover contributor networks, and see how your population moves beyond your own survey area.
+External sightings are kept separate from your population's encounter data. They never become encounters and are not included in your statistics or exports. Instead, they provide geographic and temporal context that helps you understand coverage gaps and how your population moves beyond your own survey area.
 
 :::note
 External sighting data is metadata only -- dates, locations, species, group sizes, and observer names. No images are imported. Photographs remain on the source platform.
 :::
 
-## Supported data sources
-
-ESI supports three public biodiversity databases:
-
-| Source | Method | Best for |
-|--------|--------|----------|
-| **OBIS-SEAMAP** | CSV upload | Primary source for marine mammal sightings, including Happywhale datasets |
-| **GBIF** | API import | Large-scale biodiversity occurrence data with automated download |
-| **OBIS** | API import | Ocean biodiversity, supplementary to OBIS-SEAMAP |
-
-Each source has different licensing terms. OBIS-SEAMAP and GBIF data typically uses **CC BY-NC** (Creative Commons Attribution-NonCommercial), which requires proper attribution on every view. finwave handles attribution display automatically.
-
 ## Getting started
 
-Navigate to **Population Settings > External Sighting Intelligence** to access the ESI Center.
+Open population administration → **Sighting Intelligence** (in the Data Sources group). Population administrators manage it. The rail has six sections:
 
-<!-- screenshot: ESI Center overview showing source summary cards and import history -->
+| Section | What it shows |
+|---|---|
+| **Overview** | What needs attention, key facts, recent activity |
+| **Sightings** | Every external sighting: date, location, group size, source, contributor, individual ID, and its finwave match |
+| **Map** | finwave encounters, external sightings, and matched sightings on one map |
+| **Imports** | Each import or sync with its status and imported, duplicate and skipped counts |
+| **Cross-References** | Links between external individual IDs and your individuals |
+| **Gap Analysis** | Where and when external sightings have no finwave encounter nearby |
 
-The overview shows:
-
-- **Total external sightings** -- the cumulative count of imported records
-- **Source breakdown** -- how many sightings came from each data source
-- **Import history** -- a timeline of past imports with status, record counts, and deduplication results
-- **Map** -- a geographic view of all external sightings plotted alongside your population's encounters
+The **Overview** lists anything that needs attention -- no search area (the population has no usable location), a taxon to confirm, or a last sync that failed or found nothing -- and facts such as species, taxon, search area, number of sightings and matches, date range, contributors and last import. **Activity** shows the latest syncs, imports and cross-references. While a sync runs, a progress card appears at the top.
 
 ## Importing data
 
-### CSV import (OBIS-SEAMAP)
+Click the **Import sighting data** button in the top bar. The drawer offers:
 
-1. Download a CSV dataset from OBIS-SEAMAP for your species and region.
-2. In the ESI Center, click **Import > CSV Upload**.
-3. Select the CSV file and confirm the source type.
-4. finwave parses the CSV, maps columns to its internal schema, and begins deduplication.
+### Upload a CSV
 
-### API import (GBIF / OBIS)
+Download a CSV from the source (OBIS-SEAMAP is the main source for marine mammal sightings, including Happywhale datasets), choose its **Source** (OBIS-SEAMAP, GBIF or OBIS), optionally give a **Dataset Name**, and click **Upload CSV**.
 
-1. In the ESI Center, click **Import > GBIF** or **Import > OBIS**.
-2. Configure filters: species, geographic bounding box, date range.
-3. Click **Start Import**. finwave queries the API, downloads matching records asynchronously, and imports them.
+### Sync from GBIF and OBIS
 
-GBIF imports may take several minutes for large datasets because the GBIF API uses an asynchronous bulk download system. You will see progress updates as the import proceeds.
+**Sync GBIF + OBIS** (or **Sync GBIF only** / **Sync OBIS only**) fetches occurrence records for the population's taxon in the background; you are notified when it finishes. The sync searches an area of ±10° around the population's location, so the population needs a usable location.
 
-### Deduplication
+The progress card shows, per source, how many records were received, new, updated, duplicates and skipped, and lets you **Show log**. A sync that fails or finds nothing offers **Choose taxon**.
 
-Every import runs automatic deduplication against existing records. Duplicates are detected at four confidence tiers:
+### Choosing the taxon
 
-| Tier | Criteria | Action |
-|------|----------|--------|
-| **Exact match** | Same date, location within 1 km | Skip (do not re-import) |
-| **Probable match** | Same date, location within 5 km, group size within 50% | Skip |
-| **Possible match** | Same date, location within 20 km | Flag for review |
-| **No match** | No overlapping criteria | Import as new |
+By default finwave matches the population's species to each database automatically. If that finds the wrong thing -- or nothing -- click **Choose taxon**, search by scientific or common name, and pick the taxon for each source (GBIF backbone key, OBIS/WoRMS AphiaID). Candidates show how many records they have in your area. **Go back to automatic matching** undoes the choice. This doesn't change the population's species.
 
-The import summary shows how many records fell into each tier so you can assess data quality.
+### Duplicates
+
+Every import is checked against existing records:
+
+- A record already imported from the **same source** is a duplicate.
+- A record from **another source** on the same date within 0.5 km of an existing one is a duplicate.
+- Records at 0,0 coordinates are skipped.
+
+The Imports section shows how many records each import added, flagged as duplicates, or skipped.
+
+## Matching to your encounters
+
+After each sync (or with **Re-run Auto-match** in the import drawer), every external sighting is linked to the nearest finwave encounter on the same day (±1 day) within 25 km. The **FW Match** column of Sightings shows the result.
+
+A sighting is linked to an **individual** only when it carries an external individual ID that you have cross-referenced (below). Proximity to an encounter never names an individual, because encounters usually include several animals.
 
 ## Individual mapping
 
-Some external datasets include individual identification codes -- for example, Happywhale assigns IDs like `HW-MN0001` to identified humpback whales. If your finwave population tracks the same individuals, you can create **individual mappings** that link the external ID to your finwave individual.
+Some external datasets include individual identification codes -- for example, Happywhale assigns IDs to identified humpback whales. If your population tracks the same individuals, create **cross-references** that link the external ID to your finwave individual.
 
-Navigate to **ESI Center > Individual Mappings** to manage these links.
+Open **Cross-References** and click **New cross-reference**. Enter the **External individual ID**, its **Source**, the finwave individual (identifier or nickname) and optional **Notes**, then **Create cross-reference**.
 
-<!-- screenshot: Individual mapping table showing external IDs linked to finwave individuals -->
+A cross-reference applies to sightings already imported and to future imports. **Remove cross-reference** unlinks those sightings again.
 
-Mappings enable:
+Cross-references enable:
 
 - **Cross-reference** -- see which of your cataloged individuals also appear in external databases
-- **Sighting enrichment** -- view external sighting history on an individual's profile page
-- **Auto-matching** -- once a mapping is created, future imports automatically associate new sightings with the linked finwave individual
+- **Sighting enrichment** -- an individual's profile gains an **External** tab with its external sightings
 
 :::tip
-Start by mapping your most frequently sighted individuals. Even a small set of mappings dramatically increases the value of the external data because those individuals often appear across multiple datasets.
+Start by cross-referencing your most frequently sighted individuals. Even a few links add a lot of value, because those individuals often appear across multiple datasets.
 :::
 
 ## Gap analysis
 
-The gap analysis compares your finwave encounter data with the external sighting layer to reveal:
+The gap analysis compares your encounters with the external sighting layer. An external sighting counts as covered when a finwave encounter is nearby (±1 day, within 5 km).
 
-- **Spatial gaps** -- regions where external sightings exist but you have no encounters. These are areas where your species is present but you are not surveying.
-- **Temporal gaps** -- time periods with external activity but no encounters from your team. These may indicate seasonal movements you are missing.
+- **Coverage summary** -- external sightings, how many match an encounter, how many have no finwave encounter nearby, and the match rate.
+- **Coverage by area** -- a grid of cells showing where external sightings have no finwave encounters. These are areas where your species is present but you are not surveying.
+- **Coverage over time** -- months with external activity only, finwave activity only, or both. These may indicate seasonal movements you are missing.
+- **Individual coverage gaps** -- gaps for individuals linked through cross-references.
 
 Gap analysis helps prioritize survey effort and is valuable context for grant applications that need to justify expanding coverage.
 
-<!-- screenshot: Gap analysis map showing your encounters in blue and external-only areas highlighted in amber -->
+## External sightings on individual profiles
 
-## External sighting history on individual profiles
-
-When an individual has a mapping to an external ID, their profile page gains an **External Sighting History** section. This shows all external sighting records linked to that individual, including date, location, source, and group size -- providing a more complete picture of the individual's range and movement patterns.
-
-:::note
-External sighting history is only visible to population members with appropriate roles. It does not appear on public pages.
-:::
+When an individual has external sightings, its profile has an **External** tab with a summary, the external ID and source, and each sighting marked **Matched** or as a gap (no finwave encounter). Population members can see it; it never appears on public pages.
 
 ## What is not imported
 
-To keep your population data clean and trustworthy:
-
 - **No images** -- external sightings are metadata only
 - **No encounters created** -- external records never become finwave encounters
-- **No statistical mixing** -- external data is excluded from all population statistics, exports, and analyses
-- **No automatic trust** -- external records are contextual references, not verified identifications
+- **No statistical mixing** -- external data is excluded from population statistics and exports
+- **No automatic trust** -- external records are contextual references, not verified identifications ("Not photo-verified")
 
 ## Data licensing
 
-External sighting data carries licensing obligations from the source platform. finwave displays attribution information (dataset name, citation, and license type) on every view of external data. You do not need to manage this manually -- the system tracks provenance per record and renders it automatically.
+External sighting data carries licensing obligations from the source platform. finwave stores the dataset, citation and licence for each record and shows attribution with external data. Most OBIS-SEAMAP data is **CC BY-NC**; GBIF records are often **CC BY**.
 
 :::caution
-If your population uses external sighting data in publications or grant applications, you must cite the original dataset per the license terms. finwave provides the citation text on the ESI Center overview for easy copying.
+If you use external sighting data in publications or grant applications, cite the original datasets according to their licence terms.
 :::
 
 ## Related
 
 - [Population Settings](/web/administration/population-settings/) -- general population configuration
 - [Encounters](/web/core-concepts/encounters/) -- how finwave encounters differ from external sightings
-- [Individual Profiles](/web/features/individuals/profiles/) -- where external sighting history appears
-- [Public Pages](/web/administration/public-pages/) -- external data visibility on public landing pages
+- [Individual Profiles](/web/features/individuals/profiles/) -- where external sightings appear

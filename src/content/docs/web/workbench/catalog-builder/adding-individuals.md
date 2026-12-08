@@ -1,117 +1,120 @@
 ---
 title: "Adding & Editing Individuals"
-description: "Add individuals to the canvas, edit their fields, mark deceased, and lock positions"
+description: "Add individuals to the canvas, add animals not in finwave, edit birth and death year, lock positions, and delete"
 sidebar:
   order: 3
 quickRef:
-  - "Three ways to add: Build menu, right-click empty canvas, or Add individual event — all open the picker dialog"
-  - "Picker shows ID, sex symbol, birth year, deceased badge, and disables 'on graph' rows to prevent duplicates"
-  - "Inspector form fields: Identifier (required), Sex, Birth year (1900–today), Alternate IDs (chip grid), Note. Press Apply to commit"
-  - "Edits Apply'd in the Inspector are pushed back to the canonical animal record in the population catalog (fire-and-forget)"
-  - "Mark deceased via right-click → Toggle deceased. Deceased styling lives in the Styles tab (Deceased fill/border/opacity)"
+  - "Add from the left 'Add to graph' palette: drag an individual onto the canvas or click it. Right-click canvas → Add individual opens the palette"
+  - "Palette search: identifier, nickname, or alt ID. Individuals already on the graph are flagged but can still be added"
+  - "Build → Add individual manually… for animals not in finwave (ID/name, sex, birth year). Manual nodes aren't linked to a record"
+  - "Inspector is read-only for finwave individuals (identity, sex, alt IDs, notes) — edit those on the profile or in population administration"
+  - "Birth and death year: pencil in the Inspector's Demographics. Saved to the individual's record everywhere, not just the graph"
+  - "A death year marks the node deceased: † prefix, deceased styling, birth–death range on the label (e.g. T012 (♀, 2010–2019))"
   - "Lock position via right-click → Lock position. Layout commands skip locked nodes; you can still drag manually"
-  - "Press D to focus deceased; zooms to deceased nodes if any exist, otherwise fits all"
-  - "Delete a node with the Delete key. Multi-select via Shift-click or shift-drag"
+  - "Delete: select, then Delete/Backspace, toolbar Delete selected, or the Inspector's delete button. Undo with Ctrl/Cmd+Z"
 ---
 
 ## What you'll learn
 
-- How to add individuals to the graph from the population's catalogue
-- Every field you can edit on a node and what it stores
-- How to mark an individual as deceased
+- How to add individuals from the population's catalogue
+- How to add an animal that isn't in finwave
+- What the Inspector shows for an individual, and what you can edit there
+- How deceased individuals are marked and shown
 - How to lock a node's position so layout commands skip it
-- How to delete a node
+- How to delete nodes
 
 ## Adding individuals
 
-There are three ways to add an individual to the active graph:
+Individuals are added from the **Add to graph** palette on the left of the builder. It's open when the builder starts; if you've closed it, reopen it with the `add_box` icon in the toolbar, or right-click the empty canvas and choose **Add individual**.
 
-- Toolbar: **Build → Add individual**.
-- Right-click the empty canvas: **Add individual**.
-- A dedicated *Add individual* event from the canvas (e.g. when a layout has space for one) is also wired to the same picker.
+The **Individuals** section lists every individual in the population, sorted by identifier, with the nickname and any alternate IDs under each one. The search box filters by identifier, nickname, or alternate ID.
 
-All three open the **animal picker dialog**.
+To add an individual:
 
-### The animal picker
+- **Drag** it onto the canvas — the node lands where you drop it, or
+- **Click** it — the node is added to the canvas.
 
-The picker lists every individual in the population, sorted by identifier. For each one, you see:
+An individual that's already on the graph is flagged as a duplicate (*"Already on graph"*), but you can still add it again if you want a second node.
 
-- The **identifier**.
-- A sex symbol — **♂** for male, **♀** for female (no symbol for unknown).
-- The **year of birth**, if recorded.
-- A **deceased** badge if applicable.
-- A subtle **(on graph)** badge if the individual is already on the active graph — that row's checkbox is disabled to prevent duplicates.
-
-A **search box** at the top filters by identifier, nickname, or alternate IDs (debounced as you type).
-
-A **summary line** at the bottom shows how many rows are currently visible and how many are already on the graph (e.g. *"23 shown, 4 already on graph"*).
-
-A **Select All Visible** button selects everything that *can* be selected in the current filter (i.e. excluding rows that are already on the graph).
-
-Click **Add** to confirm. Selected individuals are placed on the canvas in a tidy grid, each with a unique internal ID, and you can immediately drag them into position.
+Turn on **Show profile images** at the top of the palette to see a thumbnail beside each individual.
 
 :::tip
 You don't have to add the whole catalogue at once. The graph is meant to grow over time — start with the individuals you know best and build outward.
 :::
 
-## Editing an individual: the inspector
+## Adding an individual manually
 
-Select a node and the right panel's **Inspector** tab populates. The form shows:
+Some animals belong in a catalog graph but aren't in finwave — typically individuals that died before the population's records begin. Add them with **Build → Add individual manually…**:
 
-| Field | What it does |
+| Field | Notes |
 |---|---|
-| **ID** *(read-only)* | The internal canvas-local id assigned to this node when it was added. Useful as a stable handle if you copy node IDs from the context menu. |
-| **Identifier** *(required)* | The catalog identifier shown on the node label (e.g. `T049A2`). This is the primary text users will see. |
-| **Sex** | `Female`, `Male`, or `Unknown` (the default). Drives the small ♀/♂ symbol the picker shows and may drive styling. |
-| **Birth year** | An integer between 1900 and the current year. Optional. |
-| **Alternate IDs** | A chip grid — each chip is one alternate identifier. Press `Enter`, `,`, or `Space` to commit a new chip; click a chip to edit it; click the × to remove. The find overlay searches these. |
-| **Note** | Free-text scratch space, multi-line. |
+| **ID / name** | Required. Shown on the node label. |
+| **Sex** | Unknown (default), Female, or Male. |
+| **Birth year** | Optional. |
 
-Press **Apply** to commit; **Cancel** discards your edits. Nothing is committed until Apply.
+Click **Add individual** to place the node. A manual node is **not linked to a finwave record**: it exists only in this graph, and nothing you do to it changes the population catalogue. To record a death year (and mark it deceased), select the node and edit it in the Inspector — see below.
 
-Internally, finwave keeps a **node registry** alongside each graph that stores the catalog fields above (identifier, sex, year of birth, alt IDs, note, deceased flag) keyed by node id, separately from the per-graph **node instance** that stores position, lock state, and any graph-specific classes. Saves persist the subset of the registry referenced by the graph being saved.
+## The Inspector
 
-## Marking deceased
+Select a node and the right panel's **Inspector** tab shows its details.
 
-Two equivalent paths:
+### Individuals linked to finwave
 
-- **Right-click the node → Toggle deceased**.
-- (No inspector field — deceased is a class, toggled directly.)
+For an individual added from the palette, the Inspector is a read-only summary of the individual's record:
 
-Deceased nodes get a separate visual style — *Deceased fill*, *Deceased border*, and *Deceased opacity* sliders in the right panel's **Styles** tab let you tune that style for the whole graph.
+- **Identity** — the identifier (with a copy button) and any alternate IDs.
+- **Demographics** — sex, birth year, death year, and status (*Alive* / *Deceased*).
+- **Notes** — the individual's notes, if any.
+- **Profile image** — see [Profile Images](/web/workbench/catalog-builder/profile-images/#choosing-the-image-for-one-node).
+- Links to **Open individual profile** and **Edit in population administration** (both open in a new tab).
 
-`D` is a keyboard shortcut for **Focus deceased**: it zooms to deceased nodes if any exist, or fits all nodes otherwise.
+Identity, sex, alternate IDs and notes are edited on the individual's profile or in population administration — not in the builder.
+
+#### Editing birth and death year
+
+Birth and death year *can* be changed from the builder:
+
+1. Click the pencil (**Edit birth / death year**) in the **Demographics** section.
+2. Enter the **Birth year** and/or **Death year**.
+3. Click **Apply**.
+
+:::caution[This edits the individual's record]
+Birth and death year are saved to the individual's record everywhere in finwave, not just this graph. A confirmation (*"…'s record updated"*) appears when the change is saved. If the record can't be updated — for example because you don't have edit rights on the population — finwave says so; the graph keeps your change, but the individual's record does not.
+:::
+
+### Manually added individuals
+
+For a manual node, the Inspector shows an **Edit details** form instead: **ID / name**, **Sex**, **Birth year**, and **Death year**. Click **Apply** to update the node. These edits stay in the graph.
+
+## Deceased individuals
+
+A node is shown as deceased when the individual's record has a death year, or when you give it a death year in the Inspector. Deceased nodes:
+
+- get a `†` in front of their label,
+- show the birth–death range on the label — for example `T012 (♀, 1985–2019)`,
+- use the separate **Deceased fill**, **Deceased border**, and **Deceased opacity** styles from the **Styles** tab.
+
+Press `D` (or **Layout → Focus deceased**) to zoom to deceased nodes; if there are none, it fits all nodes.
 
 :::note
-Deceased nodes are not deleted. They're still part of the catalogue and the graph — they just render differently and can be filtered out by certain operations. [Auto-Associate & Split](/web/workbench/catalog-builder/auto-associate-and-split/), for example, drops deceased individuals from the resulting matrilines *unless* they have living descendants.
+Deceased nodes are not deleted. They're still part of the catalogue and the graph — they just render differently and can be filtered out by certain operations. [Auto-Associate & Split](/web/workbench/catalog-builder/auto-associate-and-split/), for example, leaves deceased individuals out of the resulting matrilines *unless* they have living descendants. The Find overlay's **Deceased** / **Alive** chips filter on the same flag.
 :::
 
 ## Locking a position
 
-Once you've arranged a node where you want it, you can pin it so layout commands (Organise A–Z, Organise circle, Auto-Associate & Split) leave it alone:
+Once you've arranged a node where you want it, you can pin it so layout commands (Organise A-Z, Organise circle) leave it alone:
 
-- **Right-click the node → Lock position** (the same menu item turns into *Unlock position* once locked).
-- The `lock` icon overlays a locked node.
+- **Right-click the node → Lock position** (the same item reads *Unlock position* once locked).
 - You can still select and drag a locked node manually — locking only prevents *automatic* layout from moving it.
 
-## Deleting a node
+## Deleting nodes and connections
 
-Select the node and press `Delete`. Selected edges are deleted at the same time. The action is undoable with `Ctrl/Cmd+Z`.
+Select what you want to remove (Shift-click, or drag a selection box — see [Selecting](/web/workbench/catalog-builder/getting-around/#selecting)), then:
 
-Multi-selection: hold `Shift` and click additional nodes/edges, or shift-drag for a rectangle (standard cytoscape selection).
+- press `Delete` or `Backspace`, or
+- click **Delete selected** in the toolbar, or
+- click the delete button in the Inspector header.
 
-## What happens to the underlying animal record
+Edges attached to a deleted node are removed with it. Deleting triggers a save, and is undoable with `Ctrl/Cmd+Z`.
 
-When you press **Apply** on a node form, in addition to updating the graph, finwave pushes the edited fields back to the underlying animal record in the population's catalogue — but only if the node is linked to a database animal record (which is the case for any individual added via the picker; manually-created or imported nodes without a backing record are skipped).
-
-The fields synced back to the animal record are:
-
-- `identifier`
-- `sex` (skipped if you set it to *Unknown*)
-- `dateOfBirth` (constructed as January 1 of the chosen birth year, if any)
-- `notes`
-- `alternateIds`
-
-This sync is fire-and-forget — a failure logs a warning to the browser console but does not interrupt your editing.
-
-In other words: the Catalog Builder is not just a graph viewer. The Inspector form is one of the surfaces that edits the canonical [Individual profile](/web/core-concepts/individuals/) record for the catalogue.
+Deleting a node removes it from this graph only. The individual stays in the population catalogue.

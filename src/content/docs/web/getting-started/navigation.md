@@ -1,100 +1,111 @@
 ---
 title: "Navigating the App"
-description: "App layout, sidebar, top navigation, and user menu"
+description: "App layout, top bar, population switcher, notifications and the user menu"
 sidebar:
   order: 3
 quickRef:
-  - "Four regions: top bar (population switcher, search, notifications, account), sidebar, main content, contextual side panels"
-  - "Population switcher in top-left is the most important control — switching it changes everything"
-  - "If a screen looks empty or a feature is missing: check the population switcher first"
-  - "Standard sidebar sections: Encounters, Individuals, Confirmation Queue, Workbench (Pro), ML Center (admin), Administration (admin), Troubleshooting"
-  - "Sidebar contents adapt to your role + population's plan — sections you can't access are hidden"
-  - "Top-bar search is scoped to the active population: encounters, individuals, locations"
-  - "Account menu: profile, notification preferences, sign out"
-  - "Many screens use right-side panels (encounter detail, annotator, individual profile) instead of full-page navigation"
+  - "Top bar: finwave logo, population switcher, main links (Overview, Submit Data, Individuals, Encounters, plus Export / Workbench if you have them), bell, user menu"
+  - "Population switcher (next to the logo) is the most important control — almost every page is scoped to the active population"
+  - "If a page looks empty or a link is missing: check the population switcher first"
+  - "Opening an encounter (also from an email or notification) switches you to that encounter's population"
+  - "Bell = one panel with Notifications and Jobs tabs; blue count = unread notifications, second count = running jobs"
+  - "User menu: Dashboard (Pro), Profile, Administration (population admins), Workbench, organizations, Documentation, Platform status, Changelog, Roadmap, tours, Report a Problem, My Reports, Settings, theme, Log Out"
+  - "Phones and tablets: main links move to a bottom tab bar; the population switcher opens as a bottom sheet"
+  - "Detail views open as side drawers; the browser Back button closes them"
+  - "Workbench, administration, account settings and the job center have their own left-hand section menu"
 ---
 
 ## What you'll learn
 
-- The four regions of the finwave web app
-- What the population switcher does and why it's the most important control in the UI
-- Which sidebar sections you'll use most often
-- Where to find your account, organisations, and population administration settings
+- How the finwave web app is laid out
+- What the population switcher does and why it matters so much
+- What is in the top bar, the bell panel and the user menu
+- How navigation changes on phones and tablets
 
-## The four regions
+## The layout
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│  Top bar:  population switcher · search · notifications · me │
-├──────────────┬──────────────────────────────────────────────┤
-│              │                                              │
-│   Sidebar    │                Main content                  │
-│              │                                              │
-│              │                                              │
-└──────────────┴──────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│ finwave │ Population ▾ │ Overview  Submit Data  Individuals  Encounters │ 🔔  👤 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│                            Main content                                 │
+│                                                    (side drawers open   │
+│                                                     on the right)       │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Top bar** — population switcher, global search, notifications, account menu.
-- **Sidebar** — the main navigation tree. Contents change depending on the active population and your role.
-- **Main content** — whatever screen you're currently on.
-- **Right-side panels** — many screens (encounter detail, annotator, individual profile) open contextual side panels rather than navigating to a new page.
+- **Top bar** — the finwave logo, the population switcher, the main links, the bell (notifications and jobs) and your user menu.
+- **Main content** — the page you are on. Larger areas such as the Workbench, population administration, account settings and the job center have their own section menu down the left side.
+- **Side drawers** — encounter details, edit forms, individual details, notifications and many other views open as drawers from the right instead of new pages. Press your browser's **Back** button or click outside the drawer to close it.
+
+The finwave logo takes you to the public home page. Your dashboard (if your plan includes it) is in the user menu.
 
 ## The population switcher
 
-In the top-left, the **population switcher** shows the active population. Almost every screen in finwave is scoped to a single active population — your encounters, the catalogue you see, the analyses you can run, and the permissions you have.
+Next to the logo, the **population switcher** shows the active population's name and species. Almost every page in finwave is scoped to a single active population — the encounters and individuals you see, the analyses you can run and the permissions you have.
 
-If you belong to more than one population, you change context here. The sidebar updates to reflect the new population's available features.
+Click it to see **Your populations**, each with its species and your role, and pick another. **Browse all populations** at the bottom of the list opens the [populations page](/web/core-concepts/populations/#joining-a-population), where you can join new ones.
+
+Opening an encounter — including from an email or notification link — switches the active population to that encounter's population, so the rest of the app matches what you are looking at.
 
 :::tip
-If a screen looks empty or a feature appears missing, check the population switcher first. You may be looking at a different population than you think.
+If a page looks empty or a link appears to be missing, check the population switcher first. You may be looking at a different population than you think.
 :::
 
-## Sidebar sections
+## Main links
 
-The exact sidebar depends on your role in the active population, but the standard layout is:
+Once a population is active, the top bar shows:
 
-### Encounters
-Submit, browse, and manage encounters. This is where most contributors spend their time.
+| Link | What it opens |
+|---|---|
+| **Overview** | The active population's public-facing home page: its banner, headline numbers (contributors, encounters, images, individuals, AI detections), description and supporters. |
+| **Submit Data** | The encounter submission form. See [Creating Encounters](/web/features/encounters/creating/). |
+| **Individuals** | The population's catalog of known animals. See [Browsing Individuals](/web/features/individuals/browsing/). |
+| **Encounters** | Every encounter you are allowed to see in the population, as a gallery or on a map. See [Browsing Encounters](/web/features/encounters/browsing/). |
+| **Export** | The data export hub. Only shown when exports are enabled for you. |
+| **Workbench** | Curation and analysis tools (finwave Pro): catalogs, the confirmation queue, review tasks and analyses. Only shown if you have access to at least one Workbench tool. See [Workbench Overview](/web/workbench/overview/). |
 
-- **New Encounter** — the submission form.
-- **My Submissions** — everything you've submitted, with processing status. See [Submissions](/web/features/submissions/).
-- **Browse Encounters** — search and filter all encounters in the population you have permission to see.
+There is no global search box. Use the search and filter controls on the **Individuals** and **Encounters** pages instead.
 
-### Individuals
-The catalogue of recognised animals in the population.
+## Notifications and jobs (the bell)
 
-- **Browse** — paginated list with quick filters (status, side, ID).
-- **Profile** — full sighting history, image collection, social relationships, and identifying marks for one individual.
+The bell opens one full-height panel with two tabs:
 
-### Confirmation Queue
-The work queue of identifications waiting for human review. Identifications at every [evidence tier](/web/core-concepts/evidence-tiers/) below "Confirmed" appear here, ordered so the easiest items come first. Most experts and professionals work through this regularly.
+- **Notifications** — things that happened in your populations, organizations and account. A notification counts as read once it has been on screen in the open panel for a moment; each one also has a mark read / mark unread button, and **Mark all read** is at the top of the panel.
+- **Jobs** — background work you started, such as exports and analyses, with progress. The **All jobs** button opens the full [job center](/web/getting-started/getting-help/#background-jobs).
 
-### Workbench (Pro)
-Advanced tools — Catalog Builder, Review Queue, and population analyses (social network, capture history, discovery curves, etc.). Access is controlled per-role by your administrator.
+The bell carries two counts: unread notifications (blue) and running jobs. If a job fails and you have not opened the Jobs tab since, the jobs count is ringed in red.
 
-### ML Center (Admin)
-Configure which models run on your population and review their performance metrics.
+Which events reach you — and whether they also arrive by email — is set in [Account Settings → Notifications](/web/getting-started/account-settings/#notifications).
 
-### Administration (Admin)
-Population-level settings — members, roles, organisation verification, sync settings, behaviours and prey list, ESI sources.
+## The user menu
 
-### Troubleshooting
-Self-service help for common issues like upload failures and ML errors.
+Click your name or picture at the far right of the top bar. Depending on your role and plan, you will see:
 
-## The account menu
+- **Dashboard** — your personal dashboard (finwave Pro).
+- **Profile** — your public profile page, with your activity, encounters and populations.
+- **Administration** — population administration. Shown when you are an administrator of the active population.
+- **Workbench** — shortcut to the Workbench, if you have access.
+- **Create Organization**, **Browse Organizations** and **My Organizations** — see [Organizations](/web/core-concepts/organizations/).
+- **Documentation** (this site), **Platform status**, **Changelog** and **Roadmap**.
+- **Take a tour** — replay the guided tours.
+- **Report a Problem** and **My Reports** — see [Getting Help](/web/getting-started/getting-help/).
+- **Settings** — your [account settings](/web/getting-started/account-settings/).
+- **Light Mode** / **Dark Mode** — switch the colour theme.
+- **Log Out**.
 
-Click your avatar in the top-right for:
+## Phones and tablets
 
-- **Profile** — your name, email, and per-organisation membership.
-- **Notifications preferences** — which events email you.
-- **Sign out**.
+On narrow screens:
 
-## Search
-
-The search box in the top bar searches across **encounters, individuals, and locations** within the active population. Use it as the fastest way to jump to a known record.
+- The main links move to a **bottom tab bar** (Overview, Submit Data, Individuals, Encounters) within reach of your thumb.
+- The population switcher opens as a **bottom sheet** listing each population with its species and your role.
+- Section menus (for example in administration) collapse into a dropdown at the top of the page.
 
 ## What's next?
 
 - [Core Concepts → Encounters](/web/core-concepts/encounters/) — start the guided concept tour.
 - [Quick Start](/web/getting-started/quickstart/) — if you haven't submitted your first encounter yet.
-- [Roles & Permissions](/web/core-concepts/roles-permissions/) — what each role can and can't do, and why some sidebar sections are hidden.
+- [Roles & Permissions](/web/core-concepts/roles-permissions/) — what each role can do, and why some links are hidden.
+- [Getting Help](/web/getting-started/getting-help/) — tours, problem reports, the job center and platform status.

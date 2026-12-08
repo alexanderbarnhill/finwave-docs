@@ -11,6 +11,7 @@ quickRef:
   - "Deceased filter: kept only if at least one living descendant exists; filtered ones stay on the canvas but outside the group"
   - "Mother/sibling edges drive the layout but are NOT added to the saved graph — draw them by hand if you want them persisted"
   - "Action is non-destructive but stacks groups on repeated runs — undo or delete old groups before re-running"
+  - "Layout → Collapse all groups shrinks each matriline to a 'Matriline <root> (N)' badge; Expand all groups restores them"
   - "Best fit: populations with prefixed identifiers encoding kinship. Useless on opaque/random tag IDs"
 ---
 
@@ -37,7 +38,7 @@ When you trigger it, finwave does the following on the active graph:
 3. **Filters deceased members** out of each matriline, *unless* a deceased individual has at least one living descendant somewhere down the tree (in which case they're kept so the lineage can be drawn).
 4. **Computes a hierarchical layout** per matriline using the inferred parent-child relationships, sorted by year of birth where available.
 5. **Adds a compound "group" node** to the active graph for each matriline, named `Matriline <root>` (e.g. `Matriline T049`), and re-parents every member of the matriline into that group at the computed positions.
-6. Shows a snackbar: *"Organized into N matriline(s)."*
+6. Shows a notification: *"Organized into N matriline(s)"*.
 7. Marks the graph dirty so autosave picks it up.
 
 The result is a canvas where each matriline is visually self-contained, laid out top-down by parentage, and labelled.
@@ -99,7 +100,10 @@ You can still:
 
 - Click a group label to select the whole matriline.
 - Drag a group to move all its members at once.
-- Right-click a member node and *Lock position* to stop it being moved by future layout passes.
+
+### Collapsing matrilines
+
+On a large canvas, **Layout → Collapse all groups** shrinks every matriline group to a single badge labelled with its name and member count — e.g. `Matriline T049 (7)` — hiding its members and their edges. **Layout → Expand all groups** brings them back. Collapsing is a viewing aid; it doesn't change the graph's contents.
 
 ## Mother-of and sibling-of edges
 

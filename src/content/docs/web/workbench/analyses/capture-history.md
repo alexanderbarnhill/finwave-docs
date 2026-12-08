@@ -2,85 +2,111 @@
 title: "Capture History Export"
 description: "Generate capture history matrices for mark-recapture population analysis"
 sidebar:
-  order: 4
+  order: 6
 quickRef:
-  - "What it produces: a binary individuals × periods matrix where 1 = sighted in period, 0 = not"
+  - "What it produces: a binary individuals × occasions matrix where 1 = sighted in that occasion, 0 = not"
   - "Standard input for capture-mark-recapture (CMR) tools: Program MARK, R packages RMark and marked"
-  - "Only confirmed (human-verified) annotations count. Machine-only annotations and hidden encounters are excluded"
-  - "Period types: Monthly (default), Yearly, or Per-encounter (each unique date is its own occasion)"
-  - "Optional filters: sex, age class, side (Left/Right) for laterally-asymmetric species"
-  - "Four export formats: MARK .inp, CSV matrix, R-ready CSV (single ch column), JSON. Conversion is in-browser"
-  - "Summary stats include mean capture probability — low values + many periods = sparse data, less precise estimates"
-  - "Workbench tool — requires finwave Pro and per-role access in Workbench Access settings"
+  - "Counts the same sightings as discovery curves and composition: confirmed identifications only; hidden/deleted encounters out, imported in"
+  - "Occasions: Monthly (default), Yearly, or Per Encounter (one occasion per calendar day with sightings)"
+  - "Only periods with at least one counted encounter become columns — months or years with no sightings are not in the matrix"
+  - "Optional filters: Sex (Male/Female/Unknown), Side (Left/Right = confirmed photo of that side), Age Class (free text; blank class = Unknown)"
+  - "Four downloads: MARK .inp, CSV matrix, R-ready CSV (single ch column), JSON. Built in the browser from the result"
+  - "Preview shows the first 50 individuals; download for the full matrix"
+  - "Mean capture probability = sightings ÷ (individuals × periods). Low values + many periods = sparse data"
+  - "Uses the Social Network Analysis grant plus its own Pro feature"
 ---
 
 ## What you'll learn
 
 - What a capture history matrix is and why it matters
-- How sampling periods are defined
-- How to filter and customize the matrix
-- What export formats are available and which tools they work with
+- How sampling occasions are defined
+- How to filter the matrix
+- What download formats are available and which tools they work with
 
 ## What is a capture history?
 
-A capture history is a binary matrix of individuals and sampling periods. Each row represents one identified individual, and each column represents one sampling period. A cell contains 1 if the individual was sighted during that period and 0 if it was not.
+A capture history is a binary matrix of individuals and sampling occasions. Each row represents one identified individual, and each column represents one sampling occasion. A cell contains 1 if the individual was sighted during that occasion and 0 if it was not.
 
 This matrix is the standard input for capture-mark-recapture (CMR) population models. It is used by tools such as Program MARK, R packages RMark and marked, and other population analysis software to estimate population size, survival rates, and detection probability.
 
 <!-- screenshot: Capture history matrix preview showing individuals as rows and monthly periods as columns with 0/1 values -->
 
+## Creating an export
+
+Open **Workbench → Analyze → Capture history** and click **New export**. The drawer asks for:
+
+| Setting | What it does |
+|---|---|
+| **Name** | Shown in the job list and used as the download file name. Required. |
+| **Start Date** / **End Date** | Only sightings in this window are counted. Both are required; the end date includes the whole day. |
+| **Period Type** | How sightings are grouped into occasions (matrix columns): **Monthly**, **Yearly** or **Per Encounter**. |
+| **Sex** | All, Male, Female or Unknown. |
+| **Side** | All, Left or Right. |
+| **Age Class** | A single age class such as Adult or Juvenile. Leave blank for all. |
+
+The job list, details panel, re-running and deleting work as described in [Running Analyses](/web/workbench/analyses/running-analyses/).
+
 ## How it works
 
-The analysis examines every confirmed annotation in your population within the date range you specify. It identifies which individuals were observed during which encounters, then groups those encounters into sampling periods based on your chosen period type.
-
-The result is a binary matrix: for each individual and each period, the tool checks whether there is at least one confirmed sighting. If so, the cell is 1; otherwise, it is 0.
+The analysis takes every counted sighting in the date range and groups the encounters into occasions based on the period type. For each individual and each occasion, the cell is 1 if there is at least one sighting, otherwise 0. Rows are sorted by individual ID.
 
 :::note
-Only confirmed, human-verified annotations are included. Machine-generated annotations that have not been confirmed are excluded, as are annotations linked to encounters marked for deletion or hidden from view.
+Only confirmed identifications count. Attested and model-suggested identifications are excluded, as are hidden encounters and encounters that are deleted or being deleted. Imported encounters are included. These are exactly the sightings that discovery curves and composition breakdowns count.
 :::
 
-## Sampling periods
+## Sampling occasions
 
-You choose how encounters are grouped into sampling periods when creating the analysis.
+**Monthly** -- encounters are grouped by calendar month (columns labelled `2024-01`, `2024-02`, ...). This is the default and works well for populations with regular survey effort throughout the year.
 
-**Monthly** -- encounters are grouped by calendar month. This is the most common choice and works well for populations with regular survey effort throughout the year.
+**Yearly** -- encounters are grouped by calendar year (`2024`). Use this for long-term studies where monthly resolution is not needed or where survey effort is sparse.
 
-**Yearly** -- encounters are grouped by calendar year. Use this for long-term studies where monthly resolution is not needed or where survey effort is sparse.
+**Per Encounter** -- each calendar day with sightings is its own occasion (`2024-06-14`). Several encounters on the same day form one occasion. This gives the finest resolution and the widest matrix.
 
-**Per encounter** -- each unique encounter date becomes its own sampling occasion. This gives the finest resolution but produces the widest matrices. It is useful when you need occasion-level detail or when your survey design treats each trip as a distinct sampling event.
+Only periods that contain at least one counted encounter become columns. A month (or year) with no sightings in the window does not appear as an all-zero column. The first and last periods are clipped to the date range, so a monthly window that starts on the 15th reports its first period from the 15th.
 
 :::tip
-The choice of period type affects model assumptions. Most CMR models assume that capture occasions are discrete and that the population is "closed" within each occasion. Monthly periods are a reasonable default, but consult your study design and modeling framework to determine the appropriate granularity.
+The choice of period type affects model assumptions. Most CMR models assume that capture occasions are discrete and that the population is "closed" within each occasion. Because empty periods are omitted, check the period list before treating columns as equally spaced in time.
 :::
 
 ## Filters
 
-You can narrow the matrix to specific subsets of the population using optional filters.
+**Sex** -- include only males, females, or individuals whose sex is unknown. Sex spellings such as M/F are recognised.
 
-**Sex** -- include only males, females, or individuals with unknown sex. Useful for sex-specific survival analysis.
+**Age class** -- include only individuals whose recorded age class matches (case does not matter). Individuals with no age class count as `Unknown`.
 
-**Age class** -- include only individuals of a specific age class (e.g., Adult, Juvenile). Useful for stage-structured models.
+**Side** -- keep only sightings where the animal has a confirmed annotation on that body side (Left or Right) in that encounter. This is relevant for species identified by laterally asymmetric markings, where left-side and right-side catalogs are analyzed separately so one animal is not counted as two marks.
 
-**Side** -- include only sightings where the annotation was on a specific body side (Left or Right). This is relevant for species identified by laterally asymmetric markings, where left-side and right-side catalogs may be analyzed separately.
+## The result
 
-## Export formats
+The result shows a summary strip and a preview of the matrix:
 
-After the analysis completes, you can download the matrix in four formats. The conversion happens in your browser -- no additional server requests are needed.
+- **Individuals** -- the number of rows
+- **Periods** -- the number of occasions
+- **Total Sightings** -- the sum of all 1s
+- **Mean Capture Prob.** -- total sightings divided by individuals times periods
+
+The preview shows each individual's ID, sex and age class with its 0/1 row, for the first 50 individuals. Download the matrix for the complete data.
+
+A low mean capture probability combined with many periods suggests sparse data, which affects the precision of CMR estimates. Consider a coarser period type or a narrower date range if the matrix is very sparse.
+
+The details panel adds a **Data** group (animals in the population, annotations with an ID, visible encounters, unique sightings) for checking the result against your catalog.
+
+## Download formats
+
+Click **Download** and pick a format. The file is built in your browser from the result.
 
 ### MARK (.inp)
 
-The native input format for Program MARK. Each line contains the capture history string followed by a frequency count (always 1 for photo-ID data) and a semicolon. Individual metadata is included as comments.
+The native input format for Program MARK. Each line holds a comment with the individual's metadata, the capture history string, a frequency count (always 1 for photo-ID data) and a semicolon.
 
 ```
-1101001 1;
-/* HW-001, Sex: Female, Age: Adult */
-0110110 1;
-/* HW-002, Sex: Male, Age: Juvenile */
+/* HW-001, Sex: Female, Age: Adult */ 1101001 1;
+/* HW-002, Sex: Male, Age: Juvenile */ 0110110 1;
 ```
 
 ### CSV matrix
 
-A standard CSV file with one row per individual and one column per period. The first columns contain individual metadata (ID, identifier, sex, age class), followed by the period columns with 0/1 values.
+A CSV with one row per individual and one column per period. The first columns hold individual metadata (internal ID, identifier, sex, age class), followed by the period columns with 0/1 values.
 
 ```
 id,identifier,sex,age_class,2024-01,2024-02,2024-03,...
@@ -89,7 +115,7 @@ abc123,HW-001,Female,Adult,1,1,0,...
 
 ### R-ready CSV
 
-A CSV designed for direct import into R with the RMark or marked packages. Instead of separate period columns, the capture history is a single string in the `ch` column -- the format these packages expect.
+A CSV for direct import into R with the RMark or marked packages. Instead of separate period columns, the capture history is a single string in the `ch` column. The file name ends in `.r.csv`.
 
 ```
 id,identifier,sex,age_class,ch
@@ -99,28 +125,18 @@ def456,HW-002,Male,Juvenile,0110110
 
 ### JSON
 
-The raw results from the analysis, including the full matrix, period metadata, summary statistics, and diagnostic counts. Useful for custom processing or integration with other tools.
-
-## Summary statistics
-
-The results panel shows key summary statistics:
-
-- **Total individuals** -- the number of unique individuals in the matrix
-- **Total periods** -- the number of sampling periods
-- **Total sightings** -- the sum of all 1s in the matrix
-- **Mean capture probability** -- the average proportion of periods in which an individual was sighted (total sightings divided by individuals times periods)
-
-A low mean capture probability combined with many periods suggests sparse data, which affects the precision of CMR estimates. Consider using coarser period types or narrower date ranges if the matrix is very sparse.
+The matrix, the period list (label, start and end date, encounter count per period), the summary statistics and the diagnostic counts. Useful for custom processing.
 
 ## Access
 
-Capture History Export is a Workbench tool that requires finwave Pro. Your population administrator controls which roles can access it through the [Workbench Access](/web/administration/workbench-access/) settings.
+Capture History Export is a Workbench tool that requires finwave Pro. It has no grant of its own: roles with the Social Network Analysis grant in [Workbench Access](/web/administration/workbench-access/) can use it.
 
 By default, administrators and professionals have access. Experts and novices do not unless explicitly granted.
 
 ## Related
 
-- [Workbench Overview](/web/workbench/overview/) -- all Workbench tools and how access works
+- [Running Analyses](/web/workbench/analyses/running-analyses/) -- the job list, details panel and re-running
 - [Discovery Curves](/web/workbench/analyses/discovery-curve/) -- tracking new individual discovery rates
 - [Composition Analysis](/web/workbench/analyses/composition/) -- demographic breakdown of the population
 - [Individuals](/web/core-concepts/individuals/) -- how individuals are represented in finwave
+- [Workbench Overview](/web/workbench/overview/) -- all Workbench tools and how access works

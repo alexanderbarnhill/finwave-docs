@@ -1,64 +1,65 @@
 ---
 title: "Network Requirements"
-description: "Allowed domains, firewall rules, and telemetry policy"
+description: "Hosts finlaunch connects to, firewall rules and telemetry policy"
 sidebar:
   order: 4
 quickRef:
-  - "Single endpoint: your configured finwave API server. No telemetry, analytics, CDN, or crash-reporting calls"
-  - "Firewall: outbound HTTPS port 443 to your finwave API domain. No inbound rules required"
-  - "All transport HTTPS only — no fallback to HTTP, ever"
-  - "JWT auth, refreshed automatically. No telemetry opt-in/opt-out toggle because there's no telemetry system"
-  - "Discovery and manifest editing work fully offline; only sign-in (and future sync) need network"
+  - "Outbound HTTPS (443) only; finlaunch listens on no ports"
+  - "finwave.io: sign-in, access checks, catalog and user lookups, sync, cloud scans, support uploads"
+  - "*.blob.core.windows.net: photo uploads to finwave's storage, your own Azure storage accounts, and updates (finwavepublic)"
+  - "server.arcgisonline.com: map tiles where finlaunch shows a map. fonts.googleapis.com / fonts.gstatic.com: interface font"
+  - "No third-party analytics or crash reporting. Opt-in anonymous diagnostics go only to finwave"
+  - "Offline: scans and discovery work; sign-in, manifest previews, approval and sync need finwave"
 ---
 
 In this guide you will learn:
 
-- What network endpoints the desktop client connects to
-- What firewall rules are required
-- That the client sends no telemetry or analytics data
+- Which hosts finlaunch connects to, and why
+- What firewall rules are needed
+- What finlaunch sends about itself
 
-## Single API domain
+## Hosts
 
-The FinLaunch client communicates with exactly one network endpoint: your configured finwave API server. There are no other outbound connections. The client does not contact:
+All connections are outbound HTTPS on port 443.
 
-- Telemetry or analytics services
-- Third-party APIs or CDNs
-- Crash reporting endpoints
+| Host | Used for |
+|---|---|
+| `finwave.io` | Sign-in and session renewal, the access check and sync key, population catalog, user and location lookups, sync (encounters, upload sessions, commits), cloud scan jobs, manifest registration, and support uploads (logs, diagnostics) |
+| `*.blob.core.windows.net` | Photo uploads go directly to finwave's Azure storage using short-lived upload links. If you add Azure storage connections, finlaunch also browses those accounts directly. |
+| `finwavepublic.blob.core.windows.net` | Update checks and update downloads (also hosts the APT/RPM repositories and installers) |
+| `server.arcgisonline.com` | Map tiles, when finlaunch shows a map (location picker, pre-sync review map) |
+| `fonts.googleapis.com`, `fonts.gstatic.com` | The interface font |
 
-## No telemetry
-
-The desktop client collects and transmits no telemetry, analytics, usage metrics, or crash reports. All data the client sends goes to your finwave API server and consists exclusively of API requests for authentication and data operations.
-
-There is no opt-in or opt-out telemetry toggle because there is no telemetry system.
-
-## Transport security
-
-All communication between the desktop client and the finwave API uses HTTPS. The client does not fall back to unencrypted HTTP.
-
-## Authentication
-
-The client authenticates using JWT tokens. The sign-in flow is a standard credentials form within the application. The token is refreshed automatically when it expires.
+Links to documentation (`docs.finwave.io`) open in your default browser, not in finlaunch.
 
 ## Firewall rules
 
-If you need to configure your network to allow the desktop client, here are the requirements:
-
 | Direction | Protocol | Port | Destination |
 |---|---|---|---|
-| Outbound | HTTPS | 443 | Your finwave API domain |
+| Outbound | HTTPS | 443 | The hosts above |
 
-No inbound rules are required. The client does not listen on any ports or accept incoming connections.
+No inbound rules are required. finlaunch does not listen on any port or accept incoming connections.
 
 :::tip
-For firewall configuration, you only need to allow HTTPS traffic (port 443) to your finwave API domain. No other outbound rules are required.
+If photo uploads fail while everything else works, check that `*.blob.core.windows.net` is allowed. Uploads go straight to Azure storage, not through `finwave.io`.
 :::
 
-## Discovery works offline
+## Telemetry
 
-Directory scanning, metadata extraction, and manifest editing all run locally. You only need a network connection for signing in and for future features like onboarding and synchronization.
+finlaunch includes no third-party analytics, usage tracking or crash reporting services.
+
+**Anonymous diagnostics** is an opt-in setting, off by default. When it is on, finlaunch sends error and warning counts by category, the app version, build and platform to finwave when it starts. Sending logs is always a manual action. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
+
+## Transport security
+
+The finwave server and Azure storage are reached over HTTPS only.
+
+## Working offline
+
+Scans of local folders and discovery run without a network connection. Signing in, building a manifest preview (which reads the population catalog and identifier rules), approving, syncing and cloud scans need a connection to finwave. If finlaunch can't reach finwave when it starts, it lets you into the app with your existing session so local work can continue.
 
 ## Related
 
-- [Security Model](/desktop/it-security/security-model/) -- Tauri permissions and local data encryption
-- [Activity Log](/desktop/it-security/audit-log/) -- Reviewing client activity
-- [Deployment](/desktop/it-security/deployment/) -- Installing the client
+- [Security Model](/desktop/it-security/security-model/) -- permissions and local encryption
+- [Diagnostics and Support Data](/desktop/it-security/diagnostics/) -- what can be sent to finwave
+- [Deployment](/desktop/it-security/deployment/) -- installing across an organization

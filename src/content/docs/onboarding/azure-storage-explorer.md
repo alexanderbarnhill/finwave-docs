@@ -13,13 +13,13 @@ quickRef:
   - "Email us when uploads finish so we can start processing on our side"
 ---
 
-This guide is for contributors who received a **SAS link** from finwave by email and need to upload files into our Azure blob container. You do **not** need an Azure account, and you do not need to install the finwave desktop app — only Microsoft's free **Azure Storage Explorer** tool.
+This guide is for contributors who received a **SAS link** from finwave by email and need to upload files into our Azure blob container. You do **not** need an Azure account, and you do not need to install finlaunch, the finwave desktop app — only Microsoft's free **Azure Storage Explorer** tool.
 
 :::note[Not what you're looking for?]
-If you've been asked to install the **finwave desktop app** instead — to scan a local image library, build a manifest, and sync over time — see the [Desktop Client onboarding guide](/desktop/onboarding/overview/). The two paths solve different problems:
+If you've been asked to install **finlaunch**, the finwave desktop app, instead — to scan an image archive, review the encounters it builds, and sync them — see the [Desktop Client onboarding guide](/desktop/onboarding/overview/). The two paths solve different problems:
 
 - **This guide (SAS link + Storage Explorer)** is a one-shot upload of files you already have. We do the discovery and manifesting on our side.
-- **The desktop app** is for ongoing collections — it scans folders for metadata, groups images into encounters, and runs a resumable sync.
+- **finlaunch** is for large archives you organize yourself — it reads folders and metadata, groups images into encounters for you to review, and runs a resumable sync.
 
 If you got a SAS URL ending in `?sv=…&sig=…` in an email, you're in the right place.
 :::
@@ -137,7 +137,7 @@ In the **Blob container or directory SAS URL** field, paste the link you copied 
 - **Windows** — `Ctrl + V`
 - **macOS** — `Cmd + V`
 
-Optionally, provide a friendly **Display name** so it's easy to recognise (e.g. `Alex Upload — Ulceration TS`).
+Optionally, provide a friendly **Display name** so it's easy to recognise (e.g. `Field season 2024 upload`).
 
 ![Enter Connection Info — paste the SAS URL](/screenshots/onboarding/azure-storage-explorer/05-enter-connection-info.png)
 
@@ -208,7 +208,7 @@ Once your files are uploaded, send us a quick email to confirm, including:
 
 - That you've finished uploading.
 - Approximately how many files you uploaded.
-- Any notes (e.g. "Ulceration TS severity ratings for years X–Y").
+- Any notes (e.g. "Dorsal fin photos for years X–Y").
 
 That's it — once the files are visible in Azure Storage Explorer, we can access them on our side and start processing.
 

@@ -1,87 +1,118 @@
 ---
 title: "Gallery Management"
-description: "Select, delete, find duplicates, and set sides for images in bulk"
+description: "View, filter, and add photos, and select, delete, rotate, de-duplicate, and set side or quality in bulk"
 sidebar:
   order: 4
 quickRef:
-  - "Enter via the encounter actions panel → Edit Gallery; Done exits"
-  - "In edit mode each thumbnail gets a checkbox; toolbar shows running selection count"
-  - "Bulk delete is permanent — confirmed annotations on those images are also lost"
-  - "Find Duplicates uses two passes: SHA-256 hash match (catches identical files) + filename/dimensions/date match (catches re-encoded copies)"
-  - "Duplicate review pre-selects one copy per group for removal; click to swap which copy stays"
-  - "Set Side applies left/right/unknown to all selected images at once — useful for batch-imported single-angle shoots"
-  - "Duplicate detection is encounter-scoped only; it doesn't compare across encounters"
-  - "Requires explicit encounter edit permission (admin, submitter, or appropriate role) — auth alone is not enough"
+  - "Toolbar: All / Confirmed / Suggested annotation filter and an image search (name, individual, caption, photographer, keyword)"
+  - "View options: group by individual, labelled, side, annotation type or review status; focus on one individual"
+  - "Add opens the Add Images drawer; uploads keep running if you close it, with progress in a strip above the gallery"
+  - "Manage enters selection mode: Delete, Duplicates, Set side, Set quality, Split, plus a rotate button on each photo"
+  - "Delete is permanent — the dialog warns how many selected photos carry confirmed identifications"
+  - "Duplicates: identical file hash first, then same filename + dimensions + capture date; one copy per group is kept"
+  - "Set side: Left, Right, or Other. Set quality: None, Noteworthy, Good, Excellent"
+  - "Rotation is in 90° steps and non-destructive; confirmed crops are re-made in the new orientation"
+  - "Selection actions are for the encounter's submitter and the population's professionals and administrators"
 ---
 
 ## What you'll learn
 
-- How to enter gallery edit mode and select images
-- How to delete images in bulk with confirmation
-- How to detect and remove duplicate images
-- How to assign fin sides to multiple images at once
+- How to filter, group, and focus the encounter gallery
+- How to add photos to an existing encounter
+- How to select photos and act on them in bulk
+- How to find and remove duplicates, rotate photos, and set side or quality
 
-## Gallery edit mode
+## The gallery
 
-When you have permission to edit an encounter, you can enter **gallery edit mode** to manage the encounter's images in bulk. From the encounter page, open the **actions panel** and click **Edit Gallery**.
+The gallery fills the middle of the encounter page. Click a photo to open it in the [annotator](/web/features/annotator/overview/); closing the annotator returns you to the same place in the gallery.
 
-In edit mode, each image gains a selection checkbox in its top-left corner. A toolbar appears above the gallery with all available actions. Click **Done** when you are finished to exit edit mode and return to normal viewing.
+The gallery toolbar holds:
 
-<!-- screenshot: Gallery in edit mode showing checkboxes on image thumbnails and the toolbar above -->
+- **All / Confirmed / Suggested** — show every photo, only photos with confirmed annotations, or only photos with model-suggested annotations.
+- **Search images** — narrows the gallery to photos whose name, folder-derived individual name, or metadata (caption, keywords, photographer and more) match.
+- **Add** and **Manage** — for people who can edit the encounter (see below).
+- **View options** (tune icon) — grouping, focus, and **Find duplicates**.
+- **Inspector toggle** — shows or hides the animals, notes, and comments panel.
 
-## Selecting images
+Filters and search run on the server across the whole encounter, so matches on photos you haven't scrolled to yet are included and the counts stay accurate.
 
-Click any image or its checkbox to select it. Selected images show a highlighted border to confirm your selection.
+### Grouping and focus
 
-Use the **Select All** button in the toolbar to select every image in the encounter at once, or **Deselect All** to clear the selection. The toolbar displays a running count of how many images are currently selected.
+Under **View options → Group by**, choose **No grouping**, **Individual ID**, **Labelled / Unlabelled**, **Image side**, **Annotation type**, or **Review status**. A chip in the toolbar shows the active grouping; click it to remove it.
+
+**Focus on individual** lists the animals in the encounter with their photo counts. Focusing shows every photo of that individual across the whole encounter. You can also focus from the inspector's **Animals** tab. Links to a specific photo (for example from an individual's profile) open the encounter scrolled to that photo.
+
+## Adding photos
+
+Click **Add** (or **Add images** on an empty gallery) to open the **Add Images** drawer:
+
+1. Drop files on the drop zone or browse for them. The drawer shows the total size of your selection and how many HEIC photos will be converted.
+2. Remove any photo you don't want from the preview.
+3. Click **Start upload**.
+
+Photos upload straight to storage, a few at a time, with a progress bar per file and overall. You can keep working on the encounter: closing the drawer does not cancel the upload, and a strip above the gallery keeps showing progress. Failed files show the reason with a **Retry** button (the strip offers **Retry** for all failures at once, and **Details** reopens the drawer). When everything has settled, choose **Add more** or **Done**.
+
+New photos are processed by the ML pipeline like any other upload.
+
+## Selection mode
+
+Click **Manage** in the gallery toolbar to enter selection mode. Each photo gets a checkbox, and the toolbar switches to the selection actions. The checkbox at the left of the toolbar selects or clears every photo and shows how many are selected. Click **Done** to leave selection mode.
+
+<!-- screenshot: Gallery in selection mode showing checkboxes on photos and the action toolbar -->
+
+| Action | What it does |
+|---|---|
+| **Delete** | Permanently deletes the selected photos |
+| **Duplicates** | Scans the whole encounter for duplicate photos |
+| **Set side** | Applies one side to every selected photo |
+| **Set quality** | Applies one quality rating to every selected photo |
+| **Split** | Moves the selected photos to a new encounter — see [Splitting an encounter](/web/features/encounters/editing/#splitting-an-encounter) |
+| Rotate (on each photo) | Turns that photo 90° clockwise |
 
 :::tip
-You can combine individual clicks with Select All. For example, Select All and then deselect the few images you want to keep is faster than individually selecting the many images you want to remove.
+To delete most photos but keep a few, select all and then clear the ones you want to keep.
 :::
 
-## Deleting images
+## Deleting photos
 
-With one or more images selected, click **Delete Selected** in the toolbar. A confirmation dialog appears showing:
-
-- Thumbnail previews of the images you are about to delete (up to 12, with a "+N more" indicator for larger selections)
-- A count of how many confirmed annotations will be permanently lost
-- **Cancel** and **Delete** buttons
+Select photos and click **Delete**. The confirmation shows up to 12 thumbnails (with "+N more" for larger selections) and warns how many of the selected photos have confirmed identifications that will be lost.
 
 :::caution
-Deleting images is permanent. Any confirmed annotations on those images are also permanently removed. This action cannot be undone.
+Deleting photos is permanent, and removes all of their annotations. Confirmed identifications on those photos disappear from your population's sighting history. This cannot be undone.
 :::
-
-The annotation warning is important for research integrity -- if an image has confirmed identifications, deleting it removes those records from your population's sighting history.
 
 ## Finding duplicates
 
-Click **Find Duplicates** in the toolbar to scan for duplicate images within the encounter. The system uses two detection methods:
+Click **Duplicates** in selection mode, or **Find duplicates** under View options. finwave scans the whole encounter in two passes:
 
-1. **Hash matching** -- compares the SHA-256 file hash of each image. Identical files are always detected, regardless of filename.
-2. **Metadata matching** -- groups images with the same filename, dimensions, and creation date. This catches re-encoded duplicates that have different file hashes but are visually identical.
+1. **Hash match** — photos with the identical file content (SHA-256), whatever their names.
+2. **Metadata match** — photos with the same filename, dimensions, and capture date, which catches re-encoded copies.
 
-When duplicates are found, the gallery enters **duplicate review mode**. Duplicate groups are visually highlighted, and the system pre-selects one copy from each group for removal (keeping the other). You can override the pre-selection by clicking to change which copy to keep.
-
-<!-- screenshot: Duplicate review mode showing two groups of duplicates with one image in each group pre-selected for removal -->
-
-Click **Remove Duplicates** to delete the selected copies, or **Done** to cancel and exit without changes.
+A banner reports how many duplicate groups were found and how many photos are marked for removal. Duplicates are highlighted and the rest of the gallery is dimmed; in each group the first copy is kept and the others are selected for removal. Change the selection to keep a different copy, then click **Remove duplicates** (which uses the same delete confirmation), or **Cancel**.
 
 :::note
-Duplicate detection compares images within a single encounter only. It does not scan across encounters.
+Duplicate detection compares photos within one encounter only. It doesn't look across encounters.
 :::
 
-## Setting fin sides
+## Setting side and quality
 
-Select one or more images, then click **Set Side** to assign a fin side (left, right, or unknown) to all selected images at once. This is useful when importing a batch of images that were all photographed from the same angle.
+Select photos and click **Set side** to apply **Left**, **Right**, or **Other (Front, Back, etc.)** to all of them — handy for a batch shot from one side. Side affects how annotations are grouped and which side-specific catalog they feed.
 
-Side assignment affects how annotations on those images are categorized, which matters for analyses that distinguish left-side and right-side catalogs.
+**Set quality** works the same way, with **None**, **Noteworthy**, **Good**, or **Excellent**, instead of setting quality one photo at a time in the annotator.
+
+Both open a confirmation showing the affected photos before anything changes.
+
+## Rotating photos
+
+Photos shot sideways can be turned with the rotate button on each photo in selection mode. Each click turns the photo 90° clockwise, and the rotation sticks everywhere the photo appears. Rotation is non-destructive (the original file is untouched), and confirmed crops from that photo are re-made in the new orientation.
 
 ## Who can use this
 
-Gallery edit mode requires **encounter edit permission** for the encounter. Typically this means you are either a population administrator, the encounter's submitter, or a member with the appropriate role. Authentication alone is not sufficient -- you must have explicit edit access.
+**Add**, **Manage**, and the selection actions are available to the encounter's submitter and to the population's professionals and administrators. Everyone who can see the encounter can filter, search, group, and focus the gallery.
 
 ## Related
 
-- [Editing Encounters](/web/features/encounters/editing/) -- modifying encounter details and metadata
-- [Browsing Encounters](/web/features/encounters/browsing/) -- finding encounters to manage
-- [Annotations](/web/core-concepts/annotations/) -- understanding what annotations are attached to images
+- [Editing Encounters](/web/features/encounters/editing/) -- encounter details and splitting
+- [Managing Encounters](/web/features/encounters/managing/) -- merge, move, delete, and maintenance
+- [Creating Encounters](/web/features/encounters/creating/) -- the original upload
+- [Annotations](/web/core-concepts/annotations/) -- what annotations are attached to images

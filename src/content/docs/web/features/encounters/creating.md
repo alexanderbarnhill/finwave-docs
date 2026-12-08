@@ -4,16 +4,16 @@ description: "Upload images, enter metadata, and submit encounters"
 sidebar:
   order: 2
 quickRef:
-  - "Required fields: date (single day, no future dates), location (name + GPS), and at least one image"
-  - "Supported image formats: JPEG, PNG, GIF, TIFF, WebP. Duplicates auto-rejected by name + size"
-  - "Locations are deduplicated by name + coordinates within ~11m — agree on naming conventions with your team"
-  - "Org association is optional and independent of license. 'Organization only' license requires at least one org selected"
-  - "License levels: Public (CC-NC), Public + Attribution (contact required), or Organization-only"
-  - "Predation events: Yes/No flag plus optional prey targets (species, count, location, time)"
-  - "Mark encounter completeness honestly — overstating it biases mark-recapture abundance estimates downward"
-  - "Admins/professionals can submit on behalf of another user (existing or new contributor)"
-  - "After submit: ML runs detection → classification → identification automatically; you can view the encounter while it processes"
-  - "IPTC caption tags can auto-create attested IDs if the population has auto-tagging enabled"
+  - "Open Submit Data from the main navigation; the encounter goes to your active population, shown under the page title"
+  - "Required: date (DD/MM/YYYY, no future dates), location (name + map point or typed coordinates), at least one image, a license, and the rights checkbox"
+  - "Images: JPEG, PNG, WebP, HEIC/HEIF (GIF and TIFF by drag and drop). Empty 0-byte files and duplicates (same name + size) are rejected"
+  - "Coordinates can be typed as decimal degrees or degrees + decimal minutes; use negative values for south and west"
+  - "Locations are reused when the name matches and coordinates are within ~11 m — agree on naming conventions with your team"
+  - "Organizations: yours, plus organizations open to non-member submissions (marked 'Not a member'; some turn your submission into a join request after you confirm)"
+  - "License: Public open access, Public with attribution, or Private within organization (needs at least one organization)"
+  - "Predation: Yes/No, then one row per prey item with a count and an optional kill site"
+  - "Uploads go straight to storage a few files at a time; retry failed files, skip them, or cancel and keep what already uploaded"
+  - "Administrators, professionals and contributor proxies can submit on behalf of another contributor"
 ---
 
 ## What you'll learn
@@ -21,19 +21,23 @@ quickRef:
 - What information is required to create an encounter
 - What each form field means and how it affects your data downstream
 - How licensing and organization association work together
-- What happens to your data after you submit
+- What happens while your images upload and after you submit
 
 ## The submission form
 
-The encounter submission form is organized into five sections: **required information**, **organization association**, **additional details**, **consistency and coverage**, and **rights and licensing**. A summary card and confirmation checkbox appear at the bottom before you can submit.
+Open **Submit Data** from the main navigation. The page title reads **Submit Encounter Data**, and the name of your active population sits underneath it — the encounter is created in that population, so switch populations first if it is the wrong one.
+
+The form is organized into sections: **Required Information**, **Organization Association**, **Additional Details**, **Consistency and Coverage**, **Rights & Licensing**, and **Review & Submit**. A summary card and a confirmation checkbox sit at the bottom.
+
+If you have a large backlog to bring in, the **Need to upload bulk data?** link at the top of the page points to the [bulk onboarding paths](/onboarding/) instead.
 
 ## Required information
 
-Every encounter requires exactly three things. The submit button remains disabled until all three are provided.
+The **Submit Encounter** button stays disabled until the date, location, at least one image, a valid license, and the rights confirmation are all in place. Hints under the button list whatever is still missing.
 
 ### Date
 
-Select the date the encounter occurred using the date picker. Future dates are not allowed.
+Pick the date the encounter occurred, or type it as **DD/MM/YYYY**. Future dates are not allowed.
 
 The date becomes part of the encounter's identity. It is used throughout finwave for chronological ordering, seasonal filtering, and time-series analyses such as discovery curves and capture history exports. An encounter is confined to a single day -- observations of the same group on a later date are recorded as a separate encounter.
 
@@ -41,42 +45,54 @@ The date becomes part of the encounter's identity. It is used throughout finwave
 
 ### Location
 
-You specify the encounter location by providing a **name** and **GPS coordinates**. Both are required.
+A location needs a **name** and a **point**. Both are required.
 
-**Pin drop** -- click on the map at the location where the encounter took place. The latitude and longitude are extracted automatically.
+- **Location name** -- a free-text label (e.g. "Haro Strait").
+- **Map** -- click the map to drop the pin. The map opens centred on your population's area.
+- **Coordinates** -- type the position instead of (or to fine-tune) the pin. Switch between **Decimal** and **Deg / min** (degrees and decimal minutes); use negative values for south and west. The format you pick is remembered for the rest of your session, including in the edit drawer and the kill-site editor.
 
-**Manual coordinates** -- enter coordinates directly in Degrees Decimal Minutes (DDM) format if you have precise GPS data from the field.
+The map pin and the typed coordinates stay in sync, so you can drop a pin and then correct the numbers from a GPS log.
 
-**Location name** -- a free-text label for the location (e.g., "Salish Sea", "Haro Strait"). If you have used this location before, the name will auto-complete from previous entries.
-
-finwave deduplicates locations behind the scenes: if a location with the same name and coordinates (within ~11 meters) already exists, the existing record is reused rather than creating a duplicate. This keeps your location list clean for filtering.
-
-<!-- screenshot: Location selection showing both the map pin-drop and coordinate entry options -->
+finwave reuses locations behind the scenes: if a location with the same name and coordinates within ~11 meters already exists, that record is reused rather than creating a duplicate. This keeps the location list clean for filtering.
 
 :::tip
 Consistent location naming makes filtering much more useful. Agree on standard location names with your team before your first season of data entry.
 :::
 
+:::note
+Some populations generalize locations for certain roles. Other members may then see an approximate position for your encounter, but you always see your own submissions exactly.
+:::
+
+<!-- screenshot: Location card showing the name field, map, and coordinate input -->
+
 ### Images
 
-Upload the photographs from the encounter. Supported formats are **JPEG**, **PNG**, **GIF**, **TIFF**, and **WebP**. You can drag and drop files onto the upload area or click to browse. Duplicate files (same name and size) are automatically rejected.
+Drag and drop photographs onto the upload area or click **Browse files**. Accepted formats are **JPEG**, **PNG**, **WebP** and **HEIC/HEIF** (HEIC photos are converted on the server); **GIF** and **TIFF** files can also be dragged in.
 
-At least one image is required. There is no upper limit on the number of images, but very large uploads may take time depending on your connection.
+The upload area rejects:
 
-After submission, finwave's ML pipeline processes each image through three stages: **detection** (finding identifiable features like dorsal fins), **classification** (determining body side), and **identification** (matching against known individuals). You do not need to do anything to trigger this -- it happens automatically.
+- **Duplicates** -- a file with the same name and size as one already added
+- **Empty files** -- 0-byte files, which typically come from dragging photos straight out of an app such as Photos or Mail, or from cloud-synced files that aren't downloaded yet. Export or copy the photos to a folder on your computer first, then add them from there.
+
+At least one image is required, and there is no upper limit on how many you add. Previews are small thumbnails generated a few at a time, so selecting a large folder doesn't freeze the page. Each photo's capture date is read from its EXIF data when it is processed.
+
+After submission, finwave's ML pipeline processes each image automatically -- see [What happens after submission](#what-happens-after-submission).
 
 ## Organization association
 
-Associate the encounter with one or more organizations you belong to. This section is optional but directly affects who can see the encounter.
+Associate the encounter with one or more organizations. This section is optional but directly affects who can see the encounter when you choose an organization-only license.
 
-If you select organizations, anyone in those organizations can see this encounter. If you later choose "organization only" licensing, **at least one organization must be selected** -- otherwise there would be no one to share the data with.
+The **Choose organizations** list offers:
 
-The "Public" organization is never shown in the dropdown. It is a system-level construct and cannot be manually assigned.
+- **Your organizations** -- organizations where you are a member (pending memberships don't count).
+- **Open to non-members** -- organizations that accept submissions from people who are not members, such as a tour operator you went out with. Each is marked **Not a member**. Some of these turn your submission into a request to join them; they are marked accordingly, and if you already asked to join, the entry says your join request is pending.
 
-If an organization has an active research permit, it is displayed next to the organization name. The permit is recorded on the encounter for compliance tracking.
+If any selected organization sends a join request, finwave asks you to confirm before anything is saved. **Submit and request to join** continues; **Back** returns you to the form with nothing sent. The organization's administrators see your name and what you submitted, and can accept or decline.
+
+If a research organization has an active permit, it is shown next to the organization's name.
 
 :::note
-Organization association is independent of licensing. You can associate an encounter with an organization and still choose a public license. In that case, both the public and organization members can see the data.
+Organization association is independent of licensing. You can associate an encounter with an organization and still choose a public license -- the encounter is then visible to everyone, and the organization link is still recorded.
 :::
 
 ## Additional details
@@ -85,39 +101,38 @@ These fields are optional but improve the research value of your data.
 
 ### Predation event
 
-Toggle **Yes** if the encounter involved a predation event. When enabled, you can record one or more **prey targets**, each with:
+Answer **Predation observed?** with **Yes** to open the prey editor. Each row records one prey item:
 
-- **Prey species** -- selected from the population's configured prey list (set by your administrator in population settings)
-- **Count** -- how many prey were observed (defaults to 1)
-- **Location** -- optionally set a separate GPS location for where the predation occurred, if different from the encounter location
-- **Time** -- optionally record when the predation was observed, in 15-minute increments
+- **Count** -- how many were taken (defaults to 1)
+- **Prey** -- chosen from the population's prey list, maintained by your population administrators
+- **Kill site** -- the place button shows **At the encounter** by default. Click it to give the kill its own name and position on a map or with typed coordinates; **Use encounter location** resets it.
 
-Prey targets can be reordered by dragging. The order is preserved for display and export.
+Use **Add prey** for more rows, drag the handle to reorder them, and remove a row with its close button. Order and kill site are optional.
 
-Predation data feeds into behavioral and ecological analyses. It is displayed on the encounter detail page and can be filtered for in encounter searches. If your population studies predator-prey dynamics, recording this consistently is valuable.
+Predation data appears on the encounter page, kill sites with their own position are drawn on the encounter's map, and predation is available as an encounter filter. If your population studies predator-prey dynamics, recording this consistently is valuable.
 
 ### Observed behaviors
 
-Select from the population-specific behavior list defined by your administrator. Behaviors are tags -- you can select multiple. They appear on the encounter detail page and are available as filters in encounter search.
+Select any behaviors from the population-specific behavior list. Behaviors are tags -- you can select several. They appear on the encounter page and are available as filters in encounter search.
 
-Common examples include foraging, resting, traveling, socializing, and milling, but every population defines its own list. If you do not see a behavior you need, ask your population administrator to add it.
+Every population defines its own list. If you do not see a behavior you need, ask your population administrator to add it. If the population has no behaviors defined, the card says so.
 
 ### Encounter notes
 
-A rich-text field for anything else worth recording -- field conditions, water temperature, group composition, equipment used, or notable events. Notes are stored as HTML and displayed on the encounter detail page. There is no strict length limit.
+A rich-text field for anything else worth recording -- field conditions, group composition, equipment used, or notable events. Notes are shown on the encounter page and keep their formatting when edited later.
 
 ## Consistency and coverage
 
-These two questions are survey-style indicators that help researchers assess the quality and completeness of your data. They are optional but affect how your encounter is interpreted in analyses.
+These two questions help researchers assess the quality and completeness of your data. They have defaults, but answer them deliberately -- they affect how your encounter is interpreted in analyses.
 
 ### Location precision
 
 **"Is the location you've chosen the exact coordinates of the encounter?"**
 
-- **Yes, exact** -- the GPS coordinates represent the actual location of the encounter (e.g., from a handheld GPS or boat GPS log)
-- **No, approximate** -- the coordinates are an approximation (e.g., a general area selected on the map from memory)
+- **Yes, exact** -- the coordinates are the actual location of the encounter (e.g. from a handheld GPS or boat GPS log)
+- **No, approximate** (default) -- the coordinates are an approximation (e.g. a general area picked on the map from memory)
 
-This flag is displayed on the encounter detail page as "exact" or "approximate" and can influence how researchers weight location data in spatial analyses.
+The summary and the encounter page tag the coordinates as "exact" or "approximate".
 
 ### Encounter completeness
 
@@ -125,9 +140,9 @@ This flag is displayed on the encounter detail page as "exact" or "approximate" 
 
 - **Yes** -- all individuals in the group were photographed
 - **No** -- some individuals were present but not photographed (partial coverage)
-- **Not sure** -- you cannot determine whether the coverage was complete
+- **Not sure** (default) -- you cannot determine whether coverage was complete
 
-This is critical for mark-recapture analyses. A "complete" encounter means the entire group was sampled, which affects capture probability calculations. If you are unsure, select "Not sure" -- overstating completeness produces worse statistical results than admitting uncertainty.
+This is critical for mark-recapture analyses. A "complete" encounter means the entire group was sampled, which affects capture probability calculations. If you are unsure, leave it at "Not sure" -- overstating completeness produces worse statistical results than admitting uncertainty. Coverage can be changed later from the encounter page.
 
 :::caution
 Encounter completeness directly affects the validity of population size estimates derived from capture history data. Mark-recapture models assume that within a "complete" encounter, every individual present had an equal chance of being photographed. If you mark encounters as complete when they are not, abundance estimates will be biased downward.
@@ -135,14 +150,14 @@ Encounter completeness directly affects the validity of population size estimate
 
 ## Rights and licensing
 
-Licensing determines who can see and use your data. This section is required -- you must select a license before submitting.
+The license determines who can see and use your data. The **Data License** card is required.
 
 ### Public visibility
 
 **"Can your data be publicly viewed?"**
 
-- **Yes, public** -- any authenticated population member can see your encounter. The data is protected by a **Creative Commons Non-Commercial** license.
-- **No, organization only** -- only members of the organizations you selected above can see the encounter. **You must have at least one organization selected** for this option to be valid.
+- **Yes, public** (default) -- anyone who can see the population's encounters can see yours. The data is protected by a **Creative Commons Non-Commercial** license.
+- **No, organization only** -- only members of the organizations you selected can see the encounter. **At least one organization must be selected**; otherwise an inline error appears and you cannot submit.
 
 ### Attribution requirement (public only)
 
@@ -150,18 +165,20 @@ If you chose public visibility, a follow-up question appears:
 
 **"Should you be contacted before your data is used?"**
 
-- **No, no contact needed** -- your data may be used for conservation, science, and education without contacting you. This is the most permissive option and maximizes the reach of your contribution.
-- **Yes, contact me** -- anyone wishing to use your data beyond viewing must contact you first. This provides more control but may reduce how often your data is cited or used in collaborative studies.
+- **No, no contact needed** (default) -- your data may be used for conservation, science, and education without contacting you. This is the most permissive option and maximizes the reach of your contribution.
+- **Yes, contact me** -- anyone wishing to use your data must contact you first.
 
 ### How the three license levels work
 
-| Public? | Contact required? | License level | Who can see it |
-|---------|-------------------|---------------|----------------|
-| Yes | No | Public (CC-NC) | All population members |
-| Yes | Yes | Public + Attribution | All population members; usage requires contacting you |
-| No | N/A | Organization only | Only members of selected organizations |
+| Public? | Contact required? | License | Who can see it |
+|---------|-------------------|---------|----------------|
+| Yes | No | Public Non-Commercial Open Access | Everyone who can see the population's encounters |
+| Yes | Yes | Public Non-Commercial With Attribution | Everyone; usage requires contacting you |
+| No | N/A | Private Within Organization | Members of the selected organizations |
 
-The selected license is displayed in the summary with its Creative Commons logo. The license is applied to the encounter and all its images. It can be changed later from the encounter edit page.
+Whatever the license, you always see your own encounters, and population administrators, professionals and contributor proxies see every encounter in their population.
+
+The selected license is shown with its Creative Commons logos and a short description. It applies to the encounter and all its images, and can be changed later under **Visibility & licence** in the encounter's [Manage drawer](/web/features/encounters/managing/#visibility--licence).
 
 ### Rights confirmation
 
@@ -173,56 +190,68 @@ This is a legal acknowledgment. Do not submit data you do not own or have author
 
 ## Submission summary
 
-Before submitting, review the summary card at the bottom of the form. It shows all the information you have entered: photographer, date, location (with precision tag), image count, completeness, organizations, predation targets, behaviors, notes, and license.
+Before submitting, review the **Submission Summary** card. It shows the photographer, date, location, coordinates (with the exact/approximate tag), image count, completeness, organizations, number of prey targets, number of behaviors, whether notes are included, and the license.
 
-If anything shows **"Not set"** in red, that field is missing and must be completed.
+Anything shown as **"Not set"** or **"None"** in red is missing and must be completed. **Reset Form** clears the form back to its defaults.
 
 ## Submitting on behalf of another user
 
-If you are a **population administrator** or **professional**, an additional section appears at the top of the form allowing you to submit encounters on behalf of another contributor.
+If you are a **population administrator**, a **professional**, or a member marked as a **contributor proxy**, a **Submit on behalf of another contributor** panel appears at the top of the form.
 
 You can:
-- **Search for an existing user** by name
-- **Create a new contributor** by entering their name and email
 
-If the contributor does not yet have a finwave account, one is created automatically. You can optionally send them a welcome email. The encounter will be credited to the selected contributor, not to you.
+- **Search for a contributor** by name
+- **Create new contributor** by entering their first name, last name and email. If the email already belongs to an account, use the search instead. Turn on **Send activation email** to send them a link to activate their account and set a password.
+
+While another contributor is selected, the panel shows **Submitting as** with their name; the close button resets it to yourself. The encounter and its images are credited to the selected contributor, not to you.
 
 This is useful for onboarding historical data from field photographers who are not yet on the platform, or for centralizing data entry when contributors prefer to hand off their images.
 
 ## What happens after submission
 
+A **Submission Progress** card replaces the bottom of the form. While it runs, the form is locked and finwave keeps you on the page -- the browser also asks before you close the tab -- until the submission finishes or you cancel it.
+
 ### Step 1: Encounter saved
 
-The encounter record is created with all metadata, organization links, behavioral observations, and predation targets in a single database transaction.
+The encounter record is created with its metadata, organization links, behaviors and predation targets. If the save fails, the card shows why and nothing is uploaded.
 
 ### Step 2: Image upload
 
-Images are uploaded individually with per-file progress tracking. If any upload fails, you can **retry** or **skip and continue**. Failed uploads do not prevent the encounter from being created -- you can add missing images later from the encounter edit page.
+Images upload **directly to storage** from your browser, a few files at a time (the number is set by the platform). Upload links are requested group by group as the batch progresses, so a large batch on a slow connection can finish without being split up by hand. Each file shows its own progress bar, and the header counts files finished.
 
-### Step 3: ML pipeline triggered
+If a file fails:
 
-Once all images are uploaded, finwave notifies the ML pipeline. Processing proceeds through three stages:
+- Use the retry button on that file's row, or
+- **Retry Failed** to retry every failed file, or
+- **Skip & Continue** to finish without them -- you can add missing images later from the encounter page's [**Add images** drawer](/web/features/encounters/gallery-management/).
 
-1. **Detection** -- the model scans each image for identifiable features (typically dorsal fins). Detected features become bounding-box annotations.
-2. **Classification** -- each detected feature is classified by body side (left, right, or unknown).
-3. **Identification** -- detected features are compared against the population's catalog of known individuals. The model suggests possible matches ranked by confidence.
+While images are uploading you can **Cancel upload**. finwave asks what to do with what has already arrived: keep the uploaded images as an encounter you can finish later, **Discard all** (the encounter is deleted), or **Never mind** to keep uploading.
 
-You can monitor the analysis status from the encounter overview page. When analysis is complete, the encounter shows a green status indicator and you can review results in the [annotator](/web/features/annotator/overview/).
+### Step 3: Analysis starts
+
+Once the uploads are finished, the encounter is finalized, added to the population's activity feed, and each image is processed by the ML pipeline:
+
+1. **Detection** -- the model finds identifiable features (typically dorsal fins). Detections become bounding-box annotations.
+2. **Classification** -- detections are classified, for example by body side.
+3. **Identification** -- detections are compared against the population's catalog and possible matches are suggested.
+
+Population administrators and professionals are notified about the new encounter once, however many photos it has.
 
 :::note
-If your population has auto-tagging enabled and your images contain IPTC caption metadata with known individual identifiers, finwave can automatically assign identities during detection. This is useful for onboarding historical data where identifications were already recorded in image metadata.
+If your population has auto-tagging turned on, a photo whose file name or IPTC caption/keywords names exactly one catalogued individual, and in which the detector finds exactly one animal, is confirmed as that individual straight away. A caption alone records the individual as *reported* for the encounter, not confirmed. Auto-tagging is configured by population administrators in the population's automation settings.
 :::
 
 ### Step 4: View encounter
 
-After submission completes, click **View Encounter** to go to the encounter detail page. Images may still be processing in the background -- the ML pipeline runs asynchronously and results appear as they become available.
+When the card shows **Submission complete!**, click **View Encounter** to open the encounter page. If finalizing fails, you can still view the encounter. Images may take a few moments to finish processing -- the pipeline runs in the background and results appear as they become available. You can follow the analysis status from the encounter list and review results in the [annotator](/web/features/annotator/overview/).
 
 ## Related
 
 - [Encounters](/web/core-concepts/encounters/) -- what encounters represent in finwave
 - [Browsing Encounters](/web/features/encounters/browsing/) -- finding and filtering encounters
 - [Editing Encounters](/web/features/encounters/editing/) -- modifying encounter details after submission
-- [Gallery Management](/web/features/encounters/gallery-management/) -- bulk image management after submission
+- [Gallery Management](/web/features/encounters/gallery-management/) -- managing images after submission
 - [Annotator Overview](/web/features/annotator/overview/) -- reviewing and confirming ML results
+- [Upload Errors](/web/troubleshooting/upload-errors/) -- when uploads fail
 - [Roles & Permissions](/web/core-concepts/roles-permissions/) -- who can submit on behalf of others
 - [Organizations](/web/core-concepts/organizations/) -- how organization membership affects data visibility

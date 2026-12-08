@@ -1,117 +1,101 @@
 ---
 title: "Discovery"
-description: "Scanning directories, what's detected, and supported file types"
+description: "Scanning local folders and Azure blob storage, what discovery reads, and supported file types"
 sidebar:
   order: 1
 quickRef:
-  - "Two phases: scan job (file inventory + classification) → discovery (deeper extraction)"
-  - "All local — no data leaves your machine during scan or discovery"
-  - "File classification: Image (jpg/png/tif), RAW Image (cr2/nef/arw/dng), Spreadsheet (xlsx/csv), Document (docx/pdf), Data (sqlite/mdb), Other"
-  - "RAW formats fully supported — same EXIF extraction as standard images"
-  - "Discovery extracts: image EXIF/IPTC, spreadsheet column headers + sample rows + candidate columns, folder pattern detection"
-  - "Pattern detection finds: dates (ISO/US/year-month), locations, individual IDs (matched against population's verifier), photographer names"
-  - "Each detected pattern carries a confidence score so you can judge reliability"
-  - "Format detection banner appears for known spreadsheet formats — accept to pre-configure manifest, dismiss if wrong"
-  - "Large collections (100K+ images) can take minutes-to-hours — progress bar shows current phase + file"
+  - "A scan page has three stages: Scan (index files) → Discover (read metadata) → Manifest (group into encounters)"
+  - "New scan: pick a population, name it, add local folders and/or Azure blob locations, optional file-type filter, recursive on/off"
+  - "Scanning and discovery are local and upload nothing. Azure sources are scanned by a finwave cloud worker"
+  - "File categories: Image (incl. RAW and HEIC), Spreadsheet, Document, Presentation, Database, Data, Other"
+  - "Discovery reads image EXIF/IPTC, spreadsheet columns and sample rows, and folder-name patterns with confidence scores"
+  - "Known spreadsheet formats (Wildbook / Flukebook, FinBase, finFindR, Darwin Core Archive) show a banner: Auto-map or Manual"
+  - "Failed scan: reconnect the drive or fix the source, then Run again. Cloud scans can be resumed"
+  - "Next step after discovery: Generate manifest (or Open manifest if one exists)"
 ---
 
 In this guide you will learn:
 
-- How discovery scans your directories to build a file inventory
-- Which file types are classified and what metadata is extracted
-- How folder structure analysis detects patterns in your naming conventions
-- What happens during and after a scan
+- How to create and run a scan
+- Which file types are recognized
+- What discovery reads from your files
+- What happens next
 
 ## What discovery does
 
-Discovery is a two-phase process. First, a **scan job** walks one or more directories you select and builds a file tree, classifying every file by type and counting totals. Then, a **discovery phase** digs deeper -- extracting EXIF metadata from images, analyzing spreadsheet structures, and detecting folder naming patterns.
+Every scan has its own page with three stages:
 
-All of this happens locally. No data leaves your machine during discovery.
+1. **Scan** -- Indexes every file in the scan's sources and classifies it by type. Nothing is uploaded.
+2. **Discover** -- Reads image EXIF, spreadsheets and folder names for dates, places, photographers and IDs.
+3. **Manifest** -- Generates a manifest that groups the photos into encounters. See [Manifesting](/desktop/discovery/manifesting/).
 
-## Creating a scan job
+Each stage shows its progress and the action for the next step. Scanning and discovery of local folders run entirely on your machine.
 
-The scan jobs page lists every scan you've run, with status and file counts:
+## Creating a scan
 
-![Scan jobs list with completed and in-progress runs — each card shows directory path, file count, total size, last-updated timestamp, and per-row actions for opening the manifest, viewing details, or deleting.](/screenshots/desktop/desktop/05b-scan-jobs-populated.png)
+Click **New scan** on the workspace, or at the bottom of a population in the sidebar. In the drawer:
 
-You create a scan job from the workspace or the sidebar. You select one or more root directories through a folder picker and optionally filter by file type. Common patterns include:
+- **Population** -- the population the scan, its discovery and its manifests belong to (fixed when you start from a population's section).
+- **Name** -- for example "2026 field season". The name can be changed later with **Rename**.
+- **Sources** -- click **Add local directory** to pick one or more folders, or **Add Azure blob source** to browse a storage account and add a container or folder. Azure sources need a storage connection in Settings first; see [Azure Blob Storage](/desktop/onboarding/azure-storage/).
+- **File types** (optional) -- type extensions such as `jpg` or `csv` and press Enter. Leave empty to include everything.
+- **Scan subdirectories recursively** -- on by default. Turn it off to index only the top level of each source.
 
-- A single top-level "Photos" folder with year, date, or location subfolders
-- Multiple drives or external hard drives covering different years
-- A mix of image folders and spreadsheet or document folders in different locations
-
-The scan runs in the background and does not block the UI. While running, you see a progress bar and live file count.
+Click **Create and run scan**. The scan runs in the background; you can keep working, and its progress shows on the scan page and in the task center.
 
 ## Supported file types
 
-Every file found during scanning is classified into one of these categories:
+| Category | Extensions |
+|----------|-----------|
+| Image | `.jpg`, `.jpeg`, `.png`, `.tif`, `.tiff`, `.bmp`, `.gif`, `.webp`, `.heic`, `.heif`, and RAW `.cr2`, `.nef`, `.arw`, `.dng`, `.orf`, `.rw2` |
+| Spreadsheet | `.xlsx`, `.xls`, `.csv`, `.tsv` |
+| Document | `.pdf`, `.docx`, `.doc` |
+| Presentation | `.pptx`, `.ppt` |
+| Database | `.mdb`, `.accdb`, `.sqlite`, `.db` |
+| Data | `.json`, `.xml`, `.yaml`, `.yml` |
+| Other | Everything else (counted, not processed further) |
 
-| Category | Extensions | What is extracted |
-|----------|-----------|-------------------|
-| Image | `.jpg`, `.jpeg`, `.png`, `.tif`, `.tiff`, `.bmp` | EXIF/IPTC metadata, pixel dimensions |
-| RAW Image | `.cr2`, `.nef`, `.arw`, `.dng`, `.orf`, `.rw2` | EXIF/IPTC metadata, pixel dimensions |
-| Spreadsheet | `.xlsx`, `.xls`, `.csv`, `.tsv` | Column headers, row counts, sample rows, candidate columns |
-| Document | `.docx`, `.doc`, `.pdf` | Text extraction (for ID catalogs, field notes) |
-| Data | `.mdb`, `.accdb`, `.sqlite`, `.db` | Table schemas, row counts |
-| Other | Everything else | Counted but not processed further |
+## Scan results
 
-:::tip
-RAW image formats are fully supported because many researchers shoot in RAW. EXIF extraction works on RAW files using the same libraries as standard image formats.
-:::
+When the scan finishes, the **Scan** stage shows how many files were indexed from how many sources. The **Sources** list shows whether each source is reachable, and the **Files** tree shows every file and folder, with **Expand all**, **Collapse all** and category filter chips. Large trees scroll smoothly; only the rows on screen are drawn.
 
-## Scan results: the file tree
-
-When the scan completes, you see a summary card with the total file count, total size, and a breakdown by category. You can click any category card to filter the results.
-
-Below the summary, the **file tree** shows every file and directory found during the scan. You can expand and collapse directories, filter by category, and use Expand All / Collapse All buttons to navigate large trees. Each directory shows its file count and total size.
+If a scan fails, a banner explains why. If a source is not reachable (for example an unplugged drive), reconnect it or fix the path, then click **Run again**. Nothing has been uploaded at that point.
 
 ## Running discovery
 
-After a scan completes, click **Run Discovery** to start the deeper analysis phase. Discovery processes the scan results in two passes:
+Click **Run discovery**. Discovery works through three steps and shows its progress:
 
-**Image metadata extraction** -- For every image file, discovery extracts:
+- **Reading image EXIF** -- date and time (DateTimeOriginal or DateTimeDigitized), GPS coordinates, camera make and model, plus IPTC/XMP caption, keywords, creator and location.
+- **Parsing spreadsheets** -- sheet names, column headers, sample rows, and **candidate columns** that look like dates, coordinates, individual IDs or photographer names.
+- **Reading folder names** -- date, location, individual ID and photographer patterns in folder names, each with a confidence score.
 
-- **EXIF data:** Date and time (DateTimeOriginal or DateTimeDigitized), GPS coordinates, camera make and model, lens and focal length
-- **IPTC / XMP data:** Caption, keywords, creator (photographer name), location
+## What discovery found
 
-**Spreadsheet analysis** -- For each spreadsheet, discovery extracts:
+After discovery, **What discovery found** has three expandable sections:
 
-- Column headers and sheet names
-- Sample rows (for previewing content)
-- **Candidate columns** -- columns that likely contain encounter-relevant data (dates, GPS coordinates, individual IDs, photographer names). These are highlighted in the UI to help you understand which spreadsheets are useful.
-
-**Folder pattern detection** -- Discovery analyzes folder names for encoded encounter information:
-
-- **Date patterns** -- ISO dates, US-format dates, year-month-day variants
-- **Location patterns** -- place names or GPS coordinates in folder names
-- **Individual ID patterns** -- matched against your population's identifier format
-- **Photographer patterns** -- names embedded in folder or subfolder names
-
-Each detected pattern shows a confidence score so you can judge its reliability.
-
-## Discovery results
-
-After discovery completes, three summary cards appear:
-
-- **Images** -- Total images, how many have GPS, how many have DateTime, date range of your data, and camera models used. Click to expand a detailed metadata table with filtering (All / Has GPS / No GPS).
-- **Spreadsheets** -- Total spreadsheet count. Click to expand details showing column headers, sample rows, candidate columns, and any extraction errors.
-- **Folder Patterns** -- Total patterns detected, grouped by type (date, location, individual, photographer). Click to expand the full pattern list with confidence scores and matched folder paths.
+- **Images** -- totals, how many have GPS and a date, the date range and cameras. Expand for a per-file table filtered by **All**, **Has GPS** or **No GPS**.
+- **Spreadsheets** -- each spreadsheet's columns (candidate columns highlighted), sample rows and any read errors.
+- **Folder patterns** -- each pattern's type, value, folder and confidence.
 
 :::note
-For large collections (100,000+ images), discovery may take minutes to hours depending on how many images need EXIF extraction. You can monitor progress through the progress bar, which shows the current phase, count, and the file being processed.
+Large collections (100,000+ images) can take a while to discover. Progress shows the current step, a count and the file being read.
 :::
 
-## Format detection
+## Known formats
 
-If discovery finds spreadsheets that match a known data format (for example, a specific research organization's standard sighting log structure), a **format detection banner** appears. You can accept a detected format to pre-configure your manifest with the correct column mappings, or dismiss it if the detection is wrong.
+If a spreadsheet matches a known data format (Wildbook / Flukebook, FinBase, finFindR or Darwin Core Archive), a **Known format detected** banner shows the confidence and how many columns matched. **Auto-map** generates the manifest using that format; **Manual** dismisses the banner so you map columns yourself.
 
-## Generating a manifest
+## Next step
 
-Once discovery is complete, click **Generate Manifest** to create a draft manifest from the discovery results. If your organization has multiple populations, you choose which population the manifest is for. The manifest is created as a draft that you can then review and refine in the [manifest editor](/desktop/discovery/manifest-editing/).
+The right-hand rail shows the next step. When discovery is done, click **Generate manifest** (or **Open manifest** if the scan already has one). You can run discovery again, or generate the manifest again, from the stage strip at any time.
+
+## Azure Blob Storage sources
+
+A scan with Azure sources is submitted to a finwave cloud worker, which lists the blobs and reads image headers without downloading whole files. The scan page shows live progress. If the app stops waiting before the worker finishes (very large containers can take hours), the scan shows as failed; click **Resume cloud scan** to collect the results once the worker is done. See [Azure Blob Storage](/desktop/onboarding/azure-storage/).
 
 ## Related
 
-- [Manifesting](/desktop/discovery/manifesting/) -- turn discovery results into encounter mappings
-- [Manifest Editing](/desktop/discovery/manifest-editing/) -- review and adjust the draft manifest
-- [Directory Management](/desktop/discovery/directory-management/) -- add, pause, and rescan directories
-- [What Is the Desktop Client?](/desktop/getting-started/what-is-it/) -- overview of the staged workflow
+- [Manifesting](/desktop/discovery/manifesting/) -- turn discovery results into encounters
+- [Manifest Editing](/desktop/discovery/manifest-editing/) -- review and approve the manifest
+- [Azure Blob Storage](/desktop/onboarding/azure-storage/) -- cloud sources
+- [Directory Management](/desktop/discovery/directory-management/) -- scan sources and moved files

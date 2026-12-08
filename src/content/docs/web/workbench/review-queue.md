@@ -1,87 +1,131 @@
 ---
 title: "Review Queue"
-description: "Generate review tasks, assign them to team members, and track progress"
+description: "Create review tasks from photo filters, assign them, work through the photos and track progress"
 sidebar:
   order: 3
 quickRef:
-  - "What it does: turns a search into assignable review tasks with progress tracking"
-  - "Common uses: labelling unannotated photos, QA on existing annotations, systematic batch review"
-  - "Workflow: define search → pick granularity (per encounter / per image / per criterion) → assign → track"
-  - "Granularity sets task size — narrow scope first to gauge per-task effort before scaling"
-  - "Only users with Review Queue access can be assigned tasks"
-  - "Dashboard shows complete / in-progress / not-started counts per batch and per reviewer"
-  - "Today everyone with access has full create+assign+work powers; split is on the roadmap"
-  - "Workbench tool — requires finwave Pro and per-role access in Workbench Access settings"
+  - "Where: Workbench → Curate → Review tasks. The menu badge counts tasks that aren't Completed"
+  - "A review task is a fixed set of photos matching filters: date range, annotation category, side, quality 0–5, one encounter, eyepatch / annotated / unconfirmed flags"
+  - "Preview in the New task drawer counts matching photos before you create the task"
+  - "Work a task: click a photo to open it in the annotator, tick it reviewed, add per-photo notes"
+  - "Task statuses: Open, In Progress, Completed. Progress = photos reviewed / total"
+  - "Population administrators change status, assign people and edit name/description; assignees are notified"
+  - "Standing tasks (Side and category review, Valid/invalid classifier review) fill and resolve themselves from the data and can't be deleted"
+  - "Catalog imports and Review animals can also create tasks"
+  - "Workbench tool — requires finwave Pro and per-role access. Campaign assignees get it automatically"
 ---
 
 ## What you'll learn
 
-- What the Review Queue does and common use cases
-- How to generate review tasks from search parameters
-- How to assign tasks and monitor progress
-- How task granularity works
+- What review tasks are and common use cases
+- How to create a task from photo filters
+- How to work through a task and track progress
+- What standing tasks are and which tools create tasks for you
 
 ## What is the Review Queue?
 
-The Review Queue is a workflow tool for systematic photo review. You define what needs to be reviewed by setting search parameters, generate a set of tasks from those results, assign tasks to team members, and track their progress to completion.
+The Review Queue is a workflow tool for systematic photo review. You define what needs to be reviewed by setting filters, finwave gathers the matching photos into a **review task**, and reviewers work through the photos and mark each one reviewed until the task is complete.
 
 Common use cases include:
 
 - **Labelling** -- systematically label photos that have not yet been annotated
-- **Quality assurance** -- review existing annotations for accuracy
-- **Systematic photo review** -- work through a defined set of encounters or images methodically, ensuring nothing is missed
+- **Quality assurance** -- review existing annotations, or unconfirmed machine annotations, for accuracy
+- **Systematic photo review** -- work through a defined set of photos methodically, ensuring nothing is missed
 
-<!-- screenshot: Review Queue showing a list of active review tasks with progress bars and assignees -->
+Open it from **Workbench → Curate → Review tasks**. The badge on the menu entry shows how many tasks are not yet completed.
 
-## Generating review tasks
+<!-- screenshot: Review tasks table with status, progress and creator columns -->
 
-To create a review batch, you start by defining search parameters that specify which data should be reviewed. These parameters work similarly to finwave's standard search -- you can filter by date range, location, species, annotation status, or any combination of criteria.
+## The task list
 
-Once you have defined your search, you configure the task granularity. Granularity determines how the search results are divided into individual tasks. For example, you might create one task per encounter, one task per image, or one task per set of images matching a criterion.
+Tasks are listed in a table, newest first:
 
-<!-- screenshot: Review task creation form showing search parameter fields and granularity options -->
+| Column | Shows |
+|---|---|
+| **Name** | The task name; standing tasks carry a **Standing** chip |
+| **Status** | Open, In Progress or Completed |
+| **Progress** | Photos reviewed out of the total, with a progress bar |
+| **Created by** | Who created the task |
+| **Created** | When it was created |
+
+Click a row to open the task. The row menu has **Delete task** (after a confirmation; standing tasks can't be deleted).
+
+## Creating a task
+
+Click **New task**. The **Create Review Task** drawer asks for:
+
+**General**
+- **Task Name** (required) and **Description (optional)**
+
+**Date Range**
+- **From** / **To** -- only photos captured in this range; blank = no limit
+
+**Annotation Filters**
+- **Category** -- only photos with an annotation in this category; Any = all
+- **Side** -- only photos annotated on this side; Any = all
+
+**Quality & Properties**
+- **Min Quality** / **Max Quality** -- quality score bounds (0–5)
+- **Encounter ID (optional)** -- restrict to one encounter
+
+**Flags**
+- **Has Eyepatch** -- only photos with an eyepatch
+- **Has Annotations** -- only photos that already have annotations
+- **Has Unconfirmed (Machine)** -- only photos with unconfirmed machine annotations
+
+Click **Preview** to see how many photos match before you commit, then **Create Review Task**. Every matching photo becomes one item in the task.
 
 :::tip
-Start with a narrow search scope for your first review batch to get a sense of how many tasks are generated and how long each takes. You can always create additional batches to cover more data.
+Start with a narrow filter for your first task to get a sense of how many photos it gathers and how long each takes. You can always create additional tasks to cover more data.
 :::
 
-## Assigning tasks
+## Working a task
 
-After generating a review batch, you assign tasks to team members. Each task is assigned to a specific person who is responsible for completing the review work.
+Opening a task shows its details on the left -- description, status, creator, created date, progress and assignees -- and its photos on the right as a grid of cards, paged when there are many.
 
-You can see at a glance who is assigned to which tasks and redistribute work if needed. Only users who have Review Queue access in the population can be assigned tasks.
+Each card shows the photo, the number of annotations on it, the individuals identified on it and a **View Encounter** link. To work an item:
 
-<!-- screenshot: Task assignment view showing team members and their assigned task counts -->
+1. **Click the photo** to open it in the annotator and do the required work (labelling, verifying or correcting annotations).
+2. **Tick the checkbox** to mark the photo reviewed. The card records who reviewed it. Untick to mark it not reviewed.
+3. **Add notes** if needed: click **Notes** on the card, type, and click away to save. `Esc` cancels.
 
-## Working tasks
+The task's progress updates as photos are marked reviewed.
 
-When you open an assigned task, you see the specific data that needs to be reviewed based on the search parameters and granularity that defined the batch. You work through the items, performing the required action (labelling, verifying annotations, reviewing photos), and mark the task as complete when finished.
+## Managing a task
 
-## Monitoring progress
+Population administrators see extra controls on a task:
 
-The Review Queue provides a progress overview for each batch of review tasks. You can see:
+- **Status** -- set Open, In Progress or Completed.
+- **Assignees** -- add population members with the search field, or remove them. People you assign receive a notification about the task (subject to their notification settings).
+- **Edit** -- change the name and description in a drawer.
 
-- How many tasks are complete, in progress, and not yet started
-- Which team members are actively working and their completion rates
-- Overall batch progress as a percentage
+Anyone with Review Queue access can create tasks, work them and delete non-standing tasks.
 
-This makes it straightforward to identify bottlenecks, redistribute work if someone falls behind, and know when a review effort is complete.
+## Standing tasks
 
-<!-- screenshot: Review batch progress dashboard showing completion percentages and per-reviewer stats -->
+Some tasks are kept up to date from the data instead of from fixed filters. They carry a **Standing** chip, can't be deleted, and their photos can't be ticked by hand: each photo resolves on its own when the work is done, and new photos that need the work are added automatically.
 
-:::note
-Currently, all users with Review Queue access have full capabilities: creating tasks, assigning them, and working them. A future update may introduce a split between management capabilities (creating and assigning tasks) and worker capabilities (completing assigned tasks only).
-:::
+- **Side and category review** -- photos with a box whose side is unknown or that has no category. Open a photo and set the side and category of each box in the annotator. When a box gets a side, its crops and any profile image made from it follow.
+- **Valid/invalid classifier review** -- photos with a detection the valid/invalid classifier rejected, so it never reached identification. Open a photo to see each rejected detection, then confirm the rejection or reclassify it.
+
+## Tasks created by other tools
+
+- **Catalog import** -- in a full-scene catalog import, photos where the detector finds more than one individual go to a review task for that import. Open a photo, see its numbered boxes and pick the individual for each one (or mark a box as not an ID crop). The photo resolves when every box is mapped, and the import completes with the last one.
+- **Review animals** -- in population administration, when a suggested new individual is rejected because nobody knows yet who it is, it can be sent to a review task so the team can find out. Review animals then shows it as in a review task, with a link to open the task.
+
+## Where tasks open
+
+Tasks opened from the Workbench open inside the Workbench. Population administration also lists review tasks (under **Catalog → Review Tasks**), using the same table; tasks opened from there open as a standalone page.
 
 ## Access
 
-The Review Queue is a Workbench tool that requires finwave Pro. Your population administrator controls which roles can access it through the [Workbench Access](/web/administration/workbench-access/) settings.
+The Review Queue is a Workbench tool that requires finwave Pro. Your population administrator controls which roles can access it through the [Workbench Access](/web/administration/workbench-access/) settings. By default, administrators and professionals have access. Experts and novices do not unless explicitly granted.
 
-By default, administrators and professionals have access. Experts and novices do not unless explicitly granted.
+People assigned to an [annotation campaign](/web/workbench/annotation-campaigns/) in the population get Review Queue access automatically. The same access also covers the [Confirmation Queue](/web/features/confirmation-queue/).
 
 ## Related
 
 - [Workbench Overview](/web/workbench/overview/) -- all Workbench tools and how access works
+- [Confirmation Queue](/web/features/confirmation-queue/) -- confirming model and contributor identifications
 - [Annotations](/web/core-concepts/annotations/) -- how annotations work in finwave
-- [Encounters](/web/core-concepts/encounters/) -- understanding encounter data
 - [Workbench Access](/web/administration/workbench-access/) -- configuring tool permissions

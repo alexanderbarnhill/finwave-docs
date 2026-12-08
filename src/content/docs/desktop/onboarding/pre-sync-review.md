@@ -1,144 +1,119 @@
 ---
 title: "Pre-Sync Review"
-description: "Review, approve, and configure encounters before uploading to finwave"
+description: "Review, approve and adjust prepared encounters one by one before uploading"
 sidebar:
   order: 3
 quickRef:
-  - "Shows materialized encounters from an approved manifest — concrete records ready to review"
-  - "Required fields: date, location name, GPS coords, resolved photographer, license"
-  - "Statuses: Pending (review-ready), Approved (will sync), Denied (excluded), Incomplete (missing data)"
-  - "Incomplete encounters show specific reason ('missing GPS', 'photographer not resolved') — fix in manifest editor or inline"
-  - "Three license options: Public, Public + Attribution, Private within Organization"
-  - "Approve All requires all pending encounters to have a license — assign in bulk first"
-  - "Inline editing for date/location/GPS/photographer/notes; known individuals edited as chips (Enter/comma to add, × to remove). Fixing missing data auto-promotes Incomplete to Pending"
-  - "Banner appears at the top if any source files have been moved/renamed/deleted since the last discovery scan — sync will skip those files until you re-run discovery"
-  - "Photographer-to-org auto-apply: if a photographer is in an org, their encounters can auto-assign to it"
-  - "Filter by All / Pending / Approved / Denied; header shows status counts and approval %"
+  - "Optional per-encounter review of an approved manifest. Open it from Sync → ⋮ → Open pre-sync review, or from the Attribution tab"
+  - "Approving a manifest already prepares the encounters and marks the ticked ones Approved; use this page to fine-tune"
+  - "Statuses: Pending, Approved (will sync), Denied (excluded), Incomplete (missing data, can't be approved)"
+  - "Needed to sync: date, location name, GPS, resolved photographer, license"
+  - "Edit date, photographer, location name and coordinates, and known individuals (chips: Enter to add, × to remove)"
+  - "License row: Apply to selected, Use derived licence, Re-derive all. A warning shows when a pick is less restrictive than derived"
+  - "Adding an organization to one encounter also applies it to that photographer's other encounters"
+  - "List or map view; filter All / Pending / Approved / Denied. Re-materialize regenerates encounters from the manifest"
+  - "Amber banner = files moved or renamed since the scan; sync skips them until discovery runs again"
 ---
 
 In this guide you will learn:
 
-- What the pre-sync review shows and how encounters get there
-- Encounter completeness requirements
-- How to approve, deny, and edit encounters
-- License and organization assignment
-- Bulk actions and filtering
+- When to use the pre-sync review
+- What an encounter needs before it can sync
+- How to approve, deny and edit encounters
+- How to set licenses and organizations
 
-## What it shows
+## When to use it
 
-The pre-sync review displays all **materialized encounters** from an approved manifest. Materialization takes the manifest's grouping rules and creates concrete encounter records with their associated images, metadata, and review status.
+When you approve a manifest, finlaunch prepares (materializes) its encounters for sync and marks the ones you ticked as **Approved**. Most of the time you can go straight to the Sync page.
 
-Each encounter row shows: image count, date, photographer, location name, GPS coordinates, review status, sync status, and license.
+The pre-sync review is for adjusting prepared encounters one by one: approving or denying individual encounters, editing fields, and setting licenses and organizations. Open it from the Sync page (**⋮ → Open pre-sync review** on a manifest row), from the Attribution tab, or from a pre-flight check that needs it.
 
-<!-- screenshot: Pre-sync review page showing encounter list with status badges -->
+The header shows the manifest version, the encounter and image counts, and a **Sync N Encounters** button that takes you to the Sync page.
+
+If a manifest has not been prepared yet, the page offers **Materialize Encounters**. Preparing runs four steps: build encounters from the manifest, resolve photographer aliases, clear previous data, and save the encounters to the local database.
 
 ## Encounter completeness
 
-An encounter must have all required fields before it can be approved:
+| Field | Needed to sync | How to fix if missing |
+|-------|----------------|----------------------|
+| Date | Yes | Edit the encounter |
+| Location name | Yes | Edit the encounter, or set a location on the manifest's Locations tab |
+| GPS coordinates | Yes | Edit the encounter, or set a location on the manifest's Locations tab |
+| Photographer | Yes | Pick a user when editing, or map the name on the manifest's Photographers tab |
+| License | Yes | Set automatically; adjust with the License row |
 
-| Field | Required | How to fix if missing |
-|-------|----------|----------------------|
-| Date | Yes | Edit the encounter inline or fix in the manifest |
-| Location name | Yes | Set a location override in the manifest editor |
-| GPS coordinates | Yes | Edit inline or set a GPS override in the manifest |
-| Photographer (resolved) | Yes | Go to Photographer Resolution in the manifest editor |
-| License | Yes (for sync) | Assign via the license dropdown |
-
-Encounters missing any of these are marked **Incomplete** with a specific reason (e.g., "missing GPS" or "photographer not resolved"). Incomplete encounters cannot be approved.
+Encounters missing a date, location or photographer are **Incomplete** and show the reason. They can't be approved until fixed; fixing the missing data promotes them to **Pending**.
 
 ## Review statuses
 
-- **Pending** -- Ready for review. All required fields are present.
-- **Approved** -- Will be included in the next sync.
-- **Denied** -- Excluded from sync. Use this for encounters you do not want to upload.
-- **Incomplete** -- Missing required data. Cannot be approved until fixed.
+- **Pending** -- complete, not yet approved.
+- **Approved** -- included in the next sync.
+- **Denied** -- excluded from sync, along with its images.
+- **Incomplete** -- missing required data.
+
+The stats bar shows the counts and image totals for each status, plus how many encounters are already synced.
 
 ## Approving and denying
 
-Select encounters using the checkboxes, then use the toolbar buttons:
+Select encounters with the checkboxes, then use the **Review** row:
 
-- **Approve Selected** -- Mark selected encounters as approved
-- **Deny Selected** -- Mark selected encounters as denied
-- **Approve All** -- Approve all pending encounters (requires all to have licenses)
-- **Reset All** -- Reset all encounters back to pending
+- **Approve (N)** / **Deny (N)** -- the selected encounters
+- **Approve All** -- every pending encounter
+- **Reset All** -- every encounter back to pending
 
-You can also approve or deny individual encounters using the buttons in each row.
+Each row also has approve and deny buttons. The **Tools** row has **Re-materialize** (regenerate the encounters from the manifest) and **Copy JSON** (copy to clipboard or **Send to finwave**).
 
-:::caution
-"Approve All" will fail if any pending encounters are missing a license. Assign licenses first using the bulk license tool.
-:::
+## Licenses
 
-## License assignment
+Each encounter's license is derived automatically: the most restrictive default of its photographer and its organizations, or Public open access if none is set. See [Attribution and Licenses](/desktop/discovery/attribution-and-licenses/).
 
-Every encounter needs a license before it can be synced. Three options are available:
+The **License** row works on the selected encounters:
 
-- **Public** -- Data is freely available
-- **Public + Attribution** -- Data is available with attribution required
-- **Private within Organization** -- Data is restricted to your organization
+- pick a license and click **Apply to selected (N)**
+- **Use derived licence** clears hand-picked licenses on the selected encounters
+- **Re-derive all** applies the license rule to every encounter, keeping hand-picked ones
 
-Use the **License** dropdown in the toolbar to bulk-assign a license to all encounters, or set it per-encounter in the row.
+If a chosen license is less restrictive than the derived one, a warning explains that the photographer or an organization asked for more protection, with a **Use derived licence** link. Each encounter's license can also be changed from its row.
 
-## Organization assignment
+## Organizations
 
-Each encounter can be assigned to one or more organizations. This determines who owns and can access the data in finwave.
-
-Organizations can be auto-applied by photographer -- if a photographer belongs to a specific organization, their encounters are automatically assigned to it.
+Each encounter can be assigned to one or more organizations. Click **Org** on a row to add or remove organizations; the photographer's organizations are offered. Adding an organization to one encounter also applies it to that photographer's other encounters; a notice says how many.
 
 ## Editing encounters
 
-Click an encounter to expand its detail view. You can edit:
+Click the edit button on a row to change:
 
 - Date and time
-- Location name
-- GPS coordinates (latitude/longitude)
-- Photographer name
-- Internal notes
+- Photographer (search users; names marked **will be created on sync** are new accounts from photographer resolution)
+- Location name (search or type) and latitude/longitude
 - **Known individuals** (see below)
 
-Changes are saved immediately. If editing fixes a completeness issue (e.g., adding missing GPS), the encounter is promoted from Incomplete to Pending.
+Saving re-checks completeness. If the edit fills in missing data, the encounter moves from Incomplete to Pending. Use the image button to view an encounter's photos.
 
 ### Editing known individuals
 
-Each encounter has a list of known individuals -- the animals the contributor reports were present. The discovery pass extracts these from folder names, file names, or IPTC keywords (per the manifest's [Individuals source](/desktop/discovery/manifest-editing/#individuals)). When that misses one, you can add it directly in the review row:
+Known individuals are the animals the contributor reports in the encounter. Discovery fills them from folder names, file names and metadata; you can correct them per encounter:
 
-- **Add** -- type a name into the chip input and press <kbd>Enter</kbd> or <kbd>,</kbd>. The name becomes a chip.
+- **Add** -- type a name or ID and press <kbd>Enter</kbd>. It becomes a chip.
 - **Remove** -- click the × on a chip.
-- Multiple chips can be entered in one save.
 
-When you save the encounter, the desktop app sends the chip list to the server, which performs a **get-or-create** against the population's catalog: existing IDs are matched and reused; new names are created as catalog entries on the next sync. The new individuals are persisted as **Attested** evidence on the encounter -- the contributor's claim, not an ML prediction.
+Chips for animals not in the population catalog are marked **not in population**. At sync, individuals that are not on finwave yet are created with the encounter, or you can create them first with [Ensure Individuals](/desktop/onboarding/pre-training/). Known individuals are recorded as attested identifications (the contributor's claim, not a model prediction).
 
 :::tip
-The chip grid is the right tool when discovery already ran but missed an individual (typo in folder name, mixed-case mismatch, individual added after a folder was named, etc.). If your *whole* manifest is mis-extracting individuals, fix the rule in the [manifest editor](/desktop/discovery/manifest-editing/) instead and re-materialize -- the chip grid is per-encounter only.
+If a whole manifest is missing or misreading individuals, fix it on the manifest's Individuals tab instead. See [Individuals and the Catalog](/desktop/discovery/individual-resolution/).
 :::
 
-## Files moved or renamed since the last scan
+## Files moved or renamed since the scan
 
-If you renamed, moved, or deleted source files after running discovery, the review page surfaces an amber banner at the top of the page:
+If source files were renamed, moved or deleted after discovery, an amber banner shows how many and where. Sync skips those files until discovery runs again. Click **Re-run discovery** to go to the scan, or use the manifest page's moved-files drawer to re-link them. See [Directory Management](/desktop/discovery/directory-management/#files-moved-or-renamed-after-discovery).
 
-> **N files moved or renamed since the last scan.** *Sync will skip these files until discovery runs again.* &nbsp;&nbsp; **[Re-run discovery]**
+## Filtering and views
 
-This is detection-on-open: every time you open the review page, the desktop app checks each file the manifest references and counts the ones that no longer exist on disk. The banner only appears when at least one file is missing.
-
-Click **Re-run discovery** to jump back to the originating scan job, where you can run the scan again. After discovery finishes, return to the manifest editor, regenerate the manifest, and re-materialize -- the new filenames will be picked up.
-
-:::caution
-Sync does not fail loudly when a file is missing -- it skips silently and the encounter ends up partially synced. The banner is the only place in the UI that flags this proactively, so it is worth fixing before you click Sync.
-:::
-
-## Filtering
-
-Use the filter bar to show specific subsets:
-
-- **All** -- Every encounter
-- **Pending** -- Ready for review
-- **Approved** -- Marked for sync
-- **Denied** -- Excluded encounters
-
-The header shows counts for each status and an approval percentage.
+Filter by **All**, **Pending**, **Approved** or **Denied**, and switch between the list view and a map view of encounter locations.
 
 ## Related
 
-- [Photographer Resolution](/desktop/discovery/photographer-resolution/) -- Resolving photographer names
-- [How Sync Works](/desktop/sync/how-sync-works/) -- What happens after approval
-- [Ensure Individuals](/desktop/onboarding/pre-training/) -- Creating individual records before sync
-- [Manifest Editing](/desktop/discovery/manifest-editing/) -- Adjusting manifest rules
+- [Manifest Editing](/desktop/discovery/manifest-editing/) -- approving a manifest
+- [Attribution and Licenses](/desktop/discovery/attribution-and-licenses/) -- how licenses are derived
+- [How Sync Works](/desktop/sync/how-sync-works/) -- what happens next
+- [Ensure Individuals](/desktop/onboarding/pre-training/) -- creating missing animals before sync

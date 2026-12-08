@@ -1,16 +1,18 @@
 ---
 title: "Individuals"
-description: "Individual profiles, ID codes, and life history"
+description: "Individual profiles, ID codes, aliases, and life history"
 sidebar:
   order: 2
 quickRef:
   - "What it is: a single identified animal in the population catalog — the unit photo-ID research builds toward"
-  - "Required: a primary identifier (e.g. HW-001). Everything else (sex, birth year, nickname, profile image) is optional"
-  - "Alternative IDs let you bridge naming conventions across research groups — displayed as 'Main / Alt1 / Alt2'"
-  - "Provisional animals: when a non-admin creates a new ID during annotation, it queues for admin approval before joining the catalog"
-  - "Sighting history accumulates from confirmed annotations on encounter images"
-  - "Only Professionals or Administrators can set profile images"
-  - "Sighting history is the foundation for analyses (discovery curves, capture history, composition, etc.)"
+  - "Required: a primary identifier (e.g. HW-001), unique within the population. Nickname, sex, birth/death year, notes are optional"
+  - "Alternate IDs bridge naming conventions across research groups and are shown under the main ID"
+  - "Identifier aliases (Settings → Identifier aliases) map variants such as ML001 / MR001 to M001 — and can record the side"
+  - "ID matching ignores case and leading zeros (M7 = M007) everywhere: filenames, captions, imports, search"
+  - "Provisional animals: an ID suggested during annotation waits in Review Animals for an administrator to approve or reject"
+  - "Sighting history comes from confirmed identifications; profile photos only from confirmed boxes"
+  - "Editing details and profile images: Professionals and Administrators"
+  - "Mark an individual Missing (with a reason): Professionals and Administrators by default"
 ---
 
 ## What you'll learn
@@ -18,45 +20,54 @@ quickRef:
 - What an individual represents in finwave
 - How individuals are identified and cataloged
 - What attributes are tracked for each individual
-- How alternative IDs work
+- How alternate IDs and identifier aliases work
 
 ## What is an individual?
 
-An individual in finwave represents a single identified animal in a population's catalog. Each individual has a unique identifier and a profile that accumulates sighting history, demographic data, and photographs over time.
+An individual in finwave represents a single identified animal in a population's catalog. Each individual has a unique identifier and a profile that accumulates sighting history, demographic data and photographs over time.
 
-Individuals are the core of photo-identification research. The goal of the annotation workflow is to link observations (annotations on encounter photos) to individuals, building up each animal's sighting history.
+Individuals are the core of photo-identification research. The goal of the annotation workflow is to link observations (boxes on encounter photos) to individuals, building up each animal's sighting history.
 
 ## Individual attributes
 
-Each individual can have the following attributes:
+Each individual can have:
 
-- **Identifier** -- the primary ID code used by the research team (e.g., "HW-001", "DN-042")
-- **Alternative IDs** -- additional identifiers used by other organizations or studies, displayed as "Main ID / Alt ID 1 / Alt ID 2"
+- **Identifier** -- the primary ID code used by the research team (e.g. "HW-001", "DN-042"). Unique within the population.
+- **Alternate IDs** -- identifiers used by other organizations or studies, shown beneath the main ID
 - **Nickname** -- an optional friendly name
 - **Sex** -- male, female, or unknown
-- **Age** -- derived, based on known year of birth
-- **Birth year** -- if known
-- **Estimated year of death** -- if known
-- **Notes** -- free-text notes
-- **Profile image** -- a representative photograph (set by Professionals or Administrators)
+- **Birth year** and **death year** -- if known; age is derived from the birth year
+- **Notes** -- free text
+- **Profile photos** -- representative crops by category and side, taken from confirmed boxes
+- **[Health concerns](/web/core-concepts/health-concerns/)** -- recorded injuries, entanglements, skin conditions and so on, with severity, evidence photos and history (visible to population members only)
+- **Missing** -- an optional flag with who set it, when, and why
+
+An individual's profile page opens on its large profile photo, with its record facts, a sightings chart, **Timeline** and **Map** tabs, and **Health** and **Co-occurrence** in the side panel. Professionals and Administrators edit the details with **Edit details**. See [Individual Profiles](/web/features/individuals/profiles/).
 
 ## Creating individuals
 
-Population administrators can create individuals through the population settings interface. At minimum, an identifier must be provided. Other attributes can be added at creation time or updated later.
+Population administrators add individuals under **Administration → Individuals**, or in bulk through catalog onboarding. At minimum an identifier is required; everything else can be added later.
 
-:::note
-When non-admin users identify a new animal during annotation that does not exist in the catalog, the system can create a provisional animal record. These provisional animals appear in the Review Animals queue for administrator approval before being fully added to the catalog.
+:::note[Provisional animals]
+When someone with the **Suggest New Animals** permission (Professionals and Administrators by default) names an animal during annotation that isn't in the catalog yet, finwave creates a provisional record. Provisional animals wait in **Review Animals** in population administration, where an administrator approves or rejects each one, optionally with a comment.
 :::
 
-## Alternative IDs
+## Alternate IDs and identifier aliases
 
-Different research groups often use different naming conventions for the same individuals. finwave supports alternative IDs to bridge these naming systems. Administrators can add one or more alternative IDs to any individual, and these are displayed alongside the primary identifier throughout the interface.
+Different research groups often use different naming conventions for the same individuals. finwave has two tools for this:
 
-This is especially useful when multiple organizations contribute to the same population and have historically used different catalogs.
+- **Alternate IDs** -- extra identifiers on one individual, shown alongside the primary identifier and searchable.
+- **Identifier aliases** -- population-wide rules that collapse identifier *variants* to one catalog animal. For example, a population whose animals are named M001 but whose photo filenames say ML001 (left side) and MR001 (right side) can map both to M001 and record the side from the code. Administrators write and test these rules under **Settings → Identifier aliases** by giving examples; no regular expressions needed.
+
+Whenever finwave turns a name into an individual — model identifications, filenames, photo captions, imports and search — it applies the population's aliases and ignores differences in case and leading zeros. If a name matches more than one individual, finwave does not guess.
+
+## Marking an individual missing
+
+An individual can be marked **Missing** with a required reason. Everyone sees a *Missing* tag on the profile, in the individuals list and in galleries, with a tooltip saying who marked it and why. By default Professionals and Administrators can set it; administrators can change this in **Settings → Permissions**.
 
 ## Sighting history
 
-Each time an individual is identified in an encounter (via a confirmed annotation), a sighting record is created. Over time, this builds up the individual's sighting history -- a chronological record of when and where the animal was observed. This history is the foundation for analyses like discovery curves and capture history matrices.
+Each time an individual is identified in an encounter by a confirmed identification, a sighting record is created. Over time this builds the individual's sighting history -- a chronological record of when and where the animal was observed. This history is the foundation for analyses like discovery curves and capture history matrices. Reported (attested) presence also appears in the timeline with its own marker; see [Evidence Tiers](/web/core-concepts/evidence-tiers/).
 
 ## Related
 

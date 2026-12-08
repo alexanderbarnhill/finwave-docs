@@ -1,76 +1,87 @@
 ---
-title: "Sync & Identification Settings"
-description: "Configure desktop sync and constrained identification thresholds"
+title: "Automatic Identification"
+description: "Auto-tagging from file names and metadata, corroboration and auto-confirm thresholds for model matches"
 sidebar:
   order: 6
 quickRef:
-  - "Sync Enabled toggle: turns FinLaunch desktop sync on/off for this population (use to pause incoming data)"
-  - "Auto-confirm threshold gates 'constrained matching' — auto-confirms ML predictions that agree with attested IDs above the score"
-  - "Threshold range: 50%–100%. Recommended starting point: 95%"
-  - "100% effectively disables auto-confirm; 50% is aggressive — only for mature populations with strong contributor data"
-  - "Auto-confirm promotes the record to Confirmed (Tier 3) and extracts the image crop into the individual's collection"
-  - "Auto-confirmed revisions are flagged so you can separate them from human confirmations in ML Center metrics"
-  - "Wrong auto-confirms put a bad image into the corpus — start conservative and lower as model accuracy proves out"
-  - "Found at Administration → Populations → [Your Population] → Sync → Settings"
+  - "Where: population administration → Settings → Automatic identification. Changes save as you make them"
+  - "Applies to every upload — Submit data, finlaunch and catalog onboarding — not only desktop sync"
+  - "Auto-tag single-animal photos (off by default): one detected animal + a photo naming one individual → confirmed at once, model not consulted"
+  - "Sources (each off by default): file name (uses alias rules), IPTC caption/keywords, individual's folder (finlaunch only)"
+  - "Corroboration threshold 30–100%, default 70%: model match with an attested individual at/above it = model-corroborated, else a suggestion"
+  - "Confirm corroborated matches automatically: off by default. Auto-confirm threshold 50–100% (default 95%), Minimum catalog images (default 5)"
+  - "Histogram shows recent identification confidence with both thresholds (after the nightly drift analysis)"
+  - "Threshold changes apply to new identifications only; nothing already processed is revisited"
 ---
 
 ## What you'll learn
 
-- What sync settings control and where to find them
-- How to enable or disable desktop sync for a population
-- What constrained matching is and how the auto-confirm threshold works
-- Practical guidance for choosing a threshold value
+- The two ways a photo can get an individual without anyone reviewing it
+- What each setting does and its default
+- How to choose thresholds
 
 ## Where to find these settings
 
-Sync and identification settings are configured per population. Navigate to **Administration > Populations > [Your Population] > Sync** and select the **Settings** tab.
+Open population administration → **Settings** → **Automatic identification** (Automation group). Population administrators change these settings; platform administrators can change them for any population. Each change saves as you make it and shows whether it saved.
 
-## Sync Enabled
+The settings apply to every photo of the population however it was uploaded: Submit data, finlaunch, or catalog onboarding.
 
-The **Sync Enabled** toggle controls whether the finwave desktop client (FinLaunch) can sync encounters to this population. When disabled, the desktop app will not upload new encounters or sync changes for this population.
+:::note
+These settings used to live under the finlaunch section as "Sync settings". The old **Sync Enabled** toggle and the 50–100% "auto-confirm threshold" slider are gone: the slider's value is now part of the corroboration threshold, and automatic confirmation is a separate switch.
+:::
 
-Turn this off if you need to temporarily pause incoming data -- for example, during a data cleanup or migration.
+## Auto-tagging from file names and metadata
 
-## Auto-Confirm Threshold
+When the detector finds **exactly one animal** in a photo and the photo names **exactly one individual** of the catalog, that individual is confirmed on the photo straight away. The model's identification is not consulted.
 
-The auto-confirm threshold controls **constrained matching** -- the process by which ML identifications are automatically confirmed when they agree with contributor-provided records.
+| Setting | Default | What it does |
+|---|---|---|
+| **Auto-tag single-animal photos** | Off | Turns auto-tagging on. Off: every detection waits for a person, even when the file name or IPTC says who it is |
+| **Read the file name** | Off | Match parts of the file name against identifiers, alternate IDs and nicknames, using your identifier alias rules (e.g. `030714_Odyssey_L.jpg`) |
+| **Read the IPTC caption and keywords** | Off | For photos tagged in a desktop photo manager before upload |
+| **Use the individual's folder** | Off | For catalogued photos filed in one folder per individual (`…/Catalogued/WA009/…`). finlaunch uploads only; only the derived identifier is sent, never the path |
 
-### How it works
+The three sources only work while **Auto-tag single-animal photos** is on. Changes apply to photos whose detection finishes afterwards.
 
-When an encounter is synced from the desktop client, the contributor's data often includes information about which individuals were present (from their catalog, field notes, or spreadsheets). These are recorded as [attested identifications](/web/core-concepts/evidence-tiers/).
+## Model matches against attested individuals
 
-When finwave's ML models subsequently process the encounter images, they detect animals and predict identities. If a model prediction matches an attested individual **and** the model's confidence score meets the auto-confirm threshold, the identification is automatically confirmed without requiring manual review.
+When an encounter lists the individuals present -- **attested** in finlaunch, Submit data or on the encounter page -- the model's identification of each photo is compared with that list.
 
-### The threshold slider
+### Recent identification confidence
 
-The threshold ranges from **50%** to **100%**:
+A histogram of the model's identification confidence for this population over recent days, with dashed lines for the two thresholds below and the share of recent predictions that reach each. It appears after the nightly drift analysis has run for the population.
 
-| Threshold | Effect |
-|-----------|--------|
-| **95%** (recommended starting point) | Only very high-confidence matches are auto-confirmed. Most identifications still require manual review. |
-| **80%** | More identifications are auto-confirmed, speeding up onboarding. Suitable for populations where the model performs well. |
-| **100%** | Effectively disables auto-confirmation. Every identification requires manual review regardless of model confidence. |
-| **50%** | Very aggressive auto-confirmation. Only appropriate for well-established populations with mature models and strong contributor data. |
+### Corroboration threshold
+
+Default **70%**, range 30–100%. A model match with an attested individual at or above this confidence is recorded as **model-corroborated** and appears in the individual's history. Below it, the match waits in the [confirmation queue](/web/features/confirmation-queue/) as a suggestion.
+
+### Confirming corroborated matches automatically
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Confirm corroborated matches automatically** | Off | Promote a corroborated match to **Confirmed** without review. Off: corroborated matches wait in the confirmation queue |
+| **Auto-confirm threshold** | 95% (50–100%) | Confidence a corroborated match needs to be confirmed automatically. Higher is safer and confirms fewer photos; mature catalogs typically use 95% or more |
+| **Minimum catalog images** | 5 | An individual needs at least this many catalog images before its matches are confirmed automatically, so a new individual is not confidently mis-assigned. Lower it (to 1) while a young catalog is being built |
+
+When a match is confirmed automatically:
+
+1. The identification is promoted to **Confirmed** ([Tier 3](/web/core-concepts/evidence-tiers/)).
+2. The photo is cropped into the individual's catalog images, and can become its profile image.
+3. A Confirmed revision is recorded for the model, so automatic confirmations count in the [ML Center](/web/ml-center/overview/) metrics.
 
 :::tip[Start conservative]
-For new populations, start with a threshold of **95%** and lower it as you gain confidence in the model's performance. You can monitor model accuracy in the [ML Center](/web/ml-center/overview/) to inform this decision.
+Leave automatic confirmation off for new populations, or keep the threshold at 95% or higher. Use the histogram and the [ML Center](/web/ml-center/overview/) to judge how the model performs before lowering it.
 :::
 
 :::caution
-Lowering the threshold speeds up onboarding but increases the risk of incorrect auto-confirmations. An incorrectly confirmed identification places a wrong image in an individual's photo collection, which can affect future ML predictions. See [Evidence Tiers](/web/core-concepts/evidence-tiers/) for why this matters.
+An incorrect automatic confirmation places a wrong image in an individual's catalog, which can affect future ML predictions. See [Evidence Tiers](/web/core-concepts/evidence-tiers/) for why this matters.
 :::
 
-### What happens when an identification is auto-confirmed
-
-1. The identification is promoted to **Confirmed** (Tier 3)
-2. The image crop is extracted and added to the individual's photo collection
-3. An annotation revision is recorded, flagged as auto-confirmed so it can be distinguished from human confirmations in the [ML Center](/web/ml-center/overview/)
-
-Identifications that do not meet the threshold remain in the [confirmation queue](/web/features/confirmation-queue/) for manual review.
+All threshold changes apply to identifications made afterwards. Suggestions and corroborations already recorded, and matches already waiting in the queue, stay as they are.
 
 ## Related
 
-- [Evidence Tiers](/web/core-concepts/evidence-tiers/) -- understanding the identification confidence levels
-- [Confirmation Queue](/web/features/confirmation-queue/) -- reviewing identifications that were not auto-confirmed
+- [Evidence Tiers](/web/core-concepts/evidence-tiers/) -- attested, corroborated and confirmed identifications
+- [Confirmation Queue](/web/features/confirmation-queue/) -- reviewing identifications that were not confirmed automatically
+- [finlaunch](/web/administration/finlaunch/) -- sync sessions and manifests from the desktop app
 - [ML Center Overview](/web/ml-center/overview/) -- monitoring model performance
-- [Population Settings](/web/administration/population-settings/) -- other population configuration options

@@ -1,73 +1,72 @@
 ---
 title: "Activity Log"
-description: "What the client logs and how to review and export activity"
+description: "What finlaunch logs, how to browse and export it, and how long it is kept"
 sidebar:
   order: 2
 quickRef:
-  - "Append-only local log of every meaningful action — never modified or deleted by the client"
-  - "Categories: config (startup), filesystem (scans, writes), database (open/close/migrate/reset), auth (keychain), error"
-  - "Daily rotation: one JSON-line file per calendar day, named audit.YYYY-MM-DD.log, in app data directory under logs/"
-  - "Settings → Activity Log: paged view (50 entries per page), filter by category and date range"
-  - "Export to JSON (programmatic) or CSV (spreadsheet) via native save dialog"
-  - "Never logged: file contents, pixel data, spreadsheet values, auth tokens, request/response bodies"
-  - "Each entry: timestamp, category, action, optional detail (paths, error messages)"
+  - "Activity log (sidebar footer): everything this install did, newest first, grouped by day"
+  - "Each entry: time, level (info, warning, error), category, action, detail; entries for a scan or manifest open it"
+  - "Filter by All / Errors / Warnings, by category, and by text search. Older entries load as you scroll"
+  - "Export → Save as file (JSON lines or CSV, current filters) or Send to finwave"
+  - "Files: logs/audit.YYYY-MM-DD.log (JSON lines) in the app data folder; kept 30 days, then deleted at startup"
+  - "Also logged: UI errors, crashes in background threads, and the outcome of every background task"
+  - "Details can include file paths, folder names and error messages. File contents, passwords, tokens and keys are not written to it"
 ---
 
 In this guide you will learn:
 
-- What the desktop client records in its activity log
-- How to filter and browse log entries
-- How to export logs for review or compliance
+- What the activity log records
+- How to filter and browse it
+- How to export it or send it to finwave
+- Where the log files are and how long they are kept
 
 ## What gets logged
 
-The FinLaunch client maintains a local activity log that records significant actions. Every log entry includes a timestamp, category, action description, and optional detail fields. Log entries are written as JSON lines to daily log files in the application data directory.
+finlaunch keeps a local activity log of what it does. Every entry has a timestamp, a level (**info**, **warning** or **error**), a category, an action and a detail. Some entries also record a path or a byte count.
 
-Logged events include:
+Categories you will see include:
 
-| Category | What is recorded |
+| Category | Examples |
 |---|---|
-| `config` | Application startup |
-| `filesystem` | Directory scans, file writes to application data |
-| `database` | Database open, close, migration, and reset events |
-| `auth` | Keychain access (set, delete) |
-| `error` | Application errors |
-
-:::note
-The activity log is append-only. The client never modifies or deletes existing log entries. Each calendar day gets its own log file.
-:::
+| `scan`, `discovery` | Scans and discovery runs, including cloud scans |
+| `manifest`, `encounter` | Generating, editing, approving and materializing manifests; encounter edits |
+| `sync` | Sync runs and their results |
+| `alias` | Photographer mappings |
+| `directory`, `filesystem` | Watched directories; files written by the app |
+| `database` | Opening, closing, migrating and resetting the local database |
+| `auth` | Storing and deleting keychain entries (the entry name, not its value) |
+| `config` | App start |
+| `diagnostics`, `support` | Diagnostics and logs sent to finwave |
+| `task` | Outcome of background tasks (completed or failed) |
+| `frontend`, `panic` | Uncaught interface errors and crashes in background threads |
 
 ## Viewing the activity log
 
-Open **Settings > Activity Log** from the sidebar. The log viewer shows entries in reverse chronological order (newest first), with each entry displaying:
+Click **Activity log** in the sidebar footer. Entries are listed newest first and grouped by day. Each shows its time, an icon for its category, the action and detail, the population (where relevant) and the category. Warnings and errors are marked. Entries that belong to a scan or manifest open it when clicked.
 
-- Timestamp
-- Category (color-coded by type)
-- Action
-- Detail (file paths, error messages, or other context)
+- **All**, **Errors**, **Warnings** -- filter by level, with counts.
+- **Category** -- pick one category.
+- **Search** -- match text in actions and details.
 
-You can filter entries by category using the category dropdown, and by date range using the date picker. The viewer loads entries in pages of 50, with a **Load more** button to see older entries.
+Older entries load as you scroll. The footer shows how many entries are shown and that the log is kept for 30 days.
 
-## Exporting logs
+## Exporting
 
-Click the **Export** button to save the current filtered log entries as a file. You can choose between:
+Click **Export**:
 
-- **JSON** -- Machine-readable format for programmatic analysis
-- **CSV** -- For spreadsheet review or import into reporting tools
+- **Save as file** -- saves the entries matching the current filters as JSON lines or CSV, to a location you choose.
+- **Send to finwave** -- sends the entries matching the current filters to the finwave team. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
 
-The export uses a native save dialog so you can choose the file location.
+## Log files and retention
 
-## Log file location
+The log is stored in the `logs/` folder of finlaunch's application data folder (see [Installation](/desktop/getting-started/installation/#where-finlaunch-keeps-its-data)). There is one file per day, named `audit.YYYY-MM-DD.log`, with one JSON object per line. finlaunch appends to these files and does not edit existing entries. At startup, files older than 30 days are deleted.
 
-Log files are stored in the application data directory under `logs/`. Each file is named with the date: `audit.YYYY-MM-DD.log`. The files are standard JSON lines format (one JSON object per line).
+## What is and isn't in the log
 
-## What is not logged
-
-- File contents, pixel data, or spreadsheet values
-- Authentication tokens
-- Network request or response bodies
+Entries can contain file paths, folder and scan names, population identifiers and error messages, because those are what make the log useful for diagnosing problems. finlaunch does not log file contents or pixel data, and does not write passwords, session tokens, the sync key or Azure credentials to the log. Uncaught interface errors are logged with their message, so review an export before sharing it outside your organization.
 
 ## Related
 
-- [Security Model](/desktop/it-security/security-model/) -- Tauri permissions and local encryption
-- [Network Requirements](/desktop/it-security/network/) -- Network traffic and firewall rules
+- [Diagnostics and Support Data](/desktop/it-security/diagnostics/) -- what leaves the machine, and when
+- [Security Model](/desktop/it-security/security-model/) -- permissions and local encryption
+- [Getting Help](/desktop/getting-started/getting-help/) -- using the log to diagnose problems

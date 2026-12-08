@@ -1,86 +1,85 @@
 ---
 title: "Sync Configuration"
-description: "API key provisioning, concurrency, and sync settings"
+description: "The Settings page, the sync key, parallel uploads and resetting sync status"
 sidebar:
   order: 2
 quickRef:
-  - "API key auto-provisions when you first open the sync page"
-  - "Status bar messages: ready / not provisioned / provisioning / invalid / access denied"
-  - "'Access denied' = pop admin must enable Desktop Sync in Sync & Identification Settings (population-level, not user-level)"
-  - "Concurrency selector (1-4 parallel uploads per encounter). 1 = safest on slow links, 2 = default, 3-4 = high bandwidth"
-  - "Concurrency setting persists across sessions"
-  - "Ensure Individuals creates server records for every individual ID in the manifest — run once before first sync per manifest"
-  - "Reset button reverts synced encounters to pending. Use after server-side deletes or to re-attempt full upload"
-  - "Server URL is auto-detected from app config; visible in the global status bar"
+  - "Settings sections: Account, Storage connections, Appearance, Version and updates, Privacy and diagnostics"
+  - "Sync key: issued automatically once finlaunch access is approved. Statuses: Valid, Provisioning…, Not provisioned, Invalid, Access denied"
+  - "Access denied = finlaunch access isn't enabled for this account. Request it; once approved, click Re-provision"
+  - "Enter manually is only a fallback when provisioning fails; the key is checked against finwave when saved"
+  - "Server is fixed by the build (shown under Settings → Account); it is not a user setting"
+  - "Parallel uploads (1–4, default 2) is chosen in the sync preview and remembered on this machine"
+  - "Reset to pending (Sync → ⋮) re-syncs every encounter; finwave recognizes what it already has"
+  - "Refresh now (Account) reloads your organization and population memberships"
 ---
 
 In this guide you will learn:
 
-- How the API key is provisioned and what the statuses mean
-- How to configure upload concurrency
-- What the Ensure Individuals and Reset actions do
-- Where to find sync settings
+- What is on the Settings page
+- How the sync key works and what its statuses mean
+- How to set parallel uploads
+- When to reset a manifest's sync status
 
-## API key
+## The Settings page
 
-The desktop app needs an API key to authenticate with the finwave server during sync. The key is **auto-provisioned** when you first open the sync page.
+Open **Settings** from the sidebar footer. It has five sections:
 
-The global status bar shows the current API key status:
+- **Account** -- who finlaunch syncs as, the server, the sync key, your organization and populations. See below.
+- **Storage connections** -- Azure Blob Storage accounts. See [Azure Blob Storage](/desktop/onboarding/azure-storage/).
+- **Appearance** -- **Dark** or **Light** theme, remembered on this machine.
+- **Version and updates** -- version, build, and automatic updates. See [Installation](/desktop/getting-started/installation/#updates).
+- **Privacy and diagnostics** -- anonymous diagnostics and **Send logs**. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
+
+## Account
+
+- **Signed in as** -- your name, with links to your finwave **Profile** and **Sign out**.
+- **Server** -- the finwave server this build talks to. It is set when finlaunch is built and is not a user setting.
+- **Sync key** -- the key finlaunch uses to sync (see below).
+- **Organization** and **Populations** -- from your finwave memberships. They refresh on every launch; click **Refresh now** to update them immediately.
+
+## The sync key
+
+finlaunch syncs with an API key that is scoped to syncing and belongs to your account. You don't need to create it: once your finlaunch access is approved, finwave issues it and finlaunch fetches it automatically. **Settings → Account → Sync key** shows a masked key and its status:
 
 | Status | Meaning |
 |--------|---------|
-| API key ready | Key is provisioned and valid. You can sync. |
-| API key not provisioned | Key has not been created yet. Open the sync page to trigger provisioning. |
-| Provisioning... | Key creation is in progress. |
-| API key invalid | Key exists but the server rejected it. Try re-provisioning from Settings. |
-| Access denied | Desktop sync is not enabled for your population. Ask your admin to enable it in population settings (Administration > Sync & Identification Settings). |
+| **Valid** | You can sync |
+| **Provisioning…** | finlaunch is fetching the key |
+| **Not provisioned** | No key yet. Click **Re-provision** |
+| **Invalid** | finwave rejected the key. Click **Re-provision** |
+| **Access denied** | finlaunch access is not enabled for your account. Request access; once it's approved, click **Re-provision** |
 
-:::caution
-If the API key shows "access denied," you cannot sync until your population admin enables the Desktop Sync feature gate. This is a population-level setting, not a user-level one.
-:::
+If finwave reports the key as revoked, finlaunch discards it and fetches a new one. **Remove** deletes the stored key.
 
-## Upload concurrency
+**Enter manually** is a fallback for when provisioning fails: paste a key and click **Validate and replace**. finlaunch checks it against finwave and ignores surrounding spaces; saving an empty value removes the key so a new one can be fetched.
 
-The concurrency selector in the global status bar controls how many images are uploaded in parallel per encounter. Options are 1 through 4.
+The workspace's **Connection** panel and the Sync page header also show the key's status.
 
-- **1 (Sequential)** -- Safest for slow or unstable connections
-- **2 (Default)** -- Good balance of speed and bandwidth usage
-- **3-4** -- Faster uploads on high-bandwidth connections
+## Parallel uploads
 
-The setting is saved locally and persists across sessions.
+**Parallel uploads** controls how many images of an encounter upload at once (1–4, default 2). Choose it in the sync preview under **Settings for this sync**; finlaunch remembers it on this machine, and the workspace's Connection panel shows the current value.
 
-<!-- screenshot: Global status bar showing concurrency selector -->
+- **1** -- safest on slow or unstable connections
+- **2** -- a good default
+- **3–4** -- faster on fast connections
 
-## Ensure Individuals
+Lower it if uploads fail with timeouts.
 
-The **Ensure** button on each manifest row runs a pre-sync step that creates individual records on the finwave server. For each unique individual ID in the manifest:
+## Reset to pending
 
-- If the individual already exists on the server, it is skipped
-- If not, a new individual record is created
+After a manifest has synced, **⋮ → Reset to pending** on its Sync page row marks every encounter for a full re-sync. Use it when:
 
-Run this **once before your first sync** for a manifest. Progress is shown inline with a count and the current individual name.
+- encounters were deleted on finwave and need to be sent again
+- a sync finished but images are missing on finwave
 
-:::tip
-You do not need to run Ensure again unless you add new individual IDs to the manifest. Re-running is safe -- it simply confirms all individuals exist.
-:::
+Then preview and start the sync again. finwave recognizes encounters and images it already has, so only what is missing is uploaded.
 
-## Reset sync status
-
-The **Reset** button (shown when a manifest has synced encounters) resets all synced encounters back to pending. Use this when:
-
-- You deleted encounters on the finwave server and need to re-send them
-- A sync completed but images are missing and you want to retry the full upload
-- You need to re-upload with different settings
-
-After resetting, click Sync to re-process all encounters. The engine will check what already exists on the server and only upload missing data.
-
-## Server connection
-
-The server URL is shown in the global status bar and is auto-detected from the app configuration. If it shows the wrong server, check your configuration in Settings.
+To update only the individuals on encounters that are already on finwave, use **⋮ → Resync individuals only** instead; it doesn't re-upload images.
 
 ## Related
 
-- [How Sync Works](/desktop/sync/how-sync-works/) -- The sync pipeline overview
-- [Ensure Individuals](/desktop/onboarding/pre-training/) -- Details on the ensure step
-- [Sync Troubleshooting](/desktop/sync/troubleshooting/) -- Fixing sync errors
-- [Getting Help](/desktop/getting-started/getting-help/) -- Diagnosing issues
+- [How Sync Works](/desktop/sync/how-sync-works/) -- the sync pipeline
+- [Ensure Individuals](/desktop/onboarding/pre-training/) -- creating missing animals
+- [Sync Troubleshooting](/desktop/sync/troubleshooting/) -- fixing sync errors
+- [Initial Setup](/desktop/getting-started/setup/) -- requesting access

@@ -1,88 +1,98 @@
 ---
 title: "Upload Errors"
-description: "What can go wrong during encounter image upload, and what each fallback control does"
+description: "What can go wrong during encounter photo upload, and what each recovery control does"
 sidebar:
   order: 2
 quickRef:
-  - "Pre-upload validation: only image MIMEs and .tif/.tiff/.jpg/.jpeg/.png/.gif extensions accepted; the dropzone summary lists 'Supported: JPG, PNG, GIF, TIFF'"
-  - "Duplicates (same filename + size already in the selection) are rejected with '\"name\" already added.'"
-  - "Two upload paths: default TUS chunked uploads, or direct-to-blob if the BetaDirectUpload feature is on for your population"
-  - "TUS retries are automatic on transient failures with backoff [0s, 3s, 5s, 10s, 20s, 60s, 10min]; chunk size 5MB"
-  - "Each failed file gets its own refresh icon in the progress list — click it to retry just that one file"
-  - "When the upload pass finishes with any failures, a banner offers Retry Failed (re-runs only the failed ones) or Skip & Continue (finalizes the encounter with only the successful files)"
-  - "Direct-blob path: a batch-commit failure flips every successfully-uploaded file back to failed — the bytes are in storage but not registered with the encounter, so retry"
-  - "Finalization failure after uploads succeed: encounter is saved, but the post-save feed entry didn't write — you can still open the encounter"
+  - "Accepted: JPG, PNG, GIF, TIFF (any image/* file, or .jpg .jpeg .png .gif .tif .tiff)"
+  - "Rejected at selection: unsupported type, duplicates (same name + size: 'already added'), and empty 0-byte files"
+  - "0-byte files usually come from dragging out of Photos/Mail or from cloud files not downloaded yet — copy them to a local folder first"
+  - "Photos go straight to storage in groups of up to 10 at a time; each group gets fresh upload links, so large batches on slow connections can finish"
+  - "Each failed file has its own retry button in the progress list"
+  - "After the pass: Retry Failed (only the failed files) or Skip & Continue (finish the encounter with what uploaded)"
+  - "Cancel upload: Keep the N already uploaded (encounter you can finish later), Discard all, or Never mind"
+  - "'Failed to prepare uploads' = the server couldn't start the upload; Retry Failed"
+  - "'Finalization failed. You can still view your encounter.' = photos and encounter are saved; only the processing kick-off failed"
+  - "Photos can take a few moments to appear after upload — that is normal"
 ---
 
 ## What you'll learn
 
-- The two failure surfaces during a submission: file-selection validation and the upload pass itself
-- What the per-file retry button does vs. the aggregate Retry Failed / Skip & Continue buttons
-- What "Failed to prepare uploads" and a finalization failure mean
+- Which files the upload accepts and why some are rejected before uploading
+- How uploads work, and what the per-file retry, Retry Failed, Skip & Continue and Cancel upload controls do
+- What "Failed to prepare uploads" and "Finalization failed" mean
 
 ## File selection
 
-Before any bytes leave your machine, the dropzone validates each file you add:
+Before any bytes leave your machine, the image area on **Submit Data** checks each file you add:
 
-- **Type check** — accepts anything whose MIME starts with `image/` or whose filename ends in `.tif`, `.tiff`, `.jpg`, `.jpeg`, `.png`, or `.gif`. Anything else is rejected with `"name" is not a supported image type.`
-- **Duplicate check** — if a file with the same name *and* size is already in the selection, it's rejected with `"name" already added.` (Different size with the same name is treated as a new file.)
+- **Type** — accepts any file the browser reports as an image, or whose name ends in `.jpg`, `.jpeg`, `.png`, `.gif`, `.tif` or `.tiff`. Anything else is rejected with `"name" is not a supported image type.`
+- **Duplicates** — a file with the same name *and* size as one already selected is rejected with `"name" already added.` (Same name with a different size counts as a new file.)
+- **Empty files** — files of 0 bytes are rejected with a message telling you to copy them to a folder on your computer first. Empty files typically come from dragging photos straight out of the Photos or Mail app, or from cloud-storage files that haven't been downloaded to your computer yet.
 
-The dropzone surfaces the first rejected file's reason, plus `(+N more)` if there were others. Removing the file from the system file picker won't clear the message — re-drop or re-browse to retry.
+Only the first problem is shown, so fix it and add the files again to see whether anything else was rejected.
 
-## The upload pass
+## How the upload works
 
-Two upload mechanisms are wired in. Which one runs is decided by the `BetaDirectUpload` feature flag on your population:
+When you click **Submit Encounter**, finwave first saves the encounter, then uploads the photos **directly to storage**:
 
-| Path | When it's used | How it works |
-|---|---|---|
-| **TUS** (default) | `BetaDirectUpload` is **off** | The browser sends each file in 5 MB chunks to the Hub's TUS endpoint. The TUS client retries transient failures automatically with delays of `[0s, 3s, 5s, 10s, 20s, 60s, 10 min]` before giving up. |
-| **Direct-to-blob** | `BetaDirectUpload` is **on** | The Hub mints SAS-token sessions, the browser uploads each file directly to Azure Blob Storage in 4 MB blocks (2 in flight per file), then the Hub commits the batch. |
+1. Photos are sent in **groups** (10 at a time by default). Each file has its own progress bar, and the header shows *Files (done of total)*.
+2. Just before each group starts, finwave requests fresh upload links for it. A link is valid for 30 minutes, and because links are issued group by group, a large batch of big photos on a slow connection can still finish — you don't need to split it up by hand.
+3. When the uploads are done, finwave registers the photos with the encounter and starts processing.
 
-Concurrency is controlled by `maxConcurrentUploads` in the server's UI settings (default 10): files are uploaded in chunks of that size in sequence.
-
-The TUS path also enforces a 30-minute wall-clock timeout per concurrency chunk. If a chunk hasn't finished by then, any remaining in-flight uploads in that chunk are marked failed and the next chunk starts.
+:::tip[Very slow connections]
+Each group must finish within the 30 minutes its links are valid. On a very slow connection with very large files, files at the end of a group may fail; **Retry Failed** requests new links for them.
+:::
 
 ## Per-file retry
 
-Every failed file in the live progress list shows a refresh icon next to it. Clicking it calls the upload function again for just that one file. This is the right control to use for a single transient blip — there's no banner, no batch logic, just one file retried in place.
+Every failed file in the progress list shows **Upload failed** and a refresh icon. Click it to retry just that file — it gets a new upload link and is registered with the encounter as soon as it lands. Use this for a single transient blip.
 
 ## When the upload pass finishes with failures
 
-If at the end of a complete pass any file is still failed, the workflow pauses and a banner appears with the count and two buttons:
+If any file is still failed at the end of the pass, the upload pauses and shows how many failed, with two buttons:
 
-- **Retry Failed** — re-uploads only the files marked failed. On the direct-blob path, this also requests fresh SAS sessions for those files. After retry, the same banner reappears if anything still failed (`"Some uploads still failed."`).
-- **Skip & Continue** — moves on to finalize the encounter using only the files that uploaded successfully. The encounter is created with that subset; the failed files are not retried later automatically.
+- **Retry Failed** — re-uploads only the failed files, with fresh upload links. If some still fail, you'll see *"Some uploads still failed."* and the same choice again.
+- **Skip & Continue** — finishes the encounter with only the files that uploaded. The failed files are not retried later automatically.
 
-If you choose Skip & Continue and need those photos, you can submit them as a follow-up — see [Adding Photos to an Existing Encounter](/web/features/encounters/adding-photos/).
+If you chose Skip & Continue and need those photos, add them to the encounter afterwards with **Add images** on the encounter page — see [Gallery Management](/web/features/encounters/gallery-management/). The Add images drawer keeps uploading even if you close it, and tells you next to each file if the server could not add it (for example an unreadable image).
+
+## Cancelling a stuck upload
+
+While photos are uploading, **Cancel upload** stops the submission. finwave asks what to do:
+
+- **Keep the N** — keeps the photos that already uploaded as an encounter you can finish later, and opens it.
+- **Discard all** — deletes the encounter that was just created.
+- **Never mind** — carries on uploading.
 
 ## "Failed to prepare uploads"
 
-This message appears only on the direct-to-blob path, when the very first request — for SAS upload sessions — fails. The Hub's response didn't come back successfully, so no file has been attempted yet. Every file is then marked failed, which puts the page into the same Retry Failed / Skip & Continue state as a regular upload failure.
+This appears when finwave could not get upload links for any group — the server didn't answer the request, so no file was sent. Every file is marked failed and the page offers **Retry Failed** / **Skip & Continue**.
 
-This is usually a network blip or a backend hiccup. Retry is the right action.
+This is usually a network blip or a brief server problem. **Retry Failed** is the right action. If it keeps happening, check [Platform status](/status/).
 
-## Batch commit failure
+## Registration failure
 
-Direct-to-blob uploads finish with a `batchCommit` call that registers the uploaded blobs with the encounter. If that call fails (after the bytes have already arrived in storage), every file that had been marked as `done` is flipped back to `failed`. The reason is intentional: from the encounter's perspective, those files don't yet exist, so the safe thing is to retry the commit — which Retry Failed will do.
+If the photos uploaded but finwave could not register them with the encounter, every file that had been marked done is flipped back to failed. The bytes are in storage, but the encounter doesn't know about them yet, so **Retry Failed** is the safe next step.
 
 ## Finalization failure
 
-After all files upload successfully, one final step writes a feed entry for the encounter and starts the ML pipeline (`feedService.createFeedEntry(populationId, encounterId, fileCount)`). If that call fails, the message is:
+After all files upload, one last step starts processing for the encounter. If that step fails you'll see:
 
 > Finalization failed. You can still view your encounter.
 
-The encounter itself was saved earlier, before any file was uploaded, so it is not lost. The post-save feed entry that flags the encounter for ML processing is what failed. Opening the encounter from the View Encounter button is safe; if the ML pipeline didn't start, raising it through support with the encounter id is the next step.
+The encounter and its photos were already saved, so nothing is lost. Open it with **View Encounter**. If its photos are never analysed, [report a problem](/web/getting-started/getting-help/#reporting-a-problem) with the encounter's address.
 
 ## A note on processing time
 
-A successful submission ends with this banner:
+A successful submission ends with:
 
 > Images may take a few moments to finish processing after you view the encounter.
 
-That is expected. Newly-uploaded photos are flagged for the ML pipeline, and the annotation/identification work happens asynchronously. See [Submissions](/web/features/submissions/) for what each pipeline stage means.
+That is expected. Thumbnails, detection and identification run in the background after upload. A recently uploaded encounter also shows a notice that images may still be processing and new ones may appear shortly.
 
 ## Related
 
-- [Common Issues](/web/troubleshooting/common-issues/) — generic HTTP error toast mappings (also covers the encounter-creation failure that happens *before* uploads start)
+- [Common Issues](/web/troubleshooting/common-issues/) — generic error messages, including failures before uploads start
 - [Creating Encounters](/web/features/encounters/creating/) — the full submission flow these errors interrupt
-- [Submissions](/web/features/submissions/) — what happens to your photos after upload
+- [Getting Help](/web/getting-started/getting-help/) — reporting a problem

@@ -1,55 +1,75 @@
 ---
 title: "Deployment"
-description: "Installing the desktop client in your organization"
+description: "Installing finlaunch across an organization, updates and per-user data"
 sidebar:
   order: 3
 quickRef:
-  - "Current install: standard per-platform installer (Windows .exe, macOS .dmg, Linux .deb/.rpm/.AppImage)"
-  - "Each user signs in with their own finwave creds and runs initial setup (org binding + populations)"
-  - "App data lives in the user's app data directory: encrypted database, daily audit logs in logs/, encryption keys in .db_keys/ (0600 perms)"
-  - "Client never writes to user data directories — only its own application data area"
-  - "Planned (not yet shipped): silent install with pre-configured API URL, MDM/group-policy support, lockable settings, signed auto-update"
+  - "Installers: Windows .exe (wizard) and .msi, macOS .dmg (Apple Silicon and Intel, signed and notarized), Linux .deb/.rpm/.AppImage"
+  - "Linux fleets: use the signed APT/RPM repositories so updates ride along with system upgrades"
+  - "Each user signs in with their own finwave account; access is approved per account by a finwave admin"
+  - "Per-user data lives in the OS app-data folder for com.finwave.desktop: encrypted database, .db_keys/, logs/"
+  - "In-app updates (Windows .exe, macOS, AppImage): automatic by default, applied on restart; users can turn automatic updates off"
+  - "The finwave server is fixed in the build; there is no server setting to manage"
+  - "Not available yet: pre-configured silent installs, MDM/group-policy-managed settings, lockable settings"
 ---
 
-:::note
-Enterprise deployment features (silent installation, MDM/group policy integration, and managed settings) are under active development and not yet available. This page describes the current installation process and will be updated when enterprise deployment ships.
-:::
+In this guide you will learn:
 
-## Current installation
+- Which installer to use for managed installs
+- How updates work and how to manage them
+- What each user needs to do
+- Where finlaunch stores per-user data
 
-The desktop client is installed using the standard installer for your platform:
+## Installers
 
-- **Windows:** Run the `.exe` installer and follow the setup wizard
-- **macOS:** Open the `.dmg` and drag the application to your Applications folder
-- **Linux:** Install the `.deb` or `.rpm` package, or use the portable `.AppImage`
+| Platform | Files | Notes |
+|---|---|---|
+| Windows (x64) | `finlaunch_x.y.z_x64-setup.exe`, `finlaunch_x.y.z_x64_en-US.msi` | The MSI suits software-distribution tools. Edge WebView2 is required |
+| macOS | `finlaunch_x.y.z_aarch64.dmg` (Apple Silicon), `finlaunch_x.y.z_x64.dmg` (Intel) | Signed with a Developer ID and notarized |
+| Linux (x64) | `.deb`, `.rpm`, `.AppImage` | glibc 2.35 or newer; APT/RPM repositories available |
 
-See [Installation](/desktop/getting-started/installation/) for step-by-step instructions.
+Download them from the [downloads page](/desktop/download/). For Linux, see [Linux Package Repository](/desktop/getting-started/linux-repo/). Step-by-step instructions are in [Installation](/desktop/getting-started/installation/).
 
-After installation, each user signs in with their finwave credentials and selects their organization and populations during the [initial setup](/desktop/getting-started/setup/) flow.
+## Updates
+
+- **Windows `.exe`, macOS and Linux AppImage** use finlaunch's built-in updater. Update packages are signed and verified before install. **Automatic updates** is on by default: finlaunch checks on launch and every 6 hours, installs in the background and applies the update the next time the user restarts it. Users can turn this off under **Settings → Version and updates**; finlaunch then checks on launch only and installs when the user chooses.
+- **Linux `.deb` and `.rpm`** installs update through the package manager. Use the finwave repositories so updates arrive with normal system upgrades.
+
+finlaunch never restarts itself to apply an update, so a running sync is not interrupted.
+
+## Per-user setup
+
+After installation, each user:
+
+1. signs in with their own finwave account
+2. requests finlaunch access if their account doesn't have it (a finwave administrator approves it)
+3. chooses the populations to work with
+
+See [Initial Setup](/desktop/getting-started/setup/). The finwave server is set in the build, so there is no server address to configure.
 
 ## Application data
 
-The client stores all local data in its application data directory:
+finlaunch stores its data per operating-system user, in the application data folder for `com.finwave.desktop` (for example `%APPDATA%\com.finwave.desktop` on Windows, `~/Library/Application Support/com.finwave.desktop` on macOS, `~/.local/share/com.finwave.desktop` on Linux):
 
 | Data | Location |
 |---|---|
-| Encrypted database | Application data directory |
-| Audit logs | `logs/` subdirectory (daily JSON files) |
-| Database encryption keys | `.db_keys/` subdirectory (restricted file permissions) |
+| Encrypted database (scans, manifests, sync state, storage connections) | Application data folder |
+| Database encryption key | `.db_keys/` subfolder (restricted permissions on macOS and Linux) |
+| Activity log | `logs/` subfolder, one file per day, kept 30 days |
 
-The client does not write to any user data directories. See [Security Model](/desktop/it-security/security-model/) for details on encryption and file permissions.
+Sign-in state, the sync key and preferences are kept in the app's webview storage, and a per-device ID in the operating-system keychain. finlaunch does not change the folders it scans. See [Security Model](/desktop/it-security/security-model/).
 
-## Planned enterprise features
+On Linux, finlaunch also adds an application-menu entry and icon under `~/.local/share/applications` and `~/.local/share/icons`.
 
-The following features are planned for future releases:
+## Not yet available
 
-- **Silent installation** with pre-configured API URL and settings
-- **MDM and group policy** support for centrally managed settings
-- **Lockable settings** that users cannot override
-- **Auto-update** with signature verification
+- Silent installation with pre-configured settings
+- Settings managed through MDM or group policy
+- Settings that users cannot change
 
 ## Related
 
-- [Installation](/desktop/getting-started/installation/) -- Download and install steps
-- [Initial Setup](/desktop/getting-started/setup/) -- First-launch configuration
-- [Security Model](/desktop/it-security/security-model/) -- Permissions and local data security
+- [Installation](/desktop/getting-started/installation/) -- download and install steps
+- [Initial Setup](/desktop/getting-started/setup/) -- first-launch flow
+- [Security Model](/desktop/it-security/security-model/) -- permissions and local data security
+- [Network Requirements](/desktop/it-security/network/) -- hosts and firewall rules

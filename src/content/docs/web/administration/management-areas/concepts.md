@@ -23,7 +23,7 @@ Each layer has:
 - A **name** (`DFO Pacific Fisheries Management Areas 2024`) and an optional **source label** (`DFO`, `NOAA`, `Internal`, anything you want).
 - A **color** that applies to every area in it by default — areas can override.
 - Two independent toggles:
-  - **Active** — when on, this layer participates in encounter assignment. Turning it off freezes assignments where they are; future encounters get nothing from this layer.
+  - **Active** — when on, this layer participates in encounter assignment. When off, it is excluded from new assignments and from the encounter detail map. Existing tags are not removed right away, but an encounter loses this layer's tag the next time it is saved, and **Recompute all** clears the layer's tags everywhere.
   - **Show on encounter map** — when on, this layer's polygons render on the per-encounter map (in the encounter sidebar). Independent from Active so you can keep a layer assigning silently in the background without cluttering per-encounter views.
 
 Multiple layers can be active in the same population at once, and they're allowed to overlap. An encounter that falls inside polygons from three active layers ends up with three assignments, one per layer.
@@ -36,7 +36,7 @@ An **area** is one polygon inside a layer. Each area has:
 - A **Name** — the human-readable label (`Subarea 28-1`, `Strait of Georgia North`).
 - A **Geometry** — the polygon itself, in WGS84 (longitude/latitude). Areas can be a single Polygon or a MultiPolygon (for zones split by water etc.).
 - A **Color** — overrides the layer default. Used both on the canvas and on the encounter map.
-- **Active** — soft-deleting an area sets this to false; it stops contributing to assignment but stays in the database for history.
+- **Active** — deleting an area sets this to false and clears its encounter assignments. The area stays in the layer as inactive: use **Show inactive** in the area list and **Edit metadata** → Active to bring it back. Its sub-areas are not deleted with it.
 
 ## Sub-areas (parent / child)
 
@@ -44,11 +44,11 @@ An area can point at another area as its **parent**, forming a tree. DFO publish
 
 The hierarchy is **per-layer** — parents and children must live in the same layer. This keeps the model simple and the UI predictable.
 
-Hierarchy depth is unbounded. In practice DFO uses one level (Area → Subarea); FinWave doesn't preclude deeper nesting if some scheme needs it.
+In practice DFO uses one level (Area → Subarea); finwave allows deeper nesting if some scheme needs it. Sub-area rows can be expanded and collapsed in the area list (**Expand all** / **Collapse all**).
 
 ## How assignment works
 
-When an encounter is created or its location changes, FinWave runs this for every active layer in the population:
+When an encounter is created or saved, finwave runs this for every active layer in the population:
 
 1. Take the encounter's GPS as a point in WGS84.
 2. Find all active polygons in this layer whose geometry contains the point.
@@ -63,20 +63,20 @@ Each layer contributes 0 or 1 assignments — never more than one per layer. The
 
 When polygons change (you edit a vertex, add a new area, import a fresh layer), existing encounters' assignments aren't auto-updated row by row. Instead:
 
-- **Per-area edits** trigger a recompute job scoped to that area — only encounters that *were* in it or *could now be* in it are re-evaluated.
-- **Layer-level edits** (import, recompute layer button) trigger a layer-scoped recompute.
+- **Per-area edits** (geometry, metadata, or the description in the area drawer) trigger a recompute job scoped to that area. You can also queue one from an area's `⋮` menu → **Recompute encounters**.
+- **Import** and the **Recompute layer** button on a layer's canvas page trigger a layer-scoped recompute.
 - The **Recompute all** button on the layers list does a population-wide sweep across every active layer.
+
+Toggling a layer's Active or Show on encounter map setting does not queue a recompute on its own.
 
 Recompute jobs run in the background; their progress and results show up in the user's job menu.
 
 ## What encounters see
 
-When you open an encounter detail page, the location map shows one polygon overlay per active+visible layer that the encounter falls inside, each in its layer's color. Below the map you'll see a small list:
+When you open an encounter page, the location section lists one row per layer that tagged the encounter: the row's label is the layer name and its value is `code — name`. If the assigned area is a sub-area, its parent is listed too, marked "(parent)", with the sub-area indented beneath it. Each row has an eye toggle (**Show on map** / **Hide from map**), and polygons are drawn on the encounter map in the layer's color.
 
-```
-Management area
-DFO PFMA: 28-1 — Subarea 28-1
-Internal Study: A — Region A
-```
+Only layers that are both **Active** and **Show on encounter map** appear here. A layer that is active but hidden still tags the encounter behind the scenes.
 
-If a layer is active but its **Show on encounter map** toggle is off, it still tags the encounter behind the scenes — it just doesn't show up here.
+## The overlap viewer
+
+**Overlap viewer** on the layers page opens the **Layer overlap viewer**: every layer drawn on one map, with a checkbox per layer (and **Show all** / **Hide all**) so you can check how boundaries from different sources line up. An area's details drawer on the canvas page also lists **Overlaps with other layers** with the shared percentage and km²; click one to jump to that layer.

@@ -51,6 +51,10 @@ export default defineConfig({
                 { label: 'Submissions', slug: 'web/features/submissions' },
                 { label: 'Comments', slug: 'web/features/comments' },
                 { label: 'Confirmation Queue', slug: 'web/features/confirmation-queue' },
+                { label: 'Data Export', slug: 'web/features/data-export' },
+                { label: 'Organizations', slug: 'web/features/organizations' },
+                { label: 'Dashboard', slug: 'web/features/dashboard' },
+                { label: 'Changelog & Roadmap', slug: 'web/features/changelog-and-roadmap' },
               ],
             },
             {
@@ -63,6 +67,8 @@ export default defineConfig({
                   collapsed: true,
                 },
                 { label: 'Review Queue', slug: 'web/workbench/review-queue' },
+                { label: 'Annotation Campaigns', slug: 'web/workbench/annotation-campaigns' },
+                { label: 'Datasets', slug: 'web/workbench/datasets' },
                 {
                   label: 'Analyses',
                   autogenerate: { directory: 'web/workbench/analyses' },
@@ -76,6 +82,10 @@ export default defineConfig({
             {
               label: 'Administration',
               autogenerate: { directory: 'web/administration' },
+            },
+            {
+              label: 'Platform Administration',
+              autogenerate: { directory: 'web/platform-admin' },
             },
             {
               label: 'Troubleshooting',

@@ -1,109 +1,90 @@
 ---
 title: "Manifesting"
-description: "How manifests work and the iterative flow"
+description: "How finlaunch turns discovery results into encounters, and how manifest versions work"
 sidebar:
   order: 2
 quickRef:
-  - "Manifest = versioned declarative mapping from your folder structure to finwave's encounter schema"
-  - "Each encounter field is sourced from one of: EXIF, IPTC, folder name, file name, spreadsheet column"
-  - "Default source priority — Date: EXIF DateTimeOriginal first; Location: EXIF GPS first; Photographer: IPTC Creator first; IDs: folder name first"
-  - "Iterative flow: Generate (draft) → Review → Refine → Preview (≤20 sample encounters + coverage stats) → Approve"
-  - "Each save bumps the manifest version. Old versions retained for revert"
-  - "Approval locks rules and records username + timestamp. Doesn't trigger any uploads"
-  - "ID parsing uses your population's identifier verifier — manifest editor compiles the regex and shows example IDs"
-  - "Detected spreadsheet formats can pre-configure column mappings on generate"
+  - "A manifest groups discovered photos into encounters and records where each field came from"
+  - "New manifests use fusion: every source is read and ranked by a trust order when values disagree"
+  - "Default trust order: Spreadsheet → Folder names → File names → IPTC → EXIF. Change it per manifest in Sources & rules"
+  - "Photos group by date + location + photographer, or by encounter folder (YYYYMMDD_NNN) matched to a spreadsheet key column"
+  - "To sync, an encounter needs a date, a location name with GPS, and a photographer mapped to a finwave user"
+  - "Each encounter gets a confidence (High/Medium/Low); low-confidence ones are flagged for review"
+  - "Duplicates, resized copies and system files (macOS ._ files, thumbnails) are left out automatically"
+  - "Versions: Draft → Approved → Synced. Approving supersedes the scan's other versions; editing an approved version creates a new draft"
 ---
 
 In this guide you will learn:
 
-- What a manifest is and why it matters
-- How the client maps your data structure to finwave encounters
-- How source priority determines where each field comes from
-- The iterative propose-review-refine workflow
+- What a manifest is
+- How finlaunch groups photos into encounters and chooses field values
+- What an encounter needs before it can sync
+- How manifest versions work
 
-## What manifesting does
+## What a manifest is
 
-Manifesting takes the results of [discovery](/desktop/discovery/discovery/) and builds a **manifest** -- a versioned, declarative document that describes how to interpret your organization's data as finwave encounters. It answers questions like: "Where does the date come from -- EXIF, folder names, or a spreadsheet?", "How are individual IDs encoded?", and "Which folder level is the encounter boundary?"
+A manifest is a versioned description of how your archive maps onto finwave encounters: which photos belong together, and where each encounter's date, location, photographer and individuals come from. It is generated from a scan's [discovery](/desktop/discovery/discovery/) results, then reviewed and approved on the [manifest page](/desktop/discovery/manifest-editing/). Only approved manifests can be synced.
 
-The manifest is the bridge between your data structure and finwave's encounter schema.
+## How encounters are built
 
-## finwave's encounter schema
+New manifests use **fusion**. finlaunch reads every available source for every photo (spreadsheets, folder names, file names, IPTC and EXIF metadata) and combines them.
 
-An encounter in finwave requires:
+**Source trust order.** When sources disagree, the more trusted source wins. The default order, most trusted first:
 
-- **Images** -- one or more image files
-- **Date and time** -- when the sighting occurred
-- **Location** -- coordinates and/or a place name (optional)
-- **Photographer** -- who took the photos (optional)
-- **Individuals** -- which animals were identified, using your organization's ID codes (optional)
+1. Spreadsheet (human-curated tabular data)
+2. Folder names (dates, sites and IDs parsed from the path)
+3. File names
+4. IPTC metadata (embedded creator, location and keywords)
+5. EXIF metadata (camera date, GPS and artist)
 
-Manifesting determines, for each potential encounter in your scanned data, where to find values for these fields -- or whether a field cannot be reliably extracted.
+You can reorder the sources for one manifest under **Sources & rules**; saving regenerates the preview.
 
-## Source priority
+**Grouping.** Photos are grouped into encounters by date, location and photographer. If the archive uses one folder per encounter (folder names like `20240715_001`) and a spreadsheet has a matching encounter-key column, finlaunch groups by those folders and matches each one to its spreadsheet row instead.
 
-Each encounter field can come from multiple sources. The manifest records which source is authoritative for each field. The general priority order, from most to least reliable:
+**Spreadsheet matching.** Spreadsheet rows are matched to photos using the individuals in each photo, place names in file or folder names, the photographer, GPS and camera. When finlaunch can't tell which row applies, it leaves the value blank and gives the encounter a lower confidence instead of guessing.
 
-**Date and time:**
-1. EXIF DateTimeOriginal
-2. Date pattern in folder name
-3. Date pattern in file name
+**Confidence.** Each encounter gets a confidence of **High**, **Medium** or **Low** depending on how strongly its grouping and fields are supported. Low-confidence encounters are flagged on the approval checklist so you can check them.
 
-**Location:**
-1. EXIF GPS coordinates
-2. IPTC location fields
-3. Location pattern in folder name
+**Left out automatically.** Duplicate photos, resized copies and system files (such as macOS `._` files and thumbnails) are not counted as encounter images. The manifest preview shows how many images the scan found, how many are valid, and how many were excluded or skipped.
 
-**GPS coordinates:**
-1. EXIF GPS
-2. Spreadsheet columns (latitude/longitude)
+Regenerating a manifest from the same scan produces the same encounters every time.
 
-**Photographer:**
-1. IPTC Creator field
-2. EXIF Artist field
-3. Photographer pattern in folder name
+## What an encounter needs to sync
 
-**Individual IDs:**
-1. ID pattern in folder name
-2. ID pattern in file name
-3. IPTC keywords or caption
+| Field | Needed for sync | Notes |
+|-------|-----------------|-------|
+| Date | Yes | |
+| Location | Yes | A location name **and** GPS coordinates |
+| Photographer | Yes | A name mapped to a finwave user, or a default photographer. See [Photographer Resolution](/desktop/discovery/photographer-resolution/) |
+| Individuals | No | Identifiers must match the population catalog to be included. See [Individuals and the Catalog](/desktop/discovery/individual-resolution/) |
+| License | Yes | Derived automatically. See [Attribution and Licenses](/desktop/discovery/attribution-and-licenses/) |
 
-You can override these priorities in the [manifest editor](/desktop/discovery/manifest-editing/).
+Encounters missing a date, location or photographer are **held back** from sync. The rest of the manifest can still be approved and synced.
 
-## Generating a manifest
+## Identifier parsing
 
-After discovery completes, click **Generate Manifest** on the scan job detail page. If your organization has multiple populations, choose which population the manifest is for. The client uses the discovery results -- image metadata, spreadsheet analysis, and folder patterns -- to produce a draft manifest with best-guess field mappings.
+Individual IDs are recognized using your population's identifier verification (the format of its ID codes) and its identifier alias rules (for example, `ML001` and `MR001` as left and right photos of `M001`). Both are shared with the web app's population settings and can be viewed in **Sources & rules**. See [Individuals and the Catalog](/desktop/discovery/individual-resolution/).
 
-If discovery detected a known spreadsheet format, the format's column mappings are applied automatically.
+## Versions
 
-## The manifesting workflow
+| Status | Meaning |
+|--------|---------|
+| **Draft** | Editable. Edits change this version in place |
+| **Approved** | Locked and ready to sync |
+| **Synced** | Encounters from this version have been uploaded |
+| **Superseded** | Any other version of the same scan, once a version is approved |
 
-Manifesting is an iterative, user-guided process:
+Editing an approved or superseded version (for example, changing a location or an encounter) creates a new draft version and leaves the approved one as it is. **Revert to draft** makes an approved version editable again. Switch versions from the manifest page's **More actions** menu or from the version label in the sidebar.
 
-**1. Generate** -- A draft manifest is created from discovery results with initial field mappings.
+Folder changes (skipping or moving folders) are locked once a manifest has been synced, to keep the uploaded data consistent.
 
-**2. Review** -- Open the manifest in the [manifest editor](/desktop/discovery/manifest-editing/) to see how fields are mapped. Each field shows its source (EXIF, folder name, IPTC, spreadsheet) and the extraction rule.
+## Older rule-based manifests
 
-**3. Refine** -- Adjust any mapping that is incorrect. Change the source for a field, update path patterns, select different spreadsheet columns, or modify ID extraction rules. Each change creates a new manifest version.
-
-**4. Preview** -- Generate a preview to see up to 20 sample encounters with all mapped fields. Check field coverage statistics to verify the mappings work across your dataset.
-
-**5. Approve** -- When the preview looks correct, approve the manifest. Approval locks the mapping rules and records your username and timestamp.
-
-:::note
-Each time you save changes, the manifest version increments. Old versions are retained so you can always view or revert to a previous version.
-:::
-
-## ID parsing
-
-If your data includes individual identification codes, the manifest uses your population's identifier verifier configuration to parse them:
-
-- **Pattern** -- a regex compiled from your population's ID verifier rules (for example, `[TGJ]\d{3}[A-Z]?` for Bigg's-style codes)
-- **Source** -- where IDs come from (folder name, file name, or IPTC fields)
-
-The manifest editor shows the compiled regex and example IDs so you can verify the pattern matches your data.
+Manifests created by earlier versions of finlaunch may use rule-based grouping (by folder, by time proximity, or by spreadsheet). Their field sources and path patterns are edited on the **Field rules** tab. See [Manifest Editing](/desktop/discovery/manifest-editing/#field-rules).
 
 ## Related
 
-- [Discovery](/desktop/discovery/discovery/) -- how scan results are generated
-- [Manifest Editing](/desktop/discovery/manifest-editing/) -- review and adjust draft mappings
-- [Directory Management](/desktop/discovery/directory-management/) -- re-manifest and version history
+- [Manifest Editing](/desktop/discovery/manifest-editing/) -- the manifest page, checklist and approval
+- [Discovery](/desktop/discovery/discovery/) -- where the inputs come from
+- [Photographer Resolution](/desktop/discovery/photographer-resolution/) -- mapping names to finwave users
+- [Individuals and the Catalog](/desktop/discovery/individual-resolution/) -- matching identifiers

@@ -1,84 +1,92 @@
 ---
 title: "Upload Process"
-description: "How images are uploaded, committed, and processed during sync"
+description: "How images are uploaded, committed and processed during sync"
 sidebar:
   order: 5
 quickRef:
-  - "Two upload paths: SAS URI direct upload (local files) vs blob-to-blob server-side copy (Azure files)"
-  - "Local flow: create upload session → upload image to Azure via SAS → commit → server resizes + triggers ML"
-  - "Azure flow: generate read SAS for source → server uses SyncCopyFromUri → commit + ingest. Image bytes never touch the desktop"
-  - "Idempotency keys (encounter id + scan id) make re-syncs safe — already-uploaded images return 'Complete' instantly"
-  - "Concurrency configurable 1-4 parallel uploads per encounter (default 2)"
-  - "Image upload retry: 3 attempts with jittered backoff (5s, 10s)"
-  - "Status lifecycle per image: Pending → Uploading → Committed → Complete (or Error)"
-  - "Partial encounters happen when some images fail; Retry uploads only the failed ones, no duplicates"
-  - "Expired SAS during upload auto-refreshes — no manual recovery needed"
+  - "Two paths: direct upload to finwave's storage via a short-lived upload link (local files), or server-side copy (Azure sources)"
+  - "Local flow: request upload sessions (50 files per request) → upload each file → commit → finwave ingests and analyzes"
+  - "Azure flow: finlaunch sends read URLs → finwave copies the blobs → commit → ingest. Image bytes never touch your computer"
+  - "Idempotency: encounters are keyed by manifest + grouping key, uploads by encounter + source file path, so re-syncs never duplicate"
+  - "Parallel uploads per encounter: 1–4 (default 2), set in the sync preview"
+  - "Retries: upload-session requests 1×, file uploads 3 attempts (5s, 10s with jitter), commits and copies 3 attempts (2s, 4s)"
+  - "Upload timeout scales with file size: 60 s + about 10 s per MB, up to 10 minutes"
+  - "An expired upload link is refreshed automatically; an image the server could not accept stays pending and is retried next sync"
+  - "Server statuses: Pending → (Copied) → Committed → Processing → Complete, or Failed"
 ---
 
 In this guide you will learn:
 
-- The two upload paths: direct SAS upload and blob-to-blob copy
-- How upload sessions, commits, and ingestion work
-- How the sync engine handles interruptions and retries
+- The two upload paths: direct upload and server-side copy
+- How upload sessions, commits and ingestion work
+- How finlaunch avoids duplicates and handles interruptions
 
 ## Overview
 
-When you click **Sync** on a manifest, the desktop app uploads each approved encounter and its images to the finwave server. The exact upload mechanism depends on where your images are stored.
+When you start a sync, finlaunch creates each approved encounter on finwave and then uploads its images. How images travel depends on where they are stored.
 
-## Local images: SAS URI upload
+## Local images: direct upload
 
-For images stored on local disk (or external drives), the upload flow is:
+For images on a local or external drive:
 
-1. **Create upload sessions** -- The desktop sends a batch request to the server with file names and sizes. The server returns a pre-signed SAS URI for each file, pointing to a temporary blob in the encounter's storage container.
-2. **Upload to blob storage** -- The desktop uploads each image directly to Azure Blob Storage using the SAS URI. This is a PUT request with the image bytes. Large files get a scaled timeout (60s base + ~10s per MB).
-3. **Commit** -- After all images in a batch are uploaded, the desktop sends a commit request. The server verifies the blobs, creates FileItem records, generates resize variants (thumbnails, previews), and triggers the ML pipeline.
+1. **Create upload sessions** -- finlaunch asks finwave for an upload session for each image (file name and size), up to 50 files per request. finwave returns a short-lived upload link to its cloud storage for each one.
+2. **Upload** -- finlaunch uploads each file directly to finwave's storage with that link. The timeout scales with file size (60 seconds plus about 10 seconds per MB, up to 10 minutes).
+3. **Commit** -- finlaunch commits the uploaded files. finwave verifies them, saves them to the encounter, creates resized versions and queues analysis.
 
-<!-- screenshot: Sync progress showing image upload status per encounter -->
-
-Each upload has an **idempotency key** (based on the encounter ID and scan ID). If you re-sync, the server recognizes already-uploaded images and returns `Complete` without re-uploading.
+Before each upload, finlaunch checks that the file is still where discovery found it. A moved or renamed file is skipped and reported; the rest of the encounter still uploads.
 
 :::tip
-Upload concurrency is configurable (1-4 parallel uploads per encounter). Higher values upload faster but use more bandwidth. The default of 2 works well for most connections.
+Parallel uploads (1–4 per encounter, default 2) are set in the sync preview. Higher is faster on a good connection; lower it if uploads fail with timeouts.
 :::
 
-## Azure images: blob-to-blob copy
+## Azure images: server-side copy
 
-For images stored in Azure Blob Storage (discovered via cloud scanning), a faster path is used:
+For images found by a cloud scan:
 
-1. **Generate read SAS** -- The desktop generates a short-lived read-only SAS URL for each source blob using your stored Azure credentials.
-2. **Server-side copy** -- The desktop sends these SAS URLs to the finwave server, which copies blobs directly between storage accounts using `SyncCopyFromUri`. No image data passes through the desktop.
-3. **Commit and ingest** -- Same as local uploads: the server creates FileItems, resizes, and triggers ML.
+1. **Build read URLs** -- finlaunch builds a read URL for each source image from your storage connection (your SAS token, or a one-hour read-only link signed with your connection string).
+2. **Server-side copy** -- finlaunch sends the URLs to finwave in batches, and finwave copies each blob directly from your storage account to its own.
+3. **Commit and ingest** -- as for local uploads.
 
-This is significantly faster for large datasets since images move between Azure data centers without touching your local network.
+Images move between Azure data centers without touching your network, which is much faster for large archives.
 
 :::caution
-For blob-to-blob copy to work, the source SAS token must not have IP restrictions. The finwave server (not your desktop) reads from the source, so an IP-restricted token will fail with a 403 error.
+finwave's servers read from your storage account, so a SAS token with IP restrictions fails with a 403 error. See [Azure Blob Storage](/desktop/onboarding/azure-storage/).
 :::
 
-## Retry and resumability
+## Avoiding duplicates
 
-The sync engine is designed to handle interruptions gracefully:
+- **Encounters** carry an idempotency key built from the manifest and the encounter's grouping key, so a re-run after an interruption finds the encounter it already created instead of creating another. finlaunch also checks finwave for an existing encounter with the same day, location and photographer, and reuses it.
+- **Images** carry an idempotency key built from the encounter and the source file's path. If finwave already has the image, it is not uploaded again.
 
-- **Transient errors (5xx)** -- Upload sessions, commits, and blob copies retry up to 3 times with exponential backoff (2s, 4s delays).
-- **Interrupted sync** -- If you close the app mid-sync, the encounter's remote ID is saved locally. On the next sync, the engine skips encounter creation and resumes image upload.
-- **Partial success** -- If some images in an encounter fail, the encounter is marked "partial." Click **Retry** to re-upload only the failed images. Already-uploaded images are not duplicated.
-- **SAS URI expiry** -- If a SAS URI expires during upload (403 with "Signature not valid"), the engine refreshes the URI automatically.
+Different encounters on the same day (different photographers or locations) are kept separate.
 
-## Upload session lifecycle
+## Retries and interruptions
 
-Each image goes through these statuses:
+- **Upload-session requests** are retried once on a server error.
+- **File uploads** get 3 attempts, waiting about 5 and then 10 seconds, with random jitter so parallel uploads don't retry in lockstep.
+- **Commits and server-side copies** get 3 attempts on server errors, waiting 2 and then 4 seconds.
+- **Expired upload links** are refreshed automatically.
+- **Images the server could not accept** are not marked as synced; they stay pending and are retried on the next sync.
+- **Pause and resume** -- Pause stops new uploads and lets the ones in progress finish; Resume continues with what isn't on finwave yet.
+- **Partial encounters** -- if some images fail, the encounter is marked partially synced. **Retry** re-uploads only the failures.
+
+## Server-side status
+
+finwave tracks each upload session through these statuses:
 
 | Status | Meaning |
 |--------|---------|
-| Pending | Upload session created, SAS URI issued |
-| Uploading | Bytes being sent to blob storage |
-| Committed | Upload confirmed, blob verified |
-| Complete | Ingestion done: FileItem created, resized, ML triggered |
-| Error | Upload or ingestion failed (see error detail) |
+| Pending | Session created; the file is being uploaded |
+| Copied | Bytes copied server side (Azure sources), not yet committed |
+| Committed | Upload confirmed; ingestion queued |
+| Processing | Ingestion running |
+| Complete | Saved to the encounter |
+| Failed | Upload or ingestion failed |
+
+The Sync page's **Pipeline** view summarizes where each image is: waiting to upload, in storage, saved to finwave, analyzed, or failed. See [How Sync Works](/desktop/sync/how-sync-works/#pipeline).
 
 ## Related
 
-- [How Sync Works](/desktop/sync/how-sync-works/) -- The full sync pipeline overview
-- [Azure Blob Storage](/desktop/onboarding/azure-storage/) -- Setting up cloud storage connections
-- [Sync Troubleshooting](/desktop/sync/troubleshooting/) -- Fixing common upload errors
-- [Sync Configuration](/desktop/sync/configuration/) -- Concurrency and API key settings
+- [How Sync Works](/desktop/sync/how-sync-works/) -- the full sync pipeline
+- [Azure Blob Storage](/desktop/onboarding/azure-storage/) -- storage connections
+- [Sync Troubleshooting](/desktop/sync/troubleshooting/) -- fixing upload errors

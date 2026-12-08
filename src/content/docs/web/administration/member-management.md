@@ -1,84 +1,89 @@
 ---
 title: "Member Management"
-description: "Invite members, assign roles, and confirm new joiners for a population"
+description: "Invite or add members, change roles, confirm and remove members, and answer join requests"
 sidebar:
   order: 2
 quickRef:
-  - "Members table shows Name, Email, Role, Joined, and Status (Confirmed or Confirm button)"
-  - "Invite Member opens a drawer with required First Name, Last Name, Email, plus a Role select and an optional personalised Message"
-  - "The role select lists only roles your current role can assign (from the population's getUserAssignableRoles endpoint)"
-  - "New invitations default to the last (lowest-tier) role in the assignable list — adjust before sending"
-  - "Existing members can be edited via the row's name link → drawer in 'edit' mode → change role → Save Changes"
-  - "Pending members show a Confirm button inline. Clicking it calls confirmPopulationMember and stamps confirmedOn"
-  - "Remove a member from the row-actions menu → calls removeMember(populationId, userId) and drops them from the list"
-  - "Default invite message: 'We're looking forward to your contribution!' — overridable in the textarea"
+  - "Where: population administration → Community → Members (and Requests for join requests)"
+  - "Table: Name, Email, Role (with a Proxy chip for contributor proxies), Joined. Search by name or email in the top bar"
+  - "Click a member → drawer with status, role, proxy, joined/confirmed dates; actions Edit role, Confirm (if unconfirmed), Remove"
+  - "Invite member → 'Quick add existing user' adds someone already on finwave at once (confirmed Novice, no e-mail)"
+  - "Or invite by e-mail: First/Last Name, Email, Assigned Role (default Novice), personal message. They are added straight away"
+  - "New addresses get an account and a set-password link (valid 2 hours); existing users get a link to start submitting"
+  - "Remove asks first; it removes the membership only — their encounters stay"
+  - "Requests: Respond → Accept (joins as confirmed Novice) or Reject, with a message included in the e-mail to the applicant"
 ---
 
 ## What you'll learn
 
-- Where the members page is and what it shows
-- The invite flow and what fields are required
-- How role changes and confirmations work
-- How to remove a member
+- Where the members list is and what it shows
+- How to add existing finwave users and invite new people
+- How to change a member's role, confirm and remove members
+- How to answer join requests
 
-## The members page
+## The Members page
 
-Population administration → Members renders a sortable table powered by the population-members component. Columns:
+Open population administration and choose **Community › Members**. The top bar shows the member count, a **Search by name or email** box and **Invite member**.
 
 | Column | What it shows |
 |---|---|
-| **Name** | First and last name, linked to the edit drawer |
-| **Email** | The member's account email |
-| **Role** | Their current role in the population |
-| **Joined** | The `memberSince` date, formatted via the date service |
-| **Status** | A green Confirmed badge with the confirmedOn date — or, for unconfirmed members, an inline Confirm button |
+| **Name** | The member's name |
+| **Email** | Their account e-mail (hidden on narrow screens) |
+| **Role** | Their role in the population, with a **Proxy** chip if they may submit on behalf of others |
+| **Joined** | When they became a member |
 
-Default page size is 25 with options 10/25/50. Above the table sits an **Invite Member** primary button.
+Click a member to open their drawer: status (**Confirmed** or **Not confirmed**), role, whether they are a contributor proxy, joined and confirmed dates, and their e-mail. **View profile** opens their profile.
 
-## Inviting a new member
+## Adding someone
 
-Click **Invite Member**. The drawer opens in `new` mode with the title "Invite New Member" and the **Send Invitation** action button (disabled until the form is valid).
+Click **Invite member**. The **Invite new member** drawer offers two ways in.
 
-The form has five fields:
+### Someone already on finwave
 
-| Field | Required | Notes |
-|---|---|---|
-| **First Name** | Yes | Free text |
-| **Last Name** | Yes | Free text |
-| **Email** | Yes | The address the invitation goes to |
-| **Assigned Role** | Yes | Dropdown of roles your account can assign — pulled from the population's `getUserAssignableRoles` endpoint at drawer open |
-| **Personalize your invitation** | Optional | Textarea pre-filled with `We're looking forward to your contribution!` |
+Under **Already on finwave?**, type at least two characters of their name or e-mail in **Quick add existing user** and pick them. They are added at once as a confirmed **Novice**, without an e-mail. Change their role afterwards if needed. Your plan's member limit applies.
 
-The default selected role is the **last** entry in the assignable list — typically the lowest-tier role (e.g. Novice or Viewer). Adjust before sending if you want to grant more.
+### Invite by e-mail
 
-Submit calls `populationService.inviteMember` with a `UserCreationInvitationDto` carrying the user details, the personalised message, the population id, and the chosen role id. On success the drawer closes and the toast confirms the invitation; the new member appears in the list once they accept and join.
+Fill in **First Name**, **Last Name** and **Email**, choose an **Assigned Role**, and optionally edit **Personalize your invitation** (pre-filled with "We're looking forward to your contribution!"). Click **Send invitation**.
 
-## Editing a member's role
+The role list only contains roles you are allowed to assign, and defaults to the lowest one (Novice), so adjust it before sending if you want to grant more.
 
-Click the member's **name** in the table (or the row's edit action) to open the drawer in `edit` mode. The title reads `Edit {firstName} {lastName}`.
+The person becomes a member with that role straight away; there is no pending invitation to accept or expire. The e-mail depends on whether they already have an account:
 
-The drawer surfaces the role selector for that member. Save changes calls `populationService.updatePopulationUserRole` with the member and the new role; on success the role updates in place and the drawer closes.
+- **New to finwave** -- an account is created for them and the e-mail contains a link to set their password. The link is valid for 2 hours.
+- **Already registered** -- the e-mail links them to start submitting.
 
-## Confirming a pending member
+Only population administrators can invite by e-mail.
 
-Some join paths leave members in an unconfirmed state — they appear in the table with **no Confirmed badge** and an inline Confirm button instead. Clicking that button calls `confirmPopulationMember(userProfileDto, population)`. On success the badge flips to Confirmed and `confirmedOn` is set to the current date.
+## Changing a member's role
 
-There's no separate confirmation queue page for population membership in the client component; the inline button on each row is the surface.
+Open the member's drawer and click **Edit role**. Choose the **Role** and, if they should be able to submit encounters on behalf of other people, turn on **Contributor proxy** ("Submit on behalf of others"). Click **Save changes**. Only population administrators can change roles.
+
+For what each role can do, see [Roles & Permissions](/web/core-concepts/roles-permissions/) and this population's **Settings › Permissions** matrix.
+
+## Confirming a member
+
+People who join an open population directly start as **Not confirmed** Novices. Open their drawer and click **Confirm**. Members added through quick add, an invitation or an accepted join request are already confirmed.
 
 ## Removing a member
 
-The row-actions menu has a **Remove** option. Clicking it calls `removeMember(populationId, userId)`; on success the member is spliced out of the table immediately.
+Open the member's drawer and click **Remove**. finwave asks you to confirm: the person loses access to the population, but their encounters stay, and you can invite them again later. Their finwave account and memberships elsewhere are unaffected.
 
-Removal does not delete the user account itself — only the member's relationship with this population. The same user can be re-invited later or could continue as a member of other populations.
+## Join requests
 
-## Permission notes
+**Community › Requests** lists people asking to join, with the applicant, when they asked, and their message. Population administrators are notified when a request arrives. Click **Respond** (or a row) to open the request:
 
-The page is reached via the population's administration sidebar. The set of roles available in the invite drawer's Assigned Role dropdown is determined server-side by `getUserAssignableRoles`, which returns only the roles your role is allowed to assign. There's no client-side override.
+1. Read **Their message**.
+2. Optionally write a **Response message** -- it is included in the e-mail the applicant receives either way.
+3. Click **Accept** or **Reject**.
 
-For the broader role matrix (System / Organization / Population scopes), see [Roles & Permissions](/web/core-concepts/roles-permissions/).
+An accepted applicant joins as a confirmed **Novice**. A request can only be answered once.
+
+To make requests the only way in, turn on **Require Join Request** in **Settings › Details**; direct joins are then refused. While a population is **In preparation**, nobody can join or request to join.
 
 ## Related
 
-- [Roles & Permissions](/web/core-concepts/roles-permissions/) — what each role can do
-- [Workbench Access](/web/administration/workbench-access/) — per-tool permissions on top of role
-- [Population Settings](/web/administration/population-settings/) — the broader population administration surface
+- [Roles & Permissions](/web/core-concepts/roles-permissions/) -- what each role can do
+- [Workbench Access](/web/administration/workbench-access/) -- per-tool permissions on top of role
+- [Population Settings](/web/administration/population-settings/) -- visibility and join settings
+- [Organization Settings](/web/administration/organization-settings/) -- organization members (a different list)

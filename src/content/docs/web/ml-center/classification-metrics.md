@@ -5,10 +5,10 @@ sidebar:
   order: 3
 quickRef:
   - "Side accuracy = (Confirmed - SideChanged) / Confirmed × 100"
-  - "Counts only IsMachine annotations on side-relevant categories (mostly dorsal fins)"
-  - "<85% accuracy = significant manual flipping; matters because side mismatches break individual matching"
+  - "Counts review actions on the side model's own (machine) annotations; no category filter"
+  - "Shown as the Accuracy column in the Classification table; good at 90+, warning below 70"
   - "Common error sources: top-down/rear-view shots, breaching/rolling poses, train-data imbalance"
-  - "Null displays as '---' when Confirmed=0; Preliminary badge below ~100 reviewed"
+  - "Shows '—' when Confirmed=0; Preliminary chip below the Metric sample threshold (default 100 annotations)"
   - "Side errors slipping past review corrupt downstream identification — verify carefully even on small datasets"
 ---
 
@@ -20,7 +20,7 @@ quickRef:
 
 ## Overview
 
-After a detection model locates a feature in an image, a classification model determines which **side** of the animal it belongs to -- left or right. This applies primarily to dorsal fin annotations, where side determination is essential for matching individuals across encounters. The classification metrics page tracks how often the model gets this right.
+After a detection model locates a feature in an image, a classification model determines which **side** of the animal it belongs to -- left or right. Side matters most for dorsal fin annotations, where side determination is essential for matching individuals across encounters. The classification metrics page tracks how often the model gets this right.
 
 ## Side Accuracy
 
@@ -30,13 +30,13 @@ After a detection model locates a feature in an image, a classification model de
 
 Every time a researcher reviews an ML annotation and changes its side from left to right (or vice versa) before confirming, that generates a SideChanged revision. The metric subtracts those corrections from the total confirmed count to determine how many the model got right on its own.
 
-<!-- screenshot: classification accuracy card in the ML Center -->
+In the ML Center's **Models** section this is the **Accuracy** column of the Classification table. A model's drawer also shows it with a "Classification Accuracy" trend chart.
 
 ### Interpreting the values
 
-- **High accuracy** (e.g., 97%) -- The model reliably distinguishes left from right. Researchers rarely need to flip the side assignment.
-- **Moderate accuracy** (e.g., 85-95%) -- The model is mostly correct but makes occasional errors. You may notice certain angles or lighting conditions cause more confusion.
-- **Low accuracy** (below 85%) -- The model frequently confuses left and right sides. This adds significant manual effort to the review process and may warrant model retraining.
+- **90% or more** (shown as good) -- The model reliably distinguishes left from right. Researchers rarely need to flip the side assignment.
+- **70-90%** -- The model is mostly correct but makes regular errors. You may notice certain angles or lighting conditions cause more confusion.
+- **Below 70%** (shown as a warning) -- The model frequently confuses left and right sides. This adds significant manual effort to the review process and may warrant model retraining.
 
 :::caution
 Low side accuracy does not just mean extra clicks for reviewers. Incorrect side assignments that slip through review can affect individual identification, since matching algorithms rely on comparing the same side across encounters. If you see accuracy dropping, prioritize careful side verification during annotation review.
@@ -44,12 +44,13 @@ Low side accuracy does not just mean extra clicks for reviewers. Incorrect side 
 
 ### What counts and what does not
 
-- Only `IsMachine = true` annotations are included -- human-created annotations are excluded.
-- Only dorsal fin annotations (or other categories where side is relevant) contribute to this metric.
-- If no annotations have been confirmed yet (Confirmed = 0), the metric displays as "---".
+- Only annotations produced by this classification model are counted -- human-created annotations do not generate side revisions.
+- There is no category filter: every confirmed annotation attributed to the model counts, whatever its category.
+- Automatically confirmed identifications also record a Confirmed revision and count in the denominator.
+- If no annotations have been confirmed yet (Confirmed = 0), the metric displays as "—".
 
 :::note
-A "Preliminary" badge appears when fewer than the configured sample threshold (default: 100) annotations have been reviewed. The accuracy value is still computed but may shift as more data comes in.
+A "Preliminary" chip appears when the model has fewer annotations than the **Metric sample threshold** (default 100, set in Settings › ML settings). The accuracy value is still computed but may shift as more data comes in.
 :::
 
 ## Common causes of low side accuracy
