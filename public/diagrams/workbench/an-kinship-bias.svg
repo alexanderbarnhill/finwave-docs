@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 406" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="405" rx="12"/>
+  <rect class="group" x="24" y="24" width="232" height="230" rx="10"/>
+  <text class="label" x="140.0" y="50" text-anchor="middle">1. Observed co-occurrence</text>
+  <text class="sub" x="140.0" y="68" text-anchor="middle">mother and offspring rarely together</text>
+  <line x1="100" y1="138" x2="64" y2="214" stroke="#9ca3af" stroke-width="5"/>
+  <line x1="180" y1="138" x2="216" y2="214" stroke="#9ca3af" stroke-width="5"/>
+  <line x1="64" y1="214" x2="216" y2="214" stroke="#9ca3af" stroke-width="1.5"/>
+  <line x1="100" y1="138" x2="180" y2="138" stroke="#9ca3af" stroke-width="1" stroke-dasharray="2 3"/>
+  <circle class="node primary" cx="100" cy="138" r="17"/>
+  <text x="100" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">M</text>
+  <circle class="node warn" cx="180" cy="138" r="17"/>
+  <text x="180" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c1c">O</text>
+  <circle class="node primary" cx="64" cy="214" r="17"/>
+  <text x="64" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">A</text>
+  <circle class="node warn" cx="216" cy="214" r="17"/>
+  <text x="216" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c1c">B</text>
+  <path class="edge" d="M259,140 H281" marker-end="url(#arrow)"/>
+  <rect class="group" x="284" y="24" width="232" height="230" rx="10"/>
+  <text class="label" x="400.0" y="50" text-anchor="middle">2. Add kinship bonus</text>
+  <text class="sub" x="400.0" y="68" text-anchor="middle">catalog kin pairs get a new edge</text>
+  <line x1="360" y1="138" x2="324" y2="214" stroke="#9ca3af" stroke-width="5"/>
+  <line x1="440" y1="138" x2="476" y2="214" stroke="#9ca3af" stroke-width="5"/>
+  <line x1="324" y1="214" x2="476" y2="214" stroke="#9ca3af" stroke-width="1.5"/>
+  <line x1="360" y1="138" x2="440" y2="138" stroke="#1f6fe6" stroke-width="5"/>
+  <text class="edge-label" x="400.0" y="112" text-anchor="middle" font-weight="600">+5.0 bonus</text>
+  <circle cx="360" cy="138" r="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="360" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c1c">M</text>
+  <circle cx="440" cy="138" r="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="440" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c1c">O</text>
+  <circle cx="324" cy="214" r="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="324" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c1c">A</text>
+  <circle cx="476" cy="214" r="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="476" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c1c">B</text>
+  <path class="edge" d="M519,140 H541" marker-end="url(#arrow)"/>
+  <rect class="group" x="544" y="24" width="232" height="230" rx="10"/>
+  <text class="label" x="660.0" y="50" text-anchor="middle">3. Community detection</text>
+  <text class="sub" x="660.0" y="68" text-anchor="middle">on the augmented graph</text>
+  <line x1="620" y1="138" x2="584" y2="214" stroke="#9ca3af" stroke-width="5"/>
+  <line x1="700" y1="138" x2="736" y2="214" stroke="#9ca3af" stroke-width="5"/>
+  <line x1="584" y1="214" x2="736" y2="214" stroke="#9ca3af" stroke-width="1.5"/>
+  <line x1="620" y1="138" x2="700" y2="138" stroke="#1f6fe6" stroke-width="5"/>
+  <circle class="node primary" cx="620" cy="138" r="17"/>
+  <text x="620" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">M</text>
+  <circle class="node primary" cx="700" cy="138" r="17"/>
+  <text x="700" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">O</text>
+  <circle class="node primary" cx="584" cy="214" r="17"/>
+  <text x="584" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">A</text>
+  <circle class="node primary" cx="736" cy="214" r="17"/>
+  <text x="736" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">B</text>
+  <text class="caption" x="24" y="290">kin types used</text>
+  <rect class="node primary" x="24" y="302" width="87" height="28" rx="8"/>
+  <text x="67" y="321" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">mother-of</text>
+  <rect class="node primary" x="118.60000000000001" y="302" width="87" height="28" rx="8"/>
+  <text x="162" y="321" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">father-of</text>
+  <rect class="node primary" x="213.20000000000002" y="302" width="94" height="28" rx="8"/>
+  <text x="260" y="321" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">sibling-of</text>
+  <rect class="node primary" x="315.20000000000005" y="302" width="72" height="28" rx="8"/>
+  <text x="351" y="321" text-anchor="middle" font-size="12" font-weight="600" fill="#0e3f85">mate-of</text>
+  <text class="caption" x="419" y="290">excluded: already co-occurrence</text>
+  <rect class="node neutral" x="419" y="302" width="101" height="28" rx="8"/>
+  <text x="470" y="321" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280" text-decoration="line-through">association</text>
+  <rect class="node neutral" x="528" y="302" width="131" height="28" rx="8"/>
+  <text x="594" y="321" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280" text-decoration="line-through">often-seen-with</text>
+  <rect class="node warn" x="24" y="350" width="356" height="32" rx="8"/>
+  <text class="sub" x="40" y="371">No active catalog graph: the request is refused (400)</text>
+</svg>

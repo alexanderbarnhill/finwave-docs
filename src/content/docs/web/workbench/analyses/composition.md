@@ -58,6 +58,8 @@ The analysis finds every distinct individual with a counted sighting in the date
   2. Otherwise its age at the **end date** of the analysis is worked out from its date of birth, and the first cohort (in cohort order) whose age range and sex fit is used.
   3. Individuals with no date of birth, a birth date after the end date, or no matching cohort go into the Unknown cohort.
 
+![How composition assigns cohorts: a matching manual age class wins, otherwise age at the end date picks the first fitting cohort, and anything else goes to Unknown.](/diagrams/workbench/an-age-cohort-assignment.svg)
+
 :::note
 If a large proportion of your population has unknown sex or age, the results will be less informative. Improving data completeness directly improves the value of this analysis.
 :::

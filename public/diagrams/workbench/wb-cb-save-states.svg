@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 496" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="495" rx="12"/>
+  <rect class="node warn" x="300" y="56" width="200" height="56" rx="8"/>
+  <text class="label" x="400" y="80" text-anchor="middle">pending</text>
+  <text class="sub" x="400" y="99" text-anchor="middle">cloud_queue</text>
+  <rect class="node ok" x="24" y="206" width="180" height="56" rx="8"/>
+  <text class="label" x="114" y="230" text-anchor="middle">saved</text>
+  <text class="sub" x="114" y="249" text-anchor="middle">cloud_done</text>
+  <rect class="node bad" x="596" y="206" width="180" height="56" rx="8"/>
+  <text class="label" x="686" y="230" text-anchor="middle">error</text>
+  <text class="sub" x="686" y="249" text-anchor="middle">cloud_off</text>
+  <rect class="node bad" x="300" y="356" width="200" height="56" rx="8"/>
+  <text class="label" x="400" y="380" text-anchor="middle">conflict</text>
+  <text class="sub" x="400" y="399" text-anchor="middle">sync_problem</text>
+
+  <path class="edge" d="M380,56 V34 H420 V54" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="430" y="38">another change resets the 30 s timer</text>
+
+  <path class="edge" d="M114,206 V84 H298" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="206" y="76" text-anchor="middle">any change</text>
+
+  <path class="edge" d="M340,112 V222 H206" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="332" y="144" text-anchor="end">autosave after 30 s idle,</text>
+  <text class="edge-label" x="332" y="160" text-anchor="end">Ctrl/Cmd+S, Apply</text>
+  <text class="edge-label" x="332" y="176" text-anchor="end">or a delete</text>
+
+  <path class="edge" d="M460,112 V222 H594" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="468" y="144">save fails</text>
+  <text class="edge-label" x="468" y="160">(network, server, lock)</text>
+
+  <path class="edge" d="M686,206 V84 H502" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="594" y="76" text-anchor="middle">next change</text>
+
+  <path class="edge" d="M400,112 V354" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="408" y="300">server version</text>
+  <text class="edge-label" x="408" y="316">moved on</text>
+
+  <path class="edge" d="M740,262 V444 H114 V264" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="560" y="448" text-anchor="middle">Retry succeeds</text>
+  <text class="sub" x="728" y="286" text-anchor="end">LOCK_EXPIRED / NO_LOCK:</text>
+  <text class="sub" x="728" y="302" text-anchor="end">auto re-acquire, retry once</text>
+
+  <path class="edge async" d="M300,384 H160 V264" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="168" y="316">reload graph,</text>
+  <text class="edge-label" x="168" y="332">re-apply edits, save</text>
+
+  <text class="sub" x="24" y="478">A brand-new (unsaved) graph is not autosaved: its first save is manual.</text>
+</svg>

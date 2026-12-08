@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="391" rx="12"/>
+  <rect class="node neutral" x="320" y="24" width="160" height="40" rx="20"/>
+  <text class="label" x="400" y="49" text-anchor="middle">Your computer</text>
+  <path class="edge" d="M400,64 V80 H144 V92" marker-end="url(#arrow)"/>
+  <path class="edge" d="M400,80 V92" marker-end="url(#arrow)"/>
+  <path class="edge" d="M400,80 H656 V92" marker-end="url(#arrow)"/>
+
+  <rect class="node neutral" x="64" y="100" width="160" height="52" rx="8"/>
+  <text class="label" x="144" y="122" text-anchor="middle">Windows</text>
+  <text class="sub" x="144" y="140" text-anchor="middle">10 or 11, x64</text>
+  <rect class="node neutral" x="320" y="100" width="160" height="52" rx="8"/>
+  <text class="label" x="400" y="122" text-anchor="middle">macOS</text>
+  <text class="sub" x="400" y="140" text-anchor="middle">Apple Silicon or Intel</text>
+  <rect class="node neutral" x="576" y="100" width="160" height="52" rx="8"/>
+  <text class="label" x="656" y="122" text-anchor="middle">Linux</text>
+  <text class="sub" x="656" y="140" text-anchor="middle">x64, glibc 2.35+</text>
+
+  <rect class="node warn" x="64" y="184" width="160" height="40" rx="8"/>
+  <text class="label" x="144" y="209" text-anchor="middle">Managed by IT?</text>
+  <path class="edge" d="M144,152 V176" marker-end="url(#arrow)"/>
+  <rect class="node warn" x="576" y="184" width="160" height="40" rx="8"/>
+  <text class="label" x="656" y="209" text-anchor="middle">Updates via apt / dnf?</text>
+  <path class="edge" d="M656,152 V176" marker-end="url(#arrow)"/>
+
+  <rect class="node neutral" x="28" y="268" width="112" height="60" rx="8"/>
+  <text class="label" x="84" y="292" text-anchor="middle">MSI package</text>
+  <text class="sub" x="84" y="312" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">x64_en-US.msi</text>
+  <rect class="node neutral" x="148" y="268" width="112" height="60" rx="8"/>
+  <text class="label" x="204" y="292" text-anchor="middle">Setup wizard</text>
+  <text class="sub" x="204" y="312" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">x64-setup.exe</text>
+  <path class="edge" d="M110,224 V240 H84 V260" marker-end="url(#arrow)"/>
+  <path class="edge" d="M178,224 V240 H204 V260" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="84" y="252" text-anchor="middle">yes</text>
+  <text class="edge-label" x="204" y="252" text-anchor="middle">no</text>
+
+  <rect class="node neutral" x="284" y="268" width="112" height="60" rx="8"/>
+  <text class="label" x="340" y="292" text-anchor="middle">Apple Silicon</text>
+  <text class="sub" x="340" y="312" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">aarch64.dmg</text>
+  <rect class="node neutral" x="404" y="268" width="112" height="60" rx="8"/>
+  <text class="label" x="460" y="292" text-anchor="middle">Intel</text>
+  <text class="sub" x="460" y="312" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">x64.dmg</text>
+  <path class="edge" d="M380,152 V210 H340 V260" marker-end="url(#arrow)"/>
+  <path class="edge" d="M420,152 V210 H460 V260" marker-end="url(#arrow)"/>
+
+  <rect class="node primary" x="540" y="268" width="112" height="76" rx="8"/>
+  <text class="label primary-text" x="596" y="292" text-anchor="middle">Repository</text>
+  <text class="sub" x="596" y="310" text-anchor="middle">finwave APT / RPM</text>
+  <text class="caption" x="596" y="332" text-anchor="middle" fill="#1f6fe6" style="fill:#1f6fe6">recommended</text>
+  <rect class="node neutral" x="664" y="268" width="112" height="76" rx="8"/>
+  <text class="label" x="720" y="292" text-anchor="middle">Manual</text>
+  <text class="sub" x="720" y="312" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">.deb / .rpm</text>
+  <text class="sub" x="720" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">.AppImage</text>
+  <path class="edge" d="M622,224 V240 H596 V260" marker-end="url(#arrow)"/>
+  <path class="edge" d="M690,224 V240 H720 V260" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="596" y="252" text-anchor="middle">yes</text>
+  <text class="edge-label" x="720" y="252" text-anchor="middle">no</text>
+
+  <text class="sub" x="28" y="372">Full names look like <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">finlaunch_x.y.z_x64-setup.exe</tspan>. The AppImage runs without installing or root access.</text>
+</svg>

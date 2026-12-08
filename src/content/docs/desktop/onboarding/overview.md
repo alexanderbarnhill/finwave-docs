@@ -24,6 +24,8 @@ Onboarding gets an existing photo archive into finwave. finlaunch reads your fil
 
 ## The pipeline
 
+![Onboarding pipeline: scan and discover, build and review the manifest, approve, optionally adjust in the pre-sync review, sync, then finwave ingests and analyses.](/diagrams/desktop/desk-onb-pipeline.svg)
+
 ### 1. Scan and discover
 
 Create a scan for a population, add local folders or Azure blob locations, and run it. Discovery then reads EXIF and IPTC metadata, spreadsheets and folder names.
@@ -46,7 +48,7 @@ The approval checklist shows what is left.
 
 ### 3. Approve
 
-Choose which encounters to include and approve the manifest. Encounters missing a photographer, date or location are held back automatically. Approving prepares the encounters for sync; nothing is uploaded yet. If you want to adjust encounters one by one after approval (licenses, organizations, individuals, approve or deny), use the pre-sync review.
+Choose which encounters to include and approve the manifest. Encounters missing a photographer, date or location, or assigned to an organization their photographer is not in, are held back automatically. Approving prepares the encounters for sync; nothing is uploaded yet. If you want to adjust encounters one by one after approval (licenses, organizations, individuals, approve or deny), use the pre-sync review.
 
 [Learn more about Pre-Sync Review](/desktop/onboarding/pre-sync-review/)
 
@@ -80,6 +82,8 @@ Each stage saves its state locally:
 | Scan and discovery | On your machine | finwave cloud worker; large containers can take hours |
 | Metadata read | Full EXIF/IPTC | Image headers (first 128 KB of each file) |
 | Upload at sync | finlaunch uploads each image to finwave's storage | finwave copies each image server side; no image data crosses your network |
+
+![Local folders are scanned on your computer and uploaded by finlaunch; Azure sources are scanned by a finwave cloud worker and copied server side.](/diagrams/desktop/desk-onb-local-vs-cloud.svg)
 
 :::tip
 For large archives already in Azure, the cloud path avoids downloading and re-uploading every image.

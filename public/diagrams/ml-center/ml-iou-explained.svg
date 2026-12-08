@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="459" rx="12"/>
+  <rect x="150" y="84" width="110" height="96" fill="#d6e7ff"/>
+  <rect x="80" y="54" width="180" height="126" rx="2" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="7 4"/>
+  <rect x="150" y="84" width="180" height="116" rx="2" fill="none" stroke="#1f6fe6" stroke-width="2"/>
+  <text class="sub" x="80" y="46" text-anchor="start">Model box</text>
+  <text class="label primary-text" x="205" y="137" text-anchor="middle">intersection</text>
+  <text class="sub" x="338" y="196" text-anchor="start">Box after reviewer resize</text>
+  <path class="edge" d="M80,214 V222 H330 V214"/>
+  <text class="sub" x="205" y="240" text-anchor="middle">union: area covered by either box</text>
+  <rect class="node primary" x="520" y="84" width="256" height="96" rx="8"/>
+  <text class="label primary-text" x="648" y="120" text-anchor="middle">IoU</text>
+  <text class="sub" x="648" y="138" text-anchor="middle">= intersection area ÷ union area</text>
+  <text class="sub" x="648" y="155" text-anchor="middle">1.0 identical · 0.0 no overlap</text>
+  <path class="group" d="M24,266 H776"/>
+  <text class="caption" x="24" y="288" text-anchor="start">Examples</text>
+  <rect x="87" y="318" width="56" height="40" fill="#d6e7ff"/>
+  <rect x="87" y="318" width="56" height="40" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="87" y="318" width="56" height="40" fill="none" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label" x="115" y="384" text-anchor="middle">1.0</text>
+  <text class="sub" x="115" y="402" text-anchor="middle">identical</text>
+  <rect x="279.25" y="318" width="51.5" height="40" fill="#d6e7ff"/>
+  <rect x="274.75" y="318" width="56" height="40" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="279.25" y="318" width="56" height="40" fill="none" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label" x="305" y="384" text-anchor="middle">≈ 0.85</text>
+  <text class="sub" x="305" y="402" text-anchor="middle">minor tweak</text>
+  <rect x="476.35" y="318" width="37.3" height="40" fill="#d6e7ff"/>
+  <rect x="457.65" y="318" width="56" height="40" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="476.35" y="318" width="56" height="40" fill="none" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label" x="495" y="384" text-anchor="middle">≈ 0.5</text>
+  <text class="sub" x="495" y="402" text-anchor="middle">badly placed</text>
+  <rect x="617" y="318" width="56" height="40" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="697" y="318" width="56" height="40" fill="none" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label" x="685" y="384" text-anchor="middle">0.0</text>
+  <text class="sub" x="685" y="402" text-anchor="middle">no overlap</text>
+  <text class="sub" x="400" y="440" text-anchor="middle">Avg IoU = mean IoU of Box Resized revisions only · boxes confirmed unchanged are not included</text>
+</svg>

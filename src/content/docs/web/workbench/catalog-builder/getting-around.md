@@ -12,7 +12,7 @@ quickRef:
   - "Select-region mode (highlight_alt icon): plain drag draws a selection box; Shift+drag works in any mode"
   - "Find: Ctrl/Cmd+F or /. Searches identifier, label, alt IDs. Filter chips: Female/Male/Sex unknown, Deceased/Alive, Isolated, YOB ≥ / ≤"
   - "Layout → Trace path between two nodes: click A then B to highlight the shortest path"
-  - "Switch graphs with Ctrl/Cmd+K (or swap_horiz icon) — search by graph name"
+  - "Switch graphs with Ctrl/Cmd+K (or swap_horiz icon) — each row shows its category; search by name or category"
   - "Right panel = Inspector (selection details) + Styles (per-graph appearance) + Activity (change history)"
 ---
 
@@ -119,7 +119,7 @@ Close the palette with its `close` button or the toolbar toggle.
 - *Zoom to node*.
 - *Start edge from here* — begins drawing an edge with this node as the source.
 - *Lock position* / *Unlock position* — pins the node so layout commands won't move it.
-- *Open sub-graph* — shown on group nodes.
+- *Open sub-graph* — shown on group nodes. For a matriline group from Auto-Associate & Split, this offers to create the group's graph first — see [Opening a matriline as its own graph](/web/workbench/catalog-builder/auto-associate-and-split/#opening-a-matriline-as-its-own-graph).
 
 ## Finding and filtering nodes
 
@@ -140,11 +140,13 @@ While a filter is active, a *"N / total match"* count and a **Clear** button app
 
 ## Tracing a path between two nodes
 
-**Layout → Trace path between two nodes**, then click the first node and the second. finwave highlights the shortest path between them (edge direction is ignored) and dims everything else, with a notification such as *"Path traced: 3 hop(s)."* — or *"No path between those two nodes."* Clear the highlight from the notification's **Clear** action or **Layout → Clear path / exit trace mode**.
+**Layout → Trace path between two nodes**, then click the first node and the second. finwave highlights the shortest path between them (edge direction is ignored) and dims everything else, with a notification such as *"Path traced: 3 hop(s)."* — or *"No path between those two nodes."* Clear the highlight with `Esc`, the notification's **Clear** action, or **Layout → Clear path / exit trace mode** (the menu item stays available while a path is shown). An active Find filter is re-applied afterwards.
+
+![Diagram of path tracing: after clicking two individuals, the shortest path between them is highlighted (three hops, ignoring edge direction) and every other node and edge is dimmed.](/diagrams/workbench/wb-cb-trace-path.svg)
 
 ## Switching between graphs
 
-- **Graph switcher** (`Ctrl/Cmd+K`, or the `swap_horiz` icon) — a dialog listing every graph in the population, filterable by name. The current graph is highlighted. Click a result (or press `Enter` for the first match) to switch.
+- **Graph switcher** (`Ctrl/Cmd+K`, or the `swap_horiz` icon) — a dialog listing every graph in the population with its category underneath, filterable by name or category. The current graph is highlighted. Click a result (or press `Enter` for the first match) to switch.
 - **Other graphs** in the palette, or a graph-link node — to *link* to another graph rather than switch.
 - **Graph menu → New graph / Clone graph / Delete graph** — for graph lifecycle. *New graph* asks for a name and creates the graph straight away. *Clone graph* creates a copy (named `<name> (copy)` by default) and offers an *Open* action.
 

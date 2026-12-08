@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 262" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="261" rx="12"/>
+  <rect class="node neutral" x="147" y="29" width="83" height="27" rx="4"/>
+  <rect class="node neutral" x="435" y="29" width="101" height="27" rx="4"/>
+  <rect class="node neutral" x="543" y="29" width="38" height="27" rx="4"/>
+  <rect class="node warn" x="588" y="29" width="38" height="27" rx="4"/>
+  <rect class="node neutral" x="633" y="29" width="38" height="27" rx="4"/>
+  <rect class="node bad" style="fill:#ffffff" x="678" y="29" width="47" height="27" rx="4"/>
+  <text x="76" y="48" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#1c1c1c" textLength="648" lengthAdjust="spacing">https://&lt;account&gt;.blob.core.windows.net/&lt;container&gt;?sv=…&amp;se=…&amp;sp=…&amp;sig=…</text>
+  <path d="M149,62 v5 H228 v-5 M188.5,67 V84" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <path d="M188.5,84 H196.5" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="202.5" y="88">storage account (finwave's)</text>
+  <path d="M437,62 v5 H534 v-5 M485.5,67 V114" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <path d="M485.5,114 H477.5" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="471.5" y="118" text-anchor="end">your upload container</text>
+  <path d="M545,62 v5 H579 v-5 M562.0,67 V144" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <path d="M562.0,144 H554.0" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="548.0" y="148" text-anchor="end">service version</text>
+  <path d="M590,62 v5 H624 v-5 M607.0,67 V174" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <path d="M607.0,174 H599.0" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="label" style="font-size:12px" x="593.0" y="178" text-anchor="end">expiry date: the link stops working after this</text>
+  <path d="M635,62 v5 H669 v-5 M652.0,67 V204" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <path d="M652.0,204 H644.0" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="638.0" y="208" text-anchor="end">permissions (for example write, list)</text>
+  <path d="M680,62 v5 H723 v-5 M701.5,67 V234" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <path d="M701.5,234 H693.5" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="label" style="font-size:12px" x="687.5" y="238" text-anchor="end">signature: treat the whole link like a password</text>
+</svg>

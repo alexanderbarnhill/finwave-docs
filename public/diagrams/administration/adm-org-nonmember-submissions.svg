@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 432" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="431" rx="12"/>
+  <rect class="node neutral" x="24" y="72" width="150" height="56" rx="8"/>
+  <text class="label" x="99" y="97" text-anchor="middle">Non-member</text>
+  <text class="sub" x="99" y="114" text-anchor="middle">submits under the org</text>
+  <path class="edge" d="M174,100 L188,100" marker-end="url(#arrow)"/>
+  <path class="node neutral" d="M300,44 L412,100 L300,156 L188,100 Z" stroke-linejoin="round"/>
+  <text class="label" x="300" y="96" text-anchor="middle" style="font-size:13px">Accept submissions</text>
+  <text class="label" x="300" y="113" text-anchor="middle" style="font-size:13px">from non-members?</text>
+  <path class="edge" d="M412,100 L452,100" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="432" y="92" text-anchor="middle">on</text>
+  <rect class="node ok" x="454" y="72" width="150" height="56" rx="8"/>
+  <text class="label" x="529" y="97" text-anchor="middle">Submission</text>
+  <text class="sub" x="529" y="114" text-anchor="middle">accepted</text>
+  <path class="edge" d="M300,156 L300,218" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="306" y="192">off (default)</text>
+  <rect class="node bad" x="210" y="220" width="180" height="56" rx="8"/>
+  <text class="label" x="300" y="245" text-anchor="middle">Cannot submit</text>
+  <text class="sub" x="300" y="262" text-anchor="middle">under the organization</text>
+  <path class="edge" d="M529,128 L529,192" marker-end="url(#arrow)"/>
+  <path class="node neutral" d="M529,192 L641,248 L529,304 L417,248 Z" stroke-linejoin="round"/>
+  <text class="label" x="529" y="244" text-anchor="middle" style="font-size:13px">Ask non-members</text>
+  <text class="label" x="529" y="261" text-anchor="middle" style="font-size:13px">to join?</text>
+  <path class="edge" d="M641,248 L678,248" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="660" y="240" text-anchor="middle">off</text>
+  <rect class="node neutral" x="680" y="228" width="96" height="40" rx="8"/>
+  <text class="label" x="728" y="253" text-anchor="middle">Done</text>
+  <path class="edge" d="M529,304 L529,340" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="537" y="326">on</text>
+  <rect class="node warn" x="424" y="342" width="352" height="64" rx="8"/>
+  <text class="label" x="600" y="363" text-anchor="middle">Join request in Members</text>
+  <text class="sub" x="600" y="380" text-anchor="middle">shows photos and encounters submitted;</text>
+  <text class="sub" x="600" y="396" text-anchor="middle">only one while a request is pending</text>
+  <rect class="node neutral" x="24" y="330" width="330" height="76" rx="8"/>
+  <text class="label" x="189" y="357" text-anchor="middle">Default licence</text>
+  <text class="sub" x="189" y="374" text-anchor="middle">used when the photographer has no default</text>
+  <text class="sub" x="189" y="390" text-anchor="middle">and picks none · new submissions only</text>
+</svg>

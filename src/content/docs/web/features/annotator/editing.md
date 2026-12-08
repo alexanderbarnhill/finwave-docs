@@ -88,6 +88,8 @@ When you edit a **confirmed** box, finwave keeps what was derived from it in ste
 - **Changing its category or side** moves any profile image built from its crop to the matching slot — unless another photo already holds that slot, in which case the old profile image is dropped rather than displacing the chosen one.
 - **Deleting** it removes the crop from the individual and any profile slot it filled.
 
+![Diagram: re-identifying a confirmed box moves its crop and sighting to the new individual; changing category or side moves its profile image to the matching slot if free; deleting removes the crop and any profile slot it filled.](/diagrams/features/feat-ann-edit-downstream.svg)
+
 Metadata edits elsewhere (date, location) don't touch annotations.
 
 ## Related

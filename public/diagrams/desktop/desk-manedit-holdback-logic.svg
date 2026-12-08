@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="419" rx="12"/>
+  <rect class="node neutral" x="24" y="133" width="126" height="52" rx="8"/>
+  <text class="label" x="87" y="156" text-anchor="middle">Each</text>
+  <text class="label" x="87" y="174" text-anchor="middle">encounter</text>
+  <path class="edge" d="M150,159 H178" marker-end="url(#arrow)"/>
+
+  <rect class="group" x="184" y="24" width="240" height="270" rx="10"/>
+  <text class="caption" x="198" y="44">required for sync</text>
+  <rect class="node" x="200" y="56" width="208" height="50" rx="8" fill="#ffffff" stroke="#dc2626"/>
+  <text class="label" x="304" y="77" text-anchor="middle">Organizations</text>
+  <text class="sub" x="304" y="95" text-anchor="middle">photographer is a member</text>
+  <rect class="node" x="200" y="114" width="208" height="50" rx="8" fill="#ffffff" stroke="#dc2626"/>
+  <text class="label" x="304" y="135" text-anchor="middle">Photographer</text>
+  <text class="sub" x="304" y="153" text-anchor="middle">mapped, or a default is set</text>
+  <rect class="node" x="200" y="172" width="208" height="50" rx="8" fill="#ffffff" stroke="#dc2626"/>
+  <text class="label" x="304" y="193" text-anchor="middle">Location</text>
+  <text class="sub" x="304" y="211" text-anchor="middle">a name and GPS coordinates</text>
+  <rect class="node" x="200" y="230" width="208" height="50" rx="8" fill="#ffffff" stroke="#dc2626"/>
+  <text class="label" x="304" y="251" text-anchor="middle">Date</text>
+  <text class="sub" x="304" y="269" text-anchor="middle">a date (no checklist item)</text>
+
+  <path class="edge" d="M424,159 H478" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="452" y="149" text-anchor="middle">all pass</text>
+
+  <rect class="group" x="484" y="81" width="172" height="156" rx="10"/>
+  <text class="caption" x="498" y="101">optional checks</text>
+  <rect class="node" x="496" y="113" width="148" height="50" rx="8" fill="#ffffff" stroke="#d97706"/>
+  <text class="label" x="570" y="134" text-anchor="middle">Identifiers</text>
+  <text class="sub" x="570" y="152" text-anchor="middle">unmatched: left off</text>
+  <rect class="node" x="496" y="171" width="148" height="50" rx="8" fill="#ffffff" stroke="#d97706"/>
+  <text class="label" x="570" y="192" text-anchor="middle">Low confidence</text>
+  <text class="sub" x="570" y="210" text-anchor="middle">reviewed</text>
+
+  <path class="edge" d="M656,159 H674" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="680" y="129" width="96" height="60" rx="8"/>
+  <text class="label" x="728" y="154" text-anchor="middle">Included</text>
+  <text class="sub" x="728" y="173" text-anchor="middle">in approval</text>
+
+  <path class="edge" d="M304,294 V324" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="304" y="313" text-anchor="middle">any fails</text>
+  <rect class="node bad" x="184" y="328" width="240" height="56" rx="8"/>
+  <text class="label" x="304" y="351" text-anchor="middle">Held back</text>
+  <text class="sub" x="304" y="370" text-anchor="middle">left out of the sync</text>
+
+  <text class="sub" x="464" y="336">The rest of the manifest can still be</text>
+  <text class="sub" x="464" y="353">approved. Approve is disabled only while</text>
+  <text class="sub" x="464" y="370">checks run, or when every encounter</text>
+  <text class="sub" x="464" y="387">is held back.</text>
+</svg>

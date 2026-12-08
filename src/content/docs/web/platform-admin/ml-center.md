@@ -91,12 +91,14 @@ Models live only on enrolled inference runners. They can't be called directly. *
 - If no live runner hosts the model, the request fails at once with a message saying so. Deploy the model to a runner first. It appears in that runner's heartbeat.
 - The test dialog shows "Waiting for response…" until the runner answers.
 
+![The model registry, enrolled runners reporting their models by heartbeat, the Deployed view that matches the two, and jobs dispatched only to a live runner hosting every model needed.](/diagrams/platform-admin/pa-registry-runners-deployed.svg)
+
 ## Deployed
 
 **Deployed** lists what the enrolled runners report in their heartbeats, matched against the model registry. Models are grouped by scope (**System models**, **Population-specific models**, **Unregistered in finwave**) and then by role.
 
 - Each model shows how many **live runners** host it, or **No live runner**.
-- If no runner is live, a banner says so. Inference jobs, model tests and registration wait until a runner picks them up.
+- If no runner is live, a banner says so. Inference pipeline jobs stay queued until a runner picks them up, but model tests, **Detect Outputs** and registration need a live runner hosting the model and fail at once without one (see [Testing and probing models](#testing-and-probing-models)). The banner's own wording says these wait too; they don't.
 - A model that runners serve but finwave doesn't know has a **Register** button. It opens an inline form with an endpoint test.
 - **Hide** removes a model from the list. Hidden models collect in a **Hidden** group that you can expand.
 
@@ -191,6 +193,8 @@ Select a runner to see:
 3. **Copy the key now.** It's shown once. The key only lets a machine enroll (scope `worker:enroll`). Each runner then gets its own token, so an expired enrollment key doesn't stop runners that are already enrolled.
 4. Copy the install command and run it on the Linux or macOS machine that will host the models. It downloads the latest published runner release, checks its checksum, writes the runner's configuration with this Hub and the key, and runs the installer. The installer builds the server and worker, enrolls the runner, downloads the models and starts both as services.
 5. The runner appears in the list with its first heartbeat.
+
+![Enrolling a runner: mint a one-time key, run the install command on the host, the runner enrolls and its first heartbeat marks it Live; after 5 minutes of silence it is 'Not heard from' and at 15 minutes an alert opens.](/diagrams/platform-admin/pa-runner-enrollment-liveness.svg)
 
 To **update** a runner, run the command for a newer release on the same machine. It keeps the same machine ID and the same entry in the list.
 

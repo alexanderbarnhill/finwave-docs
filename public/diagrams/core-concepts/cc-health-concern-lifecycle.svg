@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="339" rx="12"/>
+  <rect class="node bad" x="40" y="100" width="160" height="56" rx="8"/>
+  <text class="label" x="120" y="133" text-anchor="middle">Active</text>
+  <rect class="node warn" x="320" y="100" width="160" height="56" rx="8"/>
+  <text class="label" x="400" y="133" text-anchor="middle">Monitoring</text>
+  <rect class="node ok" x="600" y="100" width="160" height="56" rx="8"/>
+  <text class="label" x="680" y="133" text-anchor="middle">Resolved</text>
+
+  <path class="edge async" d="M70,100 V78 H110 V96" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="118" y="86">follow-up</text>
+  <path class="edge async" d="M350,100 V78 H390 V96" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="398" y="86">follow-up</text>
+
+  <path class="edge" d="M200,120 H316" marker-end="url(#arrow)"/>
+  <path class="edge" d="M320,140 H204" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="260" y="112" text-anchor="middle">status change</text>
+  <path class="edge" d="M480,128 H596" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="538" y="120" text-anchor="middle">resolve</text>
+  <path class="edge" d="M180,100 V44 H700 V96" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="540" y="38" text-anchor="middle">resolve</text>
+  <path class="edge" d="M680,156 V196 H120 V160" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="400" y="190" text-anchor="middle">reopen</text>
+
+  <rect class="node neutral" x="40" y="220" width="720" height="44" rx="8"/>
+  <text class="label" x="56" y="247">History</text>
+  <text class="sub" x="122" y="247">reported · status changes · follow-ups — kept across encounters</text>
+
+  <text class="sub" x="40" y="306">Follow-up: recorded from a later encounter, adds evidence photos</text>
+  <text class="caption" x="444" y="306">Severity</text>
+  <rect x="510" y="292" width="18" height="18" rx="3" fill="#fef3c7" stroke="#d97706"/>
+  <text class="sub" x="534" y="306">Low</text>
+  <rect x="568" y="292" width="18" height="18" rx="3" fill="#fcd34d" stroke="#d97706"/>
+  <text class="sub" x="592" y="306">Moderate</text>
+  <rect x="654" y="292" width="18" height="18" rx="3" fill="#f97316" stroke="#c2410c"/>
+  <text class="sub" x="678" y="306">High</text>
+  <rect x="714" y="292" width="18" height="18" rx="3" fill="#dc2626" stroke="#991b1b"/>
+  <text class="sub" x="738" y="306">Critical</text>
+  <g font-size="10" font-weight="600" text-anchor="middle">
+    <text x="519" y="305" fill="#1c1c1c">1</text><text x="577" y="305" fill="#1c1c1c">2</text><text x="663" y="305" fill="#ffffff">3</text><text x="723" y="305" fill="#ffffff">4</text>
+  </g>
+</svg>

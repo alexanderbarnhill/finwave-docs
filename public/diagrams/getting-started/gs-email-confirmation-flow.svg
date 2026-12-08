@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 272" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="271" rx="12"/>
+  <rect class="node neutral" x="24" y="40" width="136" height="64" rx="8"/>
+  <text class="label" x="92" y="67" text-anchor="middle">Sign Up</text>
+  <text class="sub" x="92" y="87" text-anchor="middle">create an account</text>
+  <rect class="node neutral" x="178" y="40" width="136" height="64" rx="8"/>
+  <text class="label" x="246" y="67" text-anchor="middle">Email sent</text>
+  <text class="sub" x="246" y="87" text-anchor="middle">confirmation link</text>
+  <rect class="node primary" x="332" y="40" width="136" height="64" rx="8"/>
+  <text class="label primary-text" x="400" y="67" text-anchor="middle">Click the link</text>
+  <text class="sub" x="400" y="87" text-anchor="middle">in the email</text>
+  <rect class="node ok" x="486" y="40" width="136" height="64" rx="8"/>
+  <text class="label" x="554" y="67" text-anchor="middle">Confirmed</text>
+  <text class="sub" x="554" y="87" text-anchor="middle">address verified</text>
+  <rect class="node ok" x="640" y="40" width="136" height="64" rx="8"/>
+  <text class="label" x="708" y="67" text-anchor="middle">Welcome page</text>
+  <text class="sub" x="708" y="87" text-anchor="middle">opens in the app</text>
+
+  <path class="edge" d="M160,72 H170" marker-end="url(#arrow)"/>
+  <path class="edge" d="M314,72 H324" marker-end="url(#arrow)"/>
+  <path class="edge" d="M468,72 H478" marker-end="url(#arrow)"/>
+  <path class="edge" d="M622,72 H632" marker-end="url(#arrow)"/>
+
+  <rect class="node warn" x="96" y="176" width="240" height="64" rx="8"/>
+  <text class="label" x="216" y="203" text-anchor="middle">Didn't get the email?</text>
+  <text class="sub" x="216" y="223" text-anchor="middle">check spam, or Resend Confirmation</text>
+  <path class="edge async" d="M222,104 V168" marker-end="url(#arrow)"/>
+  <path class="edge" d="M270,176 V112" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="278" y="132">resend</text>
+
+  <rect class="node warn" x="384" y="176" width="240" height="64" rx="8"/>
+  <text class="label" x="504" y="203" text-anchor="middle">Link expired or used?</text>
+  <text class="sub" x="504" y="223" text-anchor="middle">enter your email, Send a new link</text>
+  <path class="edge async" d="M420,104 V168" marker-end="url(#arrow)"/>
+  <path class="edge" d="M384,208 H372 V112" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="364" y="160" text-anchor="end">new link</text>
+
+  <text class="sub" x="776" y="260" text-anchor="end">already confirmed? an old link just opens the app</text>
+</svg>

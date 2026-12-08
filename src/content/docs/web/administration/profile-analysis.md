@@ -27,6 +27,8 @@ Each individual has up to ten standard **profile slots**: left and right side fo
 
 Candidate images for a slot are the individual's crops of that side and category, which exist only for **confirmed** identifications.
 
+![The ten profile slots (left and right for dorsal fin, eye patch, head, fluke and body) in filled, fillable and empty states, and auto-fill's preference: single-animal photos, then quality, then newest.](/diagrams/administration/adm-profile-slots.svg)
+
 ## The Profile Analysis page
 
 Open your population's administration and choose **Profile Analysis** in the **Catalog** group. The top bar shows how many individuals are profiled ("X/Y profiled"), a search field (identifier or nickname), the **Missing profiles only** toggle (individuals with no profile image at all) and **Auto-fill all**.

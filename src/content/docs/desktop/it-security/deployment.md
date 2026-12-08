@@ -35,6 +35,8 @@ Download them from the [downloads page](/desktop/download/). For Linux, see [Lin
 - **Windows `.exe`, macOS and Linux AppImage** use finlaunch's built-in updater. Update packages are signed and verified before install. **Automatic updates** is on by default: finlaunch checks on launch and every 6 hours, installs in the background and applies the update the next time the user restarts it. Users can turn this off under **Settings → Version and updates**; finlaunch then checks on launch only and installs when the user chooses.
 - **Linux `.deb` and `.rpm`** installs update through the package manager. Use the finwave repositories so updates arrive with normal system upgrades.
 
+![Windows exe, macOS and AppImage installs update through finlaunch's signed built-in updater; deb and rpm installs update through the finwave package repositories.](/diagrams/desktop/desk-deploy-update-channels.svg)
+
 finlaunch never restarts itself to apply an update, so a running sync is not interrupted.
 
 ## Per-user setup
@@ -56,6 +58,8 @@ finlaunch stores its data per operating-system user, in the application data fol
 | Encrypted database (scans, manifests, sync state, storage connections) | Application data folder |
 | Database encryption key | `.db_keys/` subfolder (restricted permissions on macOS and Linux) |
 | Activity log | `logs/` subfolder, one file per day, kept 30 days |
+
+![Per-user data: the com.finwave.desktop app data folder with the encrypted database, key folder and logs, plus webview storage and the OS keychain.](/diagrams/desktop/desk-deploy-per-user-data.svg)
 
 Sign-in state, the sync key and preferences are kept in the app's webview storage, and a per-device ID in the operating-system keychain. finlaunch does not change the folders it scans. See [Security Model](/desktop/it-security/security-model/).
 

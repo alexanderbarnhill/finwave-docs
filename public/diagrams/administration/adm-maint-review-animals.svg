@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="391" rx="12"/>
+
+  <!-- sources -->
+  <rect class="group" x="24" y="24" width="212" height="252" rx="10"/>
+  <text class="caption" x="38" y="44">Provisional individuals from</text>
+  <rect class="node neutral" x="38" y="52" width="184" height="40" rx="8"/>
+  <text class="label" x="130" y="77" text-anchor="middle">Member suggestion</text>
+  <path class="edge" d="M222,72 L254,72 L254,158 L274,158" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="38" y="106" width="184" height="40" rx="8"/>
+  <text class="label" x="130" y="131" text-anchor="middle">Import</text>
+  <path class="edge" d="M222,126 L254,126"/>
+  <rect class="node neutral" x="38" y="160" width="184" height="40" rx="8"/>
+  <text class="label" x="130" y="185" text-anchor="middle">Attestation (new ID)</text>
+  <path class="edge" d="M222,180 L254,180"/>
+  <rect class="node neutral" x="38" y="214" width="184" height="40" rx="8"/>
+  <text class="label" x="130" y="239" text-anchor="middle">Onboarding roster</text>
+  <path class="edge" d="M222,234 L254,234 L254,158 L274,158" marker-end="url(#arrow)"/>
+  <path class="edge" d="M254,158 L274,158" marker-end="url(#arrow)"/>
+
+  <!-- queue -->
+  <rect class="node warn" x="276" y="132" width="140" height="52" rx="8"/>
+  <text class="label" x="346" y="155" text-anchor="middle">Review Animals</text>
+  <text class="sub" x="346" y="172" text-anchor="middle">Awaiting review</text>
+  <path class="edge" d="M416,158 L432,158 L432,66 L544,66" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="440" y="59">Approve…</text>
+  <rect class="node ok" x="546" y="40" width="230" height="52" rx="8"/>
+  <text class="label" x="661" y="63" text-anchor="middle">Regular catalog individual</text>
+  <text class="sub" x="661" y="80" text-anchor="middle">part of the catalog</text>
+  <path class="edge" d="M416,158 L432,158 L432,158 L544,158" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="440" y="151">Reject: existing</text>
+  <rect class="node primary" x="546" y="123" width="230" height="70" rx="8"/>
+  <text class="label primary-text" x="661" y="147" text-anchor="middle">Merged into an individual</text>
+  <text class="sub" x="661" y="164" text-anchor="middle">photos, boxes, sightings move;</text>
+  <text class="sub" x="661" y="180" text-anchor="middle">provisional record removed</text>
+  <path class="edge" d="M416,158 L432,158 L432,250 L544,250" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="440" y="243">Reject: unknown</text>
+  <rect class="node warn" x="546" y="224" width="230" height="52" rx="8"/>
+  <text class="label" x="661" y="247" text-anchor="middle">Review task “Identify …”</text>
+  <text class="sub" x="661" y="264" text-anchor="middle">status: In review task</text>
+
+  <!-- notification -->
+  <path class="edge async" d="M346,184 L346,342 L544,342" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="452" y="334" text-anchor="middle">every decision</text>
+  <rect class="node neutral" x="546" y="316" width="230" height="52" rx="8"/>
+  <text class="label" x="661" y="339" text-anchor="middle">Suggester notified in app</text>
+  <text class="sub" x="661" y="356" text-anchor="middle">with your comment; no e-mail</text>
+</svg>

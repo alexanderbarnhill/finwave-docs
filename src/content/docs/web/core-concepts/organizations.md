@@ -50,6 +50,8 @@ Only **approved** memberships count. While your join request is pending you cann
 
 An encounter licensed **Private within organization** is visible to members of the organizations linked to it. The submitter always sees their own encounters, and the population's Administrators, Professionals and contributor proxies can see every encounter in their population. Comments and searches follow the same rule.
 
+![A private-within-organization encounter linked to two organizations is visible to their approved members, the submitter and the population's administrators, professionals and contributor proxies — not to pending members, other members or the public.](/diagrams/core-concepts/cc-org-encounter-visibility.svg)
+
 This makes organizations a natural grouping for data access. Research teams that need to share data internally before making it public can use organization-only licensing to control the workflow, and change the licence later.
 
 Each organization can set a **default licence** for encounters submitted under it. Your own default (Account Settings → Preferences) takes priority; the organization's default applies when yours is blank.
@@ -60,9 +62,13 @@ An organization can choose to **accept submissions from non-members** — for ex
 
 If the organization also has **Ask non-members to join** switched on, a non-member's submission also sends a join request to the organization's administrators. finwave tells you this before anything is saved. Both settings are off by default and are found in the organization's settings under **Data Preferences**.
 
+![A guest submits an encounter under an organization that accepts non-member submissions; if that organization also asks non-members to join, a join request goes to its administrators.](/diagrams/core-concepts/cc-non-member-submission.svg)
+
 :::note
 Organization membership is separate from population membership. You can be a member of an organization without being a member of any population that organization contributes to, and vice versa. The two systems are complementary -- organizations control data ownership, populations control research scope.
 :::
+
+![You can hold organization roles and population roles independently: organizations control data ownership, populations control research scope; an encounter belongs to one population and can be linked to several organizations.](/diagrams/core-concepts/cc-org-vs-population-membership.svg)
 
 ## Related
 

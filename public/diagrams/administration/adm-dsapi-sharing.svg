@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="439" rx="12"/>
+
+  <!-- share -->
+  <rect class="node primary" x="24" y="112" width="200" height="84" rx="8"/>
+  <text class="label primary-text" x="124" y="135" text-anchor="middle">Share dataset</text>
+  <text class="sub" x="124" y="152" text-anchor="middle">platform administrator picks</text>
+  <text class="sub" x="124" y="168" text-anchor="middle">a person, Access until (30 d)</text>
+  <text class="sub" x="124" y="184" text-anchor="middle">and link lifetime (4 h)</text>
+  <rect class="node neutral" x="266" y="24" width="224" height="50" rx="8"/>
+  <text class="label" x="378" y="46" text-anchor="middle">Grant on this dataset</text>
+  <text class="sub" x="378" y="63" text-anchor="middle">until the Access until date</text>
+  <path class="edge" d="M224,154 L244,154 L244,49 L264,49" marker-end="url(#arrow)"/>
+  <path class="edge" d="M490,49 L510,49 L510,154 L528,154" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="266" y="86" width="224" height="50" rx="8"/>
+  <text class="label" x="378" y="108" text-anchor="middle">Workbench access</text>
+  <text class="sub" x="378" y="125" text-anchor="middle">no population needed</text>
+  <path class="edge" d="M224,154 L244,154 L244,111 L264,111" marker-end="url(#arrow)"/>
+  <path class="edge" d="M490,111 L510,111 L510,154 L528,154"/>
+  <rect class="node neutral" x="266" y="148" width="224" height="50" rx="8"/>
+  <text class="label" x="378" y="170" text-anchor="middle">API key</text>
+  <text class="sub" x="378" y="187" text-anchor="middle">dataset:download, 1 year, if none</text>
+  <path class="edge" d="M224,154 L244,154 L244,173 L264,173" marker-end="url(#arrow)"/>
+  <path class="edge" d="M490,173 L510,173 L510,154 L528,154"/>
+  <rect class="node neutral" x="266" y="210" width="224" height="50" rx="8"/>
+  <text class="label" x="378" y="232" text-anchor="middle">E-mail</text>
+  <text class="sub" x="378" y="249" text-anchor="middle">links to the dataset</text>
+  <path class="edge" d="M224,154 L244,154 L244,235 L264,235" marker-end="url(#arrow)"/>
+  <path class="edge" d="M490,235 L510,235 L510,154 L528,154"/>
+  <rect class="node ok" x="530" y="104" width="246" height="100" rx="8"/>
+  <text class="label" x="653" y="135" text-anchor="middle">Recipient’s Workbench</text>
+  <text class="sub" x="653" y="152" text-anchor="middle">Datasets → “Shared with you”</text>
+  <text class="sub" x="653" y="168" text-anchor="middle">Download · copy link</text>
+  <text class="sub" x="653" y="184" text-anchor="middle">Scripted downloads panel</text>
+
+  <!-- ending access -->
+  <rect class="group" x="24" y="288" width="752" height="106" rx="10"/>
+  <text class="caption" x="38" y="308">Ending access</text>
+  <rect class="node bad" x="40" y="316" width="232" height="62" rx="8"/>
+  <text class="label" x="156" y="344" text-anchor="middle">Revoke access</text>
+  <text class="sub" x="156" y="361" text-anchor="middle">one person, one dataset</text>
+  <rect class="node bad" x="284" y="316" width="232" height="62" rx="8"/>
+  <text class="label" x="400" y="336" text-anchor="middle">Invalidate the key</text>
+  <text class="sub" x="400" y="353" text-anchor="middle">System Settings → API Keys,</text>
+  <text class="sub" x="400" y="369" text-anchor="middle">or Show a new key</text>
+  <rect class="node bad" x="528" y="316" width="232" height="62" rx="8"/>
+  <text class="label" x="644" y="344" text-anchor="middle">Grant expires</text>
+  <text class="sub" x="644" y="361" text-anchor="middle">the Access until date passes</text>
+  <text class="sub" x="400" y="418" text-anchor="middle">Download links already handed out keep working until they expire (4 hours by default).</text>
+</svg>

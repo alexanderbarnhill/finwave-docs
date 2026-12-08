@@ -25,6 +25,8 @@ In this guide you will learn:
 
 finlaunch is built on Tauri v2. Its interface runs in the system webview, and everything it can ask the operating system to do is declared up front as capabilities, which Tauri enforces at the boundary between the webview and the Rust backend.
 
+![finlaunch security layers: the webview interface reaches the Rust backend only through declared Tauri capabilities; the backend reads chosen folders and keeps data in an encrypted database with its key file.](/diagrams/desktop/desk-sec-boundaries.svg)
+
 ## Declared capabilities
 
 | Permission | Purpose |
@@ -81,6 +83,8 @@ With a connection string, finlaunch signs one-hour, read-only links for individu
 3. Once access is granted, finwave issues a sync key for your account, scoped to syncing (`sync:write`). finlaunch uses it for sync, cloud scans, catalog lookups and support uploads.
 4. If finwave revokes the key, finlaunch discards it and requests a new one.
 5. Signing out closes the database and ends the session.
+
+![Sign-in sequence: finlaunch signs in, checks access, receives a sync-scoped key, replaces it if revoked, and closes the database on sign-out.](/diagrams/desktop/desk-sec-auth-sequence.svg)
 
 On the server, syncs are limited to populations you are a member of, and submitting encounters for other photographers needs the contributor proxy role.
 

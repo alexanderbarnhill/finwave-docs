@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 452" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="451" rx="12"/>
+  <rect class="group" x="234" y="24" width="372" height="376" rx="10"/>
+  <text class="caption" x="248" y="44">Active cohort version (order = precedence)</text>
+
+  <!-- input individual -->
+  <rect class="node neutral" x="24" y="60" width="180" height="56" rx="8"/>
+  <text class="label" x="114" y="85" text-anchor="middle">Individual</text>
+  <text class="sub" x="114" y="102" text-anchor="middle">Female, est. age 11</text>
+  <path class="edge" d="M204,78 L248,78" marker-end="url(#arrow)"/>
+  <g>
+  <rect class="node neutral" x="250" y="60" width="340" height="36" rx="8"/>
+  <text class="sub" x="264" y="83">1</text>
+  <text class="label" x="284" y="83">calf</text>
+  <text class="sub" x="576" y="83" text-anchor="end">Any sex · under 1</text>
+  </g>
+  <path class="edge" d="M590,78 L608,78 L608,126 L592,126" marker-end="url(#arrow)"/>
+  <path class="glyph" d="M618,74.0 L626,82.0 M626,74.0 L618,82.0"/>
+  <text class="sub" x="632" y="82">no fit</text>
+  <g>
+  <rect class="node neutral" x="250" y="108" width="340" height="36" rx="8"/>
+  <text class="sub" x="264" y="131">2</text>
+  <text class="label" x="284" y="131">juvenile</text>
+  <text class="sub" x="576" y="131" text-anchor="end">Any sex · 1 to under 10</text>
+  </g>
+  <path class="edge" d="M590,126 L608,126 L608,174 L592,174" marker-end="url(#arrow)"/>
+  <path class="glyph" d="M618,122.0 L626,130.0 M626,122.0 L618,130.0"/>
+  <text class="sub" x="632" y="130">no fit</text>
+  <g>
+  <rect class="node neutral" x="250" y="156" width="340" height="36" rx="8"/>
+  <text class="sub" x="264" y="179">3</text>
+  <text class="label" x="284" y="179">subadult_male</text>
+  <text class="sub" x="576" y="179" text-anchor="end">Male · 10 to under 18</text>
+  </g>
+  <path class="edge" d="M590,174 L608,174 L608,222 L592,222" marker-end="url(#arrow)"/>
+  <path class="glyph" d="M618,170.0 L626,178.0 M626,170.0 L618,178.0"/>
+  <text class="sub" x="632" y="178">no fit</text>
+  <g>
+  <rect class="node neutral" x="250" y="204" width="340" height="36" rx="8"/>
+  <text class="sub" x="264" y="227">4</text>
+  <text class="label" x="284" y="227">adult_male</text>
+  <text class="sub" x="576" y="227" text-anchor="end">Male · 18 and older</text>
+  </g>
+  <path class="edge" d="M590,222 L608,222 L608,270 L592,270" marker-end="url(#arrow)"/>
+  <path class="glyph" d="M618,218.0 L626,226.0 M626,218.0 L618,226.0"/>
+  <text class="sub" x="632" y="226">no fit</text>
+  <g>
+  <rect class="node ok" x="250" y="252" width="340" height="36" rx="8"/>
+  <text class="sub" x="264" y="275">5</text>
+  <text class="label" x="284" y="275">subadult_female</text>
+  <text class="sub" x="576" y="275" text-anchor="end">Female · 10 to under 12</text>
+  </g>
+  <text class="label" x="618" y="275">first match → assigned</text>
+  <g opacity=".5">
+  <rect class="node neutral" x="250" y="300" width="340" height="36" rx="8"/>
+  <text class="sub" x="264" y="323">6</text>
+  <text class="label" x="284" y="323">adult_female</text>
+  <text class="sub" x="576" y="323" text-anchor="end">Female · 12 and older</text>
+  </g>
+  <text class="sub" x="618" y="322" opacity=".6">not checked</text>
+  <g opacity=".5">
+  <rect class="node warn" x="250" y="348" width="340" height="36" rx="8"/>
+  <text class="sub" x="264" y="371">7</text>
+  <text class="label" x="284" y="371">unknown</text>
+  <text class="sub" x="576" y="371" text-anchor="end">Any sex · no bounds</text>
+  </g>
+  <text class="sub" x="618" y="370" opacity=".6">not checked</text>
+  <text class="sub" x="250" y="434">Unknown fallback: required, always last, catches missing sex or age</text>
+</svg>

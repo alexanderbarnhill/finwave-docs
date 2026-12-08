@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 484" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="483" rx="12"/>
+
+  <!-- wizard -->
+  <rect class="group" x="24" y="24" width="752" height="96" rx="10"/>
+  <text class="caption" x="38" y="44">New version wizard</text>
+  <rect class="node neutral" x="44" y="54" width="216" height="52" rx="8"/>
+  <text class="label" x="152" y="77" text-anchor="middle">1  Start from</text>
+  <text class="sub" x="152" y="94" text-anchor="middle">active version or scratch</text>
+  <rect class="node neutral" x="292" y="54" width="216" height="52" rx="8"/>
+  <text class="label" x="400" y="77" text-anchor="middle">2  Cohorts</text>
+  <text class="sub" x="400" y="94" text-anchor="middle">label, key, sex, ages</text>
+  <rect class="node neutral" x="540" y="54" width="216" height="52" rx="8"/>
+  <text class="label" x="648" y="77" text-anchor="middle">3  Review</text>
+  <text class="sub" x="648" y="94" text-anchor="middle">version note · activate now?</text>
+  <path class="edge" d="M260,80 L290,80" marker-end="url(#arrow)"/>
+  <path class="edge" d="M508,80 L538,80" marker-end="url(#arrow)"/>
+
+  <!-- versions -->
+  <rect class="group" x="24" y="152" width="440" height="240" rx="10"/>
+  <text class="caption" x="38" y="172">Versions</text>
+  <rect class="node primary" x="180" y="184" width="264" height="52" rx="8"/>
+  <text class="label primary-text" x="194" y="207">Version 3 · 7 cohorts</text>
+  <text class="sub" x="194" y="224">used by new analyses</text>
+  <rect class="node ok" x="374" y="199" width="56" height="22" rx="11"/>
+  <text class="sub" x="402" y="214" text-anchor="middle" font-weight="600" fill="#166534">Active</text>
+  <rect class="node neutral" x="180" y="254" width="264" height="52" rx="8"/>
+  <text class="label" x="194" y="277">Version 2 · 6 cohorts</text>
+  <text class="sub" x="194" y="294">inactive</text>
+  <rect class="node neutral" x="180" y="324" width="264" height="52" rx="8"/>
+  <text class="label" x="194" y="347">Version 1 · 5 cohorts</text>
+  <text class="sub" x="194" y="364">      Delete: inactive versions only</text>
+  <path class="glyph" d="M194,354 h12 M198,354 v-2 h4 v2 M195.5,354 l1,11 h7 l1,-11"/>
+  <path class="edge" d="M648,106 L648,136 L312,136 L312,182" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="480" y="132" text-anchor="middle">Create version</text>
+  <path class="edge" d="M180,280 L156,280 L156,210 L178,210" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="144" y="244" text-anchor="end">Activate</text>
+  <text class="edge-label" x="144" y="260" text-anchor="end">(confirm)</text>
+
+  <!-- analyses -->
+  <rect class="node neutral" x="520" y="184" width="256" height="52" rx="8"/>
+  <text class="label" x="648" y="207" text-anchor="middle">SNA run (June)</text>
+  <text class="sub" x="648" y="224" text-anchor="middle">social network analysis</text>
+  <rect class="node neutral" x="520" y="254" width="256" height="52" rx="8"/>
+  <text class="label" x="648" y="277" text-anchor="middle">Composition run (March)</text>
+  <text class="sub" x="648" y="294" text-anchor="middle">composition breakdown</text>
+  <path class="edge async" d="M520,210 L446,210" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="484" y="202" text-anchor="middle">records</text>
+  <path class="edge async" d="M520,280 L446,280" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="484" y="272" text-anchor="middle">records</text>
+
+  <!-- edit warning -->
+  <rect class="node warn" x="24" y="408" width="752" height="52" rx="8"/>
+  <text class="label" x="400" y="431" text-anchor="middle">Edit changes a version in place, for every analysis that recorded it</text>
+  <text class="sub" x="400" y="448" text-anchor="middle">To change cohorts that past analyses relied on, create a new version and activate it instead.</text>
+</svg>

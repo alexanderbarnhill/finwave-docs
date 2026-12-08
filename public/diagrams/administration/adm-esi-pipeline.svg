@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 516" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="515" rx="12"/>
+
+  <!-- sources -->
+  <rect class="group" x="24" y="24" width="210" height="196" rx="10"/>
+  <text class="caption" x="38" y="44">Sources</text>
+  <rect class="node neutral" x="40" y="56" width="178" height="32" rx="8"/>
+  <text class="sub" x="129" y="77" text-anchor="middle">OBIS-SEAMAP (CSV upload)</text>
+  <rect class="node neutral" x="40" y="96" width="178" height="32" rx="8"/>
+  <text class="sub" x="129" y="117" text-anchor="middle">GBIF (sync)</text>
+  <rect class="node neutral" x="40" y="136" width="178" height="32" rx="8"/>
+  <text class="sub" x="129" y="157" text-anchor="middle">OBIS (sync)</text>
+  <text class="sub" x="40" y="188">GBIF, OBIS: taxon search,</text>
+  <text class="sub" x="40" y="204">±10° around population location</text>
+  <path class="edge" d="M218,72 L278,72" marker-end="url(#arrow)"/>
+  <path class="edge" d="M218,112 L278,112" marker-end="url(#arrow)"/>
+  <path class="edge" d="M218,152 L278,152" marker-end="url(#arrow)"/>
+
+  <!-- duplicate check -->
+  <rect class="node neutral" x="280" y="52" width="240" height="108" rx="8"/>
+  <text class="label" x="400" y="79" text-anchor="middle">Duplicate check</text>
+  <text class="sub" x="400" y="96" text-anchor="middle">same source: duplicate</text>
+  <text class="sub" x="400" y="112" text-anchor="middle">other source, same day,</text>
+  <text class="sub" x="400" y="128" text-anchor="middle">≤ 0.5 km: duplicate</text>
+  <text class="sub" x="400" y="144" text-anchor="middle">0,0 coordinates: skipped</text>
+  <path class="edge" d="M520,106 L550,106" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="552" y="52" width="224" height="108" rx="8"/>
+  <text class="label primary-text" x="664" y="95" text-anchor="middle">External sightings layer</text>
+  <text class="sub" x="664" y="112" text-anchor="middle">metadata only, no images</text>
+  <text class="sub" x="664" y="128" text-anchor="middle">never becomes encounters</text>
+
+  <!-- outputs -->
+  <rect class="group" x="288" y="296" width="488" height="188" rx="10"/>
+  <text class="caption" x="302" y="316">Your data</text>
+  <rect class="node ok" x="24" y="328" width="240" height="72" rx="8"/>
+  <text class="label" x="144" y="353" text-anchor="middle">Gap analysis</text>
+  <text class="sub" x="144" y="370" text-anchor="middle">area grid · months</text>
+  <text class="sub" x="144" y="386" text-anchor="middle">individual coverage gaps</text>
+  <rect class="node neutral" x="304" y="328" width="208" height="64" rx="8"/>
+  <text class="label" x="408" y="357" text-anchor="middle">finwave encounters</text>
+  <text class="sub" x="408" y="374" text-anchor="middle">link shown in FW Match</text>
+  <rect class="node neutral" x="556" y="328" width="204" height="64" rx="8"/>
+  <text class="label" x="658" y="357" text-anchor="middle">finwave individuals</text>
+  <text class="sub" x="658" y="374" text-anchor="middle">via cross-references</text>
+  <rect class="node neutral" x="556" y="428" width="204" height="40" rx="8"/>
+  <text class="label" x="658" y="453" text-anchor="middle">Profile External tab</text>
+  <path class="edge" d="M658,392 L658,426" marker-end="url(#arrow)"/>
+  <path class="edge" d="M570,160 L570,240 L144,240 L144,326" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="330" y="233" text-anchor="middle">gap analysis: covered if encounter ±1 day, ≤ 5 km</text>
+  <path class="edge" d="M596,160 L596,272 L408,272 L408,326" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="586" y="265" text-anchor="end">auto-match: same day ±1, ≤ 25 km</text>
+  <path class="edge" d="M650,160 L650,326" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="660" y="214">cross-referenced</text>
+  <text class="edge-label" x="660" y="230">external ID</text>
+  <text class="sub" x="24" y="500">External sightings are excluded from statistics and exports.</text>
+</svg>

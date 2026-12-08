@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 468" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="467" rx="12"/>
+  <rect class="node neutral" x="24" y="32" width="170" height="344" rx="8"/>
+  <text class="label" x="109" y="198" text-anchor="middle">finlaunch</text>
+  <text class="sub" x="109" y="217" text-anchor="middle">workstation</text>
+  <rect class="node primary" x="340" y="32" width="436" height="56" rx="8"/>
+  <text class="label primary-text" x="356" y="55" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">finwave.io</text>
+  <text class="sub" x="356" y="75">sign-in, access check, sync key, catalog, sync, cloud scans, support</text>
+  <path class="edge" d="M194,60 H332" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="263" y="54" text-anchor="middle">HTTPS 443</text>
+  <rect class="node neutral" x="340" y="100" width="436" height="72" rx="8"/>
+  <text class="label" x="356" y="123" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">*.blob.core.windows.net</text>
+  <text class="sub" x="356" y="143">photo uploads via short-lived links; your own Azure storage accounts</text>
+  <text class="sub" x="356" y="161" style="fill:#b45309">uploads skip finwave.io: allow this host if uploads fail</text>
+  <path class="edge" d="M194,128 H332" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="263" y="122" text-anchor="middle">HTTPS 443</text>
+  <rect class="node neutral" x="340" y="184" width="436" height="56" rx="8"/>
+  <text class="label" x="356" y="207" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">finwavepublic.blob.core.windows.net</text>
+  <text class="sub" x="356" y="227">update checks and downloads, APT/RPM repositories, installers</text>
+  <path class="edge" d="M194,212 H332" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="263" y="206" text-anchor="middle">HTTPS 443</text>
+  <rect class="node neutral" x="340" y="252" width="436" height="56" rx="8"/>
+  <text class="label" x="356" y="275" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">server.arcgisonline.com</text>
+  <text class="sub" x="356" y="295">map tiles (location picker, pre-sync review map)</text>
+  <path class="edge" d="M194,280 H332" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="263" y="274" text-anchor="middle">HTTPS 443</text>
+  <rect class="node neutral" x="340" y="320" width="436" height="56" rx="8"/>
+  <text class="label" x="356" y="343" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">fonts.googleapis.com, fonts.gstatic.com</text>
+  <text class="sub" x="356" y="363">the interface font</text>
+  <path class="edge" d="M194,348 H332" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="263" y="342" text-anchor="middle">HTTPS 443</text>
+  <rect class="node neutral" x="340" y="400" width="436" height="48" rx="8" style="stroke-dasharray:5 4"/>
+  <text class="label" x="356" y="420" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">docs.finwave.io</text>
+  <text class="sub" x="356" y="438">documentation links open in your default browser</text>
+  <path class="edge async" d="M194,364 H300 V424 H332" marker-end="url(#arrow)"/>
+  <path class="edge" d="M109,440 V384" marker-end="url(#arrow)" style="stroke:#dc2626"/>
+  <path d="M101,404 l16,16 M117,404 l-16,16" stroke="#dc2626" stroke-width="2"/>
+  <text class="sub" x="126" y="416">no inbound connections</text>
+</svg>

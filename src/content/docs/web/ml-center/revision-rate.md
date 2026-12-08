@@ -38,7 +38,7 @@ Where:
 Revision rate is shown as the **Revision Rate** trend chart in a model's drawer (ML Center › Models). The **Revisions** column in the model tables is something else: the total number of review actions recorded for the model, confirmations included.
 
 :::note
-Fusion re-ranking is automatic, so a model can pick up revised annotations even without human review when co-occurrence fusion is on.
+Fusion re-ranking is automatic, so a model can pick up revised annotations even without human review when co-occurrence fusion is on. Fusion Re-ranked revisions are credited to the identification model.
 :::
 
 ## How revision rate differs from other metrics
@@ -54,6 +54,8 @@ This matters because it reflects the real-world burden on your team:
 | Side Accuracy | Confirmed | How often the side is correct (among reviewed) |
 | ID Accuracy | Confirmed | How often the ID is correct (among reviewed) |
 | **Revision Rate** | **All ML annotations** | **How much of the model's total output required correction** |
+
+![A model's 1,000 machine annotations: 500 not reviewed, 450 confirmed unchanged and 50 revised. Revision rate divides by all 1,000 (5%), while accuracy metrics look only at the 500 reviewed.](/diagrams/ml-center/ml-revision-rate-denominators.svg)
 
 :::note
 An annotation counts as "revised" if it has any non-Confirmed revision. An annotation that was both resized and had its side changed still counts as one revised annotation, not two.
@@ -79,6 +81,8 @@ Because TotalAnnotations includes unreviewed annotations, revision rate is influ
 
 Both populations have the same underlying correction rate among reviewed annotations (10%), but Scenario B shows a higher revision rate because more annotations have been reviewed. As you review more data, revision rate converges toward the true correction rate.
 
+![Scenario A has 500 of 1,000 annotations reviewed and a 5% revision rate; scenario B has 900 reviewed and 9%, although both correct 10% of what they review.](/diagrams/ml-center/ml-revision-rate-scenarios.svg)
+
 :::caution
 If your revision rate is very low but your team has only reviewed a small fraction of total annotations, the number is not yet meaningful. Check **Reviewed %** alongside the rate. The "Preliminary" chip appears when the model has fewer annotations than the Metric sample threshold (default 100).
 :::
@@ -94,6 +98,8 @@ Every model's drawer also shows three metrics computed over distinct annotations
 | **Min Acc** | Annotations whose every revision is Confirmed / All ML annotations x 100 | A lower bound: accuracy if every unreviewed annotation were wrong |
 
 **Reviewed %** also appears as a column in the model tables.
+
+"Any revision" includes automatic ones. An annotation that co-occurrence fusion re-ranked (Fusion Re-ranked) or that was confirmed automatically (Confirmed) counts as **reviewed** even if no person has looked at it. A Fusion Re-ranked annotation also counts as *changed*, so it lowers **Acc (Reviewed)** and **Min Acc**, even if someone later confirms it.
 
 ## When revision rate is most useful
 

@@ -35,11 +35,15 @@ Each concern has:
 - **Evidence photos** — the photos that show it, from any of the individual's encounters.
 - **History** — when it was reported, every status change, and every follow-up.
 
+![Lifecycle of a health concern: Active, Monitoring and Resolved, with reopening and follow-ups from later sightings, and a 1–4 severity scale from Low to Critical.](/diagrams/core-concepts/cc-health-concern-lifecycle.svg)
+
 ## Raising and following a concern
 
 Concerns are recorded in the annotator: select the box showing the animal and raise a concern on it, so the evidence photo is linked to the right individual. Concerns can be recorded on any photo of an encounter.
 
 When the animal is seen again, you can record a **follow-up** on its open concern from the new encounter in the annotator. The follow-up adds the new photos as evidence and appears in the concern's history, so the whole course of an injury is visible in one place.
+
+![A single entanglement concern on HW-007 raised from one encounter and followed up from two later ones until resolved; it appears in the encounter inspector, the profile's Health panel and as a badge.](/diagrams/core-concepts/cc-health-concern-across-encounters.svg)
 
 ## Where concerns appear
 

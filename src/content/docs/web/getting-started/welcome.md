@@ -32,6 +32,8 @@ It is built around three things:
 - **Encounters** — every time an observer photographs a group of animals in the field, the resulting set of photos is recorded as an *encounter*. Encounters are the raw observational record everything else flows from.
 - **Identifications** — the link between an individual in the catalog and a photo in an encounter. finwave uses ML models to propose identifications, but every identification is tracked with an [evidence tier](/web/core-concepts/evidence-tiers/) so you always know how strong the evidence is.
 
+![finwave links encounters (field photos) to a catalog of individuals through identifications, each carrying an evidence tier, within a population.](/diagrams/getting-started/gs-finwave-core-model.svg)
+
 ## Who is finwave for?
 
 - **Researchers** running population studies (mark-recapture, social network, predator-prey, distribution).

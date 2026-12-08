@@ -68,6 +68,8 @@ EOF
 
 The repository metadata is signed with the finwave key (`repo_gpgcheck=1`), and the metadata records a checksum for every package. The individual `.rpm` files are not signed, so `gpgcheck` is off; with `gpgcheck=1`, `dnf` refuses to install them.
 
+![Trust chain: the finwave key signs the repository metadata, which carries a checksum for each package; dnf verifies both.](/diagrams/desktop/desk-linuxrepo-trust-chain.svg)
+
 ### Install
 
 ```bash

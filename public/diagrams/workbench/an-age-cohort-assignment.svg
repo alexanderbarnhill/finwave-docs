@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 566" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="565" rx="12"/>
+  <rect class="node primary" x="130" y="24" width="280" height="44" rx="8"/>
+  <text class="label primary-text" x="270.0" y="51.0" text-anchor="middle">Each individual sighted in the date range</text>
+  <rect class="group" x="636" y="24" width="140" height="214" rx="10"/>
+  <text class="caption" x="650" y="44">sex</text>
+  <text class="sub" x="706" y="70" text-anchor="middle">from the</text>
+  <text class="sub" x="706" y="86" text-anchor="middle">individual's record</text>
+  <rect class="node primary" x="656" y="100" width="100" height="30" rx="8"/>
+  <text class="label primary-text" x="706.0" y="120.0" text-anchor="middle">Male</text>
+  <rect class="node primary" x="656" y="142" width="100" height="30" rx="8"/>
+  <text class="label primary-text" x="706.0" y="162.0" text-anchor="middle">Female</text>
+  <rect class="node primary" x="656" y="184" width="100" height="30" rx="8"/>
+  <text class="label primary-text" x="706.0" y="204.0" text-anchor="middle">Unknown</text>
+  <path class="edge" d="M410,46 H628" marker-end="url(#arrow)"/>
+  <text class="caption" x="280" y="88">age cohort</text>
+  <path class="edge" d="M270,68 V92" marker-end="url(#arrow)"/>
+  <polygon class="node neutral" points="270,94.0 420.0,140 270,186.0 120.0,140" stroke-linejoin="round"/>
+  <text class="label" x="270" y="137" text-anchor="middle" font-size="13">Manual age class</text>
+  <text class="label" x="270" y="154" text-anchor="middle" font-size="13">matches a cohort?</text>
+  <rect class="node ok" x="476" y="121" width="136" height="38" rx="8"/>
+  <text class="label" x="544.0" y="145.0" text-anchor="middle">That cohort</text>
+  <path class="edge" d="M420,140 H468" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="444" y="130" text-anchor="middle">yes</text>
+  <polygon class="node neutral" points="270,216.0 420.0,262 270,308.0 120.0,262" stroke-linejoin="round"/>
+  <text class="label" x="270" y="259" text-anchor="middle" font-size="13">Date of birth on or</text>
+  <text class="label" x="270" y="276" text-anchor="middle" font-size="13">before the end date?</text>
+  <path class="edge" d="M270,186 V214" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="284" y="204" text-anchor="start">no</text>
+  <rect class="node neutral" x="476" y="243" width="136" height="38" rx="8"/>
+  <text class="label" x="544.0" y="267.0" text-anchor="middle">Unknown cohort</text>
+  <path class="edge" d="M420,262 H468" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="446" y="249" text-anchor="middle">no / missing</text>
+  <rect class="node neutral" x="150" y="332" width="240" height="40" rx="8"/>
+  <text class="label" x="270.0" y="357.0" text-anchor="middle">Age at the analysis end date</text>
+  <path class="edge" d="M270,308 V324" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="284" y="320" text-anchor="start">yes</text>
+  <polygon class="node neutral" points="270,384.0 420.0,430 270,476.0 120.0,430" stroke-linejoin="round"/>
+  <text class="label" x="270" y="427" text-anchor="middle" font-size="13">First cohort (in order) whose</text>
+  <text class="label" x="270" y="444" text-anchor="middle" font-size="13">age range and sex fit?</text>
+  <path class="edge" d="M270,372 V382" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="476" y="411" width="136" height="38" rx="8"/>
+  <text class="label" x="544.0" y="435.0" text-anchor="middle">That cohort</text>
+  <path class="edge" d="M420,430 H468" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="444" y="420" text-anchor="middle">found</text>
+  <rect class="node neutral" x="202" y="500" width="136" height="38" rx="8"/>
+  <text class="label" x="270.0" y="524.0" text-anchor="middle">Unknown cohort</text>
+  <path class="edge" d="M270,476 V492" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="284" y="490" text-anchor="start">none</text>
+  <rect class="node warn" x="476" y="494" width="300" height="50" rx="8"/>
+  <text class="sub" x="626" y="515" text-anchor="middle">Needs an active cohort version</text>
+  <text class="sub" x="626" y="532" text-anchor="middle">with an Unknown cohort</text>
+</svg>

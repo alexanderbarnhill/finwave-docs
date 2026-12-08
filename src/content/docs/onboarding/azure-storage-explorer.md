@@ -15,6 +15,8 @@ quickRef:
 
 This guide is for contributors who received a **SAS link** from finwave by email and need to upload files into our Azure blob container. You do **not** need an Azure account, and you do not need to install finlaunch, the finwave desktop app — only Microsoft's free **Azure Storage Explorer** tool.
 
+![Hand-off diagram: finwave e-mails a SAS link, you install Storage Explorer, attach the container, upload, and e-mail finwave, who then process the files.](/diagrams/onboarding/onb-ase-sas-handoff.svg)
+
 :::note[Not what you're looking for?]
 If you've been asked to install **finlaunch**, the finwave desktop app, instead — to scan an image archive, review the encounters it builds, and sync them — see the [Desktop Client onboarding guide](/desktop/onboarding/overview/). The two paths solve different problems:
 
@@ -111,6 +113,8 @@ We will send you a **SAS URL** for a specific blob container. It will look like 
 ```
 https://<account>.blob.core.windows.net/<container>?sv=...&se=...&sp=...&sig=...
 ```
+
+![Annotated SAS URL showing the storage account, container, expiry, permissions and signature parts.](/diagrams/onboarding/onb-ase-sas-url-anatomy.svg)
 
 1. Open the email or message where we sent you this link.
 2. Select the entire link.

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+
+  <!-- states -->
+  <rect class="node neutral" x="24" y="110" width="160" height="52" rx="8"/>
+  <text class="label" x="104" y="133" text-anchor="middle">Encounter</text>
+  <text class="sub" x="104" y="150" text-anchor="middle">visible</text>
+  <rect class="node warn" x="290" y="92" width="236" height="88" rx="8"/>
+  <text class="label" x="408" y="117" text-anchor="middle">Being deleted</text>
+  <text class="sub" x="408" y="134" text-anchor="middle">hidden; admins can still open it</text>
+  <text class="sub" x="408" y="150" text-anchor="middle">purges on: deletion date + window</text>
+  <text class="sub" x="408" y="166" text-anchor="middle">window: 30 days by default (1–365)</text>
+  <rect class="node bad" x="616" y="110" width="160" height="52" rx="8"/>
+  <text class="label" x="696" y="133" text-anchor="middle">Permanently removed</text>
+  <text class="sub" x="696" y="150" text-anchor="middle">cannot be undone</text>
+  <path class="edge" d="M184,136 L288,136" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="236" y="128" text-anchor="middle">Delete</text>
+  <text class="edge-label" x="236" y="154" text-anchor="middle">reason required</text>
+  <path class="edge ok-edge" d="M408,92 L408,56 L104,56 L104,108" marker-end="url(#arrow-ok)"/>
+  <text class="edge-label" x="256" y="50" text-anchor="middle">Restore with a reason, before the purge date</text>
+  <path class="edge bad-edge" d="M526,124 L614,124" marker-end="url(#arrow-bad)"/>
+  <text class="edge-label" x="570" y="116" text-anchor="middle">Purge now</text>
+  <path class="edge async" d="M470,180 L470,206 L696,206 L696,164" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="583" y="226" text-anchor="middle">purge date passed: removed within the hour</text>
+
+  <!-- notes -->
+  <path class="glyph" d="M36,266 h14 M38,266 v-5 a5,5 0 0 1 10,0 v5 M41,269 a2,2 0 0 0 4,0"/>
+  <text class="sub" x="60" y="268">On delete and on restore, the owner, administrators and professionals get an app notification and an e-mail with the reason.</text>
+  <text class="sub" x="60" y="290">Changing the retention window affects only encounters deleted afterwards.</text>
+</svg>

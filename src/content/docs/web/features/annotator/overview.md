@@ -35,6 +35,8 @@ It opens *over* a parent page rather than replacing it. You can launch it on a s
 
 The parent page stays mounted behind the workspace. Closing the annotator (Esc or the close button) drops you back where you were, including your position in the encounter gallery.
 
+![Diagram: the annotator opens over an encounter gallery, a review task or the confirmation queue, and closing it returns you to the same place.](/diagrams/features/feat-ann-overview-entry-points.svg)
+
 ## Layout
 
 **Toolbar (top)** — from left to right:
@@ -103,6 +105,8 @@ Drawing boxes is covered in [Manual Annotations](/web/features/annotator/manual-
 There is no Save button for annotations. Every change — a new box, a resize, a confirm, a relabel, a delete — is queued and sent to the server automatically a moment after you make it. You can keep working while it saves.
 
 If a save fails (for example, a dropped connection), the change is kept in your browser and retried with increasing back-off. After repeated failures you'll see "Failed to save annotation. Changes are preserved locally."; pending changes are replayed the next time the annotator loads (within an hour).
+
+![Diagram: annotation edits are queued and saved automatically; failed saves are kept in the browser, retried with back-off and replayed on the next load within an hour; Image info is saved with its own button.](/diagrams/features/feat-ann-overview-saving.svg)
 
 Image info fields are the exception: they're saved with the **Save image info** button on the Image info tab.
 

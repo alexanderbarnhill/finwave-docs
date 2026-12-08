@@ -37,6 +37,8 @@ These are all valid forms of evidence, but they have very different confidence l
 **The history can tolerate uncertainty. The image corpus cannot.** An animal's sighting timeline can include records of varying confidence -- that's just good provenance tracking. But an animal's image collection (the crops used as profile images and reference data for future identifications) must never contain a wrongly-attributed photo. One bad image corrupts the reference set that all future IDs depend on.
 :::
 
+![Two containers: the sighting history holds Attested, Model-corroborated and Confirmed records; the image corpus holds only Confirmed ones. Model-suggested records stay outside both until reviewed.](/diagrams/core-concepts/cc-history-vs-corpus.svg)
+
 ## The four tiers
 
 | Tier | Name | How it's created | Has bounding box? | Images extracted? | In sighting history? |
@@ -57,7 +59,7 @@ Attested is **not** a historical-only tier. It is the standard way of recording 
 - **Desktop client import metadata** — when bulk-onboarding an archive through the [desktop client](/desktop/getting-started/what-is-it/), each encounter folder can declare a list of individuals known to be present. Those individuals become attested records on the encounter when the manifest is synced.
 - **Photo captions, filenames and folders** — when the population has auto-tagging switched on, finwave reads identifier tokens from each photo's IPTC caption, its filename, or (for desktop uploads) the catalog folder it was filed under. Tokens that match known individuals — using the population's identifier aliases, ignoring case and leading zeros — become attested records. This is the bridge for photographers who already write IDs into their photos as part of their normal workflow.
 
-A caption or filename never produces a **Confirmed** identification on its own: free text is always attested. Confirmation needs a confirmed box on a photo. If a name matches more than one individual, nothing is recorded rather than guessing.
+A caption or filename on its own produces an attested record, not a **Confirmed** identification: confirmation needs a confirmed box on a photo. The one exception is the 1:1 auto-assign: with auto-tagging on, if a photo's caption, filename or catalog folder names **exactly one** catalogued individual **and** the detector finds **exactly one** animal in that photo, finwave confirms that box as the individual straight away (see [Creating encounters](/web/features/encounters/creating/)). If a name matches more than one individual, nothing is recorded rather than guessing; if the detector finds no animal or several, the name stays attested.
 
 #### Adding visual IDs to encounters today
 
@@ -72,7 +74,7 @@ Attested records have no bounding box and no image crop. They will only contribu
 A model-suggested identification means an ML model detected an animal in a photo and proposed an identity, but there is no corroborating evidence from the contributor's records. This is a candidate for review, not a historical record.
 
 :::caution
-ModelSuggested identifications do **not** appear in an animal's sighting history. They are reviewed box by box in the annotator; in an encounter's gallery, the **Model-suggested** filter shows the photos that have them. This prevents unreliable model predictions from polluting an animal's timeline.
+ModelSuggested identifications do **not** appear in an animal's sighting history. They are reviewed box by box in the annotator; in an encounter's gallery, the **Suggested** filter shows the photos that have them. This prevents unreliable model predictions from polluting an animal's timeline.
 :::
 
 ### ModelCorroborated (Tier 2)
@@ -93,6 +95,8 @@ A confirmed identification means a human has reviewed the bounding box and the i
 
 - **Multiple tiers can coexist.** The same animal can have both an attested and a model-suggested record for the same encounter. These are merged when one is promoted.
 
+![Tier promotion: attested and model-suggested records can be promoted to model-corroborated or confirmed, model-corroborated to confirmed; tiers never move down.](/diagrams/core-concepts/cc-evidence-tier-promotion.svg)
+
 ## The confirmation queue
 
 The [confirmation queue](/web/features/confirmation-queue/) in the Workbench lists **model-corroborated** identifications only: the model drew a box on a specific fin *and* agrees with a contributor's report. Every item is something you can confirm on a specific photo. More recent encounters come first.
@@ -112,7 +116,7 @@ Every animal pill on encounter cards, the encounter page and the Workbench carri
 | 1 | **Model-suggested** | light bulb |
 | 0 | **Attested** | person outline |
 
-When you filter the Encounters page by an individual, that individual's pill is highlighted on each result so you can see the tier of the match. In an encounter's gallery, the annotation filter switches between **All**, **Confirmed only** and **Model-suggested** boxes.
+When you filter the Encounters page by an individual, that individual's pill is highlighted on each result so you can see the tier of the match. In an encounter's gallery, the annotation filter switches between **All**, **Confirmed** (confirmed boxes only) and **Suggested** (model-suggested boxes only).
 
 ## Related
 

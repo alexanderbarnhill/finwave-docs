@@ -6,7 +6,7 @@ sidebar:
 quickRef:
   - "Add from the left 'Add to graph' palette: drag an individual onto the canvas or click it. Right-click canvas → Add individual opens the palette"
   - "Palette search: identifier, nickname, or alt ID. Individuals already on the graph are flagged but can still be added"
-  - "Build → Add individual manually… for animals not in finwave (ID/name, sex, birth year). Manual nodes aren't linked to a record"
+  - "Build → Add individual manually… for deceased animals not in finwave (ID/name, sex, birth year). Added as deceased (†), not linked to a record"
   - "Inspector is read-only for finwave individuals (identity, sex, alt IDs, notes) — edit those on the profile or in population administration"
   - "Birth and death year: pencil in the Inspector's Demographics. Saved to the individual's record everywhere, not just the graph"
   - "A death year marks the node deceased: † prefix, deceased styling, birth–death range on the label (e.g. T012 (♀, 2010–2019))"
@@ -52,7 +52,7 @@ Some animals belong in a catalog graph but aren't in finwave — typically indiv
 | **Sex** | Unknown (default), Female, or Male. |
 | **Birth year** | Optional. |
 
-Click **Add individual** to place the node. A manual node is **not linked to a finwave record**: it exists only in this graph, and nothing you do to it changes the population catalogue. To record a death year (and mark it deceased), select the node and edit it in the Inspector — see below.
+Click **Add individual** to place the node. The node is **marked deceased** (†, deceased styling) straight away — the dialog is meant for deceased animals. A manual node is **not linked to a finwave record**: it exists only in this graph, and nothing you do to it changes the population catalogue. To add a death year, select the node and edit it in the Inspector — see below.
 
 ## The Inspector
 
@@ -82,13 +82,15 @@ Birth and death year *can* be changed from the builder:
 Birth and death year are saved to the individual's record everywhere in finwave, not just this graph. A confirmation (*"…'s record updated"*) appears when the change is saved. If the record can't be updated — for example because you don't have edit rights on the population — finwave says so; the graph keeps your change, but the individual's record does not.
 :::
 
+![Diagram comparing node types: editing birth or death year on a linked individual updates its record everywhere in finwave, while edits to a manually added node stay in the graph.](/diagrams/workbench/wb-cb-linked-vs-manual.svg)
+
 ### Manually added individuals
 
 For a manual node, the Inspector shows an **Edit details** form instead: **ID / name**, **Sex**, **Birth year**, and **Death year**. Click **Apply** to update the node. These edits stay in the graph.
 
 ## Deceased individuals
 
-A node is shown as deceased when the individual's record has a death year, or when you give it a death year in the Inspector. Deceased nodes:
+A node is shown as deceased when the individual's record has a death year, when you give it a death year in the Inspector, or when it was added with **Add individual manually…** (always added as deceased). Deceased nodes:
 
 - get a `†` in front of their label,
 - show the birth–death range on the label — for example `T012 (♀, 1985–2019)`,

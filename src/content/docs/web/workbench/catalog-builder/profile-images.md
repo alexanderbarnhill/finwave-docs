@@ -41,6 +41,8 @@ Click **Load** to fetch and apply. While images load, a loader covers the canvas
 - **A side and/or category chosen** — the first image matching the filter is used. If the fallback option is on, individuals with no match get any available image.
 - **Per-node overrides** (see [below](#choosing-the-image-for-one-node)) take precedence over the graph setting for that node.
 
+![Flowchart of how a node's image is chosen: unmatched and graph-link nodes are skipped; a per-node override wins; with Side and Category on Any the current profile picture is used; otherwise the first matching image, then any available image if fallback is on, else a no-photo placeholder.](/diagrams/workbench/wb-cb-image-resolution.svg)
+
 ### How nodes get matched to animals
 
 For each node on the active graph, finwave resolves it to an animal in the population catalogue:

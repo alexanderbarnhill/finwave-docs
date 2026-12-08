@@ -37,6 +37,8 @@ finwave sends a confirmation email to the address you signed up with. Click the 
 - **Link expired or already used?** The confirmation page lets you enter your email and click **Send a new link**.
 - **Already confirmed?** Opening an old confirmation link simply takes you into the app.
 
+![Sign-up flow: a confirmation email is sent, clicking its link confirms the address and opens the welcome page; if the email is missing or the link expired, you can resend it.](/diagrams/getting-started/gs-email-confirmation-flow.svg)
+
 Until your address is confirmed, the banner reminds you that confirming unlocks all features. On some deployments signing in is blocked until you confirm; the sign-in page then tells you so.
 
 ## Signing in
@@ -58,6 +60,8 @@ If your session runs out you'll see **"Your session has expired. Please log in a
 For your privacy, the confirmation message after step 2 is the same whether or not the address has an account: *"If an account exists for that address, we've sent reset instructions."* It can take a few minutes to arrive — check your spam folder.
 
 Reset links are only valid for a short time (about two hours). If yours has expired, request a new one.
+
+![Password reset: request a reset link, always receive the same neutral reply, then use the emailed link within about two hours to set a new password.](/diagrams/getting-started/gs-password-reset-flow.svg)
 
 To change a password you still know, use **Settings → Password & Security** instead.
 

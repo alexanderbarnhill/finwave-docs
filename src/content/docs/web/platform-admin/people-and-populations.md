@@ -81,6 +81,8 @@ The application drawer shows what the applicant submitted: the species, the stud
 | **In Review** | **Reject** | Asks for comments for the applicant, then moves to **Rejected**. |
 | **Rejected** | **Re-open** | Moves back to **In Review**. |
 
+![Population applications move from New to In Review, then to Accepted or Rejected; rejected ones can be re-opened. Approving creates the population with the applicant as administrator, copies the study area and links their organization as steward.](/diagrams/platform-admin/pa-application-lifecycle.svg)
+
 The applicant is notified at every status change. When you approve or reject, your comments are included in the message.
 
 ### What approving does

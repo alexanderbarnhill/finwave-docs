@@ -88,6 +88,8 @@ Click **Duplicates** in selection mode, or **Find duplicates** under View option
 1. **Hash match** — photos with the identical file content (SHA-256), whatever their names.
 2. **Metadata match** — photos with the same filename, dimensions, and capture date, which catches re-encoded copies.
 
+![Diagram: duplicates are found by an identical-hash pass and then a filename, dimensions and capture-date pass; in each group the first copy is kept and the others are selected for removal before you confirm.](/diagrams/features/feat-enc-gallery-duplicates.svg)
+
 A banner reports how many duplicate groups were found and how many photos are marked for removal. Duplicates are highlighted and the rest of the gallery is dimmed; in each group the first copy is kept and the others are selected for removal. Change the selection to keep a different copy, then click **Remove duplicates** (which uses the same delete confirmation), or **Cancel**.
 
 :::note

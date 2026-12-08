@@ -52,6 +52,8 @@ Population administrators add individuals under **Administration → Individuals
 When someone with the **Suggest New Animals** permission (Professionals and Administrators by default) names an animal during annotation that isn't in the catalog yet, finwave creates a provisional record. Provisional animals wait in **Review Animals** in population administration, where an administrator approves or rejects each one, optionally with a comment.
 :::
 
+![A name entered in the annotator for an unknown animal creates a provisional record that an administrator approves into the catalog or rejects in Review Animals.](/diagrams/core-concepts/cc-provisional-animal-flow.svg)
+
 ## Alternate IDs and identifier aliases
 
 Different research groups often use different naming conventions for the same individuals. finwave has two tools for this:
@@ -60,6 +62,8 @@ Different research groups often use different naming conventions for the same in
 - **Identifier aliases** -- population-wide rules that collapse identifier *variants* to one catalog animal. For example, a population whose animals are named M001 but whose photo filenames say ML001 (left side) and MR001 (right side) can map both to M001 and record the side from the code. Administrators write and test these rules under **Settings → Identifier aliases** by giving examples; no regular expressions needed.
 
 Whenever finwave turns a name into an individual — model identifications, filenames, photo captions, imports and search — it applies the population's aliases and ignores differences in case and leading zeros. If a name matches more than one individual, finwave does not guess.
+
+![Names from filenames, captions, imports and models are normalised (case, leading zeros) and passed through identifier alias rules to a single catalog individual, M001; ambiguous matches record nothing.](/diagrams/core-concepts/cc-identifier-alias-resolution.svg)
 
 ## Marking an individual missing
 

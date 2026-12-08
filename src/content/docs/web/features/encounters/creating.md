@@ -168,6 +168,8 @@ If you chose public visibility, a follow-up question appears:
 - **No, no contact needed** (default) -- your data may be used for conservation, science, and education without contacting you. This is the most permissive option and maximizes the reach of your contribution.
 - **Yes, contact me** -- anyone wishing to use your data must contact you first.
 
+![Diagram: choosing public and no contact gives Public open access; public with contact gives Public with attribution; organization only gives Private within organization, visible to members of the selected organizations. You and the population's administrators, professionals and contributor proxies always see the encounter.](/diagrams/features/feat-enc-create-licence-decision.svg)
+
 ### How the three license levels work
 
 | Public? | Contact required? | License | Who can see it |
@@ -210,6 +212,8 @@ This is useful for onboarding historical data from field photographers who are n
 ## What happens after submission
 
 A **Submission Progress** card replaces the bottom of the form. While it runs, the form is locked and finwave keeps you on the page -- the browser also asks before you close the tab -- until the submission finishes or you cancel it.
+
+![Diagram: after you submit, the encounter is saved, images upload directly to storage with retry, skip and cancel options, then the ML pipeline runs detection, classification and identification in the background before you view the encounter.](/diagrams/features/feat-enc-create-after-submit.svg)
 
 ### Step 1: Encounter saved
 

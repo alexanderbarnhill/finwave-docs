@@ -31,8 +31,10 @@ Day-to-day work (reviewing identifications, browsing individuals, running analys
 1. **Scan** -- Index every file in one or more local folders or Azure blob locations. Nothing is uploaded.
 2. **Discover** -- Read image EXIF/IPTC metadata, spreadsheets and folder names for dates, places, photographers and individual IDs.
 3. **Manifest** -- Group the photos into encounters, then review them: map photographer names to finwave users, match identifiers to the population catalog, fill in missing locations and check organizations and licenses. An approval checklist shows what is left.
-4. **Approve** -- Choose which encounters to include. Encounters that are missing a photographer, date or location are held back automatically.
+4. **Approve** -- Choose which encounters to include. Encounters that are missing a photographer, date or location, or assigned to an organization their photographer is not in, are held back automatically.
 5. **Sync** -- Preview what will be created, confirm, and upload. Sync can be paused and resumed, and a live pipeline view shows how far each image has got on finwave.
+
+![finlaunch workflow: Scan and Discover run locally, Manifest and Approve read from finwave, Sync uploads approved encounters to the finwave web app.](/diagrams/desktop/desk-what-workflow.svg)
 
 Each stage saves its state, so you can close finlaunch and continue later.
 
@@ -42,6 +44,8 @@ Each stage saves its state, so you can close finlaunch and continue later.
 - **Building a manifest** reads from finwave: the population's individual catalog and identifier rules, finwave users (to map photographer names) and existing location names. It does not upload your photos or their metadata.
 - **Approving a manifest** registers a summary with finwave (version, grouping rules, encounter and image counts) so population administrators can see what was imported.
 - **Syncing** uploads the approved encounters and their images.
+
+![Diagram of what stays on your computer (folders, scans, manifests) versus what finlaunch reads from or sends to finwave, and when.](/diagrams/desktop/desk-what-data-boundary.svg)
 
 You can also choose to send a manifest's rules or encounter list, or your activity log, to the finwave team for support. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
 

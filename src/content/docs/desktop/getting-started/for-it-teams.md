@@ -33,6 +33,8 @@ In this guide you will learn:
 | Activity log | Always on, kept for 30 days, exportable |
 | Updates | Signed update packages; Linux repositories with signed metadata |
 
+![finlaunch on a workstation: UI and Rust backend, read-only access to chosen folders, encrypted local database, and outbound-only HTTPS to finwave, Azure storage, the update feed and map/font services.](/diagrams/desktop/desk-it-overview-architecture.svg)
+
 ## Permissions
 
 finlaunch is built on Tauri v2, which restricts what the interface can do through declared capabilities: file read and write, the native file and folder dialogs, notifications, opening links in the default browser, HTTP requests, operating-system information, launch at login, the updater and restarting the app after an update. Clipboard access and running other programs are not declared. See [Security Model](/desktop/it-security/security-model/) for the full list and what each is used for.

@@ -69,6 +69,8 @@ Seven tiles for the selected period: **Active users**, **Sessions**, **Encounter
   | **Heavy** | 51–100 |
   | **Power** | More than 100 |
 
+  ![The workflow funnel from encounters to images, reviews and matches, and the engagement buckets from Casual (1–5 events) to Power (more than 100).](/diagrams/administration/adm-usage-funnel.svg)
+
 - **Top Users** -- the 15 most active users by event count.
 - **Feature Adoption Trends** -- weekly counts for the top 10 event types.
 - **Top Individuals Viewed** -- the individuals whose profiles are opened most.

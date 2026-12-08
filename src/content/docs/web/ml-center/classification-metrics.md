@@ -30,6 +30,8 @@ After a detection model locates a feature in an image, a classification model de
 
 Every time a researcher reviews an ML annotation and changes its side from left to right (or vice versa) before confirming, that generates a SideChanged revision. The metric subtracts those corrections from the total confirmed count to determine how many the model got right on its own.
 
+![Side accuracy example: 6 of 100 confirmed annotations had their side changed, giving 94%, which falls in the good band above 90.](/diagrams/ml-center/ml-side-accuracy.svg)
+
 In the ML Center's **Models** section this is the **Accuracy** column of the Classification table. A model's drawer also shows it with a "Classification Accuracy" trend chart.
 
 ### Interpreting the values
@@ -46,7 +48,7 @@ Low side accuracy does not just mean extra clicks for reviewers. Incorrect side 
 
 - Only annotations produced by this classification model are counted -- human-created annotations do not generate side revisions.
 - There is no category filter: every confirmed annotation attributed to the model counts, whatever its category.
-- Automatically confirmed identifications also record a Confirmed revision and count in the denominator.
+- Automatically confirmed identifications also record a Confirmed revision. Like every review action, it is credited to the model the annotation is attributed to (its source model), so it counts in this denominator only for annotations attributed to this side model.
 - If no annotations have been confirmed yet (Confirmed = 0), the metric displays as "—".
 
 :::note

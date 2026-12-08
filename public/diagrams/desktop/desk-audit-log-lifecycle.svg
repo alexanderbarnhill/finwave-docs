@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="339" rx="12"/>
+  <rect class="node neutral" x="24" y="40" width="200" height="64" rx="8"/>
+  <text class="label" x="124" y="68" text-anchor="middle">App actions</text>
+  <text class="sub" x="124" y="88" text-anchor="middle">scan, sync, manifest, auth …</text>
+
+  <rect class="node neutral" x="272" y="40" width="248" height="64" rx="8"/>
+  <text class="label" x="396" y="68" text-anchor="middle" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">logs/audit.YYYY-MM-DD.log</text>
+  <text class="sub" x="396" y="88" text-anchor="middle">one JSON object per line, append-only</text>
+
+  <rect class="node neutral" x="568" y="40" width="208" height="64" rx="8"/>
+  <text class="label" x="672" y="68" text-anchor="middle">Activity log view</text>
+  <text class="sub" x="672" y="88" text-anchor="middle">level, category, search</text>
+
+  <path class="edge" d="M224,72 H264" marker-end="url(#arrow)"/>
+  <path class="edge" d="M520,72 H560" marker-end="url(#arrow)"/>
+
+  <!-- retention -->
+  <path class="edge" d="M360,104 V180" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="368" y="146">at startup</text>
+  <rect class="node neutral" x="272" y="188" width="176" height="64" rx="8"/>
+  <g fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M286,206 h16 M291,206 v-3 h6 v3 M288,206 l1.5,16 h9 l1.5,-16"/>
+  </g>
+  <text class="label" x="370" y="216" text-anchor="middle">Deleted</text>
+  <text class="sub" x="370" y="236" text-anchor="middle">files older than 30 days</text>
+
+  <!-- exports -->
+  <path class="edge async" d="M610,104 V146 H531 V180" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M701,104 V180" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="701" y="146" text-anchor="middle">Export (manual)</text>
+  <rect class="node neutral" x="456" y="188" width="150" height="64" rx="8"/>
+  <text class="label" x="531" y="216" text-anchor="middle">Save as file</text>
+  <text class="sub" x="531" y="236" text-anchor="middle">JSON lines or CSV</text>
+  <rect class="node primary" x="626" y="188" width="150" height="64" rx="8"/>
+  <text class="label primary-text" x="701" y="216" text-anchor="middle">Send to finwave</text>
+  <text class="sub" x="701" y="236" text-anchor="middle">filtered entries</text>
+
+  <!-- note -->
+  <rect class="node bad" x="24" y="276" width="752" height="40" rx="8" style="fill:#ffffff"/>
+  <text class="sub" x="400" y="301" text-anchor="middle"><tspan font-weight="600" fill="#1c1c1c">Never logged:</tspan> file contents, passwords, session tokens, the sync key, Azure credentials</text>
+</svg>

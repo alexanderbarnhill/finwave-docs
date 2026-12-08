@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 406" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="405" rx="12"/>
+  <rect class="group" x="24" y="20" width="500" height="306" rx="10"/>
+  <text class="caption" x="38" y="40">local folders: runs entirely on your machine</text>
+
+  <rect class="node neutral" x="44" y="56" width="170" height="60" rx="8"/>
+  <text class="label" x="129" y="81" text-anchor="middle">1 Scan</text>
+  <text class="sub" x="129" y="100" text-anchor="middle">index and classify files</text>
+  <rect class="node primary" x="254" y="56" width="250" height="60" rx="8"/>
+  <text class="label primary-text" x="379" y="81" text-anchor="middle">2 Discover</text>
+  <text class="sub" x="379" y="100" text-anchor="middle">read metadata</text>
+  <rect class="node neutral" x="580" y="56" width="196" height="60" rx="8"/>
+  <text class="label" x="678" y="81" text-anchor="middle">3 Manifest</text>
+  <text class="sub" x="678" y="100" text-anchor="middle">group photos into encounters</text>
+  <path class="edge" d="M214,86 H246" marker-end="url(#arrow)"/>
+  <path class="edge" d="M504,86 H572" marker-end="url(#arrow)"/>
+
+  <path class="edge" d="M266,116 V286"/>
+  <path class="edge" d="M266,161 H274"/>
+  <path class="edge" d="M266,221 H274"/>
+  <path class="edge" d="M266,281 H274"/>
+  <rect class="node neutral" x="274" y="136" width="230" height="50" rx="8"/>
+  <text class="label" x="389" y="157" text-anchor="middle">Image EXIF, IPTC, XMP</text>
+  <text class="sub" x="389" y="175" text-anchor="middle">date, GPS, camera, caption, creator</text>
+  <rect class="node neutral" x="274" y="196" width="230" height="50" rx="8"/>
+  <text class="label" x="389" y="217" text-anchor="middle">Spreadsheets</text>
+  <text class="sub" x="389" y="235" text-anchor="middle">columns, sample rows, candidates</text>
+  <rect class="node neutral" x="274" y="256" width="230" height="50" rx="8"/>
+  <text class="label" x="389" y="277" text-anchor="middle">Folder names</text>
+  <text class="sub" x="389" y="295" text-anchor="middle">date, place, ID, photographer</text>
+
+  <text class="sub" x="44" y="150">Nothing is uploaded.</text>
+  <text class="sub" x="44" y="168">Patterns found in folder</text>
+  <text class="sub" x="44" y="186">names carry a confidence</text>
+  <text class="sub" x="44" y="204">score.</text>
+
+  <rect class="node neutral" x="44" y="342" width="732" height="40" rx="8"/>
+  <text class="sub" x="410" y="367" text-anchor="middle">Azure Blob Storage sources are scanned by a finwave cloud worker instead of your machine.</text>
+</svg>

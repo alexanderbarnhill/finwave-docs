@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="419" rx="12"/>
+
+  <!-- plan view, not to scale -->
+  <circle cx="230" cy="214" r="160" fill="none" stroke="#1f6fe6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <circle cx="230" cy="214" r="56" fill="#dcfce7" fill-opacity=".5" stroke="#16a34a" stroke-width="1.5"/>
+  <text class="edge-label" x="230" y="48" text-anchor="middle">25 km</text>
+  <text class="edge-label" x="230" y="152" text-anchor="middle">5 km</text>
+  <circle class="node primary" cx="230" cy="214" r="7"/>
+  <path class="node neutral" d="M200,188 L208,196 L200,204 L192,196 Z"/>
+  <text class="label" x="213" y="201">A</text>
+  <path class="node warn" d="M254,236 L262,244 L254,252 L246,244 Z"/>
+  <text class="label" x="267" y="249">D</text>
+  <path class="node neutral" d="M322,126 L330,134 L322,142 L314,134 Z"/>
+  <text class="label" x="335" y="139">B</text>
+  <path class="node neutral" d="M400,326 L408,334 L400,342 L392,334 Z"/>
+  <text class="label" x="413" y="339">C</text>
+
+  <!-- legend -->
+  <circle class="node primary" cx="478" cy="44" r="7"/>
+  <text class="label" x="496" y="49">finwave encounter, day 0</text>
+  <path d="M466,84 H490" stroke="#16a34a" stroke-width="1.5"/>
+  <text class="sub" x="496" y="82">5 km: gap analysis counts it covered</text>
+  <path d="M466,104 H490" stroke="#1f6fe6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="sub" x="496" y="108">25 km: auto-match link (FW Match)</text>
+  <path class="node neutral" d="M478,152 L486,160 L478,168 L470,160 Z"/>
+  <text class="label" x="496" y="165">A: matched and covered</text>
+  <text class="sub" x="496" y="183">same day, within 5 km</text>
+  <path class="node neutral" d="M478,204 L486,212 L478,220 L470,212 Z"/>
+  <text class="label" x="496" y="217">B: matched, still a gap</text>
+  <text class="sub" x="496" y="235">same day, 5 to 25 km</text>
+  <path class="node neutral" d="M478,256 L486,264 L478,272 L470,264 Z"/>
+  <text class="label" x="496" y="269">C: gap</text>
+  <text class="sub" x="496" y="287">more than 25 km away</text>
+  <path class="node warn" d="M478,308 L486,316 L478,324 L470,316 Z"/>
+  <text class="label" x="496" y="321">D: wrong day, so a gap</text>
+  <text class="sub" x="496" y="339">within 5 km, but day +3</text>
+  <text class="sub" x="24" y="400">Both rules require the same day ±1. Not to scale.</text>
+</svg>

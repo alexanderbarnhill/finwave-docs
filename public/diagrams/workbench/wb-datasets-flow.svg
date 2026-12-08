@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="459" rx="12"/>
+  <rect class="node neutral" x="24" y="32" width="160" height="56" rx="8"/>
+  <text class="label" x="104" y="56" text-anchor="middle">Administrator</text>
+  <text class="sub" x="104" y="75" text-anchor="middle">shares a dataset</text>
+  <path class="edge" d="M184,60 H210" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="212" y="32" width="160" height="56" rx="8"/>
+  <text class="label" x="292" y="56" text-anchor="middle">Share e-mail</text>
+  <text class="sub" x="292" y="75" text-anchor="middle">link, access until</text>
+  <path class="edge" d="M372,60 H398" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="400" y="32" width="160" height="56" rx="8"/>
+  <text class="label primary-text" x="480" y="56" text-anchor="middle">Datasets</text>
+  <text class="sub" x="480" y="75" text-anchor="middle">Workbench → Data</text>
+
+  <rect class="node neutral" x="600" y="24" width="176" height="72" rx="8"/>
+  <text class="label" x="688" y="46" text-anchor="middle">Your downloads</text>
+  <text class="sub" x="688" y="65" text-anchor="middle">in finwave, copied link,</text>
+  <text class="sub" x="688" y="81" text-anchor="middle">API key, by an administrator</text>
+
+  <path class="edge" d="M440,88 V174" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="432" y="136" text-anchor="end">Download</text>
+  <path class="edge" d="M520,88 V174" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="528" y="128">⋮ Copy …</text>
+  <text class="edge-label" x="528" y="144">download link</text>
+
+  <rect class="node ok" x="400" y="176" width="160" height="56" rx="8"/>
+  <text class="label" x="480" y="200" text-anchor="middle">Short-lived</text>
+  <text class="label" x="480" y="219" text-anchor="middle">download link</text>
+
+  <path class="edge async" d="M560,184 H620 V98" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="628" y="136">every download</text>
+  <text class="edge-label" x="628" y="152">is recorded</text>
+  <path class="edge" d="M560,204 H646" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="648" y="186" width="128" height="36" rx="8"/>
+  <text class="label" x="712" y="209" text-anchor="middle">Browser</text>
+  <path class="edge async" d="M560,224 H600 V256 H646" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="648" y="238" width="128" height="36" rx="8"/>
+  <text class="label" x="712" y="261" text-anchor="middle">Training machine</text>
+
+  <rect class="group" x="24" y="292" width="556" height="96" rx="10"/>
+  <text class="caption" x="38" y="312">scripted</text>
+  <rect class="node neutral" x="40" y="324" width="150" height="48" rx="8"/>
+  <text class="label" x="115" y="353" text-anchor="middle">Your script</text>
+  <path class="edge" d="M190,348 H398" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="294" y="338" text-anchor="middle">GET /api/datasets-api/&lt;id&gt;</text>
+  <text class="edge-label" x="294" y="366" text-anchor="middle">?format=… + X-API-KEY</text>
+  <rect class="node primary" x="400" y="324" width="160" height="48" rx="8"/>
+  <text class="label primary-text" x="480" y="353" text-anchor="middle">Datasets API</text>
+  <path class="edge" d="M480,324 V234" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="488" y="282">returns</text>
+
+  <path class="edge async" d="M115,372 V408"/>
+  <rect class="node warn" x="24" y="408" width="300" height="34" rx="8"/>
+  <text class="sub" x="174" y="430" text-anchor="middle">Show a new key: the old key stops working</text>
+</svg>

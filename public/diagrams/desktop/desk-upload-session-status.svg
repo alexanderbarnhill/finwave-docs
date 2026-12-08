@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 304" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="303" rx="12"/>
+  <rect class="node neutral" x="24" y="76" width="124" height="56" rx="8"/>
+  <text class="label" x="86" y="100" text-anchor="middle">Pending</text>
+  <text class="sub" x="86" y="118" text-anchor="middle">session created</text>
+  <rect class="node neutral" x="181" y="76" width="124" height="56" rx="8" style="stroke-dasharray:5 4"/>
+  <text class="label" x="243" y="100" text-anchor="middle">Copied</text>
+  <text class="sub" x="243" y="118" text-anchor="middle">Azure sources only</text>
+  <rect class="node neutral" x="338" y="76" width="124" height="56" rx="8"/>
+  <text class="label" x="400" y="100" text-anchor="middle">Committed</text>
+  <text class="sub" x="400" y="118" text-anchor="middle">ingestion queued</text>
+  <rect class="node neutral" x="495" y="76" width="124" height="56" rx="8"/>
+  <text class="label" x="557" y="100" text-anchor="middle">Processing</text>
+  <text class="sub" x="557" y="118" text-anchor="middle">ingestion running</text>
+  <rect class="node ok" x="652" y="76" width="124" height="56" rx="8"/>
+  <text class="label" x="714" y="100" text-anchor="middle">Complete</text>
+  <text class="sub" x="714" y="118" text-anchor="middle">saved to encounter</text>
+
+  <path class="edge" d="M148,104 H173" marker-end="url(#arrow)"/>
+  <path class="edge" d="M305,104 H330" marker-end="url(#arrow)"/>
+  <path class="edge" d="M462,104 H487" marker-end="url(#arrow)"/>
+  <path class="edge" d="M619,104 H644" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M86,76 V40 H400 V68" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="243" y="44" text-anchor="middle">local upload</text>
+
+  <path d="M86,132 V164 M243,132 V164 M400,132 V164 M557,132 V164 M86,164 H557" fill="none" stroke="#dc2626" stroke-width="1"/>
+  <path class="edge" d="M400,164 V188" marker-end="url(#arrow)" style="stroke:#dc2626;stroke-width:1"/>
+  <rect class="node bad" x="300" y="196" width="200" height="44" rx="8"/>
+  <text class="label" x="400" y="223" text-anchor="middle">Failed</text>
+
+  <text class="sub" x="400" y="280" text-anchor="middle"><tspan font-weight="600" fill="#1c1c1c">Pipeline view:</tspan> waiting to upload · in storage · saved to finwave · analyzed · failed</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 354" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="353" rx="12"/>
+  <text class="caption" x="24" y="40">before: Graph A</text>
+  <rect x="24" y="52" width="190" height="208" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <path d="M60,100 L110,150" stroke="#1f6fe6" stroke-width="2"/>
+  <path d="M110,150 L70,206" stroke="#1f6fe6" stroke-width="2"/>
+  <path d="M70,206 L170,206" stroke="#d97706" stroke-width="2"/>
+  <path d="M160,96 L190,140" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect class="node primary" x="43" y="90" width="34" height="20" rx="5"/>
+  <text class="sub" x="60" y="104" text-anchor="middle">X</text>
+  <rect class="node primary" x="93" y="140" width="34" height="20" rx="5"/>
+  <text class="sub" x="110" y="154" text-anchor="middle">Y</text>
+  <rect class="node primary" x="53" y="196" width="34" height="20" rx="5"/>
+  <text class="sub" x="70" y="210" text-anchor="middle">Z</text>
+  <rect class="node neutral" x="153" y="196" width="34" height="20" rx="5"/>
+  <text class="sub" x="170" y="210" text-anchor="middle">P</text>
+  <rect class="node neutral" x="143" y="86" width="34" height="20" rx="5"/>
+  <text class="sub" x="160" y="100" text-anchor="middle">Q</text>
+  <rect class="node neutral" x="173" y="130" width="34" height="20" rx="5"/>
+  <text class="sub" x="190" y="144" text-anchor="middle">R</text>
+  <path class="edge" d="M222,152 H290" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="257" y="110" text-anchor="middle">Group</text>
+  <text class="edge-label" x="257" y="125" text-anchor="middle">selection to</text>
+  <text class="edge-label" x="257" y="140" text-anchor="middle">new graph</text>
+  <text class="caption" x="300" y="40">after: Graph A</text>
+  <rect x="300" y="52" width="190" height="208" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <path d="M436,96 L466,140" stroke="#9ca3af" stroke-width="1.5"/>
+  <path d="M346,206 L429,206" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="2 4"/>
+  <rect class="node neutral" x="429" y="196" width="34" height="20" rx="5"/>
+  <text class="sub" x="446" y="210" text-anchor="middle">P</text>
+  <rect class="node neutral" x="419" y="86" width="34" height="20" rx="5"/>
+  <text class="sub" x="436" y="100" text-anchor="middle">Q</text>
+  <rect class="node neutral" x="449" y="130" width="34" height="20" rx="5"/>
+  <text class="sub" x="466" y="144" text-anchor="middle">R</text>
+  <rect x="306" y="139" width="100" height="26" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text class="sub" x="356" y="157" text-anchor="middle">Sub-graph (3) ↗</text>
+  <text class="sub" style="fill:#dc2626" x="388" y="238" text-anchor="middle">Z–P dropped: one end left</text>
+  <text class="caption" x="560" y="40">new graph: Sub-graph (3)</text>
+  <rect x="560" y="52" width="216" height="208" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <path d="M610,100 L660,150" stroke="#1f6fe6" stroke-width="2"/>
+  <path d="M660,150 L620,206" stroke="#1f6fe6" stroke-width="2"/>
+  <rect class="node primary" x="593" y="90" width="34" height="20" rx="5"/>
+  <text class="sub" x="610" y="104" text-anchor="middle">X</text>
+  <rect class="node primary" x="643" y="140" width="34" height="20" rx="5"/>
+  <text class="sub" x="660" y="154" text-anchor="middle">Y</text>
+  <rect class="node primary" x="603" y="196" width="34" height="20" rx="5"/>
+  <text class="sub" x="620" y="210" text-anchor="middle">Z</text>
+  <text class="sub" x="720" y="96" text-anchor="middle">own id,</text>
+  <text class="sub" x="720" y="112" text-anchor="middle">version, lock</text>
+  <path class="edge async" d="M356,139 V70 H558" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="500" y="74" text-anchor="middle">opens</text>
+  <text class="sub" x="668" y="284" text-anchor="middle">edges with both ends selected travel along</text>
+  <text class="sub" x="24" y="284">X, Y, Z selected</text>
+  <rect class="node warn" x="24" y="300" width="752" height="30" rx="8"/>
+  <text class="sub" x="400" y="320" text-anchor="middle">Undo restores the nodes in Graph A but does not delete the new graph record.</text>
+</svg>

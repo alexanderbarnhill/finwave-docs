@@ -93,6 +93,8 @@ Click **Submit request**. With the approval workflow on, the request then waits 
 
 When the approval workflow is on, every request from someone who isn't a population administrator goes through administrator review. If it includes other people's attribution-licensed data, contributor consent follows.
 
+![Diagram: a request goes to the population administrators' review queue; once approved, contributors with attribution-licensed data approve or decline, others are approved automatically; the requester then starts the export, downloads it when ready and can re-run it within 30 days.](/diagrams/features/feat-export-approval-flow.svg)
+
 ### 1. Administrator review
 
 Every request appears in the population administrators' **Review queue**. Administrators open a request to read the purpose and see whose encounters it includes, then:

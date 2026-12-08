@@ -49,6 +49,8 @@ Once a box is confirmed, an inert check mark takes the Confirm button's place. I
 
 Clicking Confirm marks the annotation **confirmed** and records you as the person who confirmed it. The change saves automatically (see [How saving works](/web/features/annotator/overview/#how-saving-works)) and the row updates to show your name.
 
+![Diagram: a model suggestion becomes confirmed when you confirm it or relabel and save it; hand-drawn boxes are confirmed on save; removing the identification leaves an unidentified box, and any box can be deleted.](/diagrams/features/feat-ann-confirm-states.svg)
+
 On the server, a confirmed box becomes evidence that the individual was present in the encounter: the encounter's sightings are updated and the box's crop is attached to that individual. See [Evidence Tiers](/web/core-concepts/evidence-tiers/) for how confirmed annotations fit the evidence model.
 
 ## Set as profile image

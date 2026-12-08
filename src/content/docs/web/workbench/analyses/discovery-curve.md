@@ -48,6 +48,8 @@ The job list, details panel, re-running and deleting work as described in [Runni
 
 The analysis takes every counted sighting in the date range, orders the encounters chronologically, and walks through them one by one. Each encounter becomes one point on the curve; an individual adds to the total the first time it is seen.
 
+![Five encounters in date order and the resulting curve: 2, 3, 3, 5 and 5 distinct individuals, each animal counted the first time it is seen.](/diagrams/workbench/an-discovery-curve-how.svg)
+
 Only confirmed identifications count. Hidden and deleted encounters are left out; imported encounters are included. These are the same sightings the composition breakdown and capture history count.
 
 Hover over a point to see its date, the encounter's position in the sequence, how many individuals were new in that encounter, and the cumulative total. If no identified individuals were sighted in the period, the result says **Nothing to plot**.
@@ -58,7 +60,7 @@ The accuracy of the discovery curve depends on your encounter data having reliab
 
 ### Details and export
 
-The details panel lists the settings used plus a **Data** group: animals in the population, identification links, visible encounters, unique sightings counted, and encounter groups (points on the curve). Use these to sanity-check the result against your catalog.
+The details panel lists the settings used plus a **Data** group: animals in the population, identification links, visible encounters, unique sightings counted, and **Encounter groups** — the number of encounters plotted, which is the number of points on the curve (one per encounter). Use these to sanity-check the result against your catalog.
 
 **Export** saves the chart as **PNG** or **SVG**.
 
@@ -73,6 +75,8 @@ The shape of the discovery curve tells you about the state of your population kn
 **Flat (plateau)** -- you have not discovered new individuals for an extended period. This suggests you have identified nearly all individuals in the population, or that your survey effort has stopped.
 
 **Stepped** -- periods of rapid discovery followed by plateaus. This often reflects seasonal survey patterns or intermittent research campaigns. The plateaus correspond to off-seasons or gaps in effort.
+
+![Four illustrative discovery curve shapes: steep, flattening towards an asymptote, plateaued, and stepped by survey season.](/diagrams/workbench/an-discovery-curve-shapes.svg)
 
 :::tip
 A curve that never flattens does not necessarily mean the population is enormous. It may indicate inconsistent survey effort or a highly mobile population that moves through your study area unpredictably. Consider pairing discovery curve analysis with survey effort data for a more complete picture.

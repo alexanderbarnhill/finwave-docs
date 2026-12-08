@@ -29,6 +29,8 @@ A population in finwave represents a defined group of individuals of a species t
 
 A population typically corresponds to a real-world study population: bottlenose dolphins in a specific bay, humpback whales in a breeding ground, or orcas in a particular region. The population defines the species, the geographic study area, and the catalog of known individuals.
 
+![A population contains its encounters, individuals, annotations, analyses, ML models and members; organizations contribute data from outside.](/diagrams/core-concepts/cc-population-scope.svg)
+
 ## Creating a population
 
 Any signed-in user can apply to create a new population with **Create a new population** on the populations page. The application asks about the species, the location and the purpose of the study, and lets you outline the **study area** on a map. A platform administrator reviews the application — including any overlap with existing populations' study areas — and approves or declines it.
@@ -58,6 +60,8 @@ Two more badges describe the population itself:
 The population's administrators get a notification and an email with your message. They approve or decline the request; you are notified either way. If you're approved you join with the **Novice** role. If you don't hear back within a few days, contact the population administrator directly — there's no automatic escalation.
 
 A population that takes join requests cannot be joined directly — membership always goes through an administrator's approval.
+
+![How you become a member: Open populations join instantly as Novice; Request populations go through a pending request that administrators approve or decline; administrators can also add you directly with a chosen role.](/diagrams/core-concepts/cc-population-join-flow.svg)
 
 :::caution[Don't create a new population to join an existing study]
 Creating a population is for starting a **brand-new** tracked population (new species, new region, etc.). If the working group you want to contribute to already has a population on finwave, find their card on the `/populations` page and use **Join population** or **Request to join** instead. Creating a duplicate splits the catalog and the encounters across two populations that researchers then have to merge.

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="439" rx="12"/>
+
+  <!-- registry -->
+  <rect class="node primary" x="24" y="50" width="200" height="64" rx="8"/>
+  <text class="label primary-text" x="124" y="71" text-anchor="middle">Model registry</text>
+  <text class="sub" x="124" y="88" text-anchor="middle">system-wide and</text>
+  <text class="sub" x="124" y="104" text-anchor="middle">population models</text>
+
+  <!-- deployed view and its outcomes -->
+  <rect class="node primary" x="260" y="50" width="210" height="64" rx="8"/>
+  <text class="label primary-text" x="365" y="79" text-anchor="middle">Deployed</text>
+  <text class="sub" x="365" y="96" text-anchor="middle">registry matched with heartbeats</text>
+  <path class="edge" d="M224,82 L258,82" marker-end="url(#arrow)"/>
+  <path class="edge" d="M365,114 L365,126 L246,126 L246,266"/>
+  <rect class="node ok" x="262" y="140" width="208" height="46" rx="8"/>
+  <text class="label" x="366" y="168" text-anchor="middle">Registered and hosted</text>
+  <path class="edge" d="M246,163 L260,163"/>
+  <rect class="node warn" x="262" y="194" width="208" height="46" rx="8"/>
+  <text class="label" x="366" y="214" text-anchor="middle">No live runner</text>
+  <text class="sub" x="366" y="231" text-anchor="middle">registered · needs attention</text>
+  <path class="edge" d="M246,217 L260,217"/>
+  <rect class="node warn" x="262" y="248" width="208" height="46" rx="8"/>
+  <text class="label" x="366" y="268" text-anchor="middle">Unregistered in finwave</text>
+  <text class="sub" x="366" y="285" text-anchor="middle">Register button</text>
+  <path class="edge" d="M246,271 L260,271"/>
+
+  <!-- runners -->
+  <rect class="group" x="580" y="24" width="196" height="236" rx="10"/>
+  <text class="caption" x="594" y="44">Enrolled inference runners</text>
+  <rect class="node neutral" x="596" y="50" width="164" height="56" rx="8"/>
+  <text class="label" x="678" y="75" text-anchor="middle">Runner B</text>
+  <text class="sub" x="678" y="92" text-anchor="middle">hosts detector</text>
+  <rect class="node neutral" x="596" y="136" width="164" height="56" rx="8"/>
+  <text class="label" x="678" y="161" text-anchor="middle">Runner A</text>
+  <text class="sub" x="678" y="178" text-anchor="middle">hosts detector, identifier</text>
+  <path class="edge async" d="M596,78 L540,78 L540,72 L472,72" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M596,164 L540,164 L540,96 L472,96" marker-end="url(#arrow)"/>
+  <text class="sub" x="660" y="220" text-anchor="middle">heartbeat ~1 / min</text>
+  <text class="sub" x="660" y="236" text-anchor="middle">with advertised models</text>
+
+  <!-- job dispatch -->
+  <rect class="node neutral" x="24" y="300" width="222" height="60" rx="8"/>
+  <text class="label" x="135" y="319" text-anchor="middle">Jobs</text>
+  <text class="sub" x="135" y="336" text-anchor="middle">pipeline runs · Test Endpoint ·</text>
+  <text class="sub" x="135" y="352" text-anchor="middle">Detect Outputs · registration</text>
+  <path class="edge" d="M246,330 L744,330 L744,194" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="495" y="352" text-anchor="middle">only to a live runner hosting every model</text>
+  <text class="edge-label" x="495" y="368" text-anchor="middle">the job needs · tests use the priority queue</text>
+  <rect class="node bad" x="24" y="372" width="222" height="44" rx="8"/>
+  <text class="label" x="135" y="391" text-anchor="middle">No live host</text>
+  <text class="sub" x="135" y="408" text-anchor="middle">tests and probes fail at once</text>
+</svg>

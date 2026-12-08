@@ -34,6 +34,8 @@ Each annotation records:
 - **Individual** -- which individual from the catalog this feature belongs to (if identified)
 - **Confidence** -- for machine annotations, how certain the model is
 
+![Diagram of an annotation: a bounding box around a dorsal fin on an encounter photo, with call-outs for its location, category, side, linked individual and, for machine boxes, a confidence score.](/diagrams/core-concepts/cc-annotation-anatomy.svg)
+
 Each population chooses which categories it uses, their order, and a **primary category** (for example Dorsal fin for cetaceans, Head for harbor seals). New boxes, model detections and profile images default to the primary category. Administrators set this under **Settings → Categories**.
 
 ## Machine vs human annotations
@@ -59,6 +61,8 @@ The typical workflow is:
 3. They review each machine annotation -- confirming correct ones, correcting wrong ones, and adding any the model missed
 4. Confirmed annotations become part of the population's sighting record
 
+![Flow: an encounter is submitted, the ML pipeline creates machine annotations, a reviewer confirms, corrects or adds boxes in the annotator, and confirmed annotations feed sighting history, profile images and analyses.](/diagrams/core-concepts/cc-annotation-confirmation-workflow.svg)
+
 This human-in-the-loop approach combines the speed of ML processing with the accuracy of expert review. Corroborated identifications waiting for review are also collected in the [confirmation queue](/web/features/confirmation-queue/).
 
 ## How annotations connect encounters to individuals
@@ -70,6 +74,8 @@ Corrections keep this consistent:
 - Changing a confirmed box to a **different individual** moves the sighting, the crop and any profile image cut from that photo to the new individual.
 - Changing a box's **side or category** updates its crop and any profile image made from it.
 - **Remove identification** (in the annotator's row menu) clears the individual from one box, leaving the box in place.
+
+![Before and after: changing a confirmed box from HW-001 to HW-014 moves its sighting, crop and profile image to HW-014.](/diagrams/core-concepts/cc-annotation-reassignment.svg)
 
 Multiple annotations in the same encounter can link to different individuals (multiple animals in one sighting event). The same individual can be annotated across many encounters over time. This many-to-many relationship between encounters and individuals, mediated by annotations, is what enables population-level analyses.
 

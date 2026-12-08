@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 384" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="383" rx="12"/>
+  <rect class="node neutral" x="24" y="28" width="232" height="84" rx="8"/>
+  <text class="label" x="140" y="50" text-anchor="middle">Photo filters</text>
+  <text class="sub" x="140" y="70" text-anchor="middle">date range · category · side</text>
+  <text class="sub" x="140" y="86" text-anchor="middle">quality 0–5 · encounter</text>
+  <text class="sub" x="140" y="102" text-anchor="middle">eyepatch / annotated / unconfirmed</text>
+
+  <path class="edge" d="M256,56 H358" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="307" y="46" text-anchor="middle">Preview: N photos</text>
+  <rect class="node primary" x="360" y="36" width="200" height="60" rx="8"/>
+  <text class="label primary-text" x="460" y="61" text-anchor="middle">Review task</text>
+  <text class="sub" x="460" y="80" text-anchor="middle">one item per photo</text>
+
+  <rect class="group" x="596" y="24" width="180" height="178" rx="10"/>
+  <text class="caption" x="610" y="44">status (set by admin)</text>
+  <rect class="node neutral" x="624" y="56" width="124" height="30" rx="15"/>
+  <text class="label" x="686" y="76" text-anchor="middle">Open</text>
+  <rect class="node warn" x="624" y="108" width="124" height="30" rx="15"/>
+  <text class="label" x="686" y="128" text-anchor="middle">In Progress</text>
+  <rect class="node ok" x="624" y="160" width="124" height="30" rx="15"/>
+  <text class="label" x="686" y="180" text-anchor="middle">Completed</text>
+  <path class="edge" d="M686,86 V106" marker-end="url(#arrow)"/>
+  <path class="edge" d="M686,138 V158" marker-end="url(#arrow)"/>
+  <path class="edge" d="M560,66 H594" marker-end="url(#arrow)"/>
+
+  <path class="edge" d="M430,96 V138" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="350" y="140" width="160" height="36" rx="8"/>
+  <text class="label" x="430" y="163" text-anchor="middle">Open in annotator</text>
+  <path class="edge" d="M430,176 V202" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="350" y="204" width="160" height="44" rx="8"/>
+  <text class="label" x="430" y="223" text-anchor="middle">Tick reviewed</text>
+  <text class="sub" x="430" y="239" text-anchor="middle">+ optional notes</text>
+  <path class="edge" d="M510,226 H540 V98" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="548" y="226">progress =</text>
+  <text class="edge-label" x="548" y="242">reviewed / total</text>
+
+  <rect class="group" x="24" y="128" width="240" height="132" rx="10"/>
+  <text class="caption" x="38" y="148">created by other tools</text>
+  <rect class="node neutral" x="40" y="158" width="208" height="34" rx="8"/>
+  <text class="label" x="144" y="180" text-anchor="middle">Full-scene catalog import</text>
+  <rect class="node neutral" x="40" y="202" width="208" height="46" rx="8"/>
+  <text class="label" x="144" y="221" text-anchor="middle">Review animals</text>
+  <text class="sub" x="144" y="238" text-anchor="middle">rejected suggestion</text>
+  <path class="edge" d="M248,175 H310 V84 H358" marker-end="url(#arrow)"/>
+  <path class="edge" d="M248,225 H310 V175"/>
+  <text class="edge-label" x="316" y="122">creates</text>
+  <text class="edge-label" x="316" y="137">a task</text>
+
+  <rect class="group" x="24" y="276" width="752" height="88" rx="10"/>
+  <text class="caption" x="38" y="296">standing tasks</text>
+  <rect class="node neutral" x="40" y="304" width="236" height="48" rx="8"/>
+  <text class="label" x="158" y="324" text-anchor="middle">Data needs work</text>
+  <text class="sub" x="158" y="341" text-anchor="middle">unknown side, rejected detection</text>
+  <path class="edge" d="M276,328 H358" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="317" y="320" text-anchor="middle">added</text>
+  <text class="edge-label" x="317" y="344" text-anchor="middle">automatically</text>
+  <rect class="node neutral" x="360" y="308" width="140" height="40" rx="8"/>
+  <text class="label" x="430" y="333" text-anchor="middle">Standing task</text>
+  <path class="edge" d="M500,328 H606" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="553" y="320" text-anchor="middle">resolves when</text>
+  <text class="edge-label" x="553" y="344" text-anchor="middle">the work is done</text>
+  <rect class="node ok" x="608" y="308" width="152" height="40" rx="8"/>
+  <text class="label" x="684" y="333" text-anchor="middle">Item resolved</text>
+</svg>

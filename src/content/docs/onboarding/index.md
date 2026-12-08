@@ -15,6 +15,8 @@ These guides walk contributors through the steps for handing data over to finwav
 
 ## Which path is mine?
 
+![Decision tree: a SAS link from finwave leads to Azure Storage Explorer; a few encounters lead to the web Submit Encounter form; a large archive you want to review yourself leads to finlaunch.](/diagrams/onboarding/onb-choose-path.svg)
+
 | | **Web — Submit Encounter** | **Azure Storage Explorer + SAS link** | **finlaunch desktop app** |
 |---|---|---|---|
 | You install | Nothing — it's a page in the finwave web app | Microsoft's free Azure Storage Explorer | finlaunch (Windows, macOS, Linux) |

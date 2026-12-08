@@ -29,6 +29,8 @@ An encounter is a collection of photographs from a single observation event at a
 
 Each encounter represents a single bout of field observations. A whale-watching trip or research expedition that produces 200 photos of the same group of whales on one date is one encounter. If the same excursion photographs another non-interacting group of whales at a different location on the same day, that is a different encounter. Likewise, if the same group is photographed again later in the day after individuals have joined or left, that later observation is a separate encounter.
 
+![Timeline of one day: photographer A produces three separate encounters (a group, a different group, and the first group again after others joined); photographer B photographing the same group is a fourth, separate encounter.](/diagrams/core-concepts/cc-encounter-boundaries.svg)
+
 :::note
 Encounters from different photographers that include the same group of whales on the same day may be merged outside of finwave prior to some formal analyses. Inside finwave, an encounter has a single photographer, and encounters can only be merged within the same population. Merging encounters from different photographers is restricted to population administrators and asks for confirmation first.
 :::
@@ -102,6 +104,8 @@ An encounter can be linked to several organizations: ones you are an approved me
 
 Deleting an encounter asks for a reason and does not remove it straight away. The encounter is hidden and scheduled for permanent removal after the population's retention period (30 days by default). Until then, population administrators see it with a red **Being deleted** ribbon and can restore it — or remove it early — from **Deleted Encounters** in population administration. People who follow the population are notified when an encounter is deleted or restored.
 
+![State diagram: deleting an encounter (with a reason) moves it to Being deleted for the retention period, from where administrators can restore it or remove it early; otherwise it is removed permanently.](/diagrams/core-concepts/cc-encounter-deletion-lifecycle.svg)
+
 The submitter can delete their own encounters; deleting other people's needs the *Manage Encounters* permission.
 
 ## How encounters connect to individuals
@@ -109,6 +113,8 @@ The submitter can delete their own encounters; deleting other people's needs the
 When images in an encounter are processed -- by finwave's ML models or by human annotators -- boxes are placed on identifying features (typically dorsal fins). Each box can be linked to an individual in the population catalog. This creates a sighting record: individual X was seen in encounter Y.
 
 A single encounter can contain sightings of multiple individuals. An individual can appear in many encounters over time. This many-to-many relationship between encounters and individuals is what makes population-level analyses possible.
+
+![Diagram: encounters contain photos with boxes; each confirmed box links one individual to one encounter, so an encounter can include many individuals and an individual appears in many encounters.](/diagrams/core-concepts/cc-encounter-individual-model.svg)
 
 If an individual was linked to an encounter by mistake, a population administrator can remove it from the encounter completely from the encounter page: its boxes stay in the photos, unidentified and unconfirmed, ready for another ID, and its crops and any profile photos from those boxes are removed.
 

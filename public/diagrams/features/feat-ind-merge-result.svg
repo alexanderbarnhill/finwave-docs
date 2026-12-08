@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="371" rx="12"/>
+  <rect class="node neutral" x="24" y="24" width="240" height="156" rx="8" stroke-dasharray="5 4"/>
+  <text class="label" x="40" y="50">Source: J-JUV-07</text>
+  <text class="sub" x="40" y="74">identifier</text>
+  <text class="sub" x="40" y="91">alternate IDs</text>
+  <text class="sub" x="40" y="108">sightings</text>
+  <text class="sub" x="40" y="125">profile photos</text>
+  <text class="sub" x="40" y="142">relationships</text>
+  <text class="sub" x="40" y="159">notes</text>
+  <rect x="190" y="34" width="62" height="20" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+  <text class="sub" x="221" y="48" text-anchor="middle" style="fill:#b91c1c">deleted</text>
+  <rect class="node primary" x="24" y="192" width="240" height="156" rx="8"/>
+  <text class="label primary-text" x="40" y="218">Target: T137B</text>
+  <text class="sub" x="40" y="242">identifier</text>
+  <text class="sub" x="40" y="259">alternate IDs</text>
+  <text class="sub" x="40" y="276">sightings</text>
+  <text class="sub" x="40" y="293">profile photos</text>
+  <text class="sub" x="40" y="310">relationships</text>
+  <text class="sub" x="40" y="327">notes</text>
+  <path class="edge" d="M264,102 L339,150" marker-end="url(#arrow)"/>
+  <path class="edge" d="M264,270 L339,222" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="340" y="24" width="436" height="324" rx="8"/>
+  <text class="label" x="360" y="52">T137B after merge</text>
+  <text class="sub" x="360" y="84"><tspan font-weight="600" fill="#1c1c1c">Identifier</tspan></text>
+  <text class="sub" x="510" y="84">T137B (target wins)</text>
+  <text class="sub" x="360" y="110"><tspan font-weight="600" fill="#1c1c1c">Alternate IDs</tspan></text>
+  <text class="sub" x="510" y="110">union of both lists + J-JUV-07</text>
+  <text class="sub" x="360" y="136"><tspan font-weight="600" fill="#1c1c1c">Sightings</tspan></text>
+  <text class="sub" x="510" y="136">all moved; duplicates on the same</text>
+  <text class="sub" x="510" y="152">encounter and tier collapsed</text>
+  <text class="sub" x="360" y="178"><tspan font-weight="600" fill="#1c1c1c">Annotations, images</tspan></text>
+  <text class="sub" x="510" y="178">all moved</text>
+  <text class="sub" x="360" y="204"><tspan font-weight="600" fill="#1c1c1c">Health concerns</tspan></text>
+  <text class="sub" x="510" y="204">all moved, with history</text>
+  <text class="sub" x="360" y="230"><tspan font-weight="600" fill="#1c1c1c">Profile photos</tspan></text>
+  <text class="sub" x="510" y="230">target kept; source fills empty slots</text>
+  <text class="sub" x="360" y="256"><tspan font-weight="600" fill="#1c1c1c">Relationships</tspan></text>
+  <text class="sub" x="510" y="256">re-pointed, de-duplicated</text>
+  <text class="sub" x="360" y="282"><tspan font-weight="600" fill="#1c1c1c">Notes</tspan></text>
+  <text class="sub" x="510" y="282">target notes, then</text>
+  <text class="sub" x="510" y="298" font-family="ui-monospace, Menlo, monospace">--- Merged from J-JUV-07 ---</text>
+  <text class="sub" x="510" y="314">then source notes</text>
+</svg>

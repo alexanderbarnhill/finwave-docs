@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 452" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="451" rx="12"/>
+  <rect class="node neutral" x="74" y="24" width="200" height="34" rx="17"/>
+  <text class="label" x="174" y="46" text-anchor="middle">I have data for finwave</text>
+
+  <rect class="node neutral" x="24" y="80" width="300" height="60" rx="8"/>
+  <text class="label" x="174" y="105" text-anchor="middle">Did finwave e-mail you a SAS link?</text>
+  <text class="sub" x="174" y="125" text-anchor="middle">it ends in ?sv=…&amp;sig=…</text>
+
+  <rect class="node neutral" x="24" y="184" width="300" height="60" rx="8"/>
+  <text class="label" x="174" y="209" text-anchor="middle">A few encounters to log now?</text>
+  <text class="sub" x="174" y="229" text-anchor="middle">each with its own metadata</text>
+
+  <rect class="node neutral" x="24" y="288" width="300" height="60" rx="8"/>
+  <text class="label" x="174" y="313" text-anchor="middle">Large archive to review yourself?</text>
+  <text class="sub" x="174" y="333" text-anchor="middle">on local drives or Azure Blob Storage</text>
+
+  <rect class="node neutral" x="74" y="392" width="200" height="36" rx="8"/>
+  <text class="label" x="174" y="415" text-anchor="middle">Contact info@finwave.io</text>
+
+  <rect class="node primary" x="440" y="74" width="336" height="72" rx="8"/>
+  <text class="label primary-text" x="608" y="98" text-anchor="middle">Azure Storage Explorer upload</text>
+  <text class="sub" x="608" y="117" text-anchor="middle">one-off batch, finwave does the review</text>
+  <text class="sub" x="608" y="135" text-anchor="middle">hundreds to thousands of files</text>
+
+  <rect class="node primary" x="440" y="178" width="336" height="72" rx="8"/>
+  <text class="label primary-text" x="608" y="202" text-anchor="middle">Web: Submit Encounter</text>
+  <text class="sub" x="608" y="221" text-anchor="middle">full metadata per encounter</text>
+  <text class="sub" x="608" y="239" text-anchor="middle">a handful of encounters</text>
+
+  <rect class="node primary" x="440" y="282" width="336" height="72" rx="8"/>
+  <text class="label primary-text" x="608" y="306" text-anchor="middle">finlaunch desktop app</text>
+  <text class="sub" x="608" y="325" text-anchor="middle">you review the encounters; resumable sync</text>
+  <text class="sub" x="608" y="343" text-anchor="middle">thousands to hundreds of thousands of images</text>
+
+  <path class="edge" d="M174,58 V72" marker-end="url(#arrow)"/>
+  <path class="edge" d="M324,110 H432" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="378" y="104" text-anchor="middle">yes</text>
+  <path class="edge" d="M324,214 H432" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="378" y="208" text-anchor="middle">yes</text>
+  <path class="edge" d="M324,318 H432" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="378" y="312" text-anchor="middle">yes</text>
+  <path class="edge" d="M174,140 V176" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="184" y="163">no</text>
+  <path class="edge" d="M174,244 V280" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="184" y="267">no</text>
+  <path class="edge async" d="M174,348 V384" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="184" y="371">no</text>
+</svg>

@@ -33,6 +33,8 @@ finwave has three scopes of roles, each governing a different level of the platf
 
 **Population roles** apply within a specific population. A user can hold different population roles in different populations, and these are the roles that decide day-to-day permissions for encounters, annotation, analysis and data access.
 
+![Role scopes: platform (User, Administrator), organization (Member, Administrator) and population (Novice, Expert, Professional, Administrator) are independent; the platform administrator can act everywhere.](/diagrams/core-concepts/cc-role-scopes.svg)
+
 ## Organization roles
 
 | Action | Member | Administrator |
@@ -59,6 +61,8 @@ Each person has exactly one role per population.
 ### Contributor proxies
 
 An administrator can mark a member as a **contributor proxy**. Contributor proxies can submit encounters on behalf of other people and can see and edit any encounter in the population.
+
+![Population roles as a ladder: Novice and Expert can submit and manage their own encounters; Professionals add annotation, encounter management, individuals, members and the Workbench; Administrators add administration and settings.](/diagrams/core-concepts/cc-population-role-ladder.svg)
 
 ## Adjustable permissions
 

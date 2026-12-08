@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 412" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="411" rx="12"/>
+  <text class="caption" x="40" y="44">encounters in date order</text>
+  <rect class="node neutral" x="125" y="56" width="110" height="70" rx="8"/>
+  <text class="label" x="180" y="78" text-anchor="middle">E1</text>
+  <circle class="node primary" cx="167" cy="102" r="11"/>
+  <text x="167" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#0e3f85">A</text>
+  <circle class="node primary" cx="193" cy="102" r="11"/>
+  <text x="193" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#0e3f85">B</text>
+  <line x1="180" y1="126" x2="180" y2="302" stroke="#d6dde8" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect class="node neutral" x="255" y="56" width="110" height="70" rx="8"/>
+  <text class="label" x="310" y="78" text-anchor="middle">E2</text>
+  <circle cx="297" cy="102" r="11" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="297" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#6b7280">A</text>
+  <circle class="node primary" cx="323" cy="102" r="11"/>
+  <text x="323" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#0e3f85">C</text>
+  <line x1="310" y1="126" x2="310" y2="268" stroke="#d6dde8" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect class="node neutral" x="385" y="56" width="110" height="70" rx="8"/>
+  <text class="label" x="440" y="78" text-anchor="middle">E3</text>
+  <circle cx="440" cy="102" r="11" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="440" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#6b7280">B</text>
+  <line x1="440" y1="126" x2="440" y2="268" stroke="#d6dde8" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect class="node neutral" x="515" y="56" width="110" height="70" rx="8"/>
+  <text class="label" x="570" y="78" text-anchor="middle">E4</text>
+  <circle cx="544" cy="102" r="11" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="544" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#6b7280">A</text>
+  <circle class="node primary" cx="570" cy="102" r="11"/>
+  <text x="570" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#0e3f85">D</text>
+  <circle class="node primary" cx="596" cy="102" r="11"/>
+  <text x="596" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#0e3f85">E</text>
+  <line x1="570" y1="126" x2="570" y2="200" stroke="#d6dde8" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect class="node neutral" x="645" y="56" width="110" height="70" rx="8"/>
+  <text class="label" x="700" y="78" text-anchor="middle">E5</text>
+  <circle cx="687" cy="102" r="11" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="687" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#6b7280">C</text>
+  <circle cx="713" cy="102" r="11" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="713" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#6b7280">E</text>
+  <line x1="700" y1="126" x2="700" y2="200" stroke="#d6dde8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="100" y1="370" x2="760" y2="370" stroke="#9ca3af" stroke-width="1.5"/>
+  <line x1="100" y1="179.60000000000002" x2="100" y2="370" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="sub" x="90" y="374" text-anchor="end">0</text>
+  <text class="sub" x="90" y="340" text-anchor="end">1</text>
+  <line x1="100" y1="336" x2="760" y2="336" stroke="#eef1f5" stroke-width="1"/>
+  <text class="sub" x="90" y="306" text-anchor="end">2</text>
+  <line x1="100" y1="302" x2="760" y2="302" stroke="#eef1f5" stroke-width="1"/>
+  <text class="sub" x="90" y="272" text-anchor="end">3</text>
+  <line x1="100" y1="268" x2="760" y2="268" stroke="#eef1f5" stroke-width="1"/>
+  <text class="sub" x="90" y="238" text-anchor="end">4</text>
+  <line x1="100" y1="234" x2="760" y2="234" stroke="#eef1f5" stroke-width="1"/>
+  <text class="sub" x="90" y="204" text-anchor="end">5</text>
+  <line x1="100" y1="200" x2="760" y2="200" stroke="#eef1f5" stroke-width="1"/>
+  <polyline points="180,302 310,268 440,268 570,200 700,200" fill="none" stroke="#1f6fe6" stroke-width="2"/>
+  <circle cx="180" cy="302" r="5" fill="#1f6fe6"/>
+  <text class="edge-label" x="190" y="322" font-weight="600">+2 → 2</text>
+  <circle cx="310" cy="268" r="5" fill="#1f6fe6"/>
+  <text class="edge-label" x="320" y="288" font-weight="600">+1 → 3</text>
+  <circle cx="440" cy="268" r="5" fill="#1f6fe6"/>
+  <text class="edge-label" x="450" y="288" font-weight="600">+0 → 3</text>
+  <circle cx="570" cy="200" r="5" fill="#1f6fe6"/>
+  <text class="edge-label" x="580" y="220" font-weight="600">+2 → 5</text>
+  <circle cx="700" cy="200" r="5" fill="#1f6fe6"/>
+  <text class="edge-label" x="710" y="220" font-weight="600">+0 → 5</text>
+  <text class="sub" x="430" y="394" text-anchor="middle">encounter date</text>
+  <text class="sub" transform="translate(56 274.8) rotate(-90)" text-anchor="middle">distinct individuals</text>
+  <circle class="node primary" cx="560" cy="34" r="7"/><text class="sub" x="573" y="38">first time seen</text>
+  <circle cx="670" cy="34" r="7" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/><text class="sub" x="683" y="38">seen before</text>
+</svg>

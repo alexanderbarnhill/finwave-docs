@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 310" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="309" rx="12"/>
+  <rect class="group" x="24" y="24" width="176" height="262" rx="10"/>
+  <text class="label" x="112.0" y="52" text-anchor="middle">Steep and rising</text>
+  <path d="M52,70 V206 H192" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="sub" x="122.0" y="222" text-anchor="middle" font-size="11">time</text>
+  <text class="sub" font-size="11" transform="translate(44 138.0) rotate(-90)" text-anchor="middle">individuals</text>
+  <path d="M52.0,206.0 L185.0,80.9" fill="none" stroke="#1f6fe6" stroke-width="2.5" stroke-linejoin="round"/>
+  <text class="sub" x="112.0" y="252" text-anchor="middle">still finding many</text>
+  <rect class="group" x="216" y="24" width="176" height="262" rx="10"/>
+  <text class="label" x="304.0" y="52" text-anchor="middle">Flattening</text>
+  <path d="M244,70 V206 H384" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="sub" x="314.0" y="222" text-anchor="middle" font-size="11">time</text>
+  <text class="sub" font-size="11" transform="translate(236 138.0) rotate(-90)" text-anchor="middle">individuals</text>
+  <line x1="244" y1="97.2" x2="384" y2="97.2" stroke="#6b7280" stroke-width="1" stroke-dasharray="5 4"/>
+  <text class="sub" x="250" y="91.2" font-size="10">rough population size</text>
+  <path d="M244.0,206.0 C279.0,124.4 314.0,108.1 384.0,102.6" fill="none" stroke="#1f6fe6" stroke-width="2.5" stroke-linejoin="round"/>
+  <text class="sub" x="304.0" y="252" text-anchor="middle">nearing saturation</text>
+  <rect class="group" x="408" y="24" width="176" height="262" rx="10"/>
+  <text class="label" x="496.0" y="52" text-anchor="middle">Plateau</text>
+  <path d="M436,70 V206 H576" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="sub" x="506.0" y="222" text-anchor="middle" font-size="11">time</text>
+  <text class="sub" font-size="11" transform="translate(428 138.0) rotate(-90)" text-anchor="middle">individuals</text>
+  <path d="M436.0,206.0 C457.0,131.2 471.0,108.1 489.2,104.0 L576.0,102.6" fill="none" stroke="#1f6fe6" stroke-width="2.5" stroke-linejoin="round"/>
+  <text class="sub" x="496.0" y="252" text-anchor="middle">nearly all identified,</text>
+  <text class="sub" x="496.0" y="268" text-anchor="middle">or effort stopped</text>
+  <rect class="group" x="600" y="24" width="176" height="262" rx="10"/>
+  <text class="label" x="688.0" y="52" text-anchor="middle">Stepped</text>
+  <rect x="667" y="70" width="25" height="136" fill="#eef1f5"/>
+  <rect x="720" y="70" width="25" height="136" fill="#eef1f5"/>
+  <path d="M628,70 V206 H768" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="sub" x="698.0" y="222" text-anchor="middle" font-size="11">time</text>
+  <text class="sub" font-size="11" transform="translate(620 138.0) rotate(-90)" text-anchor="middle">individuals</text>
+  <path d="M628.0,206.0 L667.2,165.2 L692.4,165.2 L720.4,124.4 L745.6,124.4 L768.0,97.2" fill="none" stroke="#1f6fe6" stroke-width="2.5" stroke-linejoin="round"/>
+  <text class="sub" x="688.0" y="252" text-anchor="middle">seasonal surveys</text>
+  <text class="sub" x="688.0" y="268" text-anchor="middle">(grey = off-season)</text>
+</svg>

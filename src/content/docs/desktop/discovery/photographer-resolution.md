@@ -5,11 +5,11 @@ sidebar:
   order: 4
 quickRef:
   - "Photographers tab on the manifest page: every name found in EXIF, IPTC, spreadsheets or folder names, with its encounter count"
-  - "Statuses: Mapped (existing user), New on sync (account created at sync), Not a photographer (skipped), Not mapped"
+  - "Statuses: Mapped (existing user), New on sync (account created at sync), Not a photographer (falls back to the default photographer), Not mapped"
   - "Unmapped names hold their encounters back from sync; the rest of the manifest can still sync"
   - "Mapping to a user who isn't in the population adds them to it as a novice"
   - "Create on sync needs first name, last name and an email; a provisional email can be changed later by the user"
-  - "Default photographer covers encounters with no name anywhere; 'None' means those encounters won't sync"
+  - "Default photographer covers encounters with no name (or only a Not-a-photographer name); 'None' holds them back"
   - "Mappings are stored per population on this machine: 'BW' in one population doesn't carry over to another"
 ---
 
@@ -28,7 +28,7 @@ Discovery collects photographer names from EXIF and IPTC metadata, spreadsheets 
 
 Open the manifest page and choose the **Photographers** tab. It appears once the preview is ready and lists every name found in the whole manifest, with where it came from and how many encounters use it. The tab's badge shows how many names are still unmapped.
 
-Names that are not mapped hold back their encounters from sync. The approval checklist item **Every photographer maps to a finwave user** shows how many remain.
+Names that are not mapped hold back their encounters from sync: they start unticked in the review, and the rest of the manifest can still be approved. The approval checklist item **Every photographer maps to a finwave user** shows how many remain. Ticking such an encounter when approving doesn't make it sync: it stays Incomplete until the name is mapped. For every reason an encounter is held back, see [Manifest Editing](/desktop/discovery/manifest-editing/#the-approval-checklist).
 
 ## Mapping a name
 
@@ -38,7 +38,7 @@ Click **Search users…** on a name to open its options:
 - **Or the same person as a photographer being created** -- reuse a new account you already set up for another spelling of the same name.
 - **Or create a new finwave user on sync** -- enter first name, last name and email, then click **Create on sync**. The account is created when the manifest syncs. When finlaunch fills in a provisional email, the user can change it later in their settings.
 
-Use **Not a photographer** for names that are not people (for example a location picked up from a folder name). Encounters that only have that name are not synced.
+Use **Not a photographer** for names that are not people (for example a location picked up from a folder name). Encounters that only have that name are treated as having no photographer: they get the default photographer, or are held back if there is none.
 
 ## Statuses
 
@@ -46,14 +46,16 @@ Use **Not a photographer** for names that are not people (for example a location
 |--------|---------|
 | **Mapped** | Linked to an existing finwave user |
 | **New on sync** | A new finwave account is created for this name at sync |
-| **Not a photographer, skipped** | Excluded; encounters with only this name don't sync |
+| **Not a photographer, skipped** | Excluded; encounters with only this name use the default photographer, or are held back if there is none |
 | **Not mapped** | Not handled yet; its encounters are held back |
+
+![Photographer names from the data are mapped to existing users, created as new users on sync, marked as not a photographer (their encounters use the default photographer, or are held back without one), or left unmapped, which holds their encounters back.](/diagrams/desktop/desk-photog-mapping-outcomes.svg)
 
 **Change** and **Unmap** let you revise a decision while the manifest is a draft.
 
 ## Default photographer
 
-If some encounters have no photographer name at all, pick a **Default photographer** at the bottom of the tab. It applies to every encounter without a name. Choosing **None** leaves those encounters without a photographer, so they don't sync.
+If some encounters have no photographer name at all, pick a **Default photographer** at the bottom of the tab. It applies to every encounter without a name. Choosing **None** leaves those encounters without a photographer, so they are held back from sync.
 
 ## Mappings are per population
 

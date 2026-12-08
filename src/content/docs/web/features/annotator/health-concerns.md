@@ -73,6 +73,8 @@ When an individual on the photo has **open concerns from other encounters**, the
 - **Observation** — what you see
 - **Use this photo as evidence** — adds this photo to the concern's evidence
 
+![Diagram: a health concern is reported once, followed up in later encounters with new severity and evidence, and its status changed to Resolved, keeping one history that appears on the individual's profile; related concerns are grouped under the root concern.](/diagrams/features/feat-ann-health-lifecycle.svg)
+
 Following up keeps one concern per condition, with its history across encounters, rather than a new concern every time the individual is photographed.
 
 ### Editing, changing status, deleting

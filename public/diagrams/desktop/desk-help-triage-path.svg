@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 408" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="407" rx="12"/>
+  <rect class="node primary" x="48" y="36" width="280" height="56" rx="8"/>
+  <text class="label primary-text" x="188" y="60" text-anchor="middle">1. Needs your attention</text>
+  <text class="sub" x="188" y="78" text-anchor="middle">Workspace board</text>
+
+  <rect class="node neutral" x="48" y="116" width="280" height="56" rx="8"/>
+  <text class="label" x="188" y="140" text-anchor="middle">2. Task center: Recent</text>
+  <text class="sub" x="188" y="158" text-anchor="middle">finished tasks with their failure message</text>
+
+  <rect class="node neutral" x="48" y="196" width="280" height="56" rx="8"/>
+  <text class="label" x="188" y="220" text-anchor="middle">3. Activity log</text>
+  <text class="sub" x="188" y="238" text-anchor="middle">click Errors to show only failures</text>
+
+  <rect class="node primary" x="48" y="276" width="280" height="56" rx="8"/>
+  <text class="label primary-text" x="188" y="300" text-anchor="middle">4. Send details to finwave</text>
+  <text class="sub" x="188" y="318" text-anchor="middle">needs a valid sync key</text>
+
+  <path class="edge" d="M188,92 V108" marker-end="url(#arrow)"/>
+  <path class="edge" d="M188,172 V188" marker-end="url(#arrow)"/>
+  <path class="edge" d="M188,252 V268" marker-end="url(#arrow)"/>
+
+  <rect class="group" x="420" y="36" width="356" height="56" rx="8"/>
+  <text class="label" x="598" y="60" text-anchor="middle">Sync page</text>
+  <text class="sub" x="598" y="78" text-anchor="middle">groups sync errors by encounter</text>
+  <path class="edge async" d="M328,64 H412" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="370" y="56" text-anchor="middle">sync errors</text>
+
+  <rect class="node neutral" x="420" y="196" width="356" height="44" rx="8"/>
+  <text class="label" x="436" y="223">Send logs</text>
+  <text class="sub" x="760" y="223" text-anchor="end">last hour, 24 hours or 7 days</text>
+  <rect class="node neutral" x="420" y="252" width="356" height="44" rx="8"/>
+  <text class="label" x="436" y="279">Copy the build line</text>
+  <text class="sub" x="760" y="279" text-anchor="end">Version and updates</text>
+  <rect class="node neutral" x="420" y="308" width="356" height="44" rx="8"/>
+  <text class="label" x="436" y="335">Send rules / preview</text>
+  <text class="sub" x="760" y="335" text-anchor="end">manifest, More actions ⋮</text>
+
+  <path class="edge" d="M328,304 H372"/>
+  <path class="edge" d="M372,218 V330"/>
+  <path class="edge" d="M372,218 H412" marker-end="url(#arrow)"/>
+  <path class="edge" d="M372,274 H412" marker-end="url(#arrow)"/>
+  <path class="edge" d="M372,330 H412" marker-end="url(#arrow)"/>
+
+  <text class="sub" x="48" y="384">Contact the team at info@finwave.io; if finwave itself seems down, check the status page.</text>
+</svg>

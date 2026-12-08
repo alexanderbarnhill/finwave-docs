@@ -26,6 +26,8 @@ quickRef:
 
 The Review Queue is a workflow tool for systematic photo review. You define what needs to be reviewed by setting filters, finwave gathers the matching photos into a **review task**, and reviewers work through the photos and mark each one reviewed until the task is complete.
 
+![Diagram of the review task lifecycle: filters gather a fixed set of photos into a task, reviewers open each photo and tick it reviewed while status moves from Open to In Progress to Completed; standing tasks fill and resolve themselves from the data, and catalog imports and Review animals can also create tasks.](/diagrams/workbench/wb-rq-lifecycle.svg)
+
 Common use cases include:
 
 - **Labelling** -- systematically label photos that have not yet been annotated

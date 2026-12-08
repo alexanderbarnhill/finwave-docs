@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 348" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="347" rx="12"/>
+  <rect class="group" x="24" y="24" width="368" height="300" rx="10"/>
+  <text class="caption" x="38" y="44" text-anchor="start">Gradual decline</text>
+  <text class="sub" x="74" y="244" text-anchor="end">50</text>
+  <text class="sub" x="74" y="172" text-anchor="end">70</text>
+  <text class="sub" x="74" y="100" text-anchor="end">90</text>
+  <text class="sub" x="74" y="64" text-anchor="end">100</text>
+  <path d="M80,96 H376" stroke="#16a34a" stroke-width="1" stroke-dasharray="5 4"/>
+  <path d="M80,168 H376" stroke="#dc2626" stroke-width="1" stroke-dasharray="5 4"/>
+  <text class="sub" x="376" y="91" text-anchor="end">good</text>
+  <text class="sub" x="376" y="163" text-anchor="end">warning</text>
+  <path d="M80,60 V240 H376" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="228" y="258" text-anchor="middle">Last 90 days</text>
+  <text class="sub" x="40" y="150" text-anchor="middle" transform="rotate(-90 40 150)">ID accuracy %</text>
+  <path d="M80.0,81.6 L89.9,81.1 L99.7,81.3 L109.6,82.4 L119.5,84.7 L129.3,88.0 L139.2,92.0 L149.1,96.2 L158.9,100.0 L168.8,103.1 L178.7,105.1 L188.5,106.1 L198.4,106.5 L208.3,106.5 L218.1,106.8 L228.0,107.8 L237.9,109.8 L247.7,112.8 L257.6,116.8 L267.5,121.1 L277.3,125.4 L287.2,129.2 L297.1,132.0 L306.9,133.8 L316.8,134.6 L326.7,134.9 L336.5,135.1 L346.4,135.8 L356.3,137.4 L366.1,140.0 L376.0,143.6" fill="none" stroke="#1f6fe6" stroke-width="2" stroke-linejoin="round"/>
+  <text class="sub" x="208" y="290" text-anchor="middle">Consider retraining: new individuals,</text>
+  <text class="sub" x="208" y="307" text-anchor="middle">catalog growth, new cameras</text>
+  <rect class="group" x="408" y="24" width="368" height="300" rx="10"/>
+  <text class="caption" x="422" y="44" text-anchor="start">One-time dip</text>
+  <text class="sub" x="458" y="244" text-anchor="end">50</text>
+  <text class="sub" x="458" y="172" text-anchor="end">70</text>
+  <text class="sub" x="458" y="100" text-anchor="end">90</text>
+  <text class="sub" x="458" y="64" text-anchor="end">100</text>
+  <path d="M464,96 H760" stroke="#16a34a" stroke-width="1" stroke-dasharray="5 4"/>
+  <path d="M464,168 H760" stroke="#dc2626" stroke-width="1" stroke-dasharray="5 4"/>
+  <text class="sub" x="760" y="91" text-anchor="end">good</text>
+  <text class="sub" x="760" y="163" text-anchor="end">warning</text>
+  <path d="M464,60 V240 H760" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="612" y="258" text-anchor="middle">Last 90 days</text>
+  <text class="sub" x="424" y="150" text-anchor="middle" transform="rotate(-90 424 150)">ID accuracy %</text>
+  <path d="M464.0,88.8 L470.6,87.7 L477.2,86.7 L483.7,86.1 L490.3,85.9 L496.9,86.2 L503.5,86.9 L510.0,87.8 L516.6,89.0 L523.2,90.1 L529.8,91.0 L536.4,91.5 L542.9,91.7 L549.5,91.3 L556.1,90.6 L562.7,89.6 L569.2,88.5 L575.8,87.4 L582.4,86.5 L589.0,86.0 L595.6,86.0 L602.1,86.3 L608.7,91.0 L615.3,107.5 L621.9,124.2 L628.4,140.8 L635.0,126.1 L641.6,111.0 L648.2,95.5 L654.8,94.0 L661.3,93.2 L667.9,92.2 L674.5,91.0 L681.1,90.0 L687.6,89.2 L694.2,88.8 L700.8,88.9 L707.4,89.4 L714.0,90.3 L720.5,91.4 L727.1,92.5 L733.7,93.5 L740.3,94.2 L746.8,94.6 L753.4,94.4 L760.0,93.8" fill="none" stroke="#1f6fe6" stroke-width="2" stroke-linejoin="round"/>
+  <text class="sub" x="592" y="290" text-anchor="middle">Check that batch of images</text>
+  <text class="sub" x="592" y="307" text-anchor="middle"></text>
+</svg>

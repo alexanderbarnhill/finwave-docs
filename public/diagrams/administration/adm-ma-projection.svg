@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="299" rx="12"/>
+  <rect class="node ok" x="24" y="24" width="300" height="128" rx="8"/>
+  <text class="label" x="40" y="50">WGS84 (EPSG:4326)</text>
+  <text class="mono" x="40" y="78">[-123.5, 49.0]</text>
+  <text class="sub" x="40" y="106">degrees: longitude within ±180,</text>
+  <text class="sub" x="40" y="124">latitude within ±90</text>
+  <text class="sub" x="40" y="142">imports correctly</text>
+  <rect class="node bad" x="476" y="24" width="300" height="128" rx="8"/>
+  <text class="label" x="492" y="50">Web Mercator (EPSG:3857)</text>
+  <text class="mono" x="492" y="78">[-13748000, 6274000]</text>
+  <text class="sub" x="492" y="106">metres, millions of them</text>
+  <text class="sub" x="492" y="124">"Import failed." or polygons</text>
+  <text class="sub" x="492" y="142">in the wrong place</text>
+  <rect class="node primary" x="250" y="208" width="300" height="64" rx="8"/>
+  <text class="label primary-text" x="400" y="237" text-anchor="middle">Reproject to WGS84</text>
+  <text class="sub" x="400" y="254" text-anchor="middle">mapshaper export, or ArcGIS &amp;outSR=4326</text>
+  <path class="edge" d="M626,152 L626,240 L552,240" marker-end="url(#arrow)"/>
+  <path class="edge" d="M248,240 L174,240 L174,154" marker-end="url(#arrow)"/>
+</svg>

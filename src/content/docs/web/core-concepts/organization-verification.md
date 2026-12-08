@@ -34,6 +34,8 @@ In the organization directory (`/organizations`), verified organizations carry a
 
 ## How verification works
 
+![Verification workflow: an organization is acknowledged, then verified or rejected; a rejected or revoked organization can be re-acknowledged. Decisions and revocations e-mail the organization's administrators.](/diagrams/core-concepts/cc-org-verification-states.svg)
+
 ### 1. Acknowledgement
 
 Before verification can start, a finwave administrator acknowledges the organization. This is a record that the finwave team has seen the organization exists on the platform. The acknowledgement step optionally sends an email to the organization's administrators inviting them to complete their profile (description, mission, location, contact details).

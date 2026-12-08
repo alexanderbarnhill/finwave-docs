@@ -35,6 +35,8 @@ Both refer to the same animals, but neither is a substitute for the other:
 - A correctly-recorded mother-of edge in the catalog isn't observable in the SNA if the pair was never recorded in the same encounter.
 - A strong SNA edge between two animals tells you they associate, but doesn't say whether the association is kin, mate, or something looser.
 
+![The same animals as a curated catalog graph with mother, sibling and mate edges, and as a co-occurrence network coloured by community; each shows ties the other cannot.](/diagrams/workbench/an-catalog-vs-sna.svg)
+
 The features on this page exist to make the two views talk to each other.
 
 ## Kinship overlay
@@ -136,6 +138,8 @@ The **Bias toward known kinship** toggle in the SNA **New analysis** drawer (Net
 1. finwave fetches the active catalog's `mother-of`, `father-of`, `sibling-of`, and `mate-of` edges.
 2. For each known kin pair, the worker adds a **per-edge weight bonus** (default 5.0) on top of any observed co-occurrence weight. Pairs with no observed co-occurrence get a new edge added at the bonus weight.
 3. Community detection runs on the augmented graph.
+
+![Kinship bias adds a weight bonus of 5.0 between known kin before community detection, so a mother and offspring rarely seen together stay in one community; association-type links are excluded.](/diagrams/workbench/an-kinship-bias.svg)
 
 The result is a network that respects observed associations *and* keeps known kin together when the data alone would have split them. The bias never invents structure not present in the catalog — it just nudges the algorithm to honour what you've already documented.
 

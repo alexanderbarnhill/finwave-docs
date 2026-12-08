@@ -32,6 +32,8 @@ Download the installer from the [downloads page](/desktop/download/), which pick
 | macOS (Intel) | `finlaunch_x.y.z_x64.dmg` | Disk image |
 | Linux (x64) | `finlaunch_x.y.z_amd64.deb` / `finlaunch-x.y.z-1.x86_64.rpm` / `finlaunch_x.y.z_amd64.AppImage` | Package or portable image |
 
+![Decision tree for choosing the finlaunch installer: Windows exe or msi, macOS aarch64 or x64 dmg, Linux repository, deb/rpm or AppImage.](/diagrams/desktop/desk-install-which-installer.svg)
+
 :::tip
 If your operating system warns you about the installer, consult your IT team or finwave support before continuing.
 :::
@@ -106,6 +108,8 @@ finlaunch checks for new versions itself. Open **Settings** and find **Version a
 - **Automatic updates** (on by default) checks on launch and every 6 hours while finlaunch is open, and downloads and installs updates in the background. With it off, finlaunch checks on launch only and installs when you click **Update now**.
 
 An installed update applies the next time you restart finlaunch. finlaunch never restarts on its own, so a running sync is not interrupted. When an update is ready, a banner offers **Restart now**.
+
+![Update lifecycle: finlaunch checks on launch and every six hours, installs in the background, and applies the update only when you restart it.](/diagrams/desktop/desk-install-update-lifecycle.svg)
 
 In-app updates are available for the Windows `.exe` install, macOS and the Linux AppImage. If you installed the `.deb` or `.rpm` package, update through your package manager.
 

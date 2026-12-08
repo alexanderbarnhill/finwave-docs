@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="419" rx="12"/>
+
+  <!-- lane 1: quick add -->
+  <rect class="node neutral" x="24" y="40" width="164" height="48" rx="8"/>
+  <text class="label" x="106" y="61" text-anchor="middle">Quick add</text>
+  <text class="sub" x="106" y="78" text-anchor="middle">existing finwave user</text>
+  <path class="edge" d="M188,64 L230,64" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="232" y="40" width="154" height="48" rx="8"/>
+  <text class="label" x="309" y="61" text-anchor="middle">Confirmed Novice</text>
+  <text class="sub" x="309" y="78" text-anchor="middle">no e-mail</text>
+
+  <!-- lane 2: invite by e-mail -->
+  <rect class="node neutral" x="24" y="128" width="164" height="48" rx="8"/>
+  <text class="label" x="106" y="149" text-anchor="middle">Invite by e-mail</text>
+  <text class="sub" x="106" y="166" text-anchor="middle">administrators only</text>
+  <path class="edge" d="M188,152 L230,152" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="232" y="128" width="154" height="48" rx="8"/>
+  <text class="label" x="309" y="149" text-anchor="middle">Confirmed</text>
+  <text class="sub" x="309" y="166" text-anchor="middle">chosen role</text>
+  <path class="edge async" d="M386,152 L412,152 L412,128 L438,128" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M412,152 L412,178 L438,178" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="440" y="106" width="156" height="44" rx="8"/>
+  <text class="sub" x="518" y="125" text-anchor="middle">New to finwave:</text>
+  <text class="sub" x="518" y="141" text-anchor="middle">set-password link (2 h)</text>
+  <rect class="node neutral" x="440" y="156" width="156" height="44" rx="8"/>
+  <text class="sub" x="518" y="175" text-anchor="middle">Already registered:</text>
+  <text class="sub" x="518" y="191" text-anchor="middle">start-submitting e-mail</text>
+
+  <!-- lane 3: join request -->
+  <rect class="node neutral" x="24" y="232" width="164" height="48" rx="8"/>
+  <text class="label" x="106" y="253" text-anchor="middle">Join request</text>
+  <text class="sub" x="106" y="270" text-anchor="middle">applicant message</text>
+  <path class="edge" d="M188,256 L230,256" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="232" y="232" width="100" height="48" rx="8"/>
+  <text class="label" x="282" y="261" text-anchor="middle">Requests</text>
+  <path class="edge" d="M332,256 L350,256 L350,236 L438,236" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="395" y="230" text-anchor="middle">Accept</text>
+  <path class="edge" d="M350,256 L350,284 L438,284" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="395" y="278" text-anchor="middle">Reject</text>
+  <rect class="node ok" x="440" y="216" width="156" height="40" rx="8"/>
+  <text class="label" x="518" y="241" text-anchor="middle">Confirmed Novice</text>
+  <rect class="node bad" x="440" y="264" width="156" height="40" rx="8"/>
+  <text class="label" x="518" y="289" text-anchor="middle">Not a member</text>
+  <text class="sub" x="440" y="324">Both send an e-mail with the</text>
+  <text class="sub" x="440" y="340">optional response message</text>
+
+  <!-- lane 4: direct join -->
+  <rect class="node neutral" x="24" y="352" width="164" height="48" rx="8"/>
+  <text class="label" x="106" y="373" text-anchor="middle">Direct join</text>
+  <text class="sub" x="106" y="390" text-anchor="middle">open population</text>
+  <path class="edge" d="M188,376 L230,376" marker-end="url(#arrow)"/>
+  <rect class="node warn" x="232" y="352" width="154" height="48" rx="8"/>
+  <text class="label" x="309" y="373" text-anchor="middle">Not confirmed</text>
+  <text class="sub" x="309" y="390" text-anchor="middle">Novice</text>
+  <path class="edge" d="M386,376 L438,376" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="413" y="368" text-anchor="middle">Confirm</text>
+  <rect class="node ok" x="440" y="352" width="156" height="48" rx="8"/>
+  <text class="label" x="518" y="373" text-anchor="middle">Confirmed</text>
+  <text class="sub" x="518" y="390" text-anchor="middle">Novice</text>
+
+  <!-- gates -->
+  <rect class="group" x="612" y="40" width="164" height="250" rx="10"/>
+  <text class="caption" x="626" y="60">Gates</text>
+  <rect class="node neutral" x="626" y="72" width="136" height="92" rx="8"/>
+  <text class="label" x="694" y="98" text-anchor="middle">Require Join</text>
+  <text class="label" x="694" y="116" text-anchor="middle">Request on</text>
+  <text class="sub" x="694" y="133" text-anchor="middle">direct joins</text>
+  <text class="sub" x="694" y="149" text-anchor="middle">are refused</text>
+  <rect class="node neutral" x="626" y="180" width="136" height="92" rx="8"/>
+  <text class="label" x="694" y="215" text-anchor="middle">In preparation</text>
+  <text class="sub" x="694" y="232" text-anchor="middle">nobody can join</text>
+  <text class="sub" x="694" y="248" text-anchor="middle">or request to join</text>
+</svg>

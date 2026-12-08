@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="319" rx="12"/>
+  <rect class="node neutral" x="230" y="20" width="260" height="40" rx="8"/>
+  <text class="label" x="360" y="38" text-anchor="middle">Debounce queue view</text>
+  <text class="sub" x="360" y="54" text-anchor="middle">refreshes every 2 s</text>
+  <path class="edge async" d="M360,60 V80" style="marker-end:none"/>
+  <path d="M80,92 V84 H640 V92" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="edge-label" x="368" y="76">lists the encounter while it waits</text>
+  <line x1="80" y1="140" x2="720" y2="140" stroke="#6b7280" stroke-width="1.5"/>
+  <line x1="80" y1="136" x2="80" y2="144" stroke="#6b7280" stroke-width="1"/>
+  <text class="sub" x="80" y="160" text-anchor="middle">0</text>
+  <line x1="160" y1="136" x2="160" y2="144" stroke="#6b7280" stroke-width="1"/>
+  <text class="sub" x="160" y="160" text-anchor="middle">5</text>
+  <line x1="240" y1="136" x2="240" y2="144" stroke="#6b7280" stroke-width="1"/>
+  <text class="sub" x="240" y="160" text-anchor="middle">10</text>
+  <line x1="320" y1="136" x2="320" y2="144" stroke="#6b7280" stroke-width="1"/>
+  <text class="sub" x="320" y="160" text-anchor="middle">15</text>
+  <line x1="400" y1="136" x2="400" y2="144" stroke="#6b7280" stroke-width="1"/>
+  <text class="sub" x="400" y="160" text-anchor="middle">20</text>
+  <line x1="480" y1="136" x2="480" y2="144" stroke="#6b7280" stroke-width="1"/>
+  <text class="sub" x="480" y="160" text-anchor="middle">25</text>
+  <line x1="560" y1="136" x2="560" y2="144" stroke="#6b7280" stroke-width="1"/>
+  <text class="sub" x="560" y="160" text-anchor="middle">30</text>
+  <line x1="640" y1="136" x2="640" y2="144" stroke="#6b7280" stroke-width="1"/>
+  <text class="sub" x="640" y="160" text-anchor="middle">35</text>
+  <line x1="720" y1="136" x2="720" y2="144" stroke="#6b7280" stroke-width="1"/>
+  <text class="sub" x="720" y="160" text-anchor="middle">40 s</text>
+  <circle cx="80" cy="140" r="6" fill="#d6e7ff" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label primary-text" x="80" y="124" text-anchor="middle" style="font-size:12px">confirm</text>
+  <circle cx="208" cy="140" r="6" fill="#d6e7ff" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label primary-text" x="208" y="124" text-anchor="middle" style="font-size:12px">ID change</text>
+  <circle cx="320" cy="140" r="6" fill="#d6e7ff" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label primary-text" x="320" y="124" text-anchor="middle" style="font-size:12px">confirm</text>
+  <rect class="node warn" x="80" y="178" width="128" height="16" rx="4" style="stroke-width:1"/>
+  <rect x="208" y="178" width="192" height="16" rx="4" fill="none" stroke="#d97706" stroke-width="1" stroke-dasharray="4 3"/>
+  <text class="sub" x="304.0" y="190" text-anchor="middle" style="font-size:11px">restarted</text>
+  <rect class="node warn" x="208" y="204" width="112" height="16" rx="4" style="stroke-width:1"/>
+  <rect x="320" y="204" width="208" height="16" rx="4" fill="none" stroke="#d97706" stroke-width="1" stroke-dasharray="4 3"/>
+  <text class="sub" x="424.0" y="216" text-anchor="middle" style="font-size:11px">restarted</text>
+  <rect class="node warn" x="320" y="230" width="320" height="16" rx="4" style="stroke-width:1"/>
+  <text class="sub" x="480" y="242" text-anchor="middle" style="fill:#1c1c1c">20 s after the last change</text>
+  <text class="caption" x="72" y="190" text-anchor="end">timer</text>
+  <path class="edge" d="M640,248 V262" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="500" y="270" width="276" height="36" rx="8"/>
+  <text class="label" x="638" y="293" text-anchor="middle">Fusion re-runs for the encounter</text>
+</svg>

@@ -106,6 +106,8 @@ On an organization's profile:
 - **Join organization** appears for open-enrollment organizations. You join right away.
 - **Request to join** appears otherwise. A dialog asks for a message to the administrators ("Why would you like to join?"); the message is required. The administrators accept or decline the request. If you've already asked, finwave tells you so instead of sending another.
 
+![Diagram: you can join an open-enrollment organization at once, request to join with a message that administrators accept or decline, or send a join request when submitting under an organization that asks non-members to join.](/diagrams/features/feat-org-join-paths.svg)
+
 To leave, open the menu in the profile's top bar and choose **Leave organization**. You lose access to the organization's data and permissions; to come back you need to join again.
 
 ## Submitting under an organization you're not in
@@ -120,6 +122,8 @@ The page shows the organization's name, location, website, description, research
 
 - **Confirm, I'm the contact** -- you become the organization's contact and a member, and its profile shows your e-mail. If you're new to finwave, you're asked to **Choose a password** to finish setting up your account.
 - **Decline** -- nothing about you is added to the organization.
+
+![Diagram: when someone names you as an organization's contact you receive a link valid for 14 days; confirming makes you the contact and a member (new users choose a password), declining adds nothing.](/diagrams/features/feat-org-contact-invite.svg)
 
 Invitations are valid for **14 days**. If yours has expired, ask the organization's administrators to send a new one.
 

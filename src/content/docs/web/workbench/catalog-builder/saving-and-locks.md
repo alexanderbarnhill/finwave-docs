@@ -35,6 +35,8 @@ The toolbar's save indicator (the cloud icon to the right of the Save button) is
 | `cloud_off` | **error** | A save attempt failed (network, server, or lock error). The graph is editable but new changes haven't been persisted. |
 | `sync_problem` | **conflict** | The server's version has moved on since you loaded — your save would clobber someone else's work. |
 
+![State diagram of the save indicator: changes move the graph from saved to pending; autosave after 30 seconds of inactivity, a manual save, Apply or a delete return it to saved; a failed save shows error and a server-side version change shows conflict, resolved by reloading.](/diagrams/workbench/wb-cb-save-states.svg)
+
 A small loader appears in the toolbar during the save itself. When a save fails or conflicts, a bar also appears at the bottom of the builder with the reason, a **Retry** button (for errors), and a dismiss button.
 
 ## Autosave
@@ -62,7 +64,7 @@ These three operations live in the **Graph** menu and on the title itself:
 
 - **Rename** — click the graph name in the toolbar, or use **Graph → Edit details…**, which also sets the description. Available only after the first save.
 - **Clone graph** — creates a copy of the current graph (default name `<name> (copy)`). You stay on the current graph; the notification has an *Open* action for the copy. Available only after the first save.
-- **Delete graph** — opens a **Delete graph?** confirmation and, on confirm, releases the lock and deletes the graph. This can't be undone with the node/edge undo stack. A graph that was never saved is simply discarded.
+- **Delete graph** — opens a **Delete graph?** confirmation and, on confirm, releases the lock and deletes the graph **permanently, for everyone in the population**. There is no undo or restore — clone the graph first if you want to keep a copy. A graph that was never saved is simply discarded.
 
 Graphs can also be renamed, described, categorised, tagged, set as active, or deleted from the [Catalogs list](/web/workbench/catalog-builder/#opening-the-catalog-builder) without opening the builder.
 
@@ -86,6 +88,8 @@ Only **one editor at a time** can modify a saved graph. The lock model is built 
 A lock lasts **5 minutes** on the server. Once you have it, the builder sends a **heartbeat every 2 minutes** to extend it. If the heartbeat fails (server unreachable, network drop, or the server says no), the builder treats the lock as lost and switches the graph to read-only, with the message *"Lock expired. Re-acquire the lock to continue editing."*
 
 If you're idle for a long time and the server-side lock expires before the heartbeat catches up, the next save attempt may fail with `LOCK_EXPIRED` or `NO_LOCK`. In that case, finwave automatically tries to **re-acquire the lock and retry the save once** before reporting failure.
+
+![Timeline of the edit lock: opening a graph acquires a 5-minute lock that a heartbeat renews every 2 minutes; a second person opening the graph gets read-only mode; if heartbeats stop the lock lapses and the graph switches to read-only, and another user can take over editing.](/diagrams/workbench/wb-cb-lock-timeline.svg)
 
 ### Force-acquiring (taking the lock from someone else)
 

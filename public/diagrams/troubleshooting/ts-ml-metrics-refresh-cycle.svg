@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 252" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="251" rx="12"/>
+  <rect class="node neutral" x="24" y="32" width="140" height="64" rx="8"/>
+  <text class="label" x="94" y="59" text-anchor="middle">Reviews</text>
+  <text class="sub" x="94" y="79" text-anchor="middle">in the annotator</text>
+  <rect class="node neutral" x="177" y="32" width="140" height="64" rx="8"/>
+  <text class="label" x="247" y="59" text-anchor="middle">Review history</text>
+  <text class="sub" x="247" y="79" text-anchor="middle">every review recorded</text>
+  <path class="edge" d="M164,64 H174" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="330" y="32" width="140" height="64" rx="8"/>
+  <text class="label primary-text" x="400" y="59" text-anchor="middle">Nightly job</text>
+  <text class="sub" x="400" y="79" text-anchor="middle">aggregates history</text>
+  <path class="edge" d="M317,64 H327" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="483" y="32" width="140" height="64" rx="8"/>
+  <text class="label" x="553" y="59" text-anchor="middle">Metrics snapshot</text>
+  <text class="sub" x="553" y="79" text-anchor="middle">"Metrics as of …"</text>
+  <path class="edge" d="M470,64 H480" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="636" y="32" width="140" height="64" rx="8"/>
+  <text class="label" x="706" y="59" text-anchor="middle">ML Center</text>
+  <text class="sub" x="706" y="79" text-anchor="middle">reads the snapshot</text>
+  <path class="edge" d="M623,64 H633" marker-end="url(#arrow)"/>
+  <path d="M452,39 a7,7 0 1 0 7,9 a5.5,5.5 0 0 1 -7,-9 z" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect class="node primary" x="340" y="172" width="120" height="40" rx="20"/>
+  <text class="label primary-text" x="400" y="197" text-anchor="middle">Refresh</text>
+  <path class="edge async" d="M400,172 V104" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="392" y="142" text-anchor="end">queues an immediate recomputation</text>
+  <path class="edge" d="M460,192 H484 V176 H500" marker-end="url(#arrow)"/>
+  <path class="edge" d="M484,192 V212 H500" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="508" y="162" width="268" height="28" rx="14" style="stroke-width:1"/>
+  <text class="sub" x="642" y="181" text-anchor="middle" style="fill:#1c1c1c">Metrics refresh queued.</text>
+  <rect class="node bad" x="508" y="198" width="268" height="28" rx="14" style="stroke-width:1"/>
+  <text class="sub" x="642" y="217" text-anchor="middle" style="fill:#1c1c1c">Failed to queue metrics refresh: try again</text>
+</svg>

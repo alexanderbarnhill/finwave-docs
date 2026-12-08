@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="579" rx="12"/>
+  <rect class="node neutral" x="40" y="24" width="200" height="40" rx="8"/>
+  <text class="label" x="140" y="49" text-anchor="middle">Each feature</text>
+  <path class="edge" d="M140,64 L140,86" marker-end="url(#arrow)"/>
+  <path class="node neutral" d="M140,88 L252,140 L140,192 L28,140 Z" stroke-linejoin="round"/>
+  <text class="label" x="140" y="136" text-anchor="middle">Valid code and</text>
+  <text class="label" x="140" y="154" text-anchor="middle">polygon geometry?</text>
+  <path class="edge" d="M252,140 L328,140" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="290" y="133" text-anchor="middle">no</text>
+  <rect class="node bad" x="330" y="112" width="220" height="56" rx="8"/>
+  <text class="label" x="440" y="137" text-anchor="middle">error</text>
+  <text class="sub" x="440" y="154" text-anchor="middle">#n (code): reason</text>
+  <path class="edge" d="M140,192 L140,226" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="148" y="214">yes</text>
+  <path class="node neutral" d="M140,228 L252,280 L140,332 L28,280 Z" stroke-linejoin="round"/>
+  <text class="label" x="140" y="276" text-anchor="middle">Code already</text>
+  <text class="label" x="140" y="294" text-anchor="middle">in this layer?</text>
+  <path class="edge" d="M252,280 L328,280" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="290" y="273" text-anchor="middle">no</text>
+  <rect class="node ok" x="330" y="256" width="220" height="48" rx="8"/>
+  <text class="label" x="440" y="285" text-anchor="middle">created</text>
+  <path class="edge" d="M140,332 L140,366" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="148" y="354">yes</text>
+  <path class="node neutral" d="M140,368 L252,420 L140,472 L28,420 Z" stroke-linejoin="round"/>
+  <text class="label" x="140" y="416" text-anchor="middle">Overwrite</text>
+  <text class="label" x="140" y="434" text-anchor="middle">option on?</text>
+  <path class="edge" d="M252,420 L328,420" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="290" y="413" text-anchor="middle">off</text>
+  <rect class="node warn" x="330" y="392" width="220" height="56" rx="8"/>
+  <text class="label" x="440" y="417" text-anchor="middle">skipped</text>
+  <text class="sub" x="440" y="434" text-anchor="middle">also listed under errors</text>
+  <path class="edge" d="M140,472 L140,502" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="148" y="492">on</text>
+  <rect class="node primary" x="40" y="504" width="220" height="56" rx="8"/>
+  <text class="label primary-text" x="150" y="529" text-anchor="middle">updated</text>
+  <text class="sub" x="150" y="546" text-anchor="middle">same ID, re-activated if deleted</text>
+  <rect class="node neutral" x="600" y="248" width="176" height="72" rx="8"/>
+  <text class="label" x="688" y="272" text-anchor="middle">Layer recompute</text>
+  <text class="label" x="688" y="290" text-anchor="middle">queued</text>
+  <text class="sub" x="688" y="307" text-anchor="middle">jobs panel</text>
+  <path class="edge async" d="M550,280 L598,280" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M260,532 L688,532 L688,322" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="680" y="420" text-anchor="end">if at least one</text>
+  <text class="edge-label" x="680" y="436" text-anchor="end">created or updated</text>
+</svg>

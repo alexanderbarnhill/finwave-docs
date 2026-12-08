@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 474" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="473" rx="12"/>
+  <rect class="node neutral" x="24" y="168" width="100" height="48" rx="8"/>
+  <text class="label" x="74" y="188" text-anchor="middle">Population</text>
+  <text class="label" x="74" y="206" text-anchor="middle">card</text>
+  <path class="edge" d="M124,192 H140"/>
+  <path class="edge" d="M140,64 V336"/>
+  <path class="edge" d="M140,64 H152" marker-end="url(#arrow)"/>
+  <path class="edge" d="M140,124 H152" marker-end="url(#arrow)"/>
+  <path class="edge" d="M140,192 H152" marker-end="url(#arrow)"/>
+  <path class="edge" d="M140,336 H152" marker-end="url(#arrow)"/>
+  <text class="caption" x="156" y="38">Badge</text>
+  <rect class="node neutral" x="156" y="50" width="110" height="28" rx="14" style="fill:#ffffff"/><text class="sub" x="211" y="68" text-anchor="middle" style="font-weight:600;fill:#1c1c1c">Member</text>
+  <rect class="node neutral" x="156" y="110" width="110" height="28" rx="14" style="fill:#ffffff"/><text class="sub" x="211" y="128" text-anchor="middle" style="font-weight:600;fill:#1c1c1c">Open</text>
+  <rect class="node neutral" x="156" y="178" width="110" height="28" rx="14" style="fill:#ffffff"/><text class="sub" x="211" y="196" text-anchor="middle" style="font-weight:600;fill:#1c1c1c">Request</text>
+  <rect class="node neutral" x="156" y="322" width="110" height="28" rx="14" style="fill:#ffffff"/><text class="sub" x="211" y="340" text-anchor="middle" style="font-weight:600;fill:#1c1c1c">In preparation</text>
+  <path class="edge" d="M266,64 H292" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="296" y="42" width="170" height="44" rx="8"/>
+  <text class="label primary-text" x="381" y="61" text-anchor="middle">Open population</text>
+  <text class="sub" x="381" y="78" text-anchor="middle">switches your workspace</text>
+
+  <path class="edge" d="M266,124 H292" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="296" y="104" width="170" height="40" rx="8"/>
+  <text class="label primary-text" x="381" y="129" text-anchor="middle">Join population</text>
+  <path class="edge" d="M466,124 H492" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="496" y="104" width="140" height="40" rx="8"/>
+  <text class="label" x="566" y="129" text-anchor="middle">Member · Novice</text>
+
+  <path class="edge" d="M266,192 H292" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="296" y="170" width="170" height="44" rx="8"/>
+  <text class="label primary-text" x="381" y="189" text-anchor="middle">Request to join</text>
+  <text class="sub" x="381" y="206" text-anchor="middle">+ optional message</text>
+  <path class="edge" d="M466,192 H492" marker-end="url(#arrow)"/>
+  <rect class="node warn" x="496" y="172" width="96" height="40" rx="8"/>
+  <text class="label" x="544" y="197" text-anchor="middle">Pending</text>
+  <path class="edge" d="M592,192 H612" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="616" y="170" width="160" height="44" rx="8"/>
+  <text class="label" x="696" y="189" text-anchor="middle">Administrators</text>
+  <text class="sub" x="696" y="206" text-anchor="middle">notified &amp; e-mailed</text>
+  <path class="edge" d="M696,214 V236 H566 V256" marker-end="url(#arrow)"/>
+  <path class="edge" d="M696,236 H716 V256" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="620" y="230" text-anchor="middle">approve</text>
+  <text class="edge-label" x="722" y="230">decline</text>
+  <rect class="node ok" x="496" y="260" width="140" height="40" rx="8"/>
+  <text class="label" x="566" y="285" text-anchor="middle">Member · Novice</text>
+  <rect class="node bad" x="656" y="260" width="120" height="40" rx="8"/>
+  <text class="label" x="716" y="285" text-anchor="middle">Not a member</text>
+  <text class="sub" x="776" y="318" text-anchor="end">you're notified either way</text>
+
+  <path class="edge" d="M266,336 H292" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="296" y="316" width="170" height="40" rx="8"/>
+  <text class="label" x="381" y="341" text-anchor="middle">Not open to join yet</text>
+
+  <path d="M24,378 H776" stroke="#e5e7eb" stroke-width="1"/>
+  <text class="caption" x="24" y="400">Other way in</text>
+  <rect class="node neutral" x="24" y="410" width="242" height="40" rx="8"/>
+  <text class="label" x="145" y="435" text-anchor="middle">Administrator adds you directly</text>
+  <path class="edge" d="M266,430 H292" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="296" y="410" width="240" height="40" rx="8"/>
+  <text class="label" x="416" y="435" text-anchor="middle">Member · role chosen by admin</text>
+</svg>

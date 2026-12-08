@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="299" rx="12"/>
+  <text class="caption" x="24" y="38">you</text>
+  <line x1="24" y1="172" x2="776" y2="172" stroke="#d6dde8" stroke-width="1"/>
+  <text class="caption" x="24" y="194">finwave</text>
+
+  <rect class="group" x="52" y="48" width="552" height="108" rx="10"/>
+  <text class="caption" x="592" y="146" text-anchor="end">no Azure account, no finwave login</text>
+
+  <rect class="node neutral" x="64" y="60" width="160" height="64" rx="8"/>
+  <text class="label" x="144" y="87" text-anchor="middle">2 Install</text>
+  <text class="sub" x="144" y="107" text-anchor="middle">Azure Storage Explorer</text>
+  <rect class="node neutral" x="248" y="60" width="160" height="64" rx="8"/>
+  <text class="label" x="328" y="87" text-anchor="middle">3 Attach container</text>
+  <text class="sub" x="328" y="107" text-anchor="middle">with the SAS URL</text>
+  <rect class="node neutral" x="432" y="60" width="160" height="64" rx="8"/>
+  <text class="label" x="512" y="87" text-anchor="middle">4 Drag and drop</text>
+  <text class="sub" x="512" y="107" text-anchor="middle">your files</text>
+  <rect class="node neutral" x="616" y="60" width="160" height="64" rx="8"/>
+  <text class="label" x="696" y="87" text-anchor="middle">5 E-mail finwave</text>
+  <text class="sub" x="696" y="107" text-anchor="middle">uploads are done</text>
+
+  <rect class="node primary" x="24" y="210" width="220" height="64" rx="8"/>
+  <text class="label primary-text" x="134" y="237" text-anchor="middle">1 E-mails you a SAS link</text>
+  <text class="sub" x="134" y="257" text-anchor="middle">your one-time credential</text>
+  <rect class="node primary" x="556" y="210" width="220" height="64" rx="8"/>
+  <text class="label primary-text" x="666" y="237" text-anchor="middle">6 Processes the files</text>
+  <text class="sub" x="666" y="257" text-anchor="middle">discovery, manifest and import</text>
+
+  <path class="edge" d="M134,210 V132" marker-end="url(#arrow)"/>
+  <path class="edge" d="M224,92 H240" marker-end="url(#arrow)"/>
+  <path class="edge" d="M408,92 H424" marker-end="url(#arrow)"/>
+  <path class="edge" d="M592,92 H608" marker-end="url(#arrow)"/>
+  <path class="edge" d="M696,124 V202" marker-end="url(#arrow)"/>
+</svg>

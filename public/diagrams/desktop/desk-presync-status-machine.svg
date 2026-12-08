@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="289" rx="12"/>
+  <rect class="node bad" x="24" y="98" width="180" height="64" rx="8" style="fill:#ffffff"/>
+  <text class="label" x="114" y="120" text-anchor="middle">Incomplete</text>
+  <text class="sub" x="114" y="138" text-anchor="middle">missing date, location</text>
+  <text class="sub" x="114" y="153" text-anchor="middle">or photographer</text>
+
+  <path class="edge" d="M204,130 H292" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="248" y="122" text-anchor="middle">fix the data</text>
+
+  <rect class="node neutral" x="300" y="98" width="140" height="64" rx="8"/>
+  <text class="label" x="370" y="126" text-anchor="middle">Pending</text>
+  <text class="sub" x="370" y="144" text-anchor="middle">complete</text>
+
+  <rect class="node ok" x="532" y="36" width="150" height="64" rx="8"/>
+  <text class="label" x="607" y="64" text-anchor="middle">Approved</text>
+  <text class="sub" x="607" y="82" text-anchor="middle">included in next sync</text>
+  <rect class="node bad" x="532" y="160" width="150" height="64" rx="8"/>
+  <text class="label" x="607" y="188" text-anchor="middle">Denied</text>
+  <text class="sub" x="607" y="206" text-anchor="middle">excluded with its images</text>
+
+  <path class="edge" d="M400,98 V60 H524" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="462" y="52" text-anchor="middle">Approve</text>
+  <path class="edge" d="M400,162 V200 H524" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="462" y="216" text-anchor="middle">Deny</text>
+
+  <path class="edge async" d="M532,84 H480 V120 H448" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M532,176 H480 V140 H448" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="488" y="134">Reset All</text>
+
+  <rect class="node neutral" x="706" y="46" width="70" height="44" rx="8"/>
+  <text class="label" x="741" y="73" text-anchor="middle">Sync</text>
+  <path class="edge" d="M682,68 H698" marker-end="url(#arrow)"/>
+
+  <text class="sub" x="400" y="266" text-anchor="middle">Approving a manifest marks the encounters you ticked as Approved.</text>
+</svg>

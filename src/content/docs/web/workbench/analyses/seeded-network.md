@@ -27,6 +27,8 @@ A [Social Network Analysis](/web/workbench/analyses/social-network/) looks at th
 
 The focal individuals are the **seeds**; the individuals found around them are **neighbours**.
 
+![Seeds from a catalog graph in the centre with every animal seen in an encounter with them around them; edges are classed seed–seed, seed–neighbour and neighbour–neighbour.](/diagrams/workbench/an-seeds-and-neighbours.svg)
+
 <!-- screenshot: Seeded cohort graph with seed nodes in the centre and neighbours around them -->
 
 ## Before you start
@@ -77,6 +79,8 @@ Click a finished job to show it (see [Running Analyses](/web/workbench/analyses/
 - **Style** -- Reset styling; **Layout** (Force-directed, Seed-centered, Spring, Circle, Grid); labels; seed and neighbour colours and sizes; colours for **Seed–seed**, **Seed–neighbor** and **Neighbor–neighbor** edges; edge width; background.
 - **Fit graph to view**
 - **Export** -- PNG or SVG.
+
+![The seeded result under the three relationship filters: all relationships, only ties with the cohort, and only ties within the cohort.](/diagrams/workbench/an-seeded-relationship-filter.svg)
 
 When the significance test ran, **Show effort-artifact edges** reveals the ties that did not beat the permutation null.
 

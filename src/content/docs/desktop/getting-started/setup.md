@@ -24,6 +24,8 @@ In this guide you will learn:
 
 The first time you open finlaunch you sign in, request access if your account doesn't have it yet, and choose the populations you will sync to. It takes a couple of minutes, plus however long the access review takes.
 
+![First launch: sign in, request access if needed and wait for review, choose populations, then open the workspace. Later launches go straight to the workspace.](/diagrams/desktop/desk-setup-first-launch-flow.svg)
+
 ## Step 1: Sign in
 
 Sign in with the email and password you use on the finwave web app. finlaunch syncs on behalf of that account. If you don't have an account yet, choose **Create an account** on the sign-in screen. If you forgot your password, use **Forgot password?**.

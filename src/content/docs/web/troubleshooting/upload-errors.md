@@ -40,6 +40,8 @@ When you click **Submit Encounter**, finwave first saves the encounter, then upl
 2. Just before each group starts, finwave requests fresh upload links for it. A link is valid for 30 minutes, and because links are issued group by group, a large batch of big photos on a slow connection can still finish — you don't need to split it up by hand.
 3. When the uploads are done, finwave registers the photos with the encounter and starts processing.
 
+![The upload pipeline: save the encounter, request links and upload in groups of 10, register, finalize; with each failure point and its recovery: per-file retry, Retry Failed, Skip & Continue, View Encounter or Cancel upload.](/diagrams/troubleshooting/ts-upload-flow.svg)
+
 :::tip[Very slow connections]
 Each group must finish within the 30 minutes its links are valid. On a very slow connection with very large files, files at the end of a group may fail; **Retry Failed** requests new links for them.
 :::

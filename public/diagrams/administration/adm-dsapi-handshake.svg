@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="551" rx="12"/>
+
+  <!-- lifelines -->
+  <rect class="node neutral" x="40" y="24" width="200" height="44" rx="8"/>
+  <text class="label" x="140" y="51" text-anchor="middle">Partner script</text>
+  <rect class="node primary" x="290" y="24" width="220" height="44" rx="8"/>
+  <text class="label primary-text" x="400" y="51" text-anchor="middle">finwave Datasets API</text>
+  <rect class="node neutral" x="560" y="24" width="200" height="44" rx="8"/>
+  <text class="label" x="660" y="51" text-anchor="middle">Storage</text>
+  <path class="edge async" d="M140,68 V380" stroke="#9ca3af"/>
+  <path class="edge async" d="M400,68 V366" stroke="#9ca3af"/>
+  <path class="edge async" d="M660,68 V366" stroke="#9ca3af"/>
+
+  <!-- 1 handshake -->
+  <path class="edge" d="M140,112 L398,112" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="148" y="104">GET /api/datasets-api/{versionId}</text>
+  <text class="edge-label" x="148" y="130">?format=Coco · X-API-KEY header</text>
+  <rect class="node primary" x="270" y="144" width="260" height="58" rx="8"/>
+  <text class="sub" x="400" y="162" text-anchor="middle">checks the key has dataset:download</text>
+  <text class="sub" x="400" y="178" text-anchor="middle">checks the active grant</text>
+  <text class="sub" x="400" y="194" text-anchor="middle">records the download</text>
+  <path class="edge async" d="M400,228 L142,228" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="270" y="220" text-anchor="middle">download link(s), valid 4 h (1–24)</text>
+  <text class="edge-label" x="270" y="246" text-anchor="middle">+ content fingerprint</text>
+
+  <!-- 2 download, finwave not in byte path -->
+  <rect class="group" x="28" y="262" width="744" height="104" rx="10"/>
+  <text class="caption" x="160" y="356">finwave is not in the byte path</text>
+  <path class="edge" d="M140,296 L658,296" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="530" y="288" text-anchor="middle">fetch the file or every manifest item</text>
+  <path class="edge async" d="M660,330 L142,330" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="530" y="322" text-anchor="middle">bytes</text>
+
+  <!-- 3 verify -->
+  <rect class="node neutral" x="36" y="380" width="208" height="44" rx="8"/>
+  <text class="sub" x="140" y="399" text-anchor="middle">compares the fingerprint with</text>
+  <text class="sub" x="140" y="415" text-anchor="middle">the manifest’s Fingerprint</text>
+
+  <!-- errors -->
+  <rect class="node bad" x="24" y="452" width="752" height="76" rx="8"/>
+  <text class="label" x="400" y="479" text-anchor="middle">Handshake errors</text>
+  <text class="sub" x="400" y="496" text-anchor="middle">401 missing or invalid key · 403 no dataset:download scope or no grant · 404 not found or format not exported</text>
+  <text class="sub" x="400" y="512" text-anchor="middle">410 grant expired or dataset unavailable · 503 Datasets API access restricted</text>
+</svg>

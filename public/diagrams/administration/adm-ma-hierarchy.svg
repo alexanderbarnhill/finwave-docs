@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="419" rx="12"/>
+  <rect class="node neutral" x="24" y="168" width="120" height="48" rx="8"/>
+  <text class="label" x="84" y="197" text-anchor="middle">Population</text>
+  <rect class="group" x="172" y="24" width="604" height="176" rx="10"/>
+  <text class="caption" x="186" y="44">Parent and children stay in the same layer</text>
+  <rect class="node primary" x="188" y="88" width="180" height="56" rx="8"/>
+  <text class="label primary-text" x="278" y="113" text-anchor="middle">DFO PFMAs 2024</text>
+  <text class="sub" x="278" y="130" text-anchor="middle">layer · source DFO</text>
+  <path class="edge" d="M144,192 L160,192 L160,116 L186,116" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="400" y="60" width="188" height="44" rx="8"/>
+  <text class="label" x="494" y="79" text-anchor="middle">28</text>
+  <text class="sub" x="494" y="96" text-anchor="middle">Strait of Georgia North</text>
+  <path class="edge" d="M368,116 L384,116 L384,82 L398,82" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="624" y="54" width="136" height="28" rx="8"/>
+  <text class="label" x="692" y="73" text-anchor="middle">28-1</text>
+  <path class="edge" d="M588,82 L606,82 L606,68 L622,68" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="624" y="90" width="136" height="28" rx="8"/>
+  <text class="label" x="692" y="109" text-anchor="middle">28-2</text>
+  <path class="edge" d="M588,82 L606,82 L606,104 L622,104" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="400" y="136" width="188" height="44" rx="8"/>
+  <text class="label" x="494" y="163" text-anchor="middle">29</text>
+  <path class="edge" d="M368,116 L384,116 L384,158 L398,158" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="624" y="144" width="136" height="28" rx="8"/>
+  <text class="label" x="692" y="163" text-anchor="middle">29-3</text>
+  <path class="edge" d="M588,158 L622,158" marker-end="url(#arrow)"/>
+  <rect class="group" x="172" y="212" width="604" height="176" rx="10"/>
+  <text class="caption" x="186" y="232">Parent and children stay in the same layer</text>
+  <rect class="node ok" x="188" y="276" width="180" height="56" rx="8"/>
+  <text class="label" x="278" y="301" text-anchor="middle">Internal Study Areas</text>
+  <text class="sub" x="278" y="318" text-anchor="middle">layer · source Internal</text>
+  <path class="edge" d="M144,192 L160,192 L160,304 L186,304" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="400" y="248" width="188" height="44" rx="8"/>
+  <text class="label" x="494" y="275" text-anchor="middle">INTERNAL-A</text>
+  <path class="edge" d="M368,304 L384,304 L384,270 L398,270" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="624" y="256" width="136" height="28" rx="8"/>
+  <text class="label" x="692" y="275" text-anchor="middle">A-1</text>
+  <path class="edge" d="M588,270 L622,270" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="400" y="324" width="188" height="44" rx="8"/>
+  <text class="label" x="494" y="351" text-anchor="middle">INTERNAL-B</text>
+  <path class="edge" d="M368,304 L384,304 L384,346 L398,346" marker-end="url(#arrow)"/>
+  <text class="sub" x="24" y="406">Codes are unique per layer; the same code may exist in another layer.</text>
+</svg>
