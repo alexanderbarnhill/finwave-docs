@@ -10,11 +10,13 @@ hero:
       icon: right-arrow
       variant: primary
 quickRef:
-  - "Two clients: web app (where most work happens) and desktop client (optional, for bulk historical onboarding)"
-  - "Most users never need the desktop client — only required for backlogs of thousands of historical photos"
-  - "Web docs sections: Getting Started, Core Concepts, Workbench (Pro tools), Administration, ML Center, Troubleshooting"
+  - "Two clients: the web app (where most work happens) and finlaunch, the desktop app for bulk onboarding of photo archives"
+  - "Most users never need finlaunch — it's for archives of thousands of photos on local drives or Azure Blob Storage"
+  - "Web docs sections: Getting Started, Core Concepts, Features, Workbench, ML Center, Administration, Troubleshooting"
+  - "Getting data in: see Onboarding to choose between the Submit Encounter form, a SAS-link upload, or finlaunch"
   - "Start at the Web Application Getting Started → Welcome page if you're new"
   - "Concepts to know early: Population (scope), Encounter (raw observation), Individual (catalog entry), Annotation (link), Evidence Tier (confidence)"
+  - "Platform status lives at /status/; monthly release notes at /release-notes/"
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -23,14 +25,14 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 finwave is primarily a **web application** — that's where you submit encounters, review identifications, browse individuals, and run analyses. **Most users only ever need the web app.**
 
-The **desktop client** is an optional companion for one specific workflow: bulk-importing photos directly from a local archive or cloud storage container that is too large to upload through the browser. If you don't have a backlog of thousands of historical photos to onboard, you can ignore the desktop client entirely.
+**finlaunch**, the desktop client, is an optional companion for one workflow: bulk-onboarding a photo archive from local drives or Azure Blob Storage that is too large to upload through the browser. It groups your photos into encounters, lets you review them, and syncs them to finwave. If you don't have a backlog of thousands of photos to onboard, you can ignore it.
 
 <CardGrid>
   <Card title="Web Application" icon="laptop">
     Submit encounters, review identifications, manage your population, and run analyses. Start here. → [Open the web docs](/web/getting-started/welcome/)
   </Card>
-  <Card title="Desktop Client" icon="seti:default">
-    Optional. Used for bulk onboarding of large archives from disk or cloud storage. → [Open the desktop docs](/desktop/getting-started/what-is-it/)
+  <Card title="finlaunch desktop client" icon="seti:default">
+    Optional. Bulk onboarding of large archives from disk or cloud storage. → [Open the desktop docs](/desktop/getting-started/what-is-it/) · [Download](/desktop/download/)
   </Card>
 </CardGrid>
 
@@ -38,15 +40,46 @@ The **desktop client** is an optional companion for one specific workflow: bulk-
 
 <CardGrid>
   <Card title="Getting Started" icon="rocket">
-    New to finwave? Start here to create your account, join a population, and log your first encounter.
+    New to finwave? Create your account, join a population, and log your first encounter. → [Quick start](/web/getting-started/quickstart/)
   </Card>
   <Card title="Core Concepts" icon="open-book">
-    Understand encounters, individuals, populations, evidence tiers, and how they connect.
+    Encounters, individuals, populations, evidence tiers, and how they connect. → [Encounters](/web/core-concepts/encounters/)
   </Card>
   <Card title="Workbench" icon="setting">
-    Advanced tools for catalog building, review queues, and population analysis.
+    Catalog building, review queues, and population analyses. → [Workbench overview](/web/workbench/overview/)
   </Card>
   <Card title="Administration" icon="setting">
-    Population settings, member management, organization verification, and ML configuration.
+    Population settings, members, organizations, and ML configuration. → [Population settings](/web/administration/population-settings/)
+  </Card>
+  <Card title="ML Center" icon="puzzle">
+    How the identification models perform for your population. → [ML Center overview](/web/ml-center/overview/)
+  </Card>
+  <Card title="Troubleshooting" icon="warning">
+    Fixes for common problems with uploads, identification, and access. → [Common issues](/web/troubleshooting/common-issues/)
+  </Card>
+</CardGrid>
+
+## Getting data in
+
+<CardGrid>
+  <Card title="Onboarding" icon="add-document">
+    Choose how to bring your data into finwave: the Submit Encounter form, an Azure Storage Explorer upload, or finlaunch. → [Onboarding guides](/onboarding/)
+  </Card>
+  <Card title="finlaunch" icon="download">
+    Install the desktop client and onboard an archive: scan, review, approve, sync. → [Onboarding overview](/desktop/onboarding/overview/)
+  </Card>
+</CardGrid>
+
+## Status, releases and security
+
+<CardGrid>
+  <Card title="Platform status" icon="information">
+    Live availability of finwave, monthly availability and incidents. → [Status](/status/)
+  </Card>
+  <Card title="Release notes" icon="list-format">
+    Monthly summaries of what changed in the web app, finlaunch, and the platform. → [Release notes](/release-notes/)
+  </Card>
+  <Card title="Security" icon="approve-check">
+    How to report a vulnerability and what's in scope. → [Security](/security/)
   </Card>
 </CardGrid>

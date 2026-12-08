@@ -6,10 +6,12 @@ sidebar:
 quickRef:
   - "What it is: a search-indexed, shareable population landing page at {slug}.finwave.io"
   - "Visitors see curated content + aggregate stats only — no search, filter, or export"
-  - "Slug rules: 3–24 chars, lowercase letters/numbers/hyphens, unique. Approved once and not changeable"
+  - "Where: population administration → Public Page group (Public Page, Highlights). finwave Pro; population administrators"
+  - "Enabled/Disabled toggle in the top bar saves at once; Save Settings saves the cards (slug, hero, CTA, social links)"
+  - "Slug rules: 3–24 chars, lowercase letters/numbers/hyphens, no leading/trailing hyphen, unique. Request Slug → platform approval; approved = locked"
   - "Sections: hero (your image), stats bar (auto), about, featured individuals, highlights feed, CTA, footer"
-  - "Featured individuals: pick 4–8 manually, or skip and the top-4-most-encountered are auto-selected"
-  - "Highlights are typed: Story / Paper / Announcement / Milestone. Pinned ones always show first"
+  - "Featured individuals: by default the 4 most-encountered individuals"
+  - "Highlights: Story / Paper / Announcement / Milestone. Feed shows 3 published, pinned first. Image upload after first save"
   - "Hidden from public by design: GPS coordinates, contributor names, full image library, encounter records, data export"
   - "Locations are shown by general name only (e.g. 'Salish Sea') — never raw lat/long"
 ---
@@ -32,19 +34,25 @@ Public pages are not part of the finwave app. Visitors see curated highlights an
 
 ## Enabling a public page
 
-Navigate to **Population Settings > Public Page** to get started.
+Open population administration → **Public Page** (in the Public Page group). Public pages are part of finwave Pro; without it the entry is locked with an upgrade prompt.
 
-<!-- screenshot: Public Page settings panel showing the enable toggle and slug field -->
+1. In the **Subdomain** card, enter a **Slug** -- this becomes the `{slug}.finwave.io` URL -- and click **Request Slug**. The request is reviewed by finwave's platform administrators; its status chip shows Pending until then (use **Update Request** to change a pending slug).
+2. Fill in the other cards (below) and click **Save Settings** in the top bar.
+3. Switch the top-bar toggle to **Enabled**. The toggle saves immediately.
+4. Use **Preview Page** to open the page once it has an address.
 
-1. Toggle **Enable public page** on.
-2. Enter a **subdomain slug** -- this becomes the `{slug}.finwave.io` URL.
-3. Submit the slug for platform admin approval.
-
-The slug must be 3--24 characters, lowercase letters, numbers, and hyphens only, and unique across all populations. Examples: `srkw`, `biggs`, `norkw`.
+The slug must be 3--24 characters of lowercase letters, numbers and hyphens, must not start or end with a hyphen, and must be unique across all populations. Examples: `srkw`, `biggs`, `norkw`.
 
 :::caution
-Once your slug is approved, it cannot be changed. Changing it would break external links and search engine rankings. Choose carefully before submitting for approval.
+Once your slug is approved, it cannot be changed ("Approved slugs cannot be changed to preserve external links."). Choose carefully before requesting it.
 :::
+
+The settings cards are:
+
+- **Subdomain** -- the slug, as above.
+- **Hero Image** -- drag and drop or **Browse files** (JPEG, PNG or WebP, up to 10 MB), plus an **Image Credit**.
+- **Call to Action** -- **CTA Text**, **Button Label** and **Button URL**.
+- **Social Links** -- Website, Instagram, Twitter / X, Facebook and YouTube. Empty links are not shown.
 
 ## Page sections
 
@@ -52,32 +60,30 @@ Your public page displays the following sections from top to bottom. Some are au
 
 <!-- screenshot: Full public page showing hero, stats bar, about, featured individuals, highlights, and CTA -->
 
-- **Hero** -- Full-width image with your population name, species, and region overlaid. You upload the hero image and provide an image credit in the Public Page settings. If no image is set, a default gradient is used.
+- **Hero** -- Full-width image with your population name, species, and region overlaid, from the **Hero Image** card. If no image is set, a default gradient is used.
 - **Stats bar** -- Key metrics computed automatically from your data: known individuals, encounters, images, contributors, and tracking period.
-- **About** -- Your population description (from Population Settings) followed by organization cards showing each managing organization's logo, name, and website.
-- **Featured individuals** -- A grid of 4--8 individuals you select via the multi-select picker in **Public Page > Featured Individuals**. Each card shows the profile image, name or alpha code, encounter count, and first-seen date. If you select none, the four most-encountered individuals are shown automatically.
-- **Highlights feed** -- The three most recent published highlights. See [Managing highlights](#managing-highlights) below.
+- **About** -- Your population description (from **Settings › Description**) followed by organization cards for the organizations that look after the population.
+- **Featured individuals** -- A grid of individuals, each with profile image, name or alpha code, encounter count, and first-seen date. By default the four most-encountered individuals are shown; the settings page currently has no picker for choosing them.
+- **Highlights feed** -- Up to three published highlights, pinned ones first, then by publish date. See [Managing highlights](#managing-highlights) below.
 - **Call to action** -- A prominent CTA encouraging visitors to contribute. You can customize the text, button label, and button URL. Defaults point to the finwave registration page with your population pre-selected.
-- **Footer** -- Links to the main finwave site, terms, privacy policy, and any social links you have configured (website, Instagram, Twitter, Facebook).
+- **Footer** -- Links to the main finwave site, terms, privacy policy, and any social links you have configured.
 
 :::tip
-Choose featured individuals that represent the diversity of your population -- a mix of well-known animals, recently discovered individuals, or those with compelling stories makes the strongest impression.
+Highlights are the part of the page you control most directly -- a mix of field stories, papers and milestones keeps the page alive between visits.
 :::
 
 ## Managing highlights
 
-Highlights let you share news, papers, and milestones on your public page. You manage them from **Population Settings > Highlights**.
+Highlights let you share news, papers, and milestones on your public page. You manage them from population administration → **Highlights**. Each highlight is a card showing its type, date, Published or Draft, and a pin if pinned; the card menu has **Preview on public page**, **Edit** and **Delete**.
 
 To create a highlight, click **New Highlight** and fill in the form:
 
-- **Type** -- Story, paper, announcement, or milestone.
-- **Title** -- A short headline (up to 200 characters).
-- **Summary** -- A brief description (up to 1,000 characters).
-- **Image** and **External link** -- Both optional. For papers, link to the DOI.
-- **Published** -- Toggle on when you are ready for the highlight to appear publicly. Leave off to save as a draft.
-- **Pinned** -- Pinned highlights always appear first, regardless of date.
+- **Content** -- **Type** (Story, Paper, Announcement or Milestone), **Title** (required, up to 200 characters) and **Summary** (up to 1,000 characters).
+- **Image** -- **Upload Image** (JPEG, PNG or WebP, up to 10 MB) and an **Image Credit**. You can add the image once the highlight has been saved: create it first, then edit it.
+- **Link** -- **Link URL** (for papers, the DOI link) and a **Link Label**.
+- **Publishing** -- **Publish Date** (shown on the highlight and used for ordering), **Published** (off saves a draft) and **Pinned** (pinned highlights appear first).
 
-<!-- screenshot: New Highlight form showing type dropdown, title, summary, and publish toggle -->
+Click **Create** (or **Update** when editing).
 
 | Type | Use case |
 |------|----------|

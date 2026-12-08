@@ -1,107 +1,119 @@
 ---
 title: "Editing Encounters"
-description: "Edit encounter details, add or remove images"
+description: "Edit an encounter's details, change its status and coverage, and split it in two"
 sidebar:
   order: 3
 quickRef:
-  - "Edit drawer slides in from the right on the encounter page — not a separate route"
-  - "Editable like creation: date, location, description, behaviors, completeness, predation/prey, license, organizations"
-  - "Edit-only fields: analyst notes (internal), submission user reassignment, population transfer (admin only)"
-  - "Permission gates: edit at all = encounter owner; reassign user / change population = admin or professional"
-  - "Reassigning the photographer can optionally email the new submitter via the 'inform user' flag"
-  - "Population transfer fires a backend queue job after a confirmation dialog — encounters move populations asynchronously"
-  - "ML side effects: setting status → Finished triggers cleanupPredictions(). Annotations are NOT auto-rerun on metadata edits"
-  - "Image add/remove: separate from the drawer — use Add Images dialog or Edit Gallery (bulk delete + dedup + side-set)"
-  - "Encounter split mode: opens the same drawer in 'split' mode to carve a subset of photos into a new encounter"
+  - "Open with Edit details in the encounter's top bar — a right-side drawer, not a separate page"
+  - "The drawer opens on a read view; each section has its own Edit and nothing saves until you confirm that step"
+  - "Sections: When & where (date, status, location), Coverage, Behaviours, Predation, Notes, Ownership (admins/professionals only)"
+  - "Who can edit: the encounter's submitter, or the population's professionals and administrators"
+  - "Analyst notes are internal and only shown to professionals and administrators; notes allow 10,000 characters"
+  - "Status and coverage can also be changed in place from the encounter's left panel"
+  - "Setting status to Finished clears leftover unconfirmed model predictions; metadata edits never re-run ML"
+  - "Licence, merging, moving to another population and deleting live in the Manage drawer, not here"
+  - "Split: in the gallery's Manage mode select photos → Split; the move is queued and you're notified when it's done"
 ---
 
 ## What you'll learn
 
-- Where the encounter edit experience lives
-- Which fields are editable and which require admin or professional rights
-- How edits interact with annotations, ML, and the encounter's status
-- The split flow for partitioning one encounter into two
+- Where encounter editing lives and how the drawer works
+- Which sections are editable and who can edit them
+- How edits interact with ML and annotations
+- How to split one encounter into two
 
 ## Where editing happens
 
-Editing is a **right-side slide-over drawer**, not a separate page. From any encounter you have permission to modify, open the encounter detail view and trigger **Edit** from the action panel. The drawer slides in from the right with the encounter pre-loaded; the gallery and metadata behind it remain visible so you keep your context.
+Click **Edit details** in the encounter's top bar. A drawer slides in from the right and opens on a **read view** of the encounter's details, with an **Edit** button on each section. Editing a section opens a focused step with **Back** and **Save**; nothing is saved until you confirm there, and you return to the read view afterwards.
 
-Image management — adding, deleting, finding duplicates, setting fin sides — is a separate surface. See [Gallery Management](/web/features/encounters/gallery-management/). The edit drawer is for metadata; the gallery view is for photos.
+If you close the drawer, or leave the page, with unsaved changes, finwave asks whether to **Keep editing** or **Discard**.
 
-## Editable fields
+Other encounter tasks live elsewhere:
 
-These mirror the [creation form](/web/features/encounters/creating/) and are available to anyone who can edit the encounter:
+- **Photos** — adding, deleting, rotating, setting side or quality, finding duplicates: see [Gallery Management](/web/features/encounters/gallery-management/).
+- **Licence, merging, archival status, moving to another population, maintenance jobs, deleting**: see [Managing Encounters](/web/features/encounters/managing/).
 
-- **Date** — full date picker
-- **Location** — opens the location picker dialog; you can reassign to a different existing location or create a new one
-- **Description** — encounter notes shown publicly with the encounter (10,000-character limit)
-- **Behaviors** — multi-select from the population's behavior list
-- **Completeness** — Complete / Incomplete / Unknown radio
-- **Predation event** — flag plus optional prey targets (species, count, location, time)
-- **License** — change the encounter's data-limitation license
+## Sections
+
+### When & where
+
+- **Encounter date** — the calendar date of the encounter.
+- **Status** — the analysis status (**New**, **In progress**, **Finished**). Shown to population professionals and administrators.
+- **Location** — the location name plus a map: click the map to move the point, or type coordinates directly. Renaming the location or moving the point updates the encounter's site.
+
+If your population uses location privacy and you are shown generalized coordinates, saving other changes does not move the encounter.
+
+### Coverage
+
+**Are all individuals present represented in the photos?** — **Complete**, **Incomplete**, or **Unknown**.
 
 :::tip
-Completeness is editable post-submission for a reason. Experts who later recognise the social context of an encounter (e.g. that a known matriline must have been present) should revise the flag and add a comment explaining the reasoning. See [Encounters](/web/core-concepts/encounters/) for why this matters for mark-recapture analyses.
+Coverage stays editable after submission for a reason. Experts who later recognise the social context of an encounter (e.g. that a known matriline must have been present) should revise it and add a comment explaining why. See [Encounters](/web/core-concepts/encounters/) for why this matters for mark-recapture analyses.
 :::
 
-### Admin- and professional-only fields
+### Behaviours
 
-These render only when your role grants edit access beyond the standard owner level:
+Pick from the population's behaviour list. The list comes from the population's settings; ask an administrator if one is missing.
 
-- **Submission user** — reassign the encounter to a different photographer. Optionally check **Inform user** to email the new submitter when the change is saved. Useful when an encounter was originally submitted on someone's behalf and the real photographer's account becomes available later.
-- **Organizations** — multi-select; controls who can see the encounter when the license is organisation-restricted.
-- **Analyst notes** — separate field from Description; intended for internal commentary that shouldn't appear in public-facing views. 10,000-character limit.
-- **Population transfer** — move the encounter to another population entirely. This fires a backend queue job after a warning dialog; the move runs asynchronously so the UI doesn't block.
+### Predation
 
-## Permission rules
+One row per prey item: count, prey, and an optional kill site, which opens under its row. Items without a kill site are treated as taken at the encounter location. Adding a prey item always marks the encounter as a predation event.
 
-| Capability | Required role |
+### Notes
+
+- **Encounter notes** — context visible to the submitter and owners: conditions, group size, anything useful.
+- **Analyst notes (internal)** — notes for reviewers, not shown to the submitter. Only population professionals and administrators see and edit this field.
+
+Both use the same rich-text editor as the Notes tab on the encounter page, and each allows up to 10,000 characters.
+
+### Ownership
+
+Population professionals and administrators also see an **Ownership** section with a **Reassign** button:
+
+- **Submitted by** — hand the encounter to another contributor. Search for an existing contributor, or create a new one; when creating a contributor you can choose to send them an activation e-mail.
+- **Organizations** — the organizations the encounter is associated with.
+
+Reassigning hands ownership and attribution to someone else and can change who can see and edit the encounter, so only do it when you are certain.
+
+## Changing status and coverage in place
+
+You don't need the drawer for the two most common changes. In the encounter page's left panel, click the **Status** value (population professionals and administrators) or the **Coverage** value (anyone who can edit the encounter) to change it from a menu.
+
+## Permissions
+
+| Capability | Who |
 |---|---|
-| Edit standard fields | Encounter owner, Professional, or Administrator |
-| Reassign submission user | Professional or Administrator |
-| Change organizations | Professional or Administrator |
-| Move to another population | Professional or Administrator |
-| Edit gallery / add or remove images | See [Gallery Management](/web/features/encounters/gallery-management/) |
+| Edit date, location, coverage, behaviours, predation, encounter notes | The encounter's submitter, or population professionals and administrators |
+| Set analysis status | Population professionals and administrators |
+| See and edit analyst notes | Population professionals and administrators |
+| Reassign submitter, change organizations | Population professionals and administrators |
+| Split an encounter | The encounter's submitter, or population professionals and administrators |
 
-The drawer hides controls you don't have access to rather than showing them disabled, so the form you see is your effective permission set.
+Permission is checked on the server, so it works the same however you reached the encounter (including from an e-mail link). The drawer hides sections you can't edit.
 
 ## How edits interact with ML and annotations
 
-Metadata edits do **not** automatically re-run the ML pipeline. Changing the date or location doesn't invalidate any existing annotations, and the model isn't asked to re-evaluate the images.
+Editing details does **not** re-run the ML pipeline: changing the date or location leaves existing annotations alone.
 
-Two related actions sit nearby and *do* affect ML state:
-
-- **Setting status to Finished** triggers `cleanupPredictions` — extraneous unconfirmed model predictions are removed once the encounter is considered done. This is a one-way transition tied to the status change, not to general edits.
-- **Re-queue annotations** is available on the encounter action panel below the drawer (`Re-queue unfinished` and `Re-queue all`). These force the pipeline to re-process — useful after gallery changes or model upgrades. They are not in the edit drawer because they're a workflow action, not a metadata edit.
-
-If an encounter was merged or split, the **Re-associate** action reconciles its annotations against the new individual layout. This is also outside the edit drawer.
+Setting the status to **Finished** clears any leftover unconfirmed model predictions from the encounter. Re-running the pipeline is a separate maintenance action in the **Manage** drawer.
 
 ## Splitting an encounter
 
-The same drawer reopens in **split mode** when you start a split from the gallery. Split mode lets you select a subset of photos and carve them into a new encounter — useful when a single submission accidentally bundled two distinct observations (e.g. two non-interacting groups photographed on the same day).
+Use a split when one submission bundled two distinct observations (e.g. two non-interacting groups photographed on the same day).
 
-The flow:
+1. In the gallery, click **Manage** to enter selection mode.
+2. Select the photos that belong in the new encounter, then click **Split**. (Split is unavailable if nothing, or everything, is selected.)
+3. The edit drawer opens in split mode, showing the photos that will move. Date and location start as copies of this encounter; change the date, rename the site, or move the point if the moved photos belong to a different sighting. Behaviours, prey, and notes are not copied.
+4. Click **Queue split**.
 
-1. From the gallery, choose **Split encounter**.
-2. The drawer opens with the parent encounter's metadata pre-filled and a photo picker.
-3. Pick the photos that belong to the new (child) encounter.
-4. Adjust any metadata that should differ for the child (date, location, behaviors).
-5. Save. The child encounter is created; the picked photos and any of their confirmed annotations move with it.
+The split runs in the background. A banner on the encounter shows its progress, and you can leave the page while it runs; you are notified when it's done, and the banner links to the new encounter. If a split fails, no data is lost and the photos stay in the original encounter.
 
-The parent encounter keeps its remaining photos and metadata. ML annotations on photos that moved travel with their images.
-
-## Side effects when you save
-
-- **Submission-user change with "Inform user"** sends an email notification to the newly assigned photographer.
-- **Status change to Finished** runs prediction cleanup (described above) and fires the encounter-status-change notification.
-- **Population transfer** queues a backend migration job; you'll see the encounter disappear from the current population's lists once the job completes.
-- **Standard edits** are persisted via the encounter update API and logged for audit.
-
-The drawer also surfaces a **Delete** action for administrators, in a clearly-marked danger zone. Deleting an encounter is permanent and removes its annotations from the population's sighting record.
+Archived encounters, and encounters that have been deleted, cannot be split.
 
 ## Related
 
 - [Creating Encounters](/web/features/encounters/creating/) — the original submission form
-- [Gallery Management](/web/features/encounters/gallery-management/) — bulk image actions in edit mode
+- [Gallery Management](/web/features/encounters/gallery-management/) — photo actions
+- [Managing Encounters](/web/features/encounters/managing/) — licence, merge, move, delete, maintenance
 - [Encounters](/web/core-concepts/encounters/) — what encounters represent
 - [Roles & Permissions](/web/core-concepts/roles-permissions/) — who can edit what

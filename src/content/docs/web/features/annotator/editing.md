@@ -1,102 +1,98 @@
 ---
 title: "Editing Annotations"
-description: "Resize the box, change identity / side / category, or delete an annotation"
+description: "Resize the box, change identity / side / category, remove an ID, or delete an annotation"
 sidebar:
   order: 3
 quickRef:
-  - "Resize: select an annotation, then drag the Konva transformer's corner anchors. Aspect ratio is locked, rotation is disabled"
-  - "Change identity (relabel): row Edit button → label-box-panel → pick an existing animal or type a new identifier; saving also confirms the annotation if you weren't already confirmed"
-  - "Change category: category buttons in the label-box-panel; emits an updateMeta mutation. Box stroke colour follows the category"
-  - "Three side-change paths: per-annotation (label-box-panel), image-wide (lock-side toggle in Image Info), per-individual (per-individual side overrides in Image Info)"
-  - "Delete: row Delete button (warn-coloured trash) — emits a remove mutation with reason 'user_deleted'. Reversible via Ctrl/Cmd+Z while the workspace is open"
-  - "Duplicate-category guard: you can't have two annotations on the same image with the same animal in the same category"
-  - "New-animal creation requires canSuggestNewAnimals. With ProIdVerifier active, the identifier is validated against the population's verifier config before the animal is created"
-  - "Client emits one of seven mutation kinds: add, updateBox, updateMeta, updateSide, updateSideAll, updateSideByIdentifier, remove"
+  - "Resize: select a box and drag its anchors — aspect ratio is locked, rotation is off. Drag the box itself to move it"
+  - "Relabel: row pencil → label panel (Side, Category, Identifier) → Save. Saving also confirms the box and credits you"
+  - "A typed identifier that exactly matches an existing individual is assigned to it; otherwise 'Register … as new animal' (needs Suggest New Animals)"
+  - "New individuals from the annotator are provisional until an administrator approves them (Review Animals)"
+  - "Side options: Left, Right, Front, Back, Other, Unknown — changed per box in the label panel"
+  - "Side and category changes in the label panel apply immediately; Cancel only drops the identifier change — use Ctrl/Cmd+Z to revert"
+  - "One box per individual per category per photo — a duplicate is refused"
+  - "⋮ → Remove identification keeps the box but takes the individual off it; ⋮ → Delete removes the box. Both undoable with Ctrl/Cmd+Z"
+  - "Re-identifying, recategorising or re-siding a confirmed box moves its crop, sighting and profile-image slot to match"
 ---
 
 ## What you'll learn
 
-- How to resize a box, change the assigned animal, change category, change side, or delete
-- The three different ways to set side, and which one to use
-- What happens when you commit a label change on an unconfirmed machine annotation
-- The guard rails the editor enforces
+- How to resize or move a box
+- How to change the assigned individual, category, or side
+- How to remove an identification without deleting the box
+- How to delete an annotation
+- What changes downstream when you edit a confirmed box
 
-## Resizing a box
+All of these need the **Create / Edit Annotations** permission (see [Permissions](/web/features/annotator/overview/#permissions)). Every edit saves automatically.
 
-Select an annotation by clicking it. The Konva transformer attaches with eight resize anchors at the corners and edges. Drag any anchor to resize.
+## Resizing and moving a box
 
-Two constraints are enforced at the transformer level:
+Click a box to select it. Resize anchors appear around it; drag any anchor to resize.
 
-- **Aspect ratio is locked** (`keepRatio: true`)
-- **Rotation is disabled** (`rotateEnabled: false`)
+- **Aspect ratio is locked** while resizing — the box keeps its shape
+- **Rotation is disabled** — boxes are always axis-aligned
 
-Anchors are 7px with 3px of padding around the box. When you finish dragging, the box's new dimensions are written back to the annotation store via the `updateBox` mutation, which carries both the new and previous box for undo.
+Drag inside the box to move it. Holding **Shift** while pressing on a box starts a new box instead of moving it (see [Manual Annotations](/web/features/annotator/manual-annotations/)).
 
-You can also drag the box itself to move it (when `canAnnotate` is true; when read-only, dragging is disabled).
+## Changing the assigned individual (relabel)
 
-## Changing the assigned animal (relabel)
+Click the row's pencil (**Relabel**) button. The label panel opens at the top of the Annotate tab with:
 
-Click an annotation, then the row's pencil-icon **Edit** button. The label-box-panel opens with:
+- **Side** — a dropdown
+- **Category** — chips for the population's enabled categories
+- **Identifier** — type to search individuals in the population by identifier or alternate ID
 
-- **Identifier autocomplete** — type to search existing animals in the population
-- **Category buttons** — toggle which body feature this annotation represents
-- A **Save** action that commits both
+Pick an individual and click **Save** (or press Enter). Saving sets the box's individual, category and side, marks it **confirmed**, and credits you. Relabelling a machine suggestion therefore confirms it in one step.
 
-When you save with an existing animal selected, the workspace calls `updateAnimal(imageKey, id, animal, currentUser)`. Because the current user is passed in, this single action also sets `confirmed: true` and records you as the `annotatedByUser`. So relabelling a machine annotation in one step both reassigns it and confirms it.
+If you type an identifier without picking from the list, finwave looks for an individual with exactly that identifier (ignoring case) and assigns it if one exists.
 
-If you type an identifier that doesn't exist, two things happen:
+### Registering a new individual
 
-1. **Permission check** — the `canSuggestNewAnimals` flag must be true. Otherwise you get an error toast and the new animal isn't created.
-2. **Identifier validation** — if the population has the `ProIdVerifier` feature active and the verifier config is enabled, the identifier you typed is validated against the population's rule. Invalid identifiers produce an error toast and the animal isn't created.
+If nothing matches, the list offers **Register "{identifier}" as new animal**. This needs the **Suggest New Animals** permission; without it, Save stays disabled for an unknown identifier.
 
-If both checks pass, a new (provisional) animal is created via the animal API, and the annotation is then committed against that new animal.
+If the population validates identifiers (Settings → Annotation → Identifiers), the panel shows **Valid identifier** or the rule's error message as you type, and Save is disabled until the identifier is valid.
+
+A new individual created here is **provisional** — "registered as provisional — pending admin review". Population administrators approve or reject provisional individuals under **Review Animals**.
 
 ## Changing the category
 
-Categories represent the body feature the box outlines (`dorsal-fin`, `eye-patch`, etc., as configured per population). Two ways to change it:
+Categories describe the body feature the box outlines: **Dorsal fin**, **Eye patch**, **Head**, **Fluke**, **Body**, **Other**. The chips show the categories enabled for the population (Settings → Annotation → Categories), in its configured order. If an existing box uses a category the population has since turned off, that category still shows for the box.
 
-- **From the label-box-panel** when you're relabelling — click the category button before saving.
-- **Directly on a selected annotation** — `onPanelCategoryChange` updates the existing record by emitting `updateMeta(imageKey, id, { category })` and recolours the on-canvas box stroke to match.
+While relabelling, click a category chip. The box outline recolours and the change applies straight away.
 
-A duplicate-category guard prevents two annotations on the same image from having both the same animal and the same category. If you try to create such a duplicate, the change is rejected.
+**One box per individual per category per photo.** If the individual you pick already has a box of that category on this photo, the save is refused with "This individual already has that category in this image."
 
 ## Changing side
 
-Side is one of `Left`, `Right`, or `Unknown`. There are **three places** the side can be changed, each with different scope:
+Side is one of **Left**, **Right**, **Front**, **Back**, **Other**, or **Unknown**. Change it from the **Side** dropdown in the label panel (open it with the pencil). The change applies straight away to that box.
 
-| Where | Scope | What it calls |
-|---|---|---|
-| Label-box-panel (relabel flow) | Single annotation | `updateSide(imageKey, id, side)` → `updateSide` mutation |
-| Image Info tab → "lock side" toggle | Every annotation on the current image | `updateSideForAll(imageKey, side)` → `updateSideAll` mutation |
-| Image Info tab → per-individual overrides | Every annotation tagged with a given identifier on this image | `updateSideForIdentifier(imageKey, identifier, side)` → `updateSideByIdentifier` mutation |
+Only **Left** and **Right** boxes can become profile images (see [Set as profile image](/web/features/annotator/confirming/#set-as-profile-image)).
 
-Use the per-annotation control when one box was assigned the wrong side. Use lock-side when every animal in the photo was shot from the same angle. Use the per-individual override when one animal in a multi-animal photo needs its side overridden specifically.
+:::note
+Side and category changes made in the label panel take effect as soon as you pick them. **Cancel** closes the panel and drops an unsaved identifier change, but it doesn't undo a side or category you already picked — use **Ctrl/Cmd+Z** for that.
+:::
+
+## Removing an identification
+
+When a box is right but the individual is wrong (or unknown), use **⋮ → Remove identification** on the row, or **Remove ID** in the label panel. The box stays on the photo, unidentified and unconfirmed, ready for an ID to be added later. You'll see "Identification removed: the box stays, unidentified."
 
 ## Deleting an annotation
 
-Click the row's warn-coloured trash icon, or select an annotation on the canvas and press `Delete` / `Backspace`. The deletion calls `removeWithReason(imageKey, id, 'user_deleted')` and emits a `remove` mutation carrying the removed record plus the reason.
+Use **⋮ → Delete** on the row, or select the box and press **Delete** / **Backspace**. The box is removed with no confirmation dialog — press **Ctrl/Cmd+Z** to bring it back while the annotator is open.
 
-Deletes are undoable while the workspace is open — `Ctrl/Cmd+Z` restores the annotation. Undo history is kept per workspace session.
+## What changes downstream
 
-## What the client actually emits
+When you edit a **confirmed** box, finwave keeps what was derived from it in step:
 
-Every change in the annotator boils down to one of seven mutation kinds the annotation store emits. The persistence service batches and ships them to the server.
+- **Re-identifying** it moves its crop and sighting to the new individual, and removes it from the old individual's profile images. Removing the identification takes the crop and sighting off the individual.
+- **Changing its category or side** moves any profile image built from its crop to the matching slot — unless another photo already holds that slot, in which case the old profile image is dropped rather than displacing the chosen one.
+- **Deleting** it removes the crop from the individual and any profile slot it filled.
 
-| Mutation kind | Triggered by |
-|---|---|
-| `add` | Creating a new annotation (manual draw, see [Manual Annotations](/web/features/annotator/manual-annotations/)) |
-| `updateBox` | Resize complete on an existing annotation |
-| `updateMeta` | Confirm; relabel; category change; arbitrary metadata update |
-| `updateSide` | Per-annotation side change |
-| `updateSideAll` | Image-wide side lock |
-| `updateSideByIdentifier` | Per-individual side override |
-| `remove` | Delete (carries the previous record and a reason) |
-
-Server-side translation of these mutations into evidence-tier promotion or revision records is not documented here — see the [Evidence Tiers](/web/core-concepts/evidence-tiers/) and [ML Center metrics](/web/ml-center/overview/) pages for the conceptual model.
+Metadata edits elsewhere (date, location) don't touch annotations.
 
 ## Related
 
-- [Annotator Overview](/web/features/annotator/overview/) — layout, navigation, permission gates
-- [Confirming Predictions](/web/features/annotator/confirming/) — confirming a fresh ML annotation without changing it
+- [Annotator Overview](/web/features/annotator/overview/) — layout, navigation, saving, permissions
+- [Confirming Predictions](/web/features/annotator/confirming/) — confirming a model suggestion without changing it
 - [Manual Annotations](/web/features/annotator/manual-annotations/) — drawing a fresh box from scratch
 - [Annotations](/web/core-concepts/annotations/) — what an annotation represents

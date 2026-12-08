@@ -1,105 +1,106 @@
 ---
 title: "Profile Images"
-description: "Load and clear profile images on graph nodes; how side and category filters work"
+description: "Show profile images on graph nodes, choose side and category per graph or per node, and lock a node's image"
 sidebar:
   order: 7
 quickRef:
-  - "Build → Load profile images opens a dialog with Side, Category, and 'fallback to any' filters"
-  - "Two-pass load: first pass uses your filter, fallback pass (optional) fills remaining nodes with any image"
-  - "Node → animal matching: explicit animalId from picker first, else identifier match (case-insensitive). Unmatched nodes are skipped"
-  - "Graph-link nodes are always skipped — they don't represent a single animal"
-  - "Image preference saves with the graph — re-opening auto-reloads with the same filter"
-  - "Each graph has its own preference, so different graphs in one population can use different filters"
-  - "Build → Clear images removes background images and clears the saved preference (current graph only)"
-  - "Images come from the same image search the rest of finwave uses — newly confirmed annotations become available automatically"
-  - "Cover-fit (cropped to fit, not letterboxed). If you change node geometry after loading, clear and reload to recompute crops"
+  - "Build → Load profile images… opens a dialog with Side, Category, and 'Show any available if preferred not found'"
+  - "Side and Category both 'Any' = each individual's current profile picture (falls back to a matching image if it has none)"
+  - "Choosing a side or category picks a matching image instead; the fallback option fills gaps with any image"
+  - "Node → animal matching: the node's linked animal first, else identifier match (case-insensitive). Graph-link and manual-only nodes are skipped"
+  - "The choice saves with the graph — re-opening auto-loads images with the same settings"
+  - "Per node: Inspector → Profile image → Side / Category (or 'Graph default'), then Load / refresh. Reset override returns to the graph setting"
+  - "Lock image (Inspector) keeps that node's image visible even when the graph's images are off. Locked nodes have a green border"
+  - "Build → Clear images removes images and the saved graph setting (current graph only)"
+  - "Image nodes are 80 px tall, width follows the photo's aspect ratio; label moves under the image. No photo = placeholder icon"
 ---
 
 ## What you'll learn
 
 - How profile images get attached to nodes
 - The side/category filters and the fallback option
-- How the image preference is saved per-graph and auto-restored
+- How the image setting is saved per graph and restored
+- How to choose a different image for one node, and lock it
 - How nodes resolve to animals in the population catalogue
 
 ## Loading profile images
 
 **Toolbar → Build → Load profile images…** opens the **Load Profile Images** dialog.
 
-The dialog has three controls:
-
 | Control | Options | Effect |
 |---|---|---|
-| **Side** | Any · Left · Right · Front · Back · Other | Restricts to images annotated with that body side. *Any* means no filter. |
-| **Category** | Any · Dorsal Fin · Eye Patch · Body · Fluke · Other | Restricts to images annotated with that body part. *Any* means no filter. |
-| **Show any available if preferred not found** | Checkbox (on by default) | If a node has no image matching the side/category filter, fall back to any image at all. |
+| **Side** | Any · Left · Right · Front · Back · Other | Restricts to images with that side. |
+| **Category** | Any · Dorsal Fin · Eye Patch · Head · Fluke · Body · Other | Restricts to images of that body part. |
+| **Show any available if preferred not found** | Checkbox (on by default) | If an individual has no image matching the side/category filter, fall back to any image. |
 
-Click **Load** to fetch and apply.
+Click **Load** to fetch and apply. While images load, a loader covers the canvas and **Loading images…** shows in the toolbar.
+
+### Which image each node gets
+
+- **Side and Category both *Any*** — each individual's **current profile picture** is used, so nodes show the same photo as the individual's profile. An individual without a profile picture gets a matching image from its catalogue images instead.
+- **A side and/or category chosen** — the first image matching the filter is used. If the fallback option is on, individuals with no match get any available image.
+- **Per-node overrides** (see [below](#choosing-the-image-for-one-node)) take precedence over the graph setting for that node.
 
 ### How nodes get matched to animals
 
 For each node on the active graph, finwave resolves it to an animal in the population catalogue:
 
-1. If the node was added via the picker, it already has an explicit `animalId` and that's used directly.
-2. Otherwise, finwave looks up the population animals and matches by **identifier** (case-insensitive).
-3. If the node has neither — or it's a [graph-link node](/web/workbench/catalog-builder/sub-graphs-and-graph-links/#how-a-graph-link-node-behaves) — it's skipped.
+1. If the node was added from the palette, it's already linked to its animal.
+2. Otherwise, finwave matches the node's **identifier** against the population's animals (case-insensitive).
+3. [Graph-link nodes](/web/workbench/catalog-builder/sub-graphs-and-graph-links/#how-a-graph-link-node-behaves) are always skipped, as are nodes that can't be matched (for example a [manually added](/web/workbench/catalog-builder/adding-individuals/#adding-an-individual-manually) animal that isn't in finwave).
 
-Nodes that can't be resolved to any animal are silently skipped (you'll see them in the snackbar's "without photos" count).
+A notification reports the result:
 
-### What happens during load
+- *"Loaded images for 14 node(s)"*
+- *"Loaded images for 12 node(s) (2 without photos)"*
+- *"No images found for 19 node(s)"*
+- *"No animals found on graph"* — none of the nodes could be matched to an animal.
 
-1. finwave queries the population's animals and builds an identifier → animalId map.
-2. For every node it can resolve, it requests images filtered by your selected side and category.
-3. **First pass**: only images matching both filters are considered. The first matching image per animal wins.
-4. **Fallback pass** (if enabled and at least one filter was set): for animals that didn't get a match in the first pass, finwave queries again with no filters and fills in the gaps.
-5. The resulting image URLs are applied as background images on each node, with the image cropped to fit (`background-fit: cover`). Nodes without an image get a placeholder icon.
+## How images display
 
-A snackbar reports how many individuals got images (and how many didn't). Typical messages:
+- A node with an image becomes **80 px tall**, with its width following the photo's aspect ratio. The photo fills the node and the label moves below it on a dark band.
+- A node whose animal has no image shows a faded **no-photo icon** with the label on top.
+- Loading images doesn't change the **Width** / **Height** settings in the Styles tab; those apply to nodes without images.
 
-- *"Loaded images for 14 individual(s)"*
-- *"Loaded images for 12 individual(s) (2 without photos)"*
-- *"No images found for 19 individual(s)"*
-- *"No animals found on graph"* — none of the nodes could be resolved to an animal.
-- *"No population context"* — the builder isn't bound to a population.
+## The saved image setting
 
-## The saved image preference
+Loading images saves the side, category, and fallback choices with the graph. This means:
 
-When you load images, the side / category / fallback choices are saved to the **graph's styles** as an `imagePreference`:
+- Re-opening the graph **automatically re-loads images** with the same settings. You don't have to re-trigger Load each session.
+- Each graph has its own setting. A different graph in the same population can use a completely different side/category combination.
+- Loading images marks the graph as changed, so the setting saves with the next autosave or manual save.
 
-```
-{ enabled: true, side: 'left', category: 'dorsal-fin', fallback: true }
-```
+## Choosing the image for one node
 
-This means:
+Select a node and look at the **Profile image** section of the Inspector:
 
-- Re-opening the graph **automatically re-loads images** with the same preference. You don't have to re-trigger Load each session.
-- Each graph has its own preference. A different graph in the same population can use a completely different side/category combo.
-- Loading images marks the graph dirty, so the preference saves with the next autosave/manual save.
+- A preview of the node's current image — or *Images off for this graph* / *No image available*.
+- **Side** and **Category** — pick values for this node only, or leave them on **Graph default** to follow the graph setting. Click **Load / refresh** to fetch the image with the new choice.
+- **Lock image** — keeps this node's image showing even when the graph's images are turned off (*"Locked images render even when graph-level 'Load profile images' is off"*). Locked nodes get a green border on the canvas and a **Locked** badge in the Inspector.
+- **Reset override** — clears this node's side, category, and lock, and re-applies the graph setting.
+
+Per-node choices save with the graph and are re-applied whenever images load. They're useful when one animal's best photo is a different side or body part from the rest.
+
+Profile-image controls aren't available for nodes without a linked animal.
 
 ## Clearing images
 
-**Toolbar → Build → Clear images** removes all background images from nodes on the active graph and clears the saved preference. The graph is marked dirty so the cleared preference persists.
+**Toolbar → Build → Clear images** removes all images from nodes on the active graph and clears the saved graph setting. Nodes with a locked image show it again the next time the graph is opened.
 
 This only affects the current graph — images on other graphs are unaffected.
 
 ## Where the images come from
 
-The images are pulled from finwave's **animal image search**, which is the same backend the rest of the app uses. Any image attached to an animal in the population catalogue (typically from confirmed [annotations](/web/core-concepts/annotations/) in encounters) is eligible.
+The images come from the same image search the rest of finwave uses: each individual's profile picture and its catalogue images (typically from confirmed [annotations](/web/core-concepts/annotations/) in encounters). This means:
 
-This means:
+- When an individual's profile picture changes, the builder shows the new one the next time images load.
+- An individual with no profile picture and no catalogue images has no image in the builder, even with the fallback option.
+- The image search respects whatever filtering finwave applies to you (visibility, organisation, licence).
 
-- Newly-confirmed annotations on an individual become available to the Catalog Builder automatically.
-- If an individual has no confirmed annotations yet, the Catalog Builder won't find an image for them — even with the fallback option.
-- The image search respects whatever filtering finwave applies to the calling user (visibility, organisation, license).
-
-## Display details
-
-- Images render as a **cover-fit background** on the node. The node's width and height are determined by the styles tab; the image is cropped to fit, not letterboxed.
-- The node label still renders on top of the image. Adjust **Text colour** in the styles tab if the default is hard to read against your image set.
-- If you change node geometry (width / height) in the styles tab after loading images, you may want to clear and reload to recompute the crop framing.
+Loaded images are included in [PNG exports](/web/workbench/catalog-builder/styling-and-export/#export).
 
 ## Related
 
-- [Adding & Editing Individuals](/web/workbench/catalog-builder/adding-individuals/) — node geometry, deceased styling.
+- [Adding & Editing Individuals](/web/workbench/catalog-builder/adding-individuals/) — the Inspector for individuals.
 - [Styling, Layout & Export](/web/workbench/catalog-builder/styling-and-export/) — node width/height and text styling.
 - [Annotations](/web/core-concepts/annotations/) — how images get associated with individuals in the first place.

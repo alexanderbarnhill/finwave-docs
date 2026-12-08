@@ -4,103 +4,83 @@ description: "Drawing a fresh annotation when the model didn't catch a feature"
 sidebar:
   order: 4
 quickRef:
-  - "Two ways to start a draw: click-and-drag on empty canvas, or hold Shift and click-drag anywhere (works over existing boxes too)"
-  - "While dragging the box renders dashed white at 2px stroke; aspect ratio is honoured if a fixed aspect is configured"
-  - "Boxes smaller than 10px on screen, OR smaller than the configured minimum image-pixel size, are rejected and discarded"
-  - "Coordinates are converted to image-pixel space and clamped to the image bounds before being passed to the label panel"
-  - "After draw completes, the label-box-panel opens to collect category, identifier, and side. Cancel via Esc or Ctrl/Cmd+Z"
-  - "Saving a manually-drawn annotation creates it with isMachine=false, confirmed=true, and you as annotatedByUser — no separate confirm step"
-  - "Identifier autocomplete searches existing animals; typing a new identifier requires canSuggestNewAnimals (and passes ProIdVerifier validation if active)"
-  - "Duplicate-category guard rejects a save where the same animal already has an annotation in the same category on this image"
-  - "Drawing is one-shot — after save (or cancel), the draw tool disposes; the workspace re-enables it for the next box"
+  - "Draw: press and drag on the photo. Hold Shift to start a box on top of an existing box. Dragging outside the photo pans instead"
+  - "New boxes follow the toolbar's Aspect setting (default 1:1); choose Free for any shape"
+  - "Boxes under 10px per side — on screen or in the image — are discarded with a hint"
+  - "Drawing on another tab switches you to Annotate automatically"
+  - "After drawing, the label panel opens: Side, Category, Identifier → Save (or Enter). Cancel with Esc or Ctrl/Cmd+Z"
+  - "Category starts as your last pick if the population still has it enabled, otherwise the population's first enabled category"
+  - "Saved boxes are confirmed immediately and credited to you — no separate confirm step"
+  - "Unknown identifiers can be registered as provisional new individuals (needs Suggest New Animals)"
+  - "Refused if the individual already has a box of that category on this photo"
 ---
 
 ## What you'll learn
 
-- How to start drawing a new bounding box
-- What size limits the draw tool enforces
+- How to draw a new bounding box
+- What limits the draw tool enforces
 - The label-and-save flow
-- What an annotation looks like after you save it manually
+- What a hand-drawn annotation looks like after you save it
 
 ## Starting a draw
 
-A new bounding box starts on **mousedown**. The annotator accepts the start in two cases:
+Press and drag on the photo to draw a box:
 
-- **Click on empty canvas** — the mousedown target is the stage or the image background, not an existing box
-- **Shift + click-drag** — works anywhere, including over an existing box
+- **On the photo, away from existing boxes** — starts a new box
+- **Shift + drag** — starts a new box anywhere on the photo, including on top of an existing box (otherwise pressing on a box selects or moves it)
+- **Outside the photo** (the empty canvas around it) — pans the view instead
 
-Both paths require `canAnnotate` to be true (see [Annotator Overview → Permissions](/web/features/annotator/overview/#permissions)). If your role doesn't permit annotation, the draw tool is gated off entirely.
+Drawing needs the **Create / Edit Annotations** permission and only works when nothing else is in progress. If you can't draw, the toolbar's status icon and a message tell you why: no permission, the image is still loading, or a label panel is already open — finish or cancel it first. If you start drawing while on another tab, the annotator switches to **Annotate** for you ("Switched to "Annotate" to finish your box.").
 
-## What you see while dragging
+## While dragging
 
-While you hold the mouse and move it, the in-progress box renders as a **dashed white rectangle**, 2px stroke. The size follows your cursor in real time.
+The box in progress is a dashed white outline that follows your pointer.
 
-If the population (or this encounter) has a **fixed aspect ratio** configured, the box is constrained to that ratio while you drag — width and height grow together.
+Its shape follows the **Aspect** setting in the toolbar — **1:1** by default, or **4:3**, **3:4**, **16:9**, **12:5**. Choose **Free** to draw any rectangle. The setting stays as you move between photos.
 
-You can drop the mouse to commit the box. If you change your mind mid-drag, drag back to a point that produces too small a box (under the size threshold below) and the box is discarded automatically on mouseup.
+## Size limits
 
-## Size guards
+When you release, the box must be at least **10 pixels per side** both on screen and in the original image. A smaller box is discarded with "Box too small on screen" or "Box too small in image", so stray clicks don't create annotations. At low zoom a box that looks fine may still be too small in image pixels — zoom in and redraw.
 
-Two minimums are enforced when you release the mouse:
+The finished box is clipped to the photo's edges. Boxes are stored relative to the original image, so drawing zoomed in just gives you more precision, and boxes drawn on a rotated photo still land in the right place.
 
-- **Stage minimum** — default 10 pixels on screen. Boxes that are too small visually are rejected so accidental clicks don't create stray annotations.
-- **Image minimum** — at least the configured minimum size in image-pixel space (1px floor). After zooming, what looks reasonable on screen may still be too small in image pixels; this guard catches that.
+## The label panel
 
-A rejected box destroys the in-progress group and triggers the workspace's `onBoxTooSmall` handler so you can show a hint if needed.
+After a successful draw, the label panel opens at the top of the **Annotate** tab and the **Crop preview** shows what you outlined:
 
-## Coordinate conversion
+- **Side** — starts from the photo's side; change it for this box if needed
+- **Category** — chips for the population's enabled categories. Starts as the category you last picked, if the population still has it enabled, otherwise the population's first enabled category
+- **Identifier** — type to search individuals by identifier or alternate ID
 
-When the box is accepted, the draw tool converts its dimensions from stage space (which accounts for current pan and zoom) to **image-pixel space**, clamps the result to the image's natural bounds, and passes a `{ x, y, w, h }` payload (in image pixels) to the workspace. The workspace then converts to relative `[0, 1]` coordinates for storage.
+Click **Save** (or press Enter) to commit. **Cancel**, **Esc**, or **Ctrl/Cmd+Z** discards the new box.
 
-This means drawing at high zoom produces the same final box you'd get drawing at low zoom — only the precision differs.
+### Registering a new individual
 
-## The label-box-panel
+If the identifier you type doesn't match an existing individual:
 
-After a successful draw, the **label-box-panel** opens in the right-hand sidebar. It collects:
+- You need the **Suggest New Animals** permission; without it, Save stays disabled.
+- If the population validates identifiers, the panel shows whether the identifier is valid as you type, and only a valid one can be saved.
+- The new individual is created as **provisional**, pending review by a population administrator, and the box is assigned to it.
 
-- **Category** — buttons for the population's enabled categories (e.g. `dorsal-fin`, `eye-patch`, etc., as configured per encounter or per population)
-- **Identifier** — autocomplete that searches existing animals in the population by identifier or alternate IDs. Typing a value not in the list opens the path to create a new animal.
-- **Side** — the current image-info side seeds this; you can override per annotation
-
-Click **Save** in the panel to commit. **Cancel** (the panel's cancel button, `Esc`, or `Ctrl/Cmd+Z` while the panel is open) discards the pending box.
-
-### Creating a new animal mid-draw
-
-If you type an identifier that doesn't match any existing animal:
-
-- The action requires the `canSuggestNewAnimals` permission. Without it, save returns an error toast.
-- If the population has the `ProIdVerifier` feature active and a verifier config is enabled, the typed identifier is validated against the population's identifier rule. Invalid identifiers produce an error and the animal isn't created.
-- If both checks pass, the animal API creates a provisional record and the new animal is then used as the annotation's identity.
+An identifier typed exactly as an existing individual's (ignoring case) is assigned to that individual rather than creating a duplicate.
 
 ## What gets saved
 
-When you save, the workspace runs the duplicate-category guard first:
+Before saving, the annotator checks that the individual doesn't already have a box of the same category on this photo. If it does, you'll see "This individual already has a {category} box in this image." and the new box is discarded.
 
-> Reject the save if this image already has an annotation with the same animal *and* the same category.
+Otherwise the box turns solid in its category colour, gets an identifier label, and appears in the annotation list. A hand-drawn annotation is saved as:
 
-If the guard passes, the box's stroke switches from dashed white to the category's solid colour, an identifier label is attached above the box, and a new annotation is added via `annStore.add(key, …)` with these fields:
+- **Not machine-generated**
+- **Confirmed**, credited to you
+- With the side, category and individual you chose
 
-| Field | Value |
-|---|---|
-| `id` | A fresh client-side id (`ann-` + base36 timestamp + random suffix) |
-| `box` | The relative box you drew |
-| `animal` | The picked or newly-created animal |
-| `category` | The chosen category |
-| `isMachine` | `false` |
-| `confirmed` | `true` |
-| `annotatedByUser` | The current user |
-| `side` | The side selected in the label panel |
-| `createdAt` | Now |
+There's no separate confirm step (see [Confirming Predictions](/web/features/annotator/confirming/) for model suggestions). The crop is then extracted in the background — the row shows a small loader until it's ready.
 
-So manually-drawn annotations land already-confirmed and credited to you in one save. There is no separate confirm step (see [Confirming Predictions](/web/features/annotator/confirming/) for the machine-annotation path).
-
-## After save
-
-The draw controller is disposed (the listeners detach). To draw another box, the workspace re-enables the draw tool — typically by clicking on empty canvas again, or by Shift+clicking. The label-box-panel closes, the pending state clears, and the saved annotation appears in the right-hand list.
+To draw another box, just draw again.
 
 ## Related
 
-- [Annotator Overview](/web/features/annotator/overview/) — layout, navigation, and permission gates
-- [Confirming Predictions](/web/features/annotator/confirming/) — confirming machine-generated annotations
-- [Editing Annotations](/web/features/annotator/editing/) — relabel, change side or category, delete
+- [Annotator Overview](/web/features/annotator/overview/) — layout, navigation, saving, permissions
+- [Confirming Predictions](/web/features/annotator/confirming/) — confirming model suggestions
+- [Editing Annotations](/web/features/annotator/editing/) — relabel, change side or category, remove an ID, delete
 - [Annotations](/web/core-concepts/annotations/) — what an annotation represents in the data model

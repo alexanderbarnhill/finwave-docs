@@ -1,95 +1,100 @@
 ---
 title: "How Sync Works"
-description: "Upload approved encounters and images to the finwave server"
+description: "Preview, start, pause and follow a sync of approved encounters to finwave"
 sidebar:
   order: 1
 quickRef:
-  - "Sync page = card grid (one per population) with manifest rows: Review / Ensure Individuals / Reset / Sync buttons"
-  - "Per-encounter flow: dedup match (by date+location+photographer) → upload images → commit → mark synced"
-  - "Encounter dedup means re-running sync after partial uploads doesn't create duplicates — it fills in missing images"
-  - "Image idempotency: server tracks per-key upload session; re-uploading the same image returns Complete instantly"
-  - "Reset button on a manifest row resets synced encounters to pending — useful when server-side data was deleted"
-  - "Errors group per encounter; Retry uploads only the failed images, not the whole encounter"
-  - "Auto-retry on transient errors: upload sessions 1×, commits 3×, blob copies 3×, blob uploads 3× (with backoff)"
-  - "Partial sync = some images succeeded, some failed. Successful images aren't lost; Retry only re-attempts failures"
+  - "Sync page lists approved manifests: version, population, encounters/images, state (Ready to sync, Syncing, Partly synced, N failed, Synced)"
+  - "Preview sync opens a drawer: figures, what happens, pre-flight checks, parallel uploads (1–4). Nothing uploads until Start sync"
+  - "Blocking checks: sync key not valid, or another sync already running for the population (one per population at a time)"
+  - "Steps: register manifest → check who you can submit for → create encounters oldest first → upload images → finwave processes them"
+  - "Encounters for photographers you can't submit for are skipped (needs contributor proxy role); the rest continue"
+  - "Pause lets in-progress uploads finish; Resume continues with what isn't on finwave yet. Retry re-uploads only failures"
+  - "Pipeline (per manifest): where each image is on finwave: waiting, in storage, saved, analyzed, failed"
+  - "Manifest ⋮ menu: Open pre-sync review, Ensure individuals, Resync individuals only, Reset to pending"
 ---
 
 In this guide you will learn:
 
-- The sync page layout and what each element shows
-- How encounters are created and deduplicated on the server
-- How images are uploaded and committed
-- How progress tracking, errors, and retries work
+- How the Sync page is laid out
+- What the sync preview checks before anything uploads
+- What happens during a sync, and how to pause, resume and retry
+- How to follow images on finwave after the upload
 
-## The sync page
+## The Sync page
 
-The sync page shows a **card grid** with one card per population. Each card displays:
+Open **Sync** from the sidebar footer. The header shows the finwave server and the sync key status, and **How sync works** opens this page.
 
-- **Population name** and a syncing indicator if a sync is in progress
-- **Status counts** -- pending and synced encounters and images
-- **Manifest list** -- each approved manifest with its version, scan job name, encounter count, and image count
-- **Action buttons** per manifest: Review, Ensure Individuals, Reset, and Sync
+The table lists every approved manifest:
 
-![Sync page in its empty state — once you have approved manifests, each population gets its own card with a syncing indicator, status counts, and per-manifest action buttons.](/screenshots/desktop/desktop/06-sync-empty.png)
+| Column | Shows |
+|--------|-------|
+| Manifest | Version and scan name; click to open the manifest |
+| Population | The population it syncs to |
+| Contents | Approved encounters and images, and how many images are local or in cloud storage |
+| State | **Ready to sync**, **Syncing**, **Partly synced**, **N failed** or **Synced** |
 
-A **global status bar** at the top shows server connection, API key status, and the concurrency selector (1-4 parallel uploads).
+Each row has **Preview sync** (when there is something to sync), **Pipeline** (after a sync) and a **⋮** menu:
 
-## Sync flow
+- **Open pre-sync review** -- adjust encounters one by one. See [Pre-Sync Review](/desktop/onboarding/pre-sync-review/).
+- **Ensure individuals** -- create missing animals on finwave first. See [Ensure Individuals](/desktop/onboarding/pre-training/).
+- **Resync individuals only** (after a sync) -- add animals to encounters already on finwave, without re-uploading images.
+- **Reset to pending** (after a sync) -- mark every encounter for a full re-sync. See [Sync Configuration](/desktop/sync/configuration/#reset-to-pending).
 
-When you click **Sync** on a manifest, the engine processes each approved encounter:
+If an approved manifest references files that have moved since discovery, a banner at the bottom of the page says how many, with a link to the manifest.
 
-1. **Create or find encounter** -- The engine checks if the encounter already exists on the server (matching by date, location, and photographer). If found, it reuses the existing encounter. If not, it creates a new one.
-2. **Upload images** -- Each image is uploaded via a SAS URI (for local files) or copied server-side (for Azure blob storage). Already-uploaded images are recognized by their idempotency key and skipped.
-3. **Commit** -- After images are uploaded, a commit request triggers server-side processing: blob verification, resize variant generation (thumbnails, previews), FileItem creation, and ML pipeline.
-4. **Mark synced** -- On success, the encounter and its scans are marked as synced locally.
+## Previewing a sync
 
-## Deduplication
+Click **Preview sync**. The drawer shows the encounters, images, individuals and data size the sync will send, and **What happens**, step by step. Then come the **pre-flight checks**:
 
-The sync engine prevents duplicate encounters and images:
+| Check | What it means |
+|-------|---------------|
+| API key valid | This device can upload. If not, the sync can't start; **Settings** fixes it |
+| Another sync is running for this population | Only one sync per population at a time; this blocks until it finishes |
+| Approved encounters have licenses | Encounters without a license are left out of the run; **Open review** assigns them |
+| Files on disk | Every local image is still where discovery found it; moved files fail individually. Cloud images are copied server side |
+| Individuals exist on finwave | How many individuals are already in the catalog; **Ensure** creates the rest first |
+| Photographers resolved | How many photographers are linked and how many new accounts will be created; unlinked names are submitted under your account |
 
-- **Encounter dedup** -- Before creating an encounter, the engine searches the server for an existing match. If found, it proceeds directly to image upload, filling in any missing images.
-- **Image idempotency** -- Each image has a unique idempotency key. The server tracks upload sessions by key, so re-syncing the same image returns "Complete" without re-uploading.
+Under **Settings for this sync**, choose **Parallel uploads** (1–4). **Skip files that moved since discovery** is always on. Click **Start sync: N encounters**. Nothing uploads before this.
 
-:::tip
-If you deleted an encounter on the server and need to re-send it, use the **Reset** button on the manifest row to reset synced encounters back to pending. The next sync will recreate the encounter and upload all images.
-:::
+## What happens during a sync
 
-## Progress tracking
+1. **Register the manifest** -- finwave records which manifest the encounters came from, so even a partial run leaves a trace.
+2. **Check who you can submit for** -- each encounter is attributed to its photographer. Encounters you may not submit on behalf of are skipped (you need the contributor proxy role in the population), and the rest continue.
+3. **Create encounters, oldest first** -- one at a time, with date, location, photographer, license and individuals. An encounter that already exists on finwave, or that an earlier run created, is reused rather than duplicated. Population administrators are notified as encounters arrive, as for web uploads.
+4. **Upload images** -- straight to finwave's cloud storage, or copied server side for cloud sources. A failed image is retried, then reported; it never stops the run.
+5. **finwave processes them** -- ingestion and analysis run on the server afterwards.
 
-During sync, the population card shows:
+See [Upload Process](/desktop/onboarding/upload-process/) for the technical details.
 
-- A progress bar with encounter and image counts
-- The current encounter being processed (name, location, photographer)
-- Individual image upload statuses (expandable)
-- A link to view the encounter on the server once created
+## Following a sync
 
-## Error handling
+While a sync runs, a card at the top of the page shows its progress, the encounter being processed (with its location and individuals) and, when expanded, each image's upload status. The sidebar shows a **SYNC** badge on the population, and the task center lists the sync.
 
-Errors are grouped by encounter and shown in an expandable section:
+- **Pause** stops sending more data. Uploads already in progress finish.
+- **Resume** continues with the encounters and images that are not on finwave yet.
+- When the sync finishes, the card shows **Sync complete**, **Sync finished with errors** or **Sync failed**, with a link to the last encounter on finwave.
 
-- **Actionable errors** -- Upload failures, server errors, authentication issues. Click **Retry** to re-upload only the failed images.
-- **Skipped errors** -- Informational (e.g., duplicate encounters that were expected). No action needed.
+## Errors and retries
 
-The retry button uploads only images that failed. Already-uploaded images are not duplicated.
+Errors are grouped by encounter, with the message and the affected file names. Expected skips (for example encounters held back) are shown separately from real failures. Click **Retry N failed** to re-upload only what failed; images already on finwave are not duplicated. Transient server errors are retried automatically before they are reported.
 
-## Transient error recovery
+## Pipeline
 
-The sync engine automatically retries on transient server errors (502, 503, 5xx):
+After a manifest has synced, **Pipeline** shows where each image is on finwave, from finwave's records rather than this computer's:
 
-- **Upload sessions** -- 1 retry on 5xx
-- **Commits** -- 3 retries with exponential backoff (2s, 4s)
-- **Blob copies** -- 3 retries with exponential backoff (2s, 4s)
-- **Blob uploads** -- 3 retries with jittered exponential backoff (5s, 10s)
+- **Waiting to upload**, **In storage**, **Saved to finwave**, **Analyzed** or **Failed**
 
-If all retries fail, the encounter is marked as failed and you can retry manually.
+Each encounter has a row with its counts and a link to view it on finwave. Expand it to see each image, with detection and identification counts once analyzed, or the reason it failed. Click refresh to update.
 
-## Partial sync
+## Sync history
 
-If some images in an encounter fail but others succeed, the encounter is marked **partial**. The successfully uploaded images are not lost. Click Retry to re-upload only the failures.
+**Sync history** at the bottom of the page lists, per population, the totals of synced and pending encounters and images, and every recorded sync run with its status and counts (synced, partial, failed and skipped encounters, synced and failed images). Expand a run to see each encounter it synced, with a link to it on finwave.
 
 ## Related
 
-- [Sync Configuration](/desktop/sync/configuration/) -- API key, concurrency, and settings
-- [Upload Process](/desktop/onboarding/upload-process/) -- Technical details of SAS upload and blob copy
-- [Sync Troubleshooting](/desktop/sync/troubleshooting/) -- Fixing common sync errors
-- [Pre-Sync Review](/desktop/onboarding/pre-sync-review/) -- Reviewing encounters before sync
+- [Sync Configuration](/desktop/sync/configuration/) -- sync key, parallel uploads, reset
+- [Upload Process](/desktop/onboarding/upload-process/) -- direct uploads and server-side copies
+- [Sync Troubleshooting](/desktop/sync/troubleshooting/) -- fixing common sync errors
+- [Pre-Sync Review](/desktop/onboarding/pre-sync-review/) -- adjusting encounters before sync

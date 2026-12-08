@@ -1,119 +1,113 @@
 ---
 title: "Sync Troubleshooting"
-description: "Fixing common sync errors, recovery from failures, and re-syncing"
+description: "Fixing common sync errors, recovering from failures and re-syncing"
 sidebar:
   order: 3
 quickRef:
-  - "502 / 503 / generic 5xx: transient. Retried 3× automatically; click Retry on the population card to resume"
-  - "403 CannotVerifyCopySource (blob-to-blob): check SAS in Settings — needs Read+List, srt=sco, no IP restrictions"
-  - "'Failed to save upload session': stale session in unexpected state. Click Retry — current server handles it"
-  - "Encounters marked 'Conflict' (legacy): just hit Sync again. Newer engine reuses existing encounter and fills missing images"
-  - "'Photographer not resolved': open manifest editor → Resolve Photographers → link/create/reject"
-  - "Incomplete reasons: missing date / missing location / missing GPS / photographer not resolved — fix in pre-sync review or manifest"
-  - "Missing images after sync: Reset → Sync. Already-uploaded come back as Complete instantly; missing get uploaded"
-  - "'N files moved or renamed since the last scan' banner: re-run discovery on the originating scan job; sync skips files that no longer exist on disk"
-  - "Cloud discovery 'failed' on big datasets often means polling timed out but worker is still chunking — check worker logs"
+  - "Sync can't start: check the pre-flight checks. Sync key not valid → Settings; another sync running for the population → wait"
+  - "'You don't have permission to sync encounters attributed to …': ask a population admin for the contributor proxy role; other encounters still upload"
+  - "502 / 503 / 5xx: transient; retried automatically, then Retry N failed re-uploads only failures"
+  - "403 CannotVerifyCopySource / AuthenticationFailed (cloud sources): SAS expired, lacks Read, or IP-restricted"
+  - "Files moved or renamed since discovery: they are skipped; manifest page → See files → Re-run discovery to re-link them"
+  - "Encounters held back / Incomplete: missing photographer, date, or location with GPS; fix on the manifest page"
+  - "Images missing on finwave after sync: check Pipeline first; then Reset to pending and sync again"
+  - "Cloud scan shows failed on huge containers: the worker may still run; Resume cloud scan later"
+  - "Legacy 'Conflict' encounters: just sync again; the existing encounter is reused"
 ---
 
 In this guide you will learn:
 
-- How to diagnose and fix the most common sync errors
+- How to diagnose the most common sync errors
 - How to recover from partial syncs and server errors
-- When and how to use the Reset and Retry buttons
+- When to use Retry, Resync individuals only and Reset to pending
 
-## 502 / 503 errors (Bad Gateway / Service Unavailable)
+## The sync won't start
 
-These are transient server errors -- the finwave server was temporarily overloaded or restarting.
+Open **Preview sync** and read the pre-flight checks. **Start sync** is disabled (hover it for the reason) when:
 
-**What happens:** The sync engine retries up to 3 times with exponential backoff (2-second, then 4-second delays). If all retries fail, the encounter is marked as failed.
+- **The sync key isn't valid** -- open **Settings → Account**. If it says **Access denied**, finlaunch access isn't enabled for your account yet; see [Initial Setup](/desktop/getting-started/setup/#step-2-request-access-first-time-only). Otherwise click **Re-provision**.
+- **Another sync is running for this population** -- only one sync per population runs at a time. Start this one when it finishes.
+- **No approved encounters have a license, or everything is already on finwave** -- assign licenses in the pre-sync review, or there is nothing left to sync.
 
-**Fix:** Click **Retry** on the population card. The engine will resume from where it left off -- already-uploaded images are not re-sent.
+## "You don't have permission to sync encounters attributed to …"
 
-## 403 CannotVerifyCopySource
+Each encounter is submitted under its photographer's account. Before uploading, finlaunch asks finwave which photographers you may submit for. If you may not submit for some of them, the sync names them, skips their encounters, and uploads the rest.
 
-This error occurs during blob-to-blob sync when the finwave server cannot read from your Azure source storage.
+**Fix:** ask a population administrator for the contributor proxy role in that population (or re-attribute those photos to yourself), then sync again.
+
+## 502 / 503 / other server errors
+
+These are transient: finwave was briefly overloaded or restarting.
+
+**What happens:** finlaunch retries automatically (commits and server-side copies up to 3 times, waiting 2 and 4 seconds; file uploads up to 3 times, waiting about 5 and 10 seconds). If retries run out, the image or encounter is reported as failed and the run continues.
+
+**Fix:** click **Retry N failed** on the sync card. Only what failed is uploaded again.
+
+## 403 CannotVerifyCopySource or AuthenticationFailed
+
+These happen when syncing images from Azure Blob Storage and finwave cannot read your storage account.
 
 **Causes:**
-- SAS token has expired
-- SAS token lacks Read permission
-- SAS token has IP restrictions (the server's IP is blocked)
-- SAS token has wrong resource types (needs `srt=sco`)
+- the SAS token has expired
+- the SAS token lacks Read permission or the right resource types (`srt=sco`)
+- the SAS token has IP restrictions (finwave's servers read from a different address than your computer)
 
-**Fix:** Go to **Settings > Azure Storage Connections** and update the SAS token. Generate a new one with Read + List permissions, `srt=sco`, and no IP restrictions.
+**Fix:** in **Settings → Storage connections**, edit the connection with a new SAS (Read + List, `srt=sco`, no IP restrictions), or use a connection string. Then retry. See [Azure Blob Storage](/desktop/onboarding/azure-storage/).
 
 ## "Failed to save upload session"
 
-A database constraint error on the server, usually caused by a previous upload session with the same idempotency key in an unexpected state.
+An upload session could not be saved on the server.
 
-**Fix:** Click **Retry**. The server now handles all existing session statuses correctly and will not produce duplicate key errors on retry.
+**Fix:** click **Retry**. Uploads are keyed by encounter and file, so a retry continues the existing session rather than creating a duplicate.
 
-## Encounters marked "Conflict"
+## Files moved or renamed since discovery
 
-The sync engine found the encounter already exists on the server (via dedup check) during a previous sync attempt.
-
-**Fix:** Just click **Sync** again. Conflict encounters are included in the sync queue. The engine will find the existing encounter on the server and proceed to check for missing images.
-
-:::note
-Conflict status was set by an older version of the sync engine that skipped duplicate encounters. The current version reuses existing encounters and uploads missing images instead of skipping.
-:::
-
-## "Photographer not resolved"
-
-The encounter's photographer name does not have a resolved alias in the photographer resolution table.
+If you renamed, moved or deleted files after discovery, the manifest page, the pre-sync review and the Sync page show how many. At sync those files are skipped (each shows as an error) and the rest of each encounter still uploads, so the encounter ends up partly synced.
 
 **Fix:**
-1. Open the manifest in the editor
-2. Go to the **Resolve Photographers** section
-3. Find the unresolved name and link it to a user, mark it for creation, or reject it
-4. After resolving, encounters are automatically promoted from Incomplete to Pending
+1. On the manifest page, click **See files** on the banner.
+2. Click **Re-run discovery**. finlaunch searches the scan's folders for each file by name and size, or for a renamed file by size, EXIF capture time and camera, and re-links the ones it finds without creating a new version. Use **Look in another folder** for files moved elsewhere.
+3. Sync again. Only the missing images are uploaded.
 
-## Encounters stuck as "Incomplete"
+:::note
+The count is of files, not encounters: one renamed file in an encounter of ten images counts as one. Cloud-stored images are not checked, because they are copied server side.
+:::
 
-Check the pre-sync review for the specific reason shown next to each incomplete encounter:
+## Encounters held back or incomplete
+
+Encounters missing a photographer, a date, or a location with GPS coordinates are held back at approval and shown as **Incomplete** in the pre-sync review, with the reason.
 
 | Reason | Fix |
 |--------|-----|
-| missing date | Edit the encounter in the pre-sync review |
-| missing location name | Set a location override in the manifest editor |
-| missing GPS | Edit GPS coordinates in the pre-sync review or set a GPS override |
-| photographer not resolved | Resolve the photographer (see above) |
+| Unresolved photographer | Map the name on the manifest's Photographers tab, or pick a default photographer |
+| No date | Edit the encounter |
+| No location / no GPS | Set a location on the manifest's Locations tab, or edit the encounter |
+| Photographer not in assigned organization | Remove the organization, or ask the organization to add the photographer |
 
-## "N files moved or renamed since the last scan"
+After fixing, include the encounter in sync from its encounter editor or approve it in the pre-sync review.
 
-Both the pre-sync review page and the sync page show an amber banner when one or more files referenced by an approved manifest no longer exist on disk -- typically because you renamed or moved them after running discovery.
+## Images missing on finwave after a sync
 
-**Why it matters:** Sync does not fail loudly on a missing source file. It skips the file and the encounter ends up partially synced (some images uploaded, the renamed ones missing). The banner is the only place that flags this proactively.
+1. Open **Pipeline** on the manifest's Sync page row. Images may still be **In storage** or **Saved to finwave** while finwave processes them, or listed as **Failed** with a reason.
+2. If images are genuinely missing, use **⋮ → Reset to pending**, then preview and start the sync again. Images finwave already has are recognized and not uploaded again; missing ones are uploaded.
 
-**Fix:**
-1. Click **Re-run discovery** on the banner -- this opens the originating scan job
-2. Run the scan job again so the new filenames are picked up
-3. Return to the manifest editor, regenerate the manifest version, and re-materialize
-4. Re-approve any encounters that need it, then sync
+If only the individuals are wrong, use **⋮ → Resync individuals only**; it updates the encounters without re-uploading images.
 
-:::note
-The banner counts files, not encounters -- one renamed file in an encounter with ten images shows as "1 file moved." On the sync page, the count is aggregated across every approved manifest you can sync.
-:::
+## Encounters marked "Conflict"
 
-## Missing images after sync
+Older versions of finlaunch marked an encounter **Conflict** when a matching encounter already existed on finwave. The current version reuses the existing encounter and uploads any missing images.
 
-If an encounter synced but some images are not visible on the server:
+**Fix:** sync again.
 
-1. Click **Reset** on the manifest row to reset synced encounters to pending
-2. Click **Sync** -- the engine will check each image against the server
-3. Already-uploaded images return as "Complete" instantly
-4. Missing images are uploaded normally
+## Cloud scan stuck or failed
 
-## Cloud discovery job stuck or failed
+Cloud scans of large Azure containers (100,000+ images) can take several hours. If finlaunch stops waiting first, the scan shows as failed while the cloud worker carries on.
 
-Cloud scans of large Azure containers (100K+ images) take several hours. The desktop app may show "failed" due to a polling timeout, but the worker may still be processing.
-
-**Check:** Ask your admin to check the worker logs. Progress is logged every 500 files (e.g., "Downloaded 50000/132565 files..."). The worker processes in chunks of 10,000 files.
-
-**If the worker crashed:** It will be restarted and pick up the job again from Service Bus. No data is lost.
+**Fix:** open the scan and click **Resume cloud scan** later to collect the results. If the scan fails with "not permitted for cloud scans", the storage account isn't enabled for cloud scans; contact finwave.
 
 ## Related
 
-- [How Sync Works](/desktop/sync/how-sync-works/) -- Understanding the sync pipeline
-- [Sync Configuration](/desktop/sync/configuration/) -- API key and concurrency settings
-- [Azure Blob Storage](/desktop/onboarding/azure-storage/) -- Storage connection setup
-- [Getting Help](/desktop/getting-started/getting-help/) -- Reporting issues
+- [How Sync Works](/desktop/sync/how-sync-works/) -- the sync pipeline
+- [Sync Configuration](/desktop/sync/configuration/) -- the sync key and reset
+- [Azure Blob Storage](/desktop/onboarding/azure-storage/) -- storage connection setup
+- [Getting Help](/desktop/getting-started/getting-help/) -- sending logs to finwave

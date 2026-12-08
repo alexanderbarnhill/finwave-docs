@@ -1,33 +1,33 @@
 ---
 title: "Social Network Analysis"
-description: "Generate social network graphs from co-occurrence data with community detection"
+description: "Generate social network graphs from co-occurrence data with significance testing and community detection"
 sidebar:
   order: 1
 quickRef:
-  - "What it shows: clusters of densely-connected animals based on co-occurrence in encounters"
-  - "Edge weight = how many encounters two animals share. Singleton encounters produce no edges"
-  - "Requires an active age cohort version — every edge instance gets cohort-tagged at the encounter date"
-  - "Min sightings filter drops long-tail individuals; min encounter size drops thin sightings"
-  - "Three algorithms: Louvain (default, fast), edge betweenness (classical, slower), label propagation (non-deterministic, sanity check)"
-  - "Modularity > ~0.4 typically indicates meaningful community structure"
-  - "Cohort filter has 3 modes: All edges (legend only), Touching any selected, Between selected. Matrix follows the same filter"
-  - "Communities + modularity are computed once at run time — they don't recompute under client-side filtering"
-  - "Click an existing job to view; clicking a job's row reopens the submit drawer pre-filled (read-only) for cloning with one tweak"
-  - "Workbench tool — requires finwave Pro and per-role access"
+  - "What it shows: which individuals are identified together more often than chance, and the communities they form"
+  - "Two animals identified in the same encounter form an edge. Only confirmed identifications count"
+  - "Edge weight: Simple Ratio Index by default (SRI); HWI, TWI (= SRI here) and raw counts also available"
+  - "Edge significance test on by default (200 permutations): edges explained by sighting effort alone are hidden — toggle 'Show effort-artifact edges' to see them"
+  - "Age cohort version is optional: with one you get the cohort lens (cohort colours, edge filter, mixing matrix)"
+  - "Min sightings (default 1) drops thinly-sighted animals; min encounter size (default 2) drops small encounters"
+  - "Algorithms: Louvain (default), edge betweenness (Newman & Girvan), label propagation (non-deterministic)"
+  - "Management areas: restrict Encounters (ties measured inside the areas) or Individuals (areas choose who appears)"
+  - "Result views: Graph, Mixing matrix (with cohorts), Kinship check (with Show known kinship on)"
+  - "Communities + modularity are computed at run time on the full network — they don't recompute under filtering"
 ---
 
 ## What you'll learn
 
 - What Social Network Analysis (SNA) shows and why it matters
 - How co-occurrence data drives the network graph
-- Which tuning knobs are available and what they affect
-- How community detection works and which algorithms are supported
+- Which settings are available and what they affect
+- How to read and style the result
 - How cohorts filter what edges you see
 - How to compare the SNA result against your catalog kinship graph
 
 ## What is Social Network Analysis?
 
-Social Network Analysis builds an interactive network graph of your population from encounter co-occurrence data. Two animals seen in the same encounter form a network edge; the more frequently they co-occur, the heavier the edge. A community-detection algorithm groups densely-connected nodes into clusters that often correspond to real social units — family groups, foraging parties, persistent associations.
+Social Network Analysis builds an interactive network graph of your population from encounter co-occurrence data. Two animals identified in the same encounter form a network edge; the more often they are seen together relative to how often each is seen, the heavier the edge. A significance test hides ties that sighting effort alone would explain, and a community-detection algorithm groups densely-connected animals into clusters that often correspond to real social units -- family groups, foraging parties, persistent associations.
 
 This is valuable for:
 
@@ -36,118 +36,131 @@ This is valuable for:
 - Discovering which individuals serve as connectors between groups
 - Validating known social structure against the data
 
+To look at one group and everyone seen with it rather than the whole population, use [Seeded Cohort Analysis](/web/workbench/analyses/seeded-network/).
+
 <!-- screenshot: Social network graph showing clusters of connected individuals with color-coded communities -->
 
-## Pre-requisites
+## Prerequisites
 
-Before you can run an SNA:
-
-1. **Encounter data with multiple identified animals per encounter.** Singletons produce no edges by definition.
-2. **An active [age cohort version](/web/administration/age-cohorts/) for the population.** SNA is cohort-aware — every edge instance carries the cohort each endpoint was in *at the encounter date*. The submit drawer disables when no cohort version exists.
-3. **(Optional) An active [catalog graph](/web/workbench/catalog-builder/)** if you want to run the kinship overlay, validation report, side-by-side compare, or kinship-weighted bias features documented in [Catalog vs SNA](/web/workbench/analyses/sna-catalog-compare/).
+1. **Encounters with more than one identified animal.** Encounters with a single animal produce no edges.
+2. **(Optional) An [age cohort version](/web/administration/age-cohorts/).** With one, every edge instance is labelled with the cohort each animal was in at the encounter date, which adds the cohort filter and mixing matrix. Without one, the network still runs as a plain co-occurrence and community graph.
+3. **(Optional) An active [catalog graph](/web/workbench/catalog-builder/)** for the kinship overlay, kinship check, side-by-side compare and kinship bias documented in [Catalog vs SNA](/web/workbench/analyses/sna-catalog-compare/).
 
 ## Submitting a new analysis
 
-The **New analysis** drawer collects four blocks of input:
+Open **Workbench → Analyze → Social network** and click **New analysis**. The drawer has these sections:
 
 ### Date range and name
 
-Pick a name and the encounter window the analysis should cover. Edges are constructed only from encounters whose date falls in the window.
+**Name**, **Start Date** and **End Date** are required. Only encounters in the window are used; the end date includes the whole day.
 
-### Age cohort version
-
-The cohort version anchors how each edge instance is labelled by sex/age. The version is *snapshotted* into the result — later changes to the cohort definition don't retroactively affect this analysis. See [Age Cohorts](/web/administration/age-cohorts/) for details.
+**Age Cohort Version** is optional. Pick the active or an archived version, or **None -- no age/sex lens**. The version is snapshotted into the result, so later changes to the cohort definitions don't affect it.
 
 ### Network parameters
 
-Three tuning knobs let you trade noise for signal:
-
-| Knob | What it does | Default |
+| Setting | What it does | Default |
 |---|---|---|
-| **Min sightings per individual** | Drop animals seen in fewer than N distinct encounters before edge construction. Removes long-tail singletons that distort the layout. | 1 (no filter) |
-| **Min encounter size** | Ignore encounters with fewer than N identified individuals. Singletons make no edges anyway; raising this drops "two-animal-only" sightings if you don't trust them as social signal. | 2 |
-| **Community detection algorithm** | Which method partitions the graph (see below). | Louvain |
+| **Min sightings per individual** | Drop animals seen in fewer encounters in the date range. Too few sightings make association values unreliable; 5 is a typical choice. | 1 (no filter) |
+| **Min encounter size** | Ignore encounters with fewer identified animals. | 2 |
+| **Community detection algorithm** | How the graph is partitioned (see below). | Louvain |
+| **Association index** | How edges are weighted (see below). | Simple Ratio Index (SRI) |
+| **Test edge significance** | Hide edges consistent with chance given each animal's sighting frequency. | On |
+| **Permutations** | Swap-randomisations behind the significance test. Lower it for very large populations. | 200 |
+| **Bias toward known kinship** | Add a weight bonus between known kin before community detection. See [Kinship-weighted SNA](/web/workbench/analyses/sna-catalog-compare/#kinship-weighted-sna). | Off |
 
-### Bias toward known kinship (optional)
+An **Assumptions** note in the drawer spells out the model: each encounter is one sample, two animals are associated when identified in the same encounter, repeat encounters on one day count separately, and the significance test is one-tailed (it finds ties stronger than chance, not avoidance).
 
-When enabled, finwave fetches the active catalog's mother-of, father-of, sibling-of, and mate-of edges and the worker adds a per-edge weight bonus to those pairs before community detection. Use this when sparse data is fragmenting known matrilines. Full details: [Kinship-weighted SNA](/web/workbench/analyses/sna-catalog-compare/#kinship-weighted-sna).
+### Management areas (optional)
+
+This section appears when the population has [management areas](/web/administration/management-areas/). Navigate the hierarchy -- layers, then their areas, then sub-areas -- and select any number at any level. Your most recently created layer is at the top and expanded.
+
+With at least one area selected, **What the areas restrict** chooses the mode:
+
+- **Encounters: measure ties inside the areas** (default) -- only encounters inside the areas count, for ties, sighting counts and the significance test.
+- **Individuals: show animals seen in the areas** -- the areas choose who appears (animals with at least *Min sightings* encounters inside them), and their ties are measured over all their encounters in the date range.
+
+Leave the section empty to use the whole population.
+
+## Edge weights and significance
+
+| Association index | Meaning |
+|---|---|
+| **Simple Ratio Index (SRI)** *(default)* | Encounters together divided by encounters with either animal (0 = never together, 1 = always together). |
+| **Half-Weight Index (HWI)** | Encounters together divided by encounters together plus half the encounters with only one of the pair. Corrects for animals present but not identified. |
+| **Twice-Weight Index (TWI)** | With encounters as samples no pair is ever "seen apart" in one sample, so it equals SRI. |
+| **Raw co-occurrence count** | Number of shared encounters. Not corrected for sighting effort, so heavily sighted animals look more connected; kept for comparison. |
+
+With **Test edge significance** on, the analysis compares each observed edge against randomised versions of the data that keep every animal's number of sightings and every encounter's size. Edges that don't beat this null are *effort artifacts*: they are hidden by default and can be shown with **Show effort-artifact edges** above the graph.
 
 ## Community detection
-
-Three algorithms are supported. They all partition nodes into communities; they differ in how they decide where to cut.
 
 | Algorithm | Best for | Notes |
 |---|---|---|
 | **Louvain** *(default)* | Most populations. Fast, scales well, good modularity on dense networks. | Greedy modularity optimisation. |
-| **Edge betweenness** | Smaller, more deeply-structured networks where the *boundary* between groups matters more than raw modularity. | Slower (O(VE) per partition step). Closer to the classical Girvan–Newman approach. |
-| **Label propagation** | Quick exploratory partitions. Useful as a sanity check against Louvain. | Non-deterministic — different runs can produce different communities. |
+| **Edge betweenness (Newman & Girvan)** | Smaller, more deeply-structured networks where the *boundary* between groups matters more than raw modularity. | Slower. Preserves classical SNA structure. |
+| **Label propagation** | Quick exploratory partitions; a sanity check against Louvain. | Non-deterministic -- different runs can produce different communities. |
 
-Communities render as colour-coded clusters in the visualization. Each community represents a group of animals that associate more frequently with each other than with the rest of the population. Modularity (a single number reported under the graph) measures how cleanly-separated those communities are: higher = stronger community structure, with values above ~0.4 typically considered meaningful.
+Modularity measures how cleanly separated the communities are: higher means stronger community structure, with values above ~0.4 typically considered meaningful.
 
 :::tip
 Compare detected communities against your existing knowledge of the population. Unexpected groupings can reveal associations you hadn't documented; expected groups that fail to appear may indicate gaps in observation data.
 :::
 
-## The chart area
+## Reading the result
 
-When the analysis completes, the chart area renders below the jobs table.
+Click a finished job in the job list to show its result (see [Running Analyses](/web/workbench/analyses/running-analyses/) for the job list and details panel). Large networks are laid out in the background, so the page stays responsive while the graph is arranged. Warnings about the result (for example about the management-area data) appear as a band above it.
 
-### Top row controls
+### Toolbar
 
-- **Node opacity / Edge opacity** sliders — fade either the nodes or the edges to focus on the other layer.
-- **Fit to view** — recenter the camera on the full graph.
-- **Compare** — swap the chart for the [side-by-side catalog comparison view](/web/workbench/analyses/sna-catalog-compare/#side-by-side-compare-view).
-- **PNG / SVG export** — save the current rendering to disk.
+- **Result view** -- **Graph**, **Mixing matrix** (when the run has cohort data) and **Kinship check** (when Show known kinship is on).
+- **Style** -- Reset styling; **Layout** (Force-directed, Degree-centered, Spring, Circle, Grid); labels and label colours; node colour, size and opacity, or **Color by community**; edge colour, width and opacity; background colour or a transparent background.
+- **Compare** -- open the [side-by-side catalog comparison](/web/workbench/analyses/sna-catalog-compare/#side-by-side-compare-view).
+- **Fit graph to view** -- recenter on the full graph.
+- **Export** -- save the graph as **PNG** or **SVG**. Exports have no background.
 
-### Show known kinship overlay
+### Overlays
 
-The **Show known kinship** toggle in the chart header adds catalog-curated kinship edges as a styled second edge layer. See [Kinship overlay](/web/workbench/analyses/sna-catalog-compare/#kinship-overlay) for the full reference.
+- **Show known kinship** -- layer catalog kinship edges on the graph. See [Kinship overlay](/web/workbench/analyses/sna-catalog-compare/#kinship-overlay).
+- **Show effort-artifact edges** -- appears when the significance test ran; shows the edges that did not beat the permutation null.
 
 ### Cohort filter
 
-When the analysis has cohort data, a unified **Show** dropdown sits above the graph:
+When the analysis has cohort data, a **Show** dropdown sits above the graph:
 
 | Mode | What it shows |
 |---|---|
-| **All edges** | Every edge in the network, regardless of which cohorts are selected. The cohort chips are a colour legend only. |
-| **Edges touching any selected cohort** | Edges where at least one encounter had at least one endpoint in the currently-selected cohort chips. Surfaces *boundary* edges between selected cohorts and the rest. |
+| **All edges** | Every edge, regardless of cohort. The cohort chips are a colour legend only. |
+| **Edges touching any selected cohort** | Edges where at least one encounter had at least one endpoint in a selected cohort. Surfaces *boundary* edges. |
 | **Edges between selected cohorts** | Edges where at least one encounter had *both* endpoints in selected cohorts. Surfaces *within-group* structure. |
 
-The chip selection is the dropdown's argument: in **All edges** mode the chips are disabled (legend only); in the other two modes they're toggleable filters. A help line below the row explains the current state ("Showing every edge — switch the mode to filter by cohort" / "No cohorts selected — graph and matrix are empty").
+In the two filter modes the chips are toggleable. With no chips selected, the graph and matrix are empty and a hint says so.
 
 ### Mixing matrix
 
-The matrix below the graph shows raw or row-normalised co-occurrence counts between every cohort pair. The matrix follows the cohort filter — it counts only the same instances that the rendered graph shows, so the two views can never disagree. A small subtitle on the matrix header reads either "All co-occurrences" or "Matches the current edge filter" so the coupling is unambiguous.
-
-The **Row-normalized** toggle switches between absolute co-occurrence counts and per-row fractions (what fraction of cohort X's co-occurrences were with cohort Y).
+The **Mixing matrix** view shows co-occurrence counts between every cohort pair. It follows the cohort filter, so it counts exactly the instances the graph shows; its subtitle reads "All co-occurrences" or "Matches the current edge filter". Switch between **Raw counts** and **Row-normalized** (what fraction of cohort X's co-occurrences were with cohort Y).
 
 ### Diagnostics strip
 
-Under the matrix:
+- **Nodes** / **Edges** follow the filter; a faint `/ total` shows when the filter is restricting them.
+- **Communities** / **Modularity** are computed at analysis time on the full network and don't recompute under filtering (marked with an info icon).
+- **Index** -- the association index used.
+- **Significant edges** -- how many observed edges beat the permutation null, and the share.
 
-- **Nodes** / **Edges** counts follow the filter; a faint `/ total` suffix shows when the filter is restricting the visible count.
-- **Communities** / **Modularity** are computed at analysis time on the full network and don't recompute under client-side filtering. They display with a small `info_outline` icon and tooltip explaining this.
+### About this graph
 
-### Catalog vs SNA card
+The details panel opens with **About this graph**: what the graph shows (nodes, edges, weighting, colouring, significance test), the current view (filters applied, how many individuals and edges are shown), the selection and filters the job ran with (date range, management areas and their mode, thresholds, edge weight, significance test, communities, cohorts, kinship bonus), the result (individuals, edges, edges stronger than chance, encounters in the areas, communities, modularity) and the assumptions. Use it when writing up or citing a result.
 
-When the kinship overlay is on, a [validation report card](/web/workbench/analyses/sna-catalog-compare/#validation-report) appears beneath the matrix with per-type recovery numbers and an out-of-graph relationships list.
-
-## Reviewing past analyses
-
-The jobs table below the chart lists every previous run. Click a job's name to render its result. Click the row's actions menu to view details (parameters, completion time) or delete the job.
-
-When you click **View details** on an existing job, the submit drawer reopens with the job's parameters pre-populated — useful for cloning a run with one parameter changed. The drawer is read-only for completed jobs; there's no in-place edit since the result is already pinned to a specific parameter set.
+Below it, **Saved comparisons** lists the [comparison snapshots](/web/workbench/analyses/sna-catalog-compare/#comparison-snapshots) saved for this job.
 
 ## Access
 
-Social Network Analysis is a Workbench tool that requires finwave Pro. Your population administrator controls which roles can access it through the [Workbench Access](/web/administration/workbench-access/) settings. By default, administrators and professionals have access; experts and novices do not unless explicitly granted.
+Social Network Analysis is a Workbench tool that requires finwave Pro. Your population administrator controls which roles can access it through the [Workbench Access](/web/administration/workbench-access/) settings. The same grant covers Seeded Cohort and Capture History. By default, administrators and professionals have access; experts and novices do not unless explicitly granted.
 
 ## Related
 
-- [Catalog vs SNA](/web/workbench/analyses/sna-catalog-compare/) — kinship overlay, validation report, side-by-side compare, snapshots, and kinship-weighted bias
-- [Age Cohorts](/web/administration/age-cohorts/) — the cohort version is required input
-- [Catalog Builder](/web/workbench/catalog-builder/) — where kinship data comes from
-- [Composition Analysis](/web/workbench/analyses/composition/) — demographic breakdown
-- [Discovery Curves](/web/workbench/analyses/discovery-curve/) — tracking new individual discovery rates
-- [Capture History Export](/web/workbench/analyses/capture-history/) — capture history matrices for mark-recapture
-- [Workbench Overview](/web/workbench/overview/) — all Workbench tools and how access works
+- [Running Analyses](/web/workbench/analyses/running-analyses/) -- the job list, details panel and re-running
+- [Seeded Cohort Analysis](/web/workbench/analyses/seeded-network/) -- the network around a focal group
+- [Catalog vs SNA](/web/workbench/analyses/sna-catalog-compare/) -- kinship overlay, kinship check, side-by-side compare, snapshots and kinship-weighted bias
+- [Age Cohorts](/web/administration/age-cohorts/) -- the optional cohort lens
+- [Catalog Builder](/web/workbench/catalog-builder/) -- where kinship data comes from
+- [Workbench Overview](/web/workbench/overview/) -- all Workbench tools and how access works

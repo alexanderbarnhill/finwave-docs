@@ -1,6 +1,5 @@
 # finwave security.txt — RFC 9116
 # Found a security issue? Please report it via the channels below.
-# Replace placeholder values with real ones before publishing.
 
 Contact: mailto:info@finwave.io
 Expires: 2027-04-25T00:00:00.000Z

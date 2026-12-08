@@ -1,97 +1,93 @@
 ---
 title: "Onboarding Overview"
-description: "The end-to-end pipeline for getting your image data into finwave"
+description: "The end-to-end pipeline for getting your image archive into finwave with finlaunch"
 sidebar:
   order: 1
 quickRef:
-  - "Four stages: Discovery → Manifesting → Pre-Sync Review → Sync"
-  - "Two source paths: local directories (full EXIF/IPTC, fast) vs Azure blobs (cloud worker, header-only 128KB downloads)"
-  - "Cloud-stored data uses server-side blob-to-blob copy at sync time — no full-image data crosses your desktop"
-  - "Materialization (after manifest approval) creates concrete encounter records you can review one by one"
-  - "Each stage saves state and is fully resumable — closing the app mid-anything picks up where you left off"
-  - "Sync progress is per-image — interrupted syncs resume the unfinished images, not the full encounter"
+  - "Pipeline: Scan → Discover → Manifest (review + approve) → Sync"
+  - "Two source types: local folders (read on your machine) and Azure Blob Storage (scanned by a finwave cloud worker)"
+  - "Azure-sourced images are copied server side at sync; they never pass through your computer"
+  - "Approving prepares the encounters for sync; the pre-sync review lets you adjust them one by one"
+  - "Every stage is saved locally; close finlaunch at any point and pick up where you left off"
+  - "Interrupted or paused syncs resume with what isn't on finwave yet; nothing is duplicated"
 ---
 
 In this guide you will learn:
 
-- The four stages of onboarding: Discovery, Manifesting, Review, and Sync
-- What each stage does and what you need to do at each step
+- The stages of onboarding with finlaunch
+- What you do at each stage
 - How local and cloud-stored data are handled differently
 
 ## What onboarding does
 
-Onboarding is the process of getting your existing image collection into finwave. The desktop app guides you through a structured pipeline that organizes your raw files into encounters, verifies the data, and uploads everything to the server where the ML pipeline processes it.
+Onboarding gets an existing photo archive into finwave. finlaunch reads your files, groups photos into encounters, helps you fix what's missing, and uploads the approved encounters to finwave, where they are processed like any other upload.
 
 ## The pipeline
 
-### 1. Discovery
+### 1. Scan and discover
 
-Scan your image directories to build a file inventory. Discovery extracts metadata from every image (EXIF dates, GPS, camera info, IPTC creator) and analyzes folder structures and spreadsheets for additional encounter data.
-
-- **Local directories** -- Select folders on your machine or external drives. Scanning runs locally.
-- **Azure blob storage** -- Connect a storage account and scan blob containers remotely. A cloud worker processes the files without downloading them to your machine.
+Create a scan for a population, add local folders or Azure blob locations, and run it. Discovery then reads EXIF and IPTC metadata, spreadsheets and folder names.
 
 [Learn more about Discovery](/desktop/discovery/discovery/)
 
-### 2. Manifesting
+### 2. Build and review the manifest
 
-Configure how your files are grouped into encounters. A manifest defines the rules for extracting date, location, photographer, and individual IDs from your file metadata.
+Generate a manifest. finlaunch groups photos into encounters and fills in date, location, photographer and individuals from the most trusted source. On the manifest page you:
 
-- Choose a grouping strategy (folder, filename, time proximity, or fusion)
-- Configure field source mappings
-- Resolve photographer names to finwave user accounts
-- Preview the results and refine until the grouping looks correct
+- map photographer names to finwave users
+- match identifiers to the population catalog
+- fill in missing locations and coordinates
+- check organizations and licenses
+- review low-confidence encounters
+
+The approval checklist shows what is left.
 
 [Learn more about Manifesting](/desktop/discovery/manifesting/)
 
-### 3. Pre-Sync Review
+### 3. Approve
 
-After approving a manifest, it is **materialized** into concrete encounter records. The pre-sync review lets you inspect each encounter:
-
-- Verify data completeness (date, location, GPS, photographer)
-- Assign licenses (Public, Public+Attribution, or Private)
-- Assign organizations
-- Approve or deny individual encounters
-- Edit encounter data inline if corrections are needed
+Choose which encounters to include and approve the manifest. Encounters missing a photographer, date or location are held back automatically. Approving prepares the encounters for sync; nothing is uploaded yet. If you want to adjust encounters one by one after approval (licenses, organizations, individuals, approve or deny), use the pre-sync review.
 
 [Learn more about Pre-Sync Review](/desktop/onboarding/pre-sync-review/)
 
 ### 4. Sync
 
-Upload approved encounters and their images to finwave. The sync engine:
+On the Sync page, preview the sync, check the pre-flight checks and start it. The sync engine:
 
-- Creates encounter records on the server (or finds existing ones via dedup)
-- Uploads images via SAS URIs (local files) or blob-to-blob copy (Azure files)
-- Tracks progress per encounter and per image
-- Handles retries on transient errors automatically
-- Triggers the ML pipeline for each uploaded image
+- registers the manifest with finwave
+- checks which photographers you may submit encounters for
+- creates encounters (reusing any that already exist), oldest first
+- uploads images directly to finwave's cloud storage, or copies them server side for Azure sources
+- retries transient failures and reports anything that still fails
+
+finwave then ingests and analyzes the images. The Sync page's **Pipeline** view shows how far each image has got.
 
 [Learn more about Sync](/desktop/sync/how-sync-works/)
 
 ## Resumability
 
-Each stage saves its state. You can close the app and resume later:
+Each stage saves its state locally:
 
-- **Scans** persist in the local database
-- **Manifests** are saved as you edit them
-- **Materialized encounters** persist across sessions
-- **Sync progress** is tracked per image -- interrupted syncs resume where they left off
+- **Scans and discovery results** stay in the local database.
+- **Manifests** are saved as you edit them, with every version kept.
+- **Prepared encounters** persist across sessions.
+- **Syncs** can be paused and resumed. An interrupted sync continues with the encounters and images that are not on finwave yet; encounters an earlier run created are reused, not duplicated.
 
 ## Local vs. cloud data
 
-| | Local directories | Azure blob storage |
+| | Local folders | Azure Blob Storage |
 |---|---|---|
-| Discovery | Scans locally, fast | Cloud worker, may take hours for large datasets |
-| Metadata | Full EXIF/IPTC extraction | Header-only download (128KB per image) |
-| Sync upload | Desktop uploads via SAS URI | Server-side blob-to-blob copy (fast, no local bandwidth) |
+| Scan and discovery | On your machine | finwave cloud worker; large containers can take hours |
+| Metadata read | Full EXIF/IPTC | Image headers (first 128 KB of each file) |
+| Upload at sync | finlaunch uploads each image to finwave's storage | finwave copies each image server side; no image data crosses your network |
 
 :::tip
-For large datasets stored in Azure, the cloud path (discovery + blob-to-blob sync) avoids downloading any full images to your desktop. Only 128KB headers are used for metadata extraction.
+For large archives already in Azure, the cloud path avoids downloading and re-uploading every image.
 :::
 
 ## Related
 
-- [Azure Blob Storage](/desktop/onboarding/azure-storage/) -- Connecting cloud storage
-- [Ensure Individuals](/desktop/onboarding/pre-training/) -- Pre-sync individual creation
-- [Upload Process](/desktop/onboarding/upload-process/) -- Technical upload details
-- [Getting Help](/desktop/getting-started/getting-help/) -- Support and diagnostics
+- [Azure Blob Storage](/desktop/onboarding/azure-storage/) -- connecting cloud storage
+- [Ensure Individuals](/desktop/onboarding/pre-training/) -- creating missing animals before sync
+- [Upload Process](/desktop/onboarding/upload-process/) -- technical upload details
+- [Getting Help](/desktop/getting-started/getting-help/) -- support and diagnostics

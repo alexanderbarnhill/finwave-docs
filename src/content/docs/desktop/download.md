@@ -1,18 +1,18 @@
 ---
 title: "Download"
-description: "Download FinLaunch for Windows, macOS, or Linux"
+description: "Download finlaunch for Windows, macOS, or Linux"
 sidebar:
   order: 1
 quickRef:
-  - "Auto-detects your OS and architecture; downloads via /latest.json from the public release blob"
-  - "Windows: .exe (setup wizard) or .msi (group policy / MDM)"
-  - "macOS: aarch64.dmg for Apple Silicon (M1+), x64.dmg for Intel"
-  - "Linux: .deb / .rpm / .AppImage. Recommended path: APT or RPM repo (see Linux Package Repository)"
-  - "System minimums: Windows 10+/macOS 11+/Ubuntu 20.04+, 4 GB RAM, 200 MB disk, network for login"
-  - "Recommended: 8 GB+ RAM, latest OS, broadband (sync workflows benefit)"
+  - "Detects your OS and offers the latest release, read from latest.json on the public release storage"
+  - "Windows: .exe (setup wizard) or .msi (managed installs)"
+  - "macOS: aarch64.dmg for Apple Silicon, x64.dmg for Intel"
+  - "Linux: .deb / .rpm / .AppImage (x64, glibc 2.35+). Recommended: the APT or RPM repository"
+  - "After installing, sign in with your finwave account; finlaunch access is enabled per account on request"
+  - "Updates install from inside the app (Settings → Version and updates), except .deb/.rpm installs, which update through the package manager"
 ---
 
-## FinLaunch
+## finlaunch
 
 <p id="detected-os" style="opacity: 0.6; font-size: 14px; margin-bottom: 24px;"></p>
 
@@ -150,15 +150,21 @@ quickRef:
 
 ## System requirements
 
-| Requirement | Minimum | Recommended |
-|-------------|---------|-------------|
-| OS | Windows 10+, macOS 11+, Ubuntu 20.04+ | Latest stable release |
-| RAM | 4 GB | 8 GB+ |
-| Disk space | 200 MB | Additional space for local data |
-| Network | Required for login | Broadband for sync |
+| Platform | Supported |
+|----------|-----------|
+| Windows | Windows 10 or 11, x64, with Microsoft Edge WebView2 |
+| macOS | Apple Silicon or Intel |
+| Linux | x64 with glibc 2.35 or newer (for example Ubuntu 22.04+, Debian 12+, Fedora 36+) |
+| Memory | 8 GB or more recommended for scans of 100,000+ images |
+| Network | Needed to sign in, build manifests and sync |
+
+:::note
+finlaunch access is enabled per finwave account. If your account doesn't have it yet, you can request it from the app after signing in. See [Initial Setup](/desktop/getting-started/setup/).
+:::
 
 ## Next steps
 
-- [Installation guide](/desktop/getting-started/installation/) — platform-specific install instructions
-- [Initial setup](/desktop/getting-started/setup/) — first-launch configuration
-- [What is FinLaunch?](/desktop/getting-started/what-is-it/) — purpose and design overview
+- [Installation guide](/desktop/getting-started/installation/) — platform-specific install instructions and updates
+- [Linux Package Repository](/desktop/getting-started/linux-repo/) — install and update through APT or RPM
+- [Initial setup](/desktop/getting-started/setup/) — sign in, request access and choose populations
+- [What is finlaunch?](/desktop/getting-started/what-is-it/) — purpose and workflow overview

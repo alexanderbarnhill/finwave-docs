@@ -1,102 +1,112 @@
 ---
 title: "Confirmation Queue"
-description: "Reviewing and confirming identifications that need human review"
+description: "Reviewing model-corroborated identifications in the workbench"
 sidebar:
   order: 7
 quickRef:
-  - "What's in it: identifications at evidence tiers 0-2 that need human review before becoming Confirmed"
-  - "Items above the auto-confirm threshold skip the queue entirely"
-  - "Priority order: ModelCorroborated (highest, easy verify) > ModelSuggested > Attested (lowest, most work)"
-  - "Attested records have no bounding box — reviewer must draw one before confirming"
-  - "ModelSuggested/Corroborated come with a box; reviewer can confirm, adjust box, change identity, or reject"
-  - "Disputed = reviewer thinks record is wrong; removed from history but retained for audit"
-  - "Unverifiable = record may be right but animal can't be positively identified in the photos; stays in history with a flag"
-  - "Only Confirmed (Tier 3) extracts image crops — Disputed and Unverifiable never produce profile images"
-  - "Skipping deprioritizes an item but doesn't remove it from the queue"
+  - "Where: Workbench → Confirmation queue. Needs workbench access to the Review queue tool"
+  - "Holds only Model-corroborated identifications: the model's box agrees with what the contributor reported"
+  - "Attested (no box) and Model-suggested (no corroboration) items are not in this queue"
+  - "Order: encounters from the last year first, then the last five years, then older; oldest-queued first within each"
+  - "Each tile is cropped to the specific fin, with identifier, tier, confidence and date, location, photographer"
+  - "Click a tile to inspect it; double-click or Annotate opens the annotator on that photo"
+  - "Actions: Confirm, Annotate, Open encounter, Dispute, Unverifiable — Dispute and Unverifiable need a reason"
+  - "Disputed = record is wrong; dropped from the sighting history. Unverifiable = may be right but can't be seen in the photos; stays in history"
+  - "Only Confirmed identifications produce profile crops"
+  - "24 items per page; the page number is in the URL"
 ---
 
 ## What you'll learn
 
-- What the confirmation queue is and why it exists
-- How identifications enter the queue
-- How items are prioritized for review
-- What actions are available for each evidence tier
+- What the confirmation queue contains and where to find it
+- How items are ordered
+- What each review action does
 - What Disputed and Unverifiable mean
 
 ## What is the confirmation queue?
 
-The confirmation queue is a prioritized work queue containing identifications that need human review before they become fully confirmed. It replaces the implicit "go find unconfirmed stuff" workflow with an explicit, filterable list ordered by review priority.
+The confirmation queue is a work list of identifications that are ready for a person to check before they become [Confirmed](/web/core-concepts/evidence-tiers/). It lives in the workbench: open **Workbench** from the main navigation and choose **Confirmation queue**. You need access to the workbench's review tools for the population; see [Workbench access](/web/administration/workbench-access/).
 
-The queue contains identifications at [evidence tiers](/web/core-concepts/evidence-tiers/) 0 through 2 -- attested records from contributor data, model suggestions, and model-corroborated matches that haven't yet been confirmed by a human.
+The queue contains only **Model-corroborated** identifications. These are the ones where a quick human check is both possible and meaningful: the model drew a box on a specific fin in a specific photo, *and* its identification agrees with what the contributor reported for that encounter.
 
-## How identifications enter the queue
+Other tiers are handled elsewhere:
 
-Identifications arrive in the queue through three paths:
+- **Attested** records (reported by the contributor, no box yet) need someone to find the animal and draw a box. Work on them in the [annotator](/web/features/annotator/overview/).
+- **Model-suggested** identifications (a box, but nothing corroborating it) are reviewed in the annotator as part of normal encounter review.
 
-- **Attested (Tier 0)** -- created during onboarding when a contributor's historical records indicate an individual was present at an encounter. These have no bounding box.
-- **ModelSuggested (Tier 1)** -- created when an ML model detects and identifies an animal but there is no corroborating evidence from the contributor's records.
-- **ModelCorroborated (Tier 2)** -- created when an ML model's prediction agrees with the contributor's attested records and the model confidence meets the population's corroboration threshold.
+Identifications that meet the population's automatic-confirmation rules never reach the queue; see [Automatic confirmation](#automatic-confirmation) below.
 
-Identifications that meet the [auto-confirm threshold](/web/administration/sync-settings/) skip the queue entirely and are confirmed automatically.
+## The queue layout
 
-## Priority scoring
+The queue is a grid of tiles with an inspector panel beside it.
 
-The queue is ordered so that the easiest and most valuable items are reviewed first:
+Each tile is cropped to the fin the identification is about, rather than showing the whole photo, and shows:
 
-| Priority | Tier | Why |
-|----------|------|-----|
-| **Highest** | ModelCorroborated | Least effort -- has a bounding box and corroborating evidence. Just needs a human to verify. |
-| **Medium** | ModelSuggested | Has a bounding box but no corroborating evidence. Needs more careful review. |
-| **Lower** | Attested | Most effort -- no bounding box exists. The reviewer must find the animal in the encounter's photos and draw a box from scratch. |
+- the individual's identifier
+- the evidence tier (Model-corroborated)
+- the model's confidence, as a percentage
+- the encounter's date, location and photographer
 
-Within each tier, more recent encounters and individuals flagged as active research subjects are prioritized higher.
+Click a tile to select it. The inspector shows a larger preview, the same details, and the action buttons. If the inspector is hidden, selecting a tile opens it; use the panel button in the top bar to show or hide it. The same actions also appear on each tile when you hover over it or reach it with the keyboard.
 
-:::tip
-Attested records may benefit from waiting -- if a model becomes available or improves, it may produce a bounding box that promotes the attested record to model-corroborated, making confirmation much faster.
-:::
+The queue shows 24 items per page. The page number is part of the URL, so you can bookmark or share a page.
+
+## Order
+
+Items are ordered so the most useful reviews come first:
+
+1. Identifications from encounters in the **last year**
+2. Then encounters from the **last five years**
+3. Then older encounters
+
+Within each group, the items that have waited longest come first.
 
 ## Review actions
 
-The actions available depend on the identification's evidence tier.
+| Action | What it does |
+|---|---|
+| **Confirm** | Accepts the identification and promotes it to Confirmed. Shown when the item has a box. |
+| **Annotate** | Opens the [annotator](/web/features/annotator/overview/) on the photo that holds the box (double-clicking a tile does the same). Use it to adjust the box, change the identity, or confirm the box. |
+| **Open encounter** | Opens the encounter page with this individual highlighted. |
+| **Dispute** | You believe the identification is wrong. Asks for a reason. |
+| **Unverifiable** | The identification may be right, but the animal can't be identified from the photos. Asks for a reason. |
 
-### Attested records (no bounding box)
+When an item is resolved it disappears from the grid, the next item is selected, and a short message confirms what happened (for example *"T123 confirmed"*).
 
-When reviewing an attested identification, the reviewer sees the encounter's photos and the reported individual. Available actions:
+:::note
+**Confirm** succeeds only when the box behind the identification has itself been confirmed. If you see an error, open the item with **Annotate**, check and confirm the box in the annotator, then return to the queue.
+:::
 
-- **Draw a bounding box and confirm** -- find the animal in one of the encounter photos, draw a box around the identifying feature, and confirm the identity. This promotes the record to Confirmed (Tier 3) and extracts the image crop.
-- **Skip** -- leave the item in the queue for later review. It will be deprioritized.
-- **Mark as Disputed** -- the reviewer believes the attested record is wrong and the animal was not actually present.
-- **Mark as Unverifiable** -- the reviewer believes the record may be correct but the animal cannot be identified in any of the encounter's photos (e.g., poor photo quality or the animal was not clearly captured).
+Confirming an identification also generates the individual's catalog picture if it doesn't have one yet, and replaces any Attested record for the same individual and encounter.
 
-### ModelSuggested and ModelCorroborated records (has bounding box)
-
-When reviewing a model-assisted identification, the reviewer sees the staged crop alongside the full encounter photo. Available actions:
-
-- **Confirm** -- the box and identity are correct. Promotes to Confirmed (Tier 3) and extracts the image crop.
-- **Adjust box and confirm** -- the identity is correct but the box needs resizing. Creates a box-resized revision and promotes to Confirmed.
-- **Change identity** -- the box is good but the model identified the wrong individual. Updates the identity, creates a revision, and promotes to Confirmed.
-- **Reject** -- the detection is wrong (not a real animal feature, or completely misidentified). Deletes the record.
-- **Skip** -- leave for later review.
-
-## Disputed and Unverifiable states
-
-Two states exist for identifications that cannot be confirmed:
+## Disputed and Unverifiable
 
 ### Disputed
 
-A disputed identification means the reviewer believes the original record is wrong -- the animal was not at this encounter. The record is removed from the animal's sighting history but retained internally for audit purposes. The original metadata is preserved so the discrepancy can be investigated with the contributor.
+The reviewer believes the identification is wrong — the individual wasn't in this encounter. The record is removed from the individual's sighting history but kept, with your reason, for audit, so the discrepancy can be followed up with the contributor.
 
 ### Unverifiable
 
-An unverifiable identification means the reviewer believes the record may be correct, but the animal cannot be positively identified in any of the encounter's photos. The record remains in the animal's sighting history with a visual indicator that it is unverifiable. This is common for historical data where photo quality is poor or the animal was present but not captured clearly enough for annotation.
+The reviewer believes the identification may be correct but the animal can't be positively identified in the encounter's photos — common with older photos of poor quality. The record stays in the individual's sighting history, marked as unverifiable, with your reason.
 
 :::note
 Neither Disputed nor Unverifiable identifications produce image crops. Only Confirmed identifications add images to an individual's collection.
 :::
 
+## Automatic confirmation
+
+A population can let finwave confirm Model-corroborated identifications without review. An identification is confirmed automatically only when all of these hold:
+
+- automatic promotion is turned on for the population
+- the model's confidence is at or above the population's auto-confirm threshold
+- the individual already has at least the population's minimum number of reference images
+
+These settings are managed by population administrators; see [Sync & Identification Settings](/web/administration/sync-settings/).
+
 ## Related
 
-- [Evidence Tiers](/web/core-concepts/evidence-tiers/) -- understanding the tier system
-- [Sync & Identification Settings](/web/administration/sync-settings/) -- configuring auto-confirm thresholds
-- [Annotator Overview](/web/features/annotator/overview/) -- using the annotation tool to draw bounding boxes
-- [Individual Profiles](/web/features/individuals/profiles/) -- where confirmed identifications appear
+- [Evidence Tiers](/web/core-concepts/evidence-tiers/) — the tier system
+- [Workbench overview](/web/workbench/overview/) — the other workbench tools
+- [Review Queue](/web/workbench/review-queue/) — standing review tasks
+- [Annotator Overview](/web/features/annotator/overview/) — drawing and confirming boxes
+- [Individual Profiles](/web/features/individuals/profiles/) — where confirmed identifications appear

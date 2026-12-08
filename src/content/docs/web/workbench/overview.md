@@ -4,79 +4,96 @@ description: "What the Workbench is, which tools it includes, and how access wor
 sidebar:
   order: 1
 quickRef:
-  - "What it is: population-scoped power tools beyond browse/submit/view — modeling, review, and analysis"
-  - "Three tool categories: Catalog (Catalog Builder), Review (Review Queue), Analysis (Social Network, Discovery Curve, Composition, Capture History)"
-  - "Requires finwave Pro. Free-tier admins see an upgrade prompt; non-admins on Free see nothing"
-  - "Access is per-role per-population. Admins always have full access; pros default to all tools; experts/novices start with none"
-  - "Sidebar entry only appears when you have access to ≥1 tool. Hidden entirely otherwise"
-  - "Fastest cross-population switching: user-menu Workbench area lists tools grouped by population"
+  - "What it is: population-scoped power tools beyond browse/submit/view — curation, review, and analysis"
+  - "Open it from Workbench in the top bar or the user menu. It has its own side menu headed by a population switcher"
+  - "Side menu groups: Curate (Catalogs, Confirmation queue, Review tasks), Analyze (Social network, Seeded cohort, Discovery curve, Composition, Capture history), Assignments (Annotation campaigns), Data (Datasets)"
+  - "Tools you can't use stay visible with a lock; clicking one says why (no role access, or not on your plan)"
+  - "Badges: Confirmation queue = identifications awaiting confirmation; Review tasks = tasks not completed"
+  - "Switching population in the switcher (or the app's top bar) moves the Workbench with you"
+  - "Requires finwave Pro. Access is per-role per-population: admins always; professionals by default; experts/novices only when granted"
+  - "Campaign assignees and people a dataset was shared with get the Workbench too — even without any population"
 ---
 
 ## What you'll learn
 
 - What the Workbench is and how it fits into finwave
-- The three categories of Workbench tools
-- How to find the Workbench in the navigation
+- Which tools it includes and how they are grouped
+- How to open it and switch populations
 - How access is granted and what requires finwave Pro
 
 ## What is the Workbench?
 
-The Workbench is a collection of population-scoped power features that go beyond the standard browse, submit, and view workflows. It is the part of finwave where research teams model relationships, run analyses, and systematically review data. The Workbench is the core of finwave Pro.
+The Workbench is a collection of population-scoped power features that go beyond the standard browse, submit, and view workflows. It is the part of finwave where research teams build catalogs, confirm and review identifications, and run analyses. The Workbench is the core of finwave Pro.
 
-Unlike the administration section, which focuses on managing population settings and members, the Workbench is where analytical and operational work happens. You use it to build catalog graphs, assign and complete review tasks, and generate statistical analyses of your population data.
+Unlike population administration, which focuses on managing settings and members, the Workbench is where analytical and operational work happens.
 
-:::note
-The Workbench requires a finwave Pro plan. If your population is on the Free tier, administrators will see the Workbench section with an upgrade prompt. Non-admin users on Free-tier populations will not see the section at all.
-:::
+## Opening the Workbench
 
-## Tool categories
+Click **Workbench** in the top bar, or choose **Workbench** in the user menu. It opens the Workbench of your current population.
 
-Workbench tools are organized into three categories:
+The Workbench has its own side menu. At the top, a **population switcher** shows which population you are working in; pick another population there to open its Workbench. Switching population anywhere else in the app (for example from the top bar) moves the Workbench with you, and a Workbench link or bookmark for another population switches the app to that population.
 
-### Catalog
+The first page is the **Overview**: every tool, grouped as in the side menu, with a one-line description. At the bottom of the side menu, **About the workbench** links to this page.
 
-- **[Catalog Builder](/web/workbench/catalog-builder/)** -- Model your population as an interactive graph. Define relationships between individuals, organize sub-graphs, and manage profile images.
+<!-- screenshot: Workbench overview with the side menu, population switcher and tool list -->
 
-### Review
+## Tools
 
-- **[Review Queue](/web/workbench/review-queue/)** -- Generate review tasks from search parameters, assign them to team members, and monitor progress. Used for labelling, quality assurance, and systematic photo review.
+### Curate
 
-### Analysis
+- **[Catalogs](/web/workbench/catalog-builder/)** -- the population's catalog graphs. Model relationships between individuals, organize sub-graphs, and manage profile images in the Catalog Builder.
+- **[Confirmation queue](/web/features/confirmation-queue/)** -- check model-corroborated identifications and confirm them in a photo. The badge counts identifications awaiting confirmation.
+- **[Review tasks](/web/workbench/review-queue/)** -- work through assigned sets of photos and mark them reviewed. The badge counts tasks that are not completed.
 
-- **[Social Network Analysis](/web/workbench/analyses/social-network/)** -- Generate social network graphs from co-occurrence data with community detection.
-- **[Discovery Curves](/web/workbench/analyses/discovery-curve/)** -- Visualize how quickly new individuals are being discovered over time.
-- **[Composition Analysis](/web/workbench/analyses/composition/)** -- Break down your population by age and sex demographics.
-- **[Capture History Export](/web/workbench/analyses/capture-history/)** -- Generate capture history matrices for mark-recapture population analysis.
+### Analyze
 
-## Finding the Workbench
+- **[Social network](/web/workbench/analyses/social-network/)** -- association network of the whole population, with significance testing and community detection.
+- **[Seeded cohort](/web/workbench/analyses/seeded-network/)** -- association network around a focal cohort and the individuals seen with it.
+- **[Discovery curve](/web/workbench/analyses/discovery-curve/)** -- how quickly new individuals are added over time.
+- **[Composition](/web/workbench/analyses/composition/)** -- the individuals sighted, broken down by sex and age cohort.
+- **[Capture history](/web/workbench/analyses/capture-history/)** -- sighting matrices per individual, ready to export for capture-recapture models.
 
-The Workbench appears as its own section in the population sidebar navigation, below the standard features (encounters, individuals, comments) and above administration.
+All analyses share one workspace; see [Running Analyses](/web/workbench/analyses/running-analyses/).
 
-<!-- screenshot: Workbench section in the population sidebar showing Catalog Builder, Review Queue, and Analyses sub-group -->
+### Assignments
 
-Within the Workbench section, Catalog Builder and Review Queue appear as top-level entries. The three analysis tools are grouped under an "Analyses" parent since they are conceptually related.
+- **[Annotation campaigns](/web/workbench/annotation-campaigns/)** -- campaigns you are assigned to, across all populations. Shown only while you have a campaign assignment.
 
-You can also access your Workbench tools from the user menu in the top-right corner of the screen. The menu includes a Workbench area that lists your available tools grouped by population. Hovering over a population name reveals the tools you have access to, and clicking a tool takes you directly to it.
+### Data
 
-<!-- screenshot: User menu showing Workbench quick-jump with populations and their available tools -->
+- **[Datasets](/web/workbench/datasets/)** -- datasets shared with you, ready to download. Shown only while a dataset is shared with you.
 
-:::tip
-The user menu quick-jump is the fastest way to switch between Workbench tools across different populations without navigating through each population's sidebar.
-:::
+## Locked tools
+
+Tools you can't use stay in the side menu and on the Overview with a lock icon, so you can see what exists. Clicking a locked tool explains why:
+
+- **No access** -- your role has not been granted the tool in this population. Contact your population administrator to request access.
+- **Pro** -- the analysis is not enabled for you; it is available with finwave Pro.
+
+Opening a locked tool's address directly brings you back to the Overview with a notice that you don't have access to it.
+
+## The Workbench without a population
+
+People who are not members of any population can still have a Workbench: when a dataset is shared with them, or when they are assigned to an annotation campaign. The switcher then shows **No population**, and the Workbench lists **Datasets** and **Annotation campaigns**.
+
+If you belong to populations but have none selected, the population tools are listed locked with a hint to pick a population in the switcher. If you are not part of any population yet, the Overview also offers **Find your organization** and **Find a population to contribute to**.
 
 ## How access works
 
-Access to each Workbench tool is granted per role, per population. Population administrators always have full access to every tool implicitly -- no configuration is needed.
+The Workbench requires finwave Pro. Within a population, access to each tool is granted per role:
 
-For other roles (professional, expert, novice), a population administrator must explicitly grant access to each tool. By default, professionals receive access to all tools when a population is created or upgraded to Pro. Experts and novices start with no Workbench access.
+- **Population administrators** (and platform administrators) always have access to every tool.
+- **Professionals** have access to all tools by default.
+- **Experts and novices** start with no Workbench access.
 
-The Workbench section in the sidebar is only visible if you have access to at least one tool. Individual tool links only appear if you have access to that specific tool. If you have access to zero tools, the entire section is hidden.
+Administrators change this in [Workbench Access](/web/administration/workbench-access/). The access grants are: Catalog Builder (Catalogs), Review Queue (Confirmation queue and Review tasks), Social Network Analysis (Social network, Seeded cohort and Capture history), Discovery Curve, and Population Composition. Each analysis also needs its Pro feature.
 
-:::caution
-Workbench access depends on both your role permissions and the population's plan. Even if an administrator has granted your role access to a tool, you will not be able to use it unless the population is on the Pro plan.
-:::
+Two kinds of access come from assignments rather than roles:
 
-To learn how administrators configure these permissions, see [Workbench Access](/web/administration/workbench-access/).
+- Being assigned to an **annotation campaign** grants the Review Queue tool in the campaign's population.
+- Having a **dataset shared** with you shows Datasets in every Workbench.
+
+The **Workbench** link in the top bar and user menu appears only when you have access to at least one tool in the current population (or, without a population, a shared dataset).
 
 ## Related
 
@@ -84,3 +101,4 @@ To learn how administrators configure these permissions, see [Workbench Access](
 - [Roles & Permissions](/web/core-concepts/roles-permissions/) -- understanding the role hierarchy
 - [Catalog Builder](/web/workbench/catalog-builder/) -- modeling population relationships
 - [Review Queue](/web/workbench/review-queue/) -- systematic review workflows
+- [Running Analyses](/web/workbench/analyses/running-analyses/) -- the shared analysis workspace

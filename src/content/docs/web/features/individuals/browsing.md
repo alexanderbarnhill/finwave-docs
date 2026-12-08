@@ -1,97 +1,109 @@
 ---
 title: "Browsing Individuals"
-description: "Search, sort, and navigate the population's catalog of individuals"
+description: "Browse the population's catalog of individuals and search catalog photos"
 sidebar:
   order: 1
 quickRef:
-  - "Single list view of every individual in the active population, sortable by every column"
-  - "Columns: Identifier, Alternate IDs, Sex, Birth, Death, plus a row-actions menu"
-  - "Identifier sort uses natural sort — CA2 sorts before CA10, not after"
-  - "One free-text filter searches identifier AND alternate IDs (case-insensitive substring)"
-  - "Pagination: 25 default, options 10/25/50/100/500"
-  - "Identifier validation (Pro) shows a live ✓/error icon next to the field as you edit"
-  - "No bulk actions — every action is per-row via the more_vert menu"
-  - "Row actions: View Profile (→ /individuals/{id}), Edit (drawer), Set Hero Image, Delete"
-  - "Filter state is ephemeral — it doesn't persist across page reloads"
+  - "Individuals page (/individuals): one photo tile per individual for the active population; click a tile to open the profile"
+  - "Toolbar: Status (Alive / Deceased / All), Side (Left / Right), Filter by ID, health-concern toggle, Sort"
+  - "Filter by ID matches identifier or nickname (case-insensitive substring), as you type"
+  - "Sort: ID (natural order — CA2 before CA10), Last seen, or Most sighted"
+  - "Tiles flag Missing, † Deceased, and active health concerns"
+  - "Advanced search (tune icon) finds identified photos, not individuals: sources, date, individuals, body part, side, quality, animals in photo"
+  - "Search results load as you scroll; sort by Date, Quality, Creator, Location or Animal ID. The search lives in the URL, so it can be shared"
+  - "Click a search result to view it, open the profile or encounter, edit side/category/quality, or set it as a profile image"
+  - "Administrators also have a table view under population administration → Individuals (add, edit, hero image, delete)"
 ---
 
 ## What you'll learn
 
-- Where the individuals list lives
-- What each column shows and how sorting works
-- How the search filter behaves
-- What you can do from the row-actions menu
+- How the Individuals page is laid out
+- How the quick filters and sort work
+- How advanced search finds catalog photos
+- What you can do with a search result
+- Where administrators manage the list as a table
 
-## The list view
+## The Individuals page
 
-Every population has an Individuals page that lists every cataloged animal. Reach it from the population sidebar — **Individuals → Browse** in the standard navigation, or from any administrative drilldown into the population.
+Open **Individuals** from the main navigation (`/individuals`). The page shows every catalogued individual in the active population as a photo tile, laid out in justified rows so each profile photo keeps its own proportions. The tile caption is the individual's primary identifier.
 
-The page is a single sortable table with a search filter at the top right. It is intentionally simple; the deep stuff lives on each individual's [profile page](/web/features/individuals/profiles/).
+Click a tile to open that individual's [profile](/web/features/individuals/profiles/).
 
-<!-- screenshot: Individuals list showing five columns and the row-actions menu -->
+<!-- screenshot: Individuals page showing the toolbar and rows of profile-photo tiles -->
 
-## Columns
+Tiles carry a few markers:
 
-| Column | What it shows |
+- **Missing** — the individual has been [marked missing](/web/features/individuals/profiles/#manage).
+- **† Deceased** — a death year is recorded.
+- A red health icon — the individual has an active [health concern](/web/features/individuals/profiles/#health).
+
+If the catalog is empty, the page offers shortcuts to **Submit data** and **Browse encounters**. Individuals appear once an animal is identified and confirmed in an encounter photo.
+
+## Quick filters and sort
+
+The toolbar at the top of the page holds the quick filters:
+
+| Control | What it does |
 |---|---|
-| **Identifier** | The primary identifier for the animal. Click to open the edit drawer. |
-| **Alternate IDs** | Any other identifiers this animal goes by, joined with " / ". Used by other research groups, legacy catalogs, or external databases. |
-| **Sex** | A coloured badge — Male, Female, or "—" for Unknown. |
-| **Birth** | The recorded birth year, if known. The full date is editable on the profile but only the year shows in the list. |
-| **Death** | Recorded year of death, if known. Same display rule as Birth. |
-| (no header) | The row-actions menu — see below. |
+| **Status** | **Alive** (the default), **Deceased**, or **All**. |
+| **Side** | **Left Side** (the default) or **Right Side** — which side's profile photo the tiles show. |
+| **Filter by ID** | Narrows the tiles as you type. Matches the identifier or the nickname, case-insensitive, anywhere in the text. |
+| Health icon | Shows only individuals with active health concerns. |
+| **Sort** | **ID** (natural order, so `CA2` comes before `CA10`), **Last seen**, or **Most sighted**. |
 
-Every column is sortable. The Identifier column uses **natural sort** — the kind of sort that puts `CA2` before `CA10` instead of treating them as strings — so identifier-prefix conventions like `T049 / T049A / T049A2` come out in the right order.
+If a filter hides everything, the page tells you which one and offers **Clear filters** or **Reset filters**.
 
-## Searching
+## Advanced search
 
-A single free-text search box filters the list as you type. It does a case-insensitive substring match across:
+Click the **tune** icon at the right of the toolbar to open the **Search catalog photos** drawer. Advanced search returns *photos*, not individuals: one tile per identified photo that matches every filter you set. Empty filters are ignored. A badge on the icon counts the filters in use.
 
-- Primary identifier
-- Every alternate identifier on the animal
+| Group | Filter | Meaning |
+|---|---|---|
+| Scope and date | **Data sources** | Whose data to include: **Public**, **My organizations**, **Mine**. |
+| | **Date** | Date range the photo was taken. |
+| Individuals | **Individuals** | The photo is identified as any of these. |
+| Photo | **Body part** | Annotated body part (category). |
+| | **Side** | Side of the animal facing the camera. |
+| | **Quality** | Grade given at identification: Noteworthy, Good, Excellent. |
+| | **Animals in the photo** | **Any**, **Only one**, or **Several**. Single-animal photos make the best references. |
 
-So searching `T049` matches any animal whose primary identifier *or* an alt ID contains `T049`. Searching `Bigg` matches anything mentioning that prefix in either field.
-
-There are no quick-filter chips for sex, status, evidence tier, or cohort — those slice into the data via [Workbench analyses](/web/workbench/overview/) rather than the list view.
+Click **Apply filters** to run the search, or **Reset** to clear the drawer.
 
 :::tip
-Filter state isn't persisted between page reloads. If you've narrowed the list to find one animal and you reload, you'll be back at the full list. For repeated lookups, bookmark the animal's profile page directly (`/individuals/{id}`) rather than re-searching every time.
+If you typed an ID in **Filter by ID** and then run an advanced search without picking individuals in the drawer, the search is scoped to the individuals whose identifier matches what you typed. If nothing matches, finwave warns you instead of searching every individual.
 :::
 
-## Pagination
+Results load in batches as you scroll. Above the results, sort by **Date**, **Quality**, **Creator**, **Location**, or **Animal ID**, ascending or descending. Each result tile shows the identifier, alternate IDs, photographer, side, date and location.
 
-The default page size is **25 rows**. Options are 10, 25, 50, 100, and 500. Page size is remembered for the current session via the table component's defaults.
+The search is stored in the page URL, so you can bookmark it or send the link to a colleague. The drawer remembers whether you left it open or closed.
 
-## Identifier validation
+### Working with a search result
 
-If your population has the Pro identifier verifier enabled, the edit drawer's identifier field shows a live validation indicator as you type — a ✓ check when the value matches your population's identifier convention, or an error icon with the rule it violated. The list view itself doesn't render the indicator; it surfaces only inside the edit form.
+Click a result to open it in the photo viewer. You can zoom (wheel, double-click, pinch, or the zoom buttons), drag to pan, and step through the other results. The side panel shows the date, location, photographer, quality, and the catalog import the photo came from, if any.
 
-## Row actions
+From the viewer:
 
-The `more_vert` icon at the end of each row opens a menu with these options. Availability depends on your role.
+- **View profile** — open the individual's profile.
+- **View encounter source** — open the encounter the photo belongs to.
+- **Edit image details** — change the photo's **Side**, **Category** and **Quality**. The change updates the underlying annotation, its crop, and any profile image that uses the photo.
+- **Set as profile image** — make this photo the individual's profile photo for its side and body part. The **Profile slot** panel shows whether that slot already has a photo (it will be replaced) or is empty. Click **Confirm** to save. Requires Administrator or Professional.
 
-- **View Profile** — navigates to `/individuals/{id}`, the [profile page](/web/features/individuals/profiles/) with sighting history, relationships, and image management.
-- **Edit** — opens the inline edit drawer for this animal. You can change identifier, sex, dates, alternate IDs, and notes. Changes propagate to the underlying catalog record.
-- **Set Hero Image** — pick which image represents this animal in catalog views. Only Professional and Administrator roles see this option.
-- **Delete** — permanently removes the individual record. Administrator-only. Annotations referencing this animal become orphaned; consider [merging](/web/features/individuals/merging/) instead when two records turn out to be the same animal.
+## Managing the list (administrators)
 
-There are no bulk-select operations in the list. Every action is per-row.
+Population administrators also have a table view of the catalog in **population administration → Individuals**. It lists **Identifier**, **Alternate IDs**, **Sex**, **Birth** and **Death** year, sorts the identifier column in natural order, and has a **Filter** box that matches any of those values. Page sizes are 10, 25 (default), 50, 100 and 500.
 
-## Click-through to profile
+From the table you can:
 
-Clicking the **identifier text** on a row opens the edit drawer (for in-line metadata changes). Clicking **View Profile** in the row-actions menu navigates to the full profile page. The two are deliberate — the inline edit is for quick fixes; the profile page is for review, sighting history, and management actions like merging and image curation.
+- **Add Individual** — create a record by hand.
+- **Edit** (or click the identifier) — change identifier, alternate IDs, sex, birth and death year, and missing status. If the population uses identifier rules (Pro), the identifier is checked as you type.
+- **View Profile**, **Set Hero Image**, and **Delete** from each row's menu.
+- **Needs side review** — appears when some profile photos had their side guessed; it filters the table to those individuals and links to the side and category review task.
 
-## Permission notes
-
-- Anyone with population membership can view the list.
-- Editing identifier / metadata is gated to Professional and Administrator on the API side; the drawer shows the controls regardless and the save will fail with a permission error if your role isn't sufficient. Most teams configure roles so this isn't ambiguous in practice.
-- Deleting an individual is Administrator-only.
-
-For the full role matrix, see [Roles & Permissions](/web/core-concepts/roles-permissions/).
+The same area has an **Age cohorts** view.
 
 ## Related
 
-- [Individual Profiles](/web/features/individuals/profiles/) — the per-animal profile page
+- [Individual Profiles](/web/features/individuals/profiles/) — the per-individual profile page
 - [Merging Individuals](/web/features/individuals/merging/) — combining duplicate records
 - [Individuals (concept)](/web/core-concepts/individuals/) — what an individual record represents
-- [Catalog Builder](/web/workbench/catalog-builder/) — model relationships between individuals as a graph
+- [Age cohorts](/web/administration/age-cohorts/) — cohort definitions for the catalog

@@ -1,133 +1,120 @@
 ---
 title: "Roles & Permissions"
-description: "Role hierarchy and what each role can do"
+description: "Role hierarchy, per-population permissions, and what each role can do"
 sidebar:
   order: 6
 quickRef:
-  - "Three role scopes that don't cross over: System (platform-wide), Organization (per org), Population (per population)"
-  - "Population roles (low → high): Viewer, Expert, Professional, Administrator. Each inherits the lower"
-  - "Viewer: browse + search + submit + edit own encounters. No annotation, no analytics"
-  - "Expert: + annotate images (draw boxes, assign IDs, confirm/reject ML predictions)"
-  - "Professional: + edit any encounter's metadata, see ML predictions, set individual profile images"
-  - "Administrator: full control — see private encounters, manage individuals/members/settings, run exports"
-  - "Workbench access is a separate per-tool permission layer admins configure on top of the role"
-  - "Only Population Administrators see private encounters — visibility settings don't override that"
+  - "Three role scopes that don't cross over: platform, organization (per org), population (per population)"
+  - "Population roles (low → high): Novice, Expert, Professional, Administrator. New members start as Novice"
+  - "Administrators tune key permissions per population in Settings → Permissions (Create / Edit Annotations, Manage Encounters, Mark Individuals Missing, …)"
+  - "Defaults: annotating, managing encounters, health concerns, image info, suggesting new animals and marking missing = Professionals + Administrators"
+  - "Every member can submit encounters and edit or delete their own"
+  - "Administrators, Professionals and contributor proxies see every encounter in the population, whatever its licence"
+  - "Professionals + Administrators: edit individuals and profile images, manage members, set analysis status on any encounter"
+  - "Administrators only: population administration, settings, vocabularies (prey, behaviors), sync settings, restoring deleted encounters"
+  - "Workbench access is a separate per-tool layer (finwave Pro): Professionals get every tool by default, Experts and Novices none"
   - "A user can hold different roles in different populations or organizations — no spillover"
 ---
 
 ## What you'll learn
 
-- The different role scopes in finwave (system, organization, population)
-- What each role can do
-- How roles inherit from each other
+- The different role scopes in finwave (platform, organization, population)
+- What each population role can do by default
+- Which permissions administrators can adjust per population
 - Where to manage role assignments
 
 ## Role scopes
 
 finwave has three scopes of roles, each governing a different level of the platform.
 
-**System roles** apply globally across the platform. Every registered user has a system role.
+**Platform roles** apply across finwave. Almost everyone is a regular user; the platform **Administrator** role is reserved for the finwave team, who can act in every population and organization (for example to approve new populations, verify organizations or correct data).
 
 **Organization roles** apply within a specific organization. A user can hold different organization roles in different organizations.
 
-**Population roles** apply within a specific population. A user can hold different population roles in different populations, and these are the roles that determine day-to-day permissions for encounter management, annotation, analysis, and data access.
-
-## System roles
-
-| Action | System User | System Administrator |
-|---|---|---|
-| Join populations | Yes | Yes |
-| Request new population | Yes | Yes |
-| Approve new populations | No | Yes |
-| Delete populations | No | Yes |
-| Update own profile | Yes | Yes |
-| Join organizations | Yes | Yes |
-| Create organizations | Yes | Yes |
-| Delete user accounts | No | Yes |
-
-System Administrator is a superset of System User. Most users are System Users -- the System Administrator role is reserved for platform operators.
+**Population roles** apply within a specific population. A user can hold different population roles in different populations, and these are the roles that decide day-to-day permissions for encounters, annotation, analysis and data access.
 
 ## Organization roles
 
-| Action | Organization Member | Organization Administrator |
+| Action | Member | Administrator |
 |---|---|---|
-| Log encounters under the organization | Yes | Yes |
-| Add people to the organization | No | Yes |
-| Remove people from the organization | No | Yes |
-| Edit organization profile | No | Yes |
-| Set organization license information | No | Yes |
+| Submit encounters under the organization | Yes | Yes |
+| See the organization's *Private within organization* data | Yes | Yes |
+| Approve join requests, add and remove members | No | Yes |
+| Edit the organization profile, logo and banner | No | Yes |
+| Manage research permits and data preferences (default licence, non-member submissions) | No | Yes |
 
-Organization Administrators inherit all Organization Member permissions.
+See [Organizations](/web/core-concepts/organizations/) for details.
 
 ## Population roles
 
-Population roles are the most granular and the ones most relevant to daily work. There are four population roles, listed from lowest to highest privilege.
+There are four population roles, from lowest to highest:
 
-### Viewer
+- **Novice** — the role new members get. Can browse the population, submit encounters and manage their own submissions.
+- **Expert** — the same defaults as Novice. Administrators can grant Experts extra permissions (for example annotation) in the permission matrix below.
+- **Professional** — runs the catalog day to day: annotates, manages any encounter, edits individuals, manages members and, with finwave Pro, uses the Workbench.
+- **Administrator** — full control of the population, including its administration area and settings.
 
-Viewers can browse and search encounters and individuals, submit new encounters, and edit metadata on their own encounters. They cannot annotate images or access analytical tools.
+Each person has exactly one role per population.
 
-### Expert
+### Contributor proxies
 
-Experts have everything Viewers have, plus the ability to annotate images in the annotator. They can draw bounding boxes, assign identities, and confirm or reject ML predictions.
+An administrator can mark a member as a **contributor proxy**. Contributor proxies can submit encounters on behalf of other people and can see and edit any encounter in the population.
 
-### Professional
+## Adjustable permissions
 
-Professionals have everything Experts have, plus access to ML predictions, the ability to edit metadata on any encounter (not just their own), and the ability to set profile images on individuals.
+Several permissions are set **per population** by its administrators under **Administration → Settings → Permissions**. Each row can be switched on or off for each role. The defaults are:
 
-### Population Administrator
-
-Population Administrators have full control over the population. In addition to all Professional permissions, they can manage individuals, configure settings, manage members, control data visibility, run exports, and access all encounters including private ones.
-
-## Detailed population permission matrix
-
-| Action | Viewer | Expert | Professional | Admin |
+| Permission | Novice | Expert | Professional | Administrator |
 |---|---|---|---|---|
-| Add encounters | Yes | Yes | Yes | Yes |
-| Update own encounter metadata / add images | Yes | Yes | Yes | Yes |
-| View public encounters | Yes | Yes | Yes | Yes |
-| Search encounters | Yes | Yes | Yes | Yes |
-| Search individuals | Yes | Yes | Yes | Yes |
-| Annotate images in encounters | No | Yes | Yes | Yes |
-| Set profile images on individuals | No | No | Yes | Yes |
-| Update metadata on any encounter | No | No | Yes | Yes |
-| See ML predictions | No | No | Yes | Yes |
-| See all encounters (including private) | No | No | No | Yes |
-| Add / update individuals | No | No | No | Yes |
-| Move encounters to another population | No | No | No | Yes |
-| Add / update / delete prey targets | No | No | No | Yes |
-| Add / update / delete behavioral categories | No | No | No | Yes |
-| Update population details | No | No | No | Yes |
-| Update contributor information | No | No | No | Yes |
-| Update location information | No | No | No | Yes |
-| Set population join policy | No | No | No | Yes |
-| Configure data visibility / permissions | No | No | No | Yes |
-| Export data as CSV | No | No | No | Yes |
-| Download encounter / extracted images (bulk) | No | No | No | Yes |
-| Export / generate ML image datasets | No | No | No | Yes |
-| Create social network graphs | No | No | No | Yes |
-| Add / update population banner image | No | No | No | Yes |
-| Add people / approve join requests | No | No | No | Yes |
-| Remove people from the population | No | No | No | Yes |
-| Update population user roles | No | No | No | Yes |
+| Create / Edit Annotations (draw, correct and confirm boxes and IDs) | — | — | ✓ | ✓ |
+| Manage Health Concerns | — | — | ✓ | ✓ |
+| Edit Image Information (side, category, quality …) | — | — | ✓ | ✓ |
+| Manage Encounters (edit, merge, split, move and delete other people's encounters) | — | — | ✓ | ✓ |
+| Suggest New Animals (create a provisional individual while annotating) | — | — | ✓ | ✓ |
+| Delete Attested Identifications | — | — | — | ✓ |
+| Download Original Image (full-resolution upload) | — | — | — | ✓ |
+| Mark Individuals Missing | — | — | ✓ | ✓ |
+
+The same page also decides which roles can see an individual's **co-occurrence** (who it is seen with). When a population **generalizes coordinates** for privacy, **Settings → General settings** decides which roles still see exact locations (Professionals and Administrators by default).
+
+## Fixed rules
+
+These follow the role and are not adjustable:
+
+| Action | Novice / Expert | Professional | Administrator |
+|---|---|---|---|
+| Submit encounters | ✓ | ✓ | ✓ |
+| Edit, split or delete **your own** encounters, set their analysis status | ✓ | ✓ | ✓ |
+| See public encounters, your own, and your organizations' private ones | ✓ | ✓ | ✓ |
+| See **every** encounter in the population, whatever its licence | — | ✓ | ✓ |
+| Set the analysis status of any encounter | — | ✓ | ✓ |
+| Edit individuals' details and profile images | — | ✓ | ✓ |
+| Add, confirm and remove members | — | ✓ | ✓ |
+| Open population administration and change settings | — | — | ✓ |
+| Add, rename or remove prey and behaviors | — | — | ✓ |
+| Change sync and auto-confirm settings | — | — | ✓ |
+| Review and restore deleted encounters | — | — | ✓ |
+| Remove an individual from an encounter completely | — | — | ✓ |
+
+A population's ML Center and analyses are open to its members only. In the app the ML Center sits in population administration, and analyses run from the Workbench, which needs finwave Pro and Workbench access (below).
 
 :::note
-Only Population Administrators can view private encounters. All other roles see encounters according to the population's visibility settings.
+Non-members cannot open a population's members-only pages. finwave answers "not a member" rather than "not found" so you know to ask for access.
 :::
 
 ## Workbench access
 
-Workbench tools (Catalog Builder, Review Queue, Analyses) use an additional layer of role-based access that population administrators configure separately. By default, Professionals receive access to all Workbench tools when a population upgrades to finwave Pro. Experts and Viewers start with no Workbench access.
+Workbench tools (catalogs, the confirmation queue, review tasks and analyses) are part of finwave Pro and use an additional, per-tool layer of access that population administrators configure under **Settings → Workbench access**. By default, Professionals have every Workbench tool and Experts and Novices have none. Administrators always have full access. Tools you can't use stay visible in the Workbench menu with a lock.
 
-See [Workbench Access](/web/administration/workbench-access/) for details on how administrators configure these permissions.
+See [Workbench Access](/web/administration/workbench-access/) for details.
 
 ## Summary table
 
 | Scope | Roles | Inherits |
 |---|---|---|
-| System | System User, System Administrator | Admin inherits User |
-| Organization | Organization Member, Organization Administrator | Admin inherits Member |
-| Population | Viewer, Expert, Professional, Population Administrator | Each inherits all below |
+| Platform | User, Administrator | Administrator can act everywhere |
+| Organization | Member, Administrator | Administrator inherits Member |
+| Population | Novice, Expert, Professional, Administrator | Each inherits all below; some permissions are adjustable |
 
 ## Related
 

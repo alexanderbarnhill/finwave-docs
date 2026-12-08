@@ -4,15 +4,16 @@ description: "Set up the finwave APT or RPM repository for automatic updates"
 sidebar:
   order: 3
 quickRef:
-  - "Recommended path on Linux for auto-updates via system package manager"
+  - "Recommended way to install finlaunch on Linux: updates arrive with your normal package upgrades"
   - "APT (Debian/Ubuntu/Pop!_OS/Mint): import GPG key, add repo, apt update + install finlaunch"
-  - "RPM (Fedora/RHEL/CentOS Stream/openSUSE): import key, drop /etc/yum.repos.d/finwave.repo, dnf install finlaunch"
+  - "RPM (Fedora/RHEL/CentOS Stream/openSUSE): import key, drop /etc/yum.repos.d/finwave.repo (repo_gpgcheck=1, gpgcheck=0), dnf install finlaunch"
   - "Updates ride along with normal apt upgrade / dnf upgrade"
-  - "Verify install: finlaunch --version"
-  - "Switching from manual .deb/.rpm install: adding the repo takes over future updates; existing data in ~/.finwave/ is preserved"
+  - "Check the installed version: apt policy finlaunch (APT) or rpm -q finlaunch (RPM)"
+  - "x64 only; packages are built for glibc 2.35+ (Ubuntu 22.04+, Debian 12+, Fedora 36+)"
+  - "Switching from a manual .deb/.rpm install: adding the repo takes over future updates; your scans and manifests are kept"
 ---
 
-FinLaunch publishes official APT (Debian/Ubuntu) and RPM (Fedora/RHEL) repositories so you can install and update the desktop client through your system package manager.
+finwave publishes signed APT (Debian/Ubuntu) and RPM (Fedora/RHEL) repositories so you can install and update finlaunch through your system package manager. Packages are built for x64 systems with glibc 2.35 or newer (for example Ubuntu 22.04+, Debian 12+, Fedora 36+).
 
 ## APT (Debian, Ubuntu, Pop!_OS, Mint)
 
@@ -37,7 +38,7 @@ sudo apt install finlaunch
 
 ### Update
 
-FinLaunch will be updated alongside your other packages:
+finlaunch is updated alongside your other packages:
 
 ```bash
 sudo apt update && sudo apt upgrade
@@ -56,13 +57,16 @@ sudo rpm --import https://finwavepublic.blob.core.windows.net/rpm/finwave-repo.g
 # Add the repository
 sudo tee /etc/yum.repos.d/finwave.repo <<'EOF'
 [finwave]
-name=finwave FinLaunch
+name=finwave finlaunch
 baseurl=https://finwavepublic.blob.core.windows.net/rpm
 enabled=1
-gpgcheck=1
+gpgcheck=0
+repo_gpgcheck=1
 gpgkey=https://finwavepublic.blob.core.windows.net/rpm/finwave-repo.gpg.key
 EOF
 ```
+
+The repository metadata is signed with the finwave key (`repo_gpgcheck=1`), and the metadata records a checksum for every package. The individual `.rpm` files are not signed, so `gpgcheck` is off; with `gpgcheck=1`, `dnf` refuses to install them.
 
 ### Install
 
@@ -76,7 +80,7 @@ sudo yum install finlaunch
 
 ### Update
 
-FinLaunch will be updated alongside your other packages:
+finlaunch is updated alongside your other packages:
 
 ```bash
 sudo dnf upgrade finlaunch
@@ -86,17 +90,24 @@ sudo dnf upgrade finlaunch
 
 ## Verifying the installation
 
-After installing, verify the package is correctly installed:
+After installing, check which version the package manager installed:
 
 ```bash
-finlaunch --version
+# APT
+apt policy finlaunch
+
+# RPM
+rpm -q finlaunch
 ```
+
+The version is also shown in finlaunch under **Settings → Version and updates**.
 
 ## Switching from manual install
 
-If you previously installed FinLaunch from a downloaded `.deb` or `.rpm` file, adding the repository will take over future updates. Your existing installation and data in `~/.finwave/` are preserved.
+If you previously installed finlaunch from a downloaded `.deb` or `.rpm` file, adding the repository takes over future updates. Your scans, manifests and settings live in finlaunch's application data folder (`~/.local/share/com.finwave.desktop`) and are kept.
 
 ## Related
 
 - [Installation guide](/desktop/getting-started/installation/) -- platform-specific install instructions
 - [Initial setup](/desktop/getting-started/setup/) -- first-launch configuration
+- [Deployment](/desktop/it-security/deployment/) -- installing across an organization

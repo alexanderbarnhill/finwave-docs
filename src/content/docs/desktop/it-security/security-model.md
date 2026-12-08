@@ -1,90 +1,103 @@
 ---
 title: "Security Model"
-description: "Tauri permissions, filesystem access, and local data encryption"
+description: "Tauri permissions, filesystem access, local encryption, credentials and authentication"
 sidebar:
   order: 1
 quickRef:
-  - "Built on Tauri v2 — capability-based permission model enforced at the webview boundary"
-  - "Declared capabilities: filesystem (user-selected dirs only), folder picker, notifications, HTTPS, OS info, autostart"
-  - "Excluded: clipboard, shell:execute, global-shortcut — by design, not by oversight"
-  - "Files are read-only on your data dirs — client never modifies, renames, or deletes source files"
-  - "Local SQLite encrypted with SQLCipher: 256-bit per-org random key, file perms 0600, key stored separately, dropped from memory on sign-out"
-  - "Auto-migrates legacy unencrypted databases to encrypted format on first launch with this version"
-  - "JWT auth, token in webview local storage, attached to all API requests, refreshed automatically"
-  - "Zero telemetry, zero third-party connections, zero arbitrary code execution"
+  - "Tauri v2 capabilities: core, file read/write, dialogs, notifications, open links, HTTP, OS info, autostart, updater, restart"
+  - "Not declared: clipboard, running other programs (shell execute), global shortcuts"
+  - "Source files are read only: finlaunch never changes, renames or deletes them"
+  - "SQLCipher database: random 256-bit key per install, stored in .db_keys/ next to it (dir 0700, file 0600 on macOS/Linux)"
+  - "Database opened after sign-in, closed on sign-out; a legacy unencrypted database is migrated and the plaintext copy removed"
+  - "Session: per-device refresh token in webview storage; device ID in the OS keychain; sync key (sync:write scope) in webview storage"
+  - "Azure credentials live in the encrypted database. Connection-string account keys never leave the machine"
+  - "Updates are signature-checked; macOS builds are signed and notarized"
 ---
 
 In this guide you will learn:
 
-- How the Tauri capability model restricts the desktop client
-- What filesystem and network permissions are declared
-- How the local database is encrypted
-- How authentication tokens are handled
+- How the Tauri capability model restricts finlaunch
+- What finlaunch can do with your files
+- How local data and credentials are protected
+- How sign-in and the sync key work
 
 ## Overview
 
-The FinLaunch client is built on Tauri v2, which uses a capability-based permission model. Permissions are declared in the application's capability manifests and enforced by the Tauri framework at the webview boundary.
+finlaunch is built on Tauri v2. Its interface runs in the system webview, and everything it can ask the operating system to do is declared up front as capabilities, which Tauri enforces at the boundary between the webview and the Rust backend.
 
 ## Declared capabilities
 
-The client declares the following Tauri permissions:
-
 | Permission | Purpose |
 |---|---|
-| `core:default` | Standard Tauri window and event management |
-| `fs:allow-read-file` | Read image files and spreadsheets from directories |
-| `fs:allow-read-dir` | List directory contents for scanning |
-| `fs:allow-write-file` | Write application data (logs, config, database) |
-| `dialog:allow-open` | Show native folder picker dialogs |
-| `notification:default` | Desktop notifications |
-| `shell:allow-open` | Open URLs in the default browser |
-| `http:default` | Make HTTPS requests to the finwave API |
-| `os:default` | Read basic OS information for diagnostics |
-| `autostart:default` | Register/unregister the client for system login startup |
+| `core:default`, `core:window:allow-set-title`, `core:event:default` | Window and event handling |
+| `fs:allow-read-file`, `fs:allow-read-dir` | Read images and spreadsheets, list folders for scanning |
+| `fs:allow-write-file` | Write files |
+| `dialog:allow-open`, `dialog:default` | Native file, folder and save dialogs |
+| `notification:default` | Desktop notifications (declared; not currently used) |
+| `shell:allow-open` | Open links (such as these docs) in the default browser |
+| `http:default` | HTTPS requests |
+| `os:default` | Operating-system information for diagnostics |
+| `autostart:default` | Launch at login (declared; not currently offered in the app) |
+| `updater:default`, `process:allow-restart` | Install updates and restart to apply them |
 
-Capabilities intentionally excluded:
+The filesystem scope is not limited to particular folders, because scans can cover any folder or drive you choose. finlaunch only reads the folders you add to a scan.
 
-- **`clipboard`** -- The client cannot read or write the system clipboard.
-- **`shell:execute`** -- The client cannot launch programs, scripts, or shell commands.
-- **`global-shortcut`** -- No system-wide keyboard shortcuts are registered.
+Not declared, so not available to the interface:
+
+- **Clipboard plugin** -- the "copy" buttons in finlaunch use the webview's own clipboard support when you click them.
+- **Shell execute** -- finlaunch cannot launch programs, scripts or shell commands.
+- **Global shortcuts** -- no system-wide keyboard shortcuts.
 
 ## Filesystem access
 
-The client reads files from directories you select through the folder picker or configure as watched directories. It writes application data (the encrypted database, audit logs, and configuration) to its application data directory.
-
-:::note
-The client reads your image files and spreadsheets to extract metadata during discovery. It does not modify, rename, or delete any files in your data directories.
-:::
+finlaunch reads the folders you add to a scan, to index files and extract metadata. It does not modify, rename or delete anything in them. It writes its own data (database, key file, activity logs) to its application data folder, and writes exports (activity log, manifest file) only where you choose in a save dialog.
 
 ## Local database encryption
 
-The client stores scan results, manifests, and configuration in a local SQLite database encrypted with SQLCipher:
+Scans, manifests, encounters, sync state and Azure storage connections are stored in a local SQLite database encrypted with SQLCipher:
 
-- A 256-bit random encryption key is generated when the database is first created
-- The key is stored in a file with restricted permissions (`0600` on Unix) in the application data directory
-- The database is unlocked when you sign in and select your organization, and locked (connection closed, key dropped from memory) when you sign out
-- If the client detects an older unencrypted database from a previous version, it automatically migrates the data to the encrypted format and removes the plaintext copy
+- A random 256-bit key is generated when the database is first created.
+- The key is stored in a key file in the `.db_keys/` folder of the application data folder. On macOS and Linux the folder is restricted to the user (`0700`) and the file to `0600`.
+- The database is opened after you sign in and closed (key dropped from memory) when you sign out.
+- If finlaunch finds an unencrypted database from an older version, it migrates it to the encrypted format, verifies the copy and deletes the plaintext file.
 
-## Authentication
+Because the key file sits next to the database, the encryption protects the database file if it is copied on its own; it does not protect against someone who can read the whole user profile. Use operating-system disk encryption and account controls for that.
 
-The client uses JWT-based authentication:
+## Credentials
 
-1. You sign in with your finwave credentials on the login screen
-2. The JWT token is stored in the browser's local storage within the Tauri webview
-3. The token is attached to API requests automatically and refreshed when it expires
-4. On sign-out, the database connection is closed and the token is cleared
+| Credential | Stored in |
+|---|---|
+| Session (access and per-device refresh token) | The app's webview storage |
+| Device ID (keeps the per-device session) | The operating-system keychain |
+| Sync key | The app's webview storage |
+| Azure SAS tokens and connection strings | The encrypted local database |
 
-After signing in, you must bind the client to an organization and one or more populations before the workspace becomes available.
+With a connection string, finlaunch signs one-hour, read-only links for individual images and only those links are sent to finwave; the account key stays on the machine. With a SAS token, the token itself is included in the image URLs sent to finwave at sync. See [Azure Blob Storage](/desktop/onboarding/azure-storage/).
+
+## Authentication and the sync key
+
+1. You sign in with your finwave email and password. finlaunch keeps an independent, long-lived session for this device and renews it in the background, so signing in elsewhere doesn't sign it out.
+2. finwave checks that finlaunch access is enabled for your account. If not, you can request it; a finwave administrator approves or declines.
+3. Once access is granted, finwave issues a sync key for your account, scoped to syncing (`sync:write`). finlaunch uses it for sync, cloud scans, catalog lookups and support uploads.
+4. If finwave revokes the key, finlaunch discards it and requests a new one.
+5. Signing out closes the database and ends the session.
+
+On the server, syncs are limited to populations you are a member of, and submitting encounters for other photographers needs the contributor proxy role.
 
 ## What the client does not do
 
-- **No telemetry** -- The client sends no analytics, usage metrics, or crash reports to any service
-- **No third-party connections** -- All network traffic goes to your configured finwave API domain
-- **No background uploads** -- Upload functionality is not yet available (see [Onboarding](/desktop/onboarding/overview/))
-- **No arbitrary code execution** -- The Tauri framework prevents the webview from launching processes
+- **No automatic uploads** -- photos are uploaded only when you start a sync.
+- **No background telemetry by default** -- anonymous diagnostics are opt-in. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
+- **No inbound connections** -- finlaunch does not listen on any port.
+- **No arbitrary code execution** -- the shell execute capability is not declared.
+
+## Updates
+
+Update packages are signed, and finlaunch verifies the signature before installing. macOS builds are signed with a Developer ID and notarized by Apple. The Linux APT and RPM repositories have signed metadata.
 
 ## Related
 
-- [Audit Log](/desktop/it-security/audit-log/) -- What the client logs and how to export activity
-- [Network Requirements](/desktop/it-security/network/) -- Allowed domains and firewall rules
-- [Deployment](/desktop/it-security/deployment/) -- Installing and configuring the client
+- [Activity Log](/desktop/it-security/audit-log/) -- what the client logs
+- [Network Requirements](/desktop/it-security/network/) -- hosts and firewall rules
+- [Diagnostics and Support Data](/desktop/it-security/diagnostics/) -- what can be sent to finwave
+- [Deployment](/desktop/it-security/deployment/) -- installing across an organization

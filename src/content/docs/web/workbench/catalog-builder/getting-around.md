@@ -1,47 +1,51 @@
 ---
 title: "Getting Around"
-description: "Tour the toolbar, the canvas, and the graph switcher"
+description: "Tour the toolbar, the palette, the canvas, find and filter, and the graph switcher"
 sidebar:
   order: 2
 quickRef:
-  - "Toolbar two rows: status (name, undo/redo, save, lock state) + menus (Build, Layout, Associations, Graph)"
+  - "Toolbar two rows: status (name, undo/redo, save, lock state) + menus (Build, Layout, Associations, Delete selected, Graph) and quick actions"
   - "Save state cloud icons: cloud_done = saved, cloud_queue = pending, cloud_off = error, sync_problem = version conflict"
-  - "Click graph name to rename (only after first save). 'unsaved' tag shows until then"
-  - "Canvas: click select, drag to move, scroll to zoom, right-click for context menus (separate menus for empty area vs node)"
-  - "Switch graphs with Ctrl/Cmd+K — searches by graph name OR by node identifier (find 'the graph that contains T049')"
-  - "Find nodes with Ctrl/Cmd+F or /. Searches identifier, label, AND alternate IDs"
-  - "Right panel = Inspector (edits selection — node or edge form) + Styles (per-graph appearance). Apply button required to commit"
-  - "Edge-draw mode shows a yellow sub-bar with Cancel + 'Esc to cancel' hint — distinct from regular canvas mode"
-  - "Styles tab has 'Apply to all graphs' (copy current style to every graph in the population) and Reset (back to defaults)"
+  - "Click graph name to rename (only after first save). '(unsaved)' tag shows until then. Graph → Edit details… sets name + description"
+  - "Left palette 'Add to graph': Individuals + Other graphs. Drag onto canvas or click to add. Toggle with the add_box icon"
+  - "Canvas: click select, Shift/Ctrl/Cmd-click to add to selection, drag to move, scroll to zoom, right-click for context menus"
+  - "Select-region mode (highlight_alt icon): plain drag draws a selection box; Shift+drag works in any mode"
+  - "Find: Ctrl/Cmd+F or /. Searches identifier, label, alt IDs. Filter chips: Female/Male/Sex unknown, Deceased/Alive, Isolated, YOB ≥ / ≤"
+  - "Layout → Trace path between two nodes: click A then B to highlight the shortest path"
+  - "Switch graphs with Ctrl/Cmd+K (or swap_horiz icon) — search by graph name"
+  - "Right panel = Inspector (selection details) + Styles (per-graph appearance) + Activity (change history)"
 ---
 
 ## What you'll learn
 
 - What every menu, button, and indicator in the toolbar does
 - How the graph name, save status, and lock status are surfaced
+- How the Add-to-graph palette works
+- How to find and filter nodes, and trace a path between two of them
 - How to switch between graphs in the same population
-- How to find a node anywhere on the canvas
-- How the right panel's Inspector and Styles tabs work
+- How the right panel's Inspector, Styles, and Activity tabs work
 
 ## The toolbar
 
-The toolbar is split into two rows: a **status row** (graph name, undo/redo, save, lock) and a **menu row** (Build, Layout, Associations, Graph, plus quick actions on the right).
+The toolbar is split into two rows: a **status row** (graph name, undo/redo, save, lock) and a **menu row** (Build, Layout, Associations, Delete selected, Graph, plus quick actions on the right).
 
 ### Status row
 
-- **Graph name** — click to rename (only available once the graph has been saved at least once). An "(unsaved)" tag appears next to the name until the first save. A small `edit` icon next to the name reminds you it's clickable.
-- **Undo** (`Ctrl/Cmd+Z`) and **Redo** (`Ctrl/Cmd+Shift+Z`) — the toolbar icons are equivalent to the keyboard shortcuts.
+- **Graph name** — click to rename (only available once the graph has been saved at least once; before that the tooltip says *"Save first to rename"*). An "(unsaved)" tag appears next to the name until the first save. A small `edit` icon next to the name reminds you it's clickable. Press `Enter` or the check button to save the new name.
+- **Undo** (`Ctrl/Cmd+Z`) and **Redo** (`Ctrl/Cmd+Shift+Z`).
 - **Save** (`Ctrl/Cmd+S`) — manual save. Disabled in read-only mode.
 - **Save state indicator** — a cloud icon to the right of Save:
-  - `cloud_done` (saved) — all changes are saved.
-  - `cloud_queue` (pending) — unsaved changes; autosave will run shortly.
-  - `cloud_off` (error) — last save failed; tooltip describes why.
-  - `sync_problem` (conflict) — version conflict, the graph was modified elsewhere; refresh.
+  - `cloud_done` — all changes saved.
+  - `cloud_queue` — unsaved changes; autosave will run shortly.
+  - `cloud_off` — save error.
+  - `sync_problem` — version conflict; refresh needed.
 - **Lock indicator** — appears once the graph has been saved:
-  - `lock_open` (you have the lock) — you can edit.
-  - `lock` (someone else has the lock) — clicking it asks the server to take the lock from them. The graph is read-only until you do.
+  - `lock_open` (*You have the lock*) — you can edit.
+  - `lock` (*Locked by another user - click to take over*) — clicking it asks whether to take over editing. The graph is read-only until you do.
 - **Read-only badge** — visible when you don't hold the lock.
-- A small **spinner** appears whenever a save is in flight.
+- A small loader appears while a save is in flight, and a **Loading images…** indicator while profile images load (a larger loader also covers the canvas).
+
+When a save fails or hits a version conflict, a bar appears at the bottom of the builder with the reason, a **Retry** button (for errors), and a dismiss button.
 
 See [Saving, Locks & Collaboration](/web/workbench/catalog-builder/saving-and-locks/) for the full lock model.
 
@@ -49,37 +53,59 @@ See [Saving, Locks & Collaboration](/web/workbench/catalog-builder/saving-and-lo
 
 | Menu | Items |
 |---|---|
-| **Build** | *Add individual* · *Add graph link* · *Load profile images…* · *Clear images* · *Connect nodes* (`E`) · *Start edge from selection* (`Shift+E`) · *Cancel edge* (`Esc`) |
-| **Layout** | *Organise A–Z* · *Organise circle* · *Fit all* · *Fit largest* (`L`) · *Focus deceased* (`D`) · *Group selection to new graph* |
+| **Build** | *Add individual manually…* · *Load profile images…* · *Clear images* · *Connect nodes (E)* · *Start edge from selection (Shift+E)* · *Cancel edge (Esc)* |
+| **Layout** | *Organise A-Z* · *Organise circle* · *Fit all* · *Fit largest (L)* · *Focus deceased (D)* · *Collapse all groups* · *Expand all groups* · *Trace path between two nodes* · *Group selection to new graph* |
 | **Associations** | *Auto-associate & split* |
-| **Graph** | *New graph* · *Clone graph* · *Delete graph* |
+| **Delete selected** | Removes the selected node(s) or connection(s). Same as `Delete` / `Backspace`. |
+| **Graph** | *New graph* · *Clone graph* · *Edit details…* · *Delete graph* |
 
-The right side of the menu row holds quick actions:
+The quick actions to the right of the menus:
 
-- **Switch graph** (`Ctrl/Cmd+K`) — opens the [graph quick-switcher](#switching-between-graphs).
-- **Category** (label icon) — assign or remove a category for the current graph, or create a new one inline.
-- **Export** — PNG / SVG, each with a transparent-background variant. See [Styling, Layout & Export](/web/workbench/catalog-builder/styling-and-export/).
+- **Switch graph** (`swap_horiz`, `Ctrl/Cmd+K`) — opens the [graph switcher](#switching-between-graphs).
+- **Category** (`label` icon) — assign, create, rename, or delete a graph category. See [Categories](#categories).
+- **Export** (`download` icon) — PNG / SVG, each with a transparent-background variant. See [Styling, Layout & Export](/web/workbench/catalog-builder/styling-and-export/#export).
+- **Toggle add-nodes palette** (`add_box` / `chevron_left`).
+- **Auto-layout** (`grid_view`) — same as *Organise A-Z*.
+- **Toggle connect-mode** — same as `E`.
+- **Select region** (`highlight_alt`) — see [Selecting](#selecting).
 - **Zoom out** (`-`), **Zoom in** (`+`), **Fit all** (`O`).
-- **Toggle right panel** — show/hide the Inspector & Styles sidenav.
+- **Toggle inspector panel** (`tune` / `chevron_right`) — show/hide the right panel.
 
-When you enter edge-draw mode, an **Edge Drawing Mode** sub-bar appears underneath the menu row with a *Start from selection* button, an `Esc to cancel` hint, and a Cancel button. See [Relationships & Edges](/web/workbench/catalog-builder/relationships/).
+When you enter edge-draw mode, an **Edge Drawing Mode** sub-bar appears underneath the menu row with a *Start from selection (Shift+E)* button, a *Press Esc to cancel* hint, and a **Cancel** button. See [Relationships & Edges](/web/workbench/catalog-builder/relationships/).
+
+## The Add-to-graph palette
+
+The left-hand **Add to graph** panel is open when the builder starts. It has two collapsible sections:
+
+- **Individuals** — every individual in the population, sorted by identifier, with nickname and alternate IDs (*"also: …"*) under each one. Search by identifier, nickname, or alternate ID.
+- **Other graphs** — every other graph in the population, with its category. Search by name, description, or category.
+
+Drag an entry onto the canvas to drop it where you release, or click it to add it. Individuals already on the graph are marked as duplicates (you can still add them again). Adding an entry from **Other graphs** creates a [graph-link node](/web/workbench/catalog-builder/sub-graphs-and-graph-links/).
+
+**Show profile images** at the top of the palette adds a thumbnail beside each individual.
+
+Close the palette with its `close` button or the toolbar toggle.
 
 ## The canvas
 
-The canvas is a cytoscape graph that fills the main area. Standard interactions:
-
-- **Click** a node or edge to select it (the right panel's Inspector tab populates).
+- **Click** a node or edge to select it (the Inspector opens with its details).
+- **Shift-, Ctrl- or Cmd-click** to add to the selection.
 - **Click-and-drag** a node to move it.
-- **Click-and-drag** the empty canvas to pan.
+- **Click-and-drag** the empty canvas to pan (unless select-region mode is on).
 - **Scroll** to zoom.
-- **Right-click** an empty area for the canvas context menu.
-- **Right-click** a node for the node context menu.
+- **Right-click** an empty area or a node for its context menu.
+- **Double-click** a graph-link node to open the graph it links to.
+
+### Selecting
+
+- **Shift+drag** on the empty canvas draws a selection box in any mode.
+- **Select region** mode (`highlight_alt` in the toolbar) turns a plain drag into a selection box instead of a pan — handy for selecting a whole area and pressing `Delete`. Turning on select-region mode turns off edge-draw mode, and vice versa.
 
 ### Canvas context menu (right-click empty area)
 
-- *Add individual* — opens the picker.
-- *Enter / Exit edge draw* — toggles edge-draw mode.
-- *Organise A → Z* — grid layout sorted by identifier.
+- *Add individual* — opens the Add-to-graph palette.
+- *Enter edge draw* / *Exit edge draw*.
+- *Organise A → Z* — grid layout sorted by label.
 - *Organise circle* — circular layout.
 - *Fit overview* — frame all nodes.
 - *Fit largest component* — frame only the largest connected component.
@@ -93,44 +119,61 @@ The canvas is a cytoscape graph that fills the main area. Standard interactions:
 - *Zoom to node*.
 - *Start edge from here* — begins drawing an edge with this node as the source.
 - *Lock position* / *Unlock position* — pins the node so layout commands won't move it.
-- *Toggle deceased* — flips the deceased flag (see [Adding & Editing Individuals](/web/workbench/catalog-builder/adding-individuals/)).
-- *Open sub-graph* — visible only on **graph-link** nodes; navigates to the linked graph.
+- *Open sub-graph* — shown on group nodes.
+
+## Finding and filtering nodes
+
+Press `Ctrl/Cmd+F` or `/` to open the **Find** overlay above the canvas. Type to highlight matching nodes; the canvas zooms to the matches. The search matches:
+
+- Identifier (e.g. `T049A2`)
+- Display label
+- Any **alternate ID** stored on the node
+
+Below the search box, filter chips dim every node that doesn't match (filters combine):
+
+- **♀ Female** / **♂ Male** / **Sex unknown**
+- **Deceased** / **Alive**
+- **Isolated** — nodes with no edges
+- **YOB ≥** / **YOB ≤** — birth-year range
+
+While a filter is active, a *"N / total match"* count and a **Clear** button appear. Close the overlay with its close button.
+
+## Tracing a path between two nodes
+
+**Layout → Trace path between two nodes**, then click the first node and the second. finwave highlights the shortest path between them (edge direction is ignored) and dims everything else, with a notification such as *"Path traced: 3 hop(s)."* — or *"No path between those two nodes."* Clear the highlight from the notification's **Clear** action or **Layout → Clear path / exit trace mode**.
 
 ## Switching between graphs
 
-A population can have many graphs. There are two ways to switch:
+- **Graph switcher** (`Ctrl/Cmd+K`, or the `swap_horiz` icon) — a dialog listing every graph in the population, filterable by name. The current graph is highlighted. Click a result (or press `Enter` for the first match) to switch.
+- **Other graphs** in the palette, or a graph-link node — to *link* to another graph rather than switch.
+- **Graph menu → New graph / Clone graph / Delete graph** — for graph lifecycle. *New graph* asks for a name and creates the graph straight away. *Clone graph* creates a copy (named `<name> (copy)` by default) and offers an *Open* action.
 
-- **Graph quick-switcher** (`Ctrl/Cmd+K`, or the `swap_horiz` icon in the toolbar) — opens a search dialog that lists every graph in the population, filterable by graph name *or* by node identifier (so you can find "the graph that contains T049"). The active graph is highlighted; node counts are shown on each row. Click a result to switch.
-- **Graph menu → New graph / Clone graph / Delete graph** — for graph lifecycle, not switching.
+If the current graph has unsaved changes, finwave saves it before switching.
 
-If the current graph has unsaved changes, the persistence layer runs an autosave before switching.
+## Categories
 
-## Finding a node on the canvas
+The **Category** (`label`) menu lists the population's graph categories. Click one to assign it to the current graph, or **No category** to clear it. Type a name in *New category…* and press `Enter` (or the `+` button) to create a category and assign it.
 
-Press `Ctrl/Cmd+F` or `/` to open the **Find** overlay. Type any of the following, and matching nodes are highlighted live (the search box debounces by ~120 ms):
+Each category row has **Rename** and **Delete** buttons. Deleting asks for confirmation and removes the category from every graph that uses it — the graphs themselves aren't deleted, they become uncategorized. Categories can't be changed in read-only mode, or before the graph's first save.
 
-- Identifier (e.g. `T049A2`)
-- Display label (e.g. a nickname, if you've stored one as the identifier)
-- Any **alternate ID** stored on the node
+## The right panel
 
-The canvas zooms to the matched nodes. Press `Esc` or click the close button to exit.
-
-## The right panel: Inspector and Styles
-
-The right panel is a tabbed sidenav. Press the toolbar's `tune` / `chevron_right` icon, or `Esc` while the panel has focus, to toggle it.
+The right panel is a tabbed sidenav. Selecting a node or edge opens it on the Inspector tab. Toggle it with the toolbar's `tune` / `chevron_right` icon; `Esc` while the panel has focus closes it (or cancels edge-draw first).
 
 ### Inspector tab
 
-Shows controls for the **currently selected** item:
+Shows the **currently selected** item:
 
-- **Nothing selected** — a hint: *"Select a node or edge to edit its details."*
-- **Node selected** — see [Adding & Editing Individuals](/web/workbench/catalog-builder/adding-individuals/#editing-an-individual-the-inspector).
+- **Nothing selected** — *"Select a node or edge to edit its details."*
+- **Node selected** — see [Adding & Editing Individuals](/web/workbench/catalog-builder/adding-individuals/#the-inspector).
 - **Edge selected** — see [Relationships & Edges](/web/workbench/catalog-builder/relationships/#editing-an-edge).
 
-Both forms have **Cancel** and **Apply** buttons. Changes are not committed until you press Apply.
+The Inspector header has a **Delete** button for the selection and a **Close** button.
 
 ### Styles tab
 
-Per-graph appearance controls (canvas background, node geometry, deceased styling, edge curve and colours). See [Styling, Layout & Export](/web/workbench/catalog-builder/styling-and-export/) for the full list.
+Per-graph appearance controls (canvas background, node geometry, deceased styling, edge curve and colours). See [Styling, Layout & Export](/web/workbench/catalog-builder/styling-and-export/).
 
-There's an **Apply to all graphs** button that copies the current style block to every graph in the population, and a **Reset** button that returns to finwave defaults.
+### Activity tab
+
+A newest-first history of the graph: who did what, and when — created, renamed, description or category changed, saved, cloned, locks acquired/released/taken over, nodes and edges added, edited or removed, images loaded or cleared, styles changed, layouts applied. **Load more** fetches older entries. Activity starts recording once the graph has been saved.

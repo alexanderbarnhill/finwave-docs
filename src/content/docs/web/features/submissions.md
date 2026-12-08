@@ -1,84 +1,108 @@
 ---
 title: "Submissions"
-description: "Track your submissions and understand their processing status"
+description: "Follow an upload through to analysis, and track the encounters you've submitted"
 sidebar:
   order: 5
 quickRef:
-  - "My Submissions view tracks every encounter you've submitted to the current population, sorted recent-first"
-  - "Stages: Upload complete → Analysis in progress (Detection → Classification → Identification) → Analysis complete"
-  - "'Upload complete' just means files received — thumbnails + ML can take another 1-2 minutes to populate"
-  - "Empty/partial gallery immediately after upload is normal, not a failure — wait a minute before troubleshooting"
-  - "Image upload failure: Retry Failed (re-attempt) or Skip & Continue (proceed without)"
-  - "Encounter save failure leaves the form intact with your data — common cause is hitting the plan's encounter limit"
-  - "Click any submission to open full encounter detail: review ML in annotator, edit metadata, manage gallery, comment"
+  - "Your submissions live on your profile (user menu → Profile) under the Encounters tab, newest first, grouped by year"
+  - "Upload progress: Encounter saved → per-file bars (Files N of M) → Submission complete → View Encounter"
+  - "Photos go straight to storage a few at a time; 'Submission complete' means received, not yet analysed"
+  - "Empty/partial gallery right after upload is normal — thumbnails and ML results arrive over the next minutes"
+  - "Failed files: retry one (↻), Retry Failed (all), or Skip & Continue; add missing photos later from the encounter"
+  - "Cancel upload mid-way: keep what already uploaded as an encounter, or Discard all"
+  - "Encounter save failure leaves the form intact; a population encounter cap is one cause"
+  - "Analysis status on encounter cards: New → In Progress → Finished"
+  - "E-mails: population admins/professionals hear about new encounters; you hear when analysis status changes and about comments"
 ---
 
 ## What you'll learn
 
-- How to find and track your submitted encounters
+- How to find the encounters you've submitted
+- What you see while an upload is running, and how to recover from failures
 - What each processing status means
-- How to handle upload failures and incomplete submissions
+- Which notifications a submission sends
 
-## My Submissions
+## Finding your submissions
 
-After you submit an encounter, you can track its status from the **My Submissions** view. This view shows all encounters you have submitted to the current population, sorted by most recent first.
+Every encounter you submit is listed on your profile. Open the user menu and choose **Profile**, then the **Encounters** tab. Encounters are shown as a timeline, newest first and grouped by year; scroll to load older ones. Each entry shows the date, location, photographer, the confirmed individuals (or "No confirmed individuals"), the image count and the organizations the encounter belongs to. A filter at the top narrows the list by organization.
 
-Each submission card shows the encounter date, location, image count, and current processing status.
+Click an entry to open the encounter. You can also find your encounters on the [Encounters page](/web/features/encounters/browsing/) by filtering on yourself as the photographer.
 
-## Processing stages
+## While the upload runs
 
-After submission, each encounter passes through several stages. The status icons on the encounter overview and your submissions view reflect which stage the encounter is in.
+After you press submit on the [submission form](/web/features/encounters/creating/), the form is replaced by a progress card:
 
-### Upload complete
+1. **Encounter saved** — the encounter record is created first, with all its metadata.
+2. **Files (N of M)** — an overall progress bar plus one row per photo with its own progress bar. Photos upload directly to storage a few at a time rather than all at once, so a large batch on a slow connection keeps moving.
+3. **Submission complete!** — every photo has been received. Click **View Encounter** to open it.
 
-All images have been received by the server. If some images failed to upload during submission, the encounter still exists but with fewer images than intended. You can add missing images later from the [encounter edit page](/web/features/encounters/editing/).
+While the upload is running, finwave keeps you on this page — links elsewhere in the app don't navigate away until the submission completes or you cancel it.
 
 :::tip[Photos may take a moment to appear]
-"Upload complete" means finwave has received the files, but it can take a short while longer for the photos to actually populate in the encounter view — thumbnails are generated, the gallery is built, and the ML pipeline begins streaming results in. For larger encounters this can be a minute or two. **An empty or partially-loaded gallery immediately after upload is normal**, not a failed upload. Refresh the encounter page after a minute if you want to confirm progress; if photos still haven't appeared after several minutes, see [Upload Errors](/web/troubleshooting/upload-errors/).
+"Submission complete" means finwave has received the files. Thumbnails are generated, the gallery is built and the ML pipeline starts after that, so for larger encounters it can be a minute or two before everything shows. **An empty or partially loaded gallery immediately after upload is normal**, not a failed upload. If photos still haven't appeared after several minutes, see [Upload Errors](/web/troubleshooting/upload-errors/).
 :::
 
-### Analysis in progress
+### Cancelling an upload
 
-The ML pipeline is actively processing your images. This typically involves three phases running sequentially:
+While photos are uploading, **Cancel upload** stops the remaining transfers. A dialog shows how many photos have already arrived and offers:
 
-1. **Detection** -- scanning images for identifiable features
-2. **Classification** -- determining body side for each detection
-3. **Identification** -- comparing detections against known individuals
-
-Processing time depends on the number of images and current system load. A typical encounter with 10--50 images completes within a few minutes.
-
-### Analysis complete
-
-All images have been processed by the ML pipeline. You can now review the results in the [annotator](/web/features/annotator/overview/) -- confirming correct predictions, correcting errors, and adding any identifications the model missed.
+- **Keep the N** — keep the photos that already uploaded as an encounter you can finish later
+- **Discard all** — delete the encounter that was just created, including anything already uploaded
+- **Never mind** — carry on uploading
 
 ## Handling failures
 
 ### Image upload failures
 
-If one or more images fail to upload during submission, the progress card offers two options:
+A photo that fails shows **Upload failed** with a retry button on its row. When the batch finishes with failures, the card shows how many failed and offers:
 
-- **Retry Failed** -- attempts to upload the failed files again. Network interruptions or temporary server issues are often resolved by retrying.
-- **Skip & Continue** -- proceeds without the failed files. The encounter is finalized with whatever images were successfully uploaded. You can add the missing images later.
+- **Retry Failed** — try every failed photo again. Network interruptions are usually fixed by a retry.
+- **Skip & Continue** — finish the encounter with the photos that did upload. You can add the missing ones later from the encounter page with **Add images**.
+
+Empty (0-byte) files are rejected as soon as you add them to the form, with a message naming how many were empty.
 
 ### Encounter save failure
 
-If the encounter itself fails to save (e.g., due to a network error or plan limit), no images are uploaded and you remain on the submission form with your data intact. The error message explains what went wrong. Common causes include:
+If the encounter itself can't be saved, no photos are uploaded and you stay on the form with everything you entered. The error message explains what went wrong. Common causes:
 
-- **Network error** -- check your connection and try again
-- **Plan limit reached** -- your population has reached its maximum number of encounters. Contact your administrator about upgrading the plan.
+- **Network error** — check your connection and submit again
+- **Encounter limit reached** — the population has a cap on its number of encounters and has reached it. Contact a population administrator.
+
+If saving the encounter worked but the final step fails, the card says **Finalization failed. You can still view your encounter.** — the encounter and its photos exist; open it to check.
+
+## Processing stages
+
+Once photos arrive, the ML pipeline runs on its own. The analysis-status ring on [encounter cards](/web/features/encounters/browsing/) shows where an encounter is:
+
+| Status | Meaning |
+|---|---|
+| **New** | Photos received; analysis hasn't started yet |
+| **In Progress** | Detection → classification → identification is running |
+| **Finished** | Analysis is done; review the results in the [annotator](/web/features/annotator/overview/) |
+
+Processing time depends on the number of photos and current load; a typical encounter of 10–50 photos finishes within a few minutes.
+
+## Notifications a submission sends
+
+Each of these respects the recipient's notification preferences (user menu → **Settings** → **Notifications**):
+
+- **New encounter** — population administrators and professionals are told once when a new encounter arrives (not the submitter). The e-mail waits until the encounter's preview image is ready so it isn't sent with a blank picture.
+- **Analysis status** — when the encounter's analysis status changes (for example to finished), the submitter and the population's administrators and professionals are told; the person who made the change is skipped.
+- **Comments** — a new top-level comment on your encounter notifies you. See [Comments](/web/features/comments/).
 
 ## Viewing a submitted encounter
 
-Click any submission to open the full encounter detail page. From there you can:
+From the encounter page you can:
 
 - Review ML results in the annotator
-- Edit encounter metadata (if you have permission)
-- Manage the image gallery (delete, find duplicates, set sides)
-- View and add comments
+- Edit encounter details (if you have permission)
+- Add more photos or manage the gallery
+- Read and add comments
 
 ## Related
 
-- [Creating Encounters](/web/features/encounters/creating/) -- the submission form and what each field means
-- [Browsing Encounters](/web/features/encounters/browsing/) -- finding encounters across the population
-- [Annotator Overview](/web/features/annotator/overview/) -- reviewing ML predictions on your submission
-- [Editing Encounters](/web/features/encounters/editing/) -- modifying encounter details after submission
+- [Creating Encounters](/web/features/encounters/creating/) — the submission form and what each field means
+- [Browsing Encounters](/web/features/encounters/browsing/) — finding encounters across the population
+- [Annotator Overview](/web/features/annotator/overview/) — reviewing ML predictions on your submission
+- [Editing Encounters](/web/features/encounters/editing/) — changing encounter details after submission
+- [Gallery Management](/web/features/encounters/gallery-management/) — adding, removing and organising photos

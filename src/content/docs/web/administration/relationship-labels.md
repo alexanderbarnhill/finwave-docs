@@ -6,12 +6,12 @@ sidebar:
 quickRef:
   - "Per-population display labels for the six relationship types — vocabulary changes only, never structural"
   - "Internal type ids (mother-of, father-of, sibling-of, mate-of, association, often-seen-with) stay stable across populations"
-  - "Editor at Settings → Relationship Labels: 6 rows, placeholder shows platform default, leave blank to use default"
-  - "Save persists overrides; saving a row with empty value clears that override and reverts to default"
-  - "Reset all to defaults clears every input field locally — still need to press Save to commit"
-  - "Affects: Catalog Builder edge tooltips, /individuals Relationships buckets, SNA overlay legend, validation report"
-  - "Does NOT affect: stored data, comparison snapshots, dispatch payloads, API, cross-population analyses"
-  - "Bucket headings get cosmetic transforms: trailing ' of' stripped, plural 's' added for multi-row buckets"
+  - "Where: population administration → Settings → Relationship Labels (Annotation group). Population administrators"
+  - "Table: Label (override or default), Type, Shown. Click a row → drawer: Label (max 60 chars) → Save label, or Use default"
+  - "Each save applies immediately. An empty label clears the override"
+  - "Reset all to defaults (top bar) asks first, then saves at once"
+  - "Affects: profile Relations headings, SNA kinship legend, catalog comparison and recovered-relationships list"
+  - "Does NOT affect: Population Graphs (catalog editor), stored data, exports, API, cross-population analyses"
 ---
 
 ## What you'll learn
@@ -29,7 +29,7 @@ The six [Catalog Builder](/web/workbench/catalog-builder/) relationship types ar
 
 | Internal type *(stable)* | Default label | Where the label appears |
 |---|---|---|
-| `mother-of` | Mother of | Edge tooltips, [individual relationships](/web/features/individuals/profiles/#relationships-catalog-driven), SNA kinship overlay legend, validation report |
+| `mother-of` | Mother of | [Profile Relations headings](/web/features/individuals/profiles/#relationships-catalog-driven), SNA kinship legend, catalog comparison |
 | `father-of` | Father of | Same |
 | `sibling-of` | Sibling | Same |
 | `mate-of` | Mate | Same |
@@ -38,45 +38,41 @@ The six [Catalog Builder](/web/workbench/catalog-builder/) relationship types ar
 
 ## Editing labels
 
-Navigate to **Administration > Populations > [your population] > Settings > Relationship Labels**.
+Open population administration → **Settings** → **Relationship Labels** (Annotation group).
 
-The page shows six rows, one per type. Each row displays:
+The table has one row per type:
 
-- The internal type id as a `<code>` chip — read-only, this is what API consumers, comparison snapshots, and cross-population analyses use.
-- A short helper line describing where the label renders.
-- An input field whose **placeholder is the platform default**. Type a value to override; leave empty to fall back to the default.
+- **Label** -- your label, or the platform default marked "Default".
+- **Type** -- the internal type id, which is what exports, the API, comparison snapshots and cross-population analyses use.
+- **Shown** -- where the label appears.
 
-The **Save** action persists the overrides. **Reset all to defaults** clears every input field locally — you still have to press Save to commit.
+Click a row to open **Label for *type***. Type a **Label** (up to 60 characters) and click **Save label**; the change applies immediately. Leave the field empty -- or click **Use default** -- to go back to the platform default.
 
-:::note[Empty fields revert]
-Saving a row with an empty (or whitespace-only) value clears that override and restores the platform default for that type. Saving an entirely empty form clears all overrides at once.
-:::
+**Reset all to defaults** in the top bar (enabled when any override exists) asks "Reset all labels?" and then restores all six defaults at once.
 
 ## What the customisation affects
 
 Customised labels render wherever finwave shows the *display* form of a relationship:
 
-- **Catalog Builder** — edge tooltips and the relationship-type dropdown.
-- **/individuals Relationships section** — bucket headings (with cosmetic transformations: `"Dam of"` → `"Dam"` for the mother bucket; the plural `"s"` is appended for collection buckets so `"Litter mate"` reads as `"Litter mates"`).
-- **SNA kinship overlay legend** — the colour-key strip next to the toggle.
-- **SNA validation report** — per-type recovery card headings ("9 / 11 in same community").
+- **Individual profiles** -- the bucket headings of the **Relations** tab.
+- **Analysis › Social network** -- the kinship overlay legend, the [catalog comparison](/web/workbench/analyses/sna-catalog-compare/) and its list of recovered relationships.
 
 Labels do **not** affect:
 
+- **Population Graphs** (the Catalog Builder), which uses the standard labels.
 - The catalog graph's stored data — the underlying type id is what's persisted.
-- Comparison snapshots, the SNA dispatch payload, or any worker code — internal type ids only.
-- Cross-population imports, the API, or any analytical comparison.
+- Comparison snapshots, exports, the API, or any analytical comparison.
 
 This separation means your customised vocabulary is purely a presentation layer: a population renaming `mate-of` to "Pair-bond" doesn't break a comparison study with another population that uses the platform default. The data stays interoperable; the words don't have to.
 
-## Plural forms in bucket headings
+## Bucket headings on profiles
 
-The /individuals view applies two cosmetic transforms when rendering bucket headings:
+The Relations tab applies two cosmetic transforms when it uses a label as a bucket heading:
 
-- A trailing `" of"` is stripped — `"Mother of"` becomes `"Mother"` because the bucket lists the *partner* of that relationship, not the relationship name itself.
-- An `"s"` is appended for buckets that hold multiple rows (siblings, associations, often-seen-with) when the label doesn't already end in `s`.
+- A trailing `" of"` is stripped for mother, father, sibling and mate -- `"Mother of"` becomes `"Mother"`, because the bucket lists the *partner* of that relationship.
+- An `"s"` is appended for the **sibling** and **association** buckets, which usually hold several rows, when the label doesn't already end in `s`.
 
-Custom labels go through the same transforms. `"Litter mate"` → bucket heading `"Litter mates"`; `"Calf of"` → `"Calf"`; `"Bonded pair"` → `"Bonded pair"` (singular bucket — no transform).
+Custom labels go through the same transforms: `"Calf of"` → `"Calf"`; `"Half-sib"` → `"Half-sibs"`; `"Pair-bond"` stays `"Pair-bond"` (the mate bucket is not pluralised).
 
 ## Related
 

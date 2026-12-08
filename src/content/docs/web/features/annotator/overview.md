@@ -4,89 +4,127 @@ description: "What the annotator does, where it opens from, and the keyboard / m
 sidebar:
   order: 1
 quickRef:
-  - "Workspace overlay opened over an encounter (or review-task / confirmation-queue) page via /annotate/{fileItemId}"
-  - "Layout: Konva image canvas on the left, Material tab group on the right (Annotate, Image Info, Health, Image Meta)"
-  - "Image navigation: ← / → arrow keys (or toolbar buttons) move between an encounter's photos"
-  - "Canvas zoom: mouse wheel — range 0.25× to 6×, factor 1.07 per tick. Pan: mousedown-drag on empty canvas"
-  - "Keyboard: Esc closes (or cancels in-progress label), V toggles box visibility, Delete/Backspace removes selected, Ctrl/Cmd+Z undo, Ctrl/Cmd+Shift+Z (or Ctrl+Y) redo"
-  - "Five permission gates from the workspace: canAnnotate, canEditImageInfo, canManageHealthConcerns, canSuggestNewAnimals, canDownloadOriginalImage"
-  - "Box drag and resize handles are disabled when canAnnotate is false — the canvas is read-only"
+  - "Opens over an encounter, a review task, or the confirmation queue; closing returns you to the same spot in the gallery"
+  - "Canvas on the left; sidebar tabs on the right: Annotate, Image info, Health, Image meta"
+  - "← / → move between photos; Esc closes (or cancels the open label panel); V shows/hides boxes"
+  - "Delete/Backspace removes the selected box; Ctrl/Cmd+Z undo; Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redo"
+  - "Scroll or pinch to zoom (0.25× to 6×); drag empty canvas to pan. Zooming in past 1.5× loads the full-resolution image (HD badge)"
+  - "Toolbar: help, download original (if permitted), prev/next, draw status, box visibility, image adjustments, aspect ratio"
+  - "Image adjustments: brightness, contrast, saturation, sharpness (view only); Rotate left/right saves the image's rotation"
+  - "Changes save automatically — 'Saving…' then 'All changes saved'. Failed saves are kept in the browser and retried"
+  - "Permissions are per population (Settings → Permissions). Defaults: Administrator + Professional annotate, edit image info, manage health concerns, suggest new animals; only Administrators download originals"
 ---
 
 ## What you'll learn
 
 - Where the annotator opens from and what it shows
-- The four sidebar tabs and what each is for
+- The toolbar and the four sidebar tabs
 - Keyboard and mouse controls
+- How saving works
 - Which permissions gate which controls
 
 ## What the annotator is
 
-The annotator is a workspace overlay for reviewing the photos in an encounter and the annotations on them. Each annotation is a labelled bounding box that links a feature on a photo (typically a dorsal fin) to an individual in the population catalog.
+The annotator is a workspace for reviewing the photos in an encounter and the annotations on them. Each annotation is a labelled bounding box that links a feature on a photo (a dorsal fin, eye patch, fluke, etc.) to an individual in the population catalog.
 
-It opens *inside* a parent page rather than as a route of its own. From any of these surfaces you can launch the annotator on a specific photo:
+It opens *over* a parent page rather than replacing it. You can launch it on a specific photo from:
 
-- **Encounter detail** — `encounters/{encounterId}/annotate/{fileItemId}`
-- **Review task** — `review-tasks/{populationId}/{taskId}/annotate/{fileItemId}`
-- **Confirmation queue** (Workbench) — opens annotated reviews inside the queue's workspace outlet
+- **An encounter page** — click a photo in the gallery
+- **A review task** — from the workbench's Review tasks, or a standalone review-task link
+- **The confirmation queue** (workbench) — open a suggestion to review it in context
 
-In all three cases the parent page stays mounted behind the workspace; closing the annotator (Esc or the close button) drops you back where you started.
+The parent page stays mounted behind the workspace. Closing the annotator (Esc or the close button) drops you back where you were, including your position in the encounter gallery.
 
 ## Layout
 
-Two regions side-by-side:
+**Toolbar (top)** — from left to right:
 
-**Canvas (left)** — a Konva stage shows the photo with annotation boxes overlaid. The image fits to the available space and you can pan and zoom independently of the page.
+- **Close** and the photo's file name
+- A save indicator — **Saving…** while changes are in flight ("You can continue editing"), then **All changes saved**
+- An **HD** badge once the full-resolution image is showing (see [Zoom and pan](#zoom-and-pan))
+- **Help** — opens a help-and-shortcuts pane
+- **Download original image** — only shown if you hold the Download Original Image permission
+- **Previous / Next** photo
+- A draw-status icon. Hover it to see why drawing is disabled (no permission, not on the Annotate tab, image still loading, or a label panel is open)
+- **Show / hide boxes** (V)
+- **Image adjustments** (tune icon)
+- **Aspect** — the aspect ratio new boxes are drawn with: 1:1 (default), 4:3, 3:4, 16:9, 12:5, or Free
 
-**Sidebar (right)** — a Material tab group with four tabs:
+**Canvas (left)** — the photo with annotation boxes overlaid. Box outlines are coloured by category.
+
+**Sidebar (right)** — four tabs:
 
 | Tab | What's there |
 |---|---|
-| **Annotate** | The label-box panel for the current selection plus the annotation list grouped by individual |
-| **Image Info** | Image-info panel — IPTC metadata, eyepatch presence, per-individual side flags |
-| **Health** | Health-concern records tied to individuals or annotations |
-| **Image Meta** | Raw image metadata (EXIF / IPTC / XMP) for the current photo |
+| **Annotate** | The label panel (when drawing or relabelling), a collapsible **Crop preview** of the selected box, the annotation list grouped by individual, and — if the population has co-occurrence fusion enabled — the **Co-occurrence Fusion** panel |
+| **Image info** | Photo-level fields: **Single animal**, **Eyepatch present**, **Quality** (None, Noteworthy, Good, Excellent), **Notes**, and links to the individuals identified on the photo. Saved with **Save image info** |
+| **Health** | Health concerns documented on this photo, and open concerns of the individuals on it from other encounters. See [Health Concerns](/web/features/annotator/health-concerns/) |
+| **Image meta** | EXIF, IPTC and XMP data extracted at upload, grouped into Basic, Dates, Credits, Camera and Issues & Inconsistencies |
 
-A toolbar above the canvas exposes Previous / Next photo buttons, a box visibility toggle, image adjustment controls, and a save-state indicator.
+**Eyepatch present** turns on automatically (and locks) when the photo has an eye-patch box.
+
+On the **Image meta** tab, photos imported from a catalog organised in per-individual folders show **Subject individuals** — the individual(s) the photo was filed under at import. A **Re-extract** button appears when a photo has very little metadata, and the copy button copies the raw metadata as JSON.
+
+### Image adjustments
+
+The tune button opens a panel with **Brightness**, **Contrast**, **Saturation** and **Sharpness** sliders and a **Reset** button. These change only how the photo looks on your screen — the stored image is untouched.
+
+If you can edit image information, the same panel has **Rotate left / Rotate right** buttons and a rotation readout. Rotation is saved on the photo (in 90° steps) for everyone, so photos shot sideways display upright. Boxes keep their position on the photo — rotation doesn't change any stored box.
 
 ## Keyboard and mouse model
 
 ### Photo navigation
 
-- **← / →** move to the previous / next photo in the encounter
-- **Esc** closes the annotator (or, if you're in the middle of labelling a fresh box, cancels just that pending label)
+- **← / →** — previous / next photo in the encounter (wraps around at the ends)
+- **Esc** — closes the label panel if it's open, otherwise closes the annotator
 
-### Canvas
+Shortcuts are ignored while you're typing in a text field, so typing an identifier won't move you to another photo.
 
-- **Mouse wheel** — zoom centred on the cursor. Scale clamps to `[0.25, 6]`, with a factor of `1.07` per wheel tick
-- **Click-drag on empty canvas** — pan the stage
-- **Click a box** — select that annotation; its label panel populates the right side
+### Zoom and pan
 
-### Selection actions
+- **Mouse wheel / two-finger scroll** — zoom centred on the pointer, between 0.25× and 6×
+- **Pinch** — on touchscreens and trackpads (including Safari)
+- **Drag on empty canvas** — pan
 
-- **Delete** or **Backspace** — remove the currently selected annotation
-- **V** — toggle box visibility on the canvas (without changing any data)
-- **Ctrl/Cmd+Z** — undo. If a label is in progress, undo cancels the in-flight label first
+The canvas starts with a lighter version of the photo. When you zoom in past 1.5×, the full-resolution image is fetched and swapped in; the toolbar shows **Loading HD…** and then **HD**.
+
+### Selection and editing
+
+- **Click a box** — select it; the crop preview and list highlight follow
+- **Delete** or **Backspace** — delete the selected annotation
+- **V** — show or hide all boxes (display only)
+- **Ctrl/Cmd+Z** — undo. If a label panel is open, this cancels it instead
 - **Ctrl/Cmd+Shift+Z** or **Ctrl/Cmd+Y** — redo
+
+Drawing boxes is covered in [Manual Annotations](/web/features/annotator/manual-annotations/).
+
+## How saving works
+
+There is no Save button for annotations. Every change — a new box, a resize, a confirm, a relabel, a delete — is queued and sent to the server automatically a moment after you make it. You can keep working while it saves.
+
+If a save fails (for example, a dropped connection), the change is kept in your browser and retried with increasing back-off. After repeated failures you'll see "Failed to save annotation. Changes are preserved locally."; pending changes are replayed the next time the annotator loads (within an hour).
+
+Image info fields are the exception: they're saved with the **Save image info** button on the Image info tab.
 
 ## Permissions
 
-Five permission flags from the workspace state determine what the annotator allows. The UI hides or disables controls according to these:
+What you can do is set per population by its administrators under **Population administration → Settings → Permissions**. The annotator hides or disables controls you don't hold:
 
-| Flag | What it gates |
-|---|---|
-| `canAnnotate` | Drawing, dragging, resizing, deleting boxes; creating or editing annotations |
-| `canEditImageInfo` | Edits in the Image Info tab |
-| `canManageHealthConcerns` | Edits in the Health tab |
-| `canSuggestNewAnimals` | Suggesting a new individual when labelling a box rather than picking an existing one |
-| `canDownloadOriginalImage` | Access to the original full-resolution image (defaults to admin-only via PermissionSettings on the backend) |
+| Permission | What it gates | Default roles |
+|---|---|---|
+| **Create / Edit Annotations** | Drawing, moving, resizing, relabelling, confirming and deleting boxes | Administrator, Professional |
+| **Edit Image Information** | Editing and saving the Image info tab; rotating the photo | Administrator, Professional |
+| **Manage Health Concerns** | Adding, editing and following up concerns on the Health tab | Administrator, Professional |
+| **Suggest New Animals** | Registering a new individual from the label panel | Administrator, Professional |
+| **Download Original Image** | The toolbar's download button | Administrator |
 
-When `canAnnotate` is off, the canvas becomes read-only — boxes don't drag, the transformer doesn't attach, and the toolbar's draw entry is disabled. You can still pan, zoom, switch photos, and inspect metadata.
+Without the annotate permission the canvas is read-only: boxes don't drag or resize, the list has no action buttons, and drawing is disabled. You can still pan, zoom, switch photos, and read every tab.
 
 ## Related
 
-- [Confirming Predictions](/web/features/annotator/confirming/) — what the Confirm action does on a machine-generated annotation
-- [Editing Annotations](/web/features/annotator/editing/) — resize, relabel, change side or category
+- [Confirming Predictions](/web/features/annotator/confirming/) — confirming a model's suggestion
+- [Editing Annotations](/web/features/annotator/editing/) — resize, relabel, change side or category, remove an ID, delete
 - [Manual Annotations](/web/features/annotator/manual-annotations/) — drawing a fresh box when the model missed something
+- [Health Concerns](/web/features/annotator/health-concerns/) — recording and following up health observations
 - [Annotations](/web/core-concepts/annotations/) — what an annotation is in the data model
 - [Confirmation Queue](/web/features/confirmation-queue/) — the prioritised review surface that often launches into the annotator

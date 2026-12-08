@@ -4,90 +4,67 @@ description: "Configure which roles can access each Workbench tool"
 sidebar:
   order: 3
 quickRef:
-  - "Population-admin only setting at Administration → Workbench Access"
-  - "Matrix of tools (rows) × non-admin roles (columns: Professional, Expert, Novice)"
-  - "Administrators always have full access — they aren't shown in the matrix and can't be restricted"
-  - "Defaults on Pro upgrade: Professionals get every tool, Experts and Novices get nothing"
-  - "Changes take effect on next page load — users see the Workbench section appear/disappear"
-  - "Revoking access keeps in-progress work intact (e.g., assigned Review Queue tasks remain)"
-  - "Requires finwave Pro. Free tier hides the section for non-admins; admins see locked tools + upgrade prompt"
-  - "Permission grants survive plan downgrades — re-upgrading restores the same matrix"
+  - "Where: population administration → Settings → Workbench access (General group). Population administrators"
+  - "Matrix: tools (rows) × roles (Administrator, Professional, Expert, Novice). Administrator column is always on and locked"
+  - "Five grants: Catalog Builder, Review Queue, Social Network Analysis, Discovery Curve, Population Composition"
+  - "Capture history has no grant of its own — it follows Social Network Analysis"
+  - "Each checkbox saves the whole matrix immediately — no Save button"
+  - "Until you change anything, Professionals implicitly get every tool even though the boxes look unchecked"
+  - "First change writes the matrix as shown — re-check what Professionals should keep. Unchecking everything restores the default"
+  - "People assigned to an annotation campaign get the Review Queue regardless of the matrix"
+  - "Requires finwave Pro (workbench feature). Grants are kept if the plan lapses"
 ---
 
 ## What you'll learn
 
-- How the Workbench permission model works
-- How to use the permission matrix to grant or revoke tool access
-- What the default permissions are
-- How plan status affects permissions
+- How the Workbench permission matrix works
+- What the defaults are, and a gotcha when you first change them
+- How plan status affects access
 
 ## Who can configure Workbench access?
 
-Only population administrators can view and modify Workbench access settings. You will find this page under **Administration > Workbench Access** within your population.
+Population administrators configure it in population administration under **Settings › Workbench access** (in the General group). Platform administrators can open it for any population.
 
 :::note
-This page is about configuring who can use Workbench tools. If you are looking for information about what the Workbench tools do, see the [Workbench Overview](/web/workbench/overview/).
+This page is about configuring who can use Workbench tools. For what the tools do, see the [Workbench Overview](/web/workbench/overview/). For other actions (annotating, managing encounters, downloading originals…), see **Settings › Permissions** in [Population Settings](/web/administration/population-settings/#permissions).
 :::
 
 ## The permission matrix
 
-The Workbench Access page presents a checkbox matrix with tools on the rows and non-admin roles on the columns. Each checkbox controls whether members with that role can access that tool.
+"Control which roles can access each Workbench tool. Population administrators always have access to all tools."
 
-<!-- screenshot: Workbench Access permission matrix showing tools grouped by category with checkboxes for Professional, Expert, and Novice roles -->
+The matrix lists the tools as rows and the roles as columns: **Administrator**, **Professional**, **Expert**, **Novice**. The Administrator column is always checked and can't be changed.
 
-Tools are grouped by category:
+| Tool |
+|------|
+| Catalog Builder |
+| Review Queue |
+| Social Network Analysis |
+| Discovery Curve |
+| Population Composition |
 
-| Category | Tools |
-|----------|-------|
-| **Catalog** | Catalog Builder |
-| **Review** | Review Queue |
-| **Analysis** | Social Network Analysis, Discovery Curve, Composition Analysis |
+**Capture history** has no grant of its own: members who have Social Network Analysis can also export capture histories.
 
-For each tool, you can enable or disable access independently for three roles:
-
-- **Professional** -- experienced researchers trusted with significant data access
-- **Expert** -- skilled contributors with reliable data submissions
-- **Novice** -- new or casual contributors with basic access
-
-Administrators are not shown in the matrix because they always have full access to every Workbench tool. There is no way to restrict administrator access.
+Each checkbox saves as soon as you click it ("Saving..."). Changes take effect on the member's next page load. In the Workbench, tools a member can't use stay listed but locked, with the reason: their role has no access, or the tool isn't on the population's plan.
 
 ## Default permissions
 
-When a population is created or upgraded to Pro, the default permissions are:
-
-| Tool | Professional | Expert | Novice |
-|------|:---:|:---:|:---:|
-| Catalog Builder | Granted | Not granted | Not granted |
-| Review Queue | Granted | Not granted | Not granted |
-| Social Network Analysis | Granted | Not granted | Not granted |
-| Discovery Curve | Granted | Not granted | Not granted |
-| Composition Analysis | Granted | Not granted | Not granted |
-
-Professionals receive access to all tools by default. Experts and novices start with no Workbench access. You can adjust these from the permission matrix at any time.
-
-## Making changes
-
-Toggle the checkboxes to grant or revoke access, then save. Changes take effect immediately -- affected users will see the Workbench section appear or disappear in their navigation on their next page load.
+Until you change the matrix, a population uses the defaults: **Professionals have every tool; Experts and Novices have none.**
 
 :::caution
-Revoking access to a tool does not delete any data or in-progress work. For example, removing a user's Review Queue access does not delete their assigned tasks. If you restore access later, their tasks will still be there.
+In this default state the matrix shows every Professional box unchecked, even though Professionals do have access. Your first click saves the matrix exactly as shown, so Professionals then keep only the tools that are checked. When you start customizing, check every tool Professionals should keep. If you later uncheck every box, the population goes back to the defaults.
 :::
 
-When you grant a role access to at least one tool, members with that role will see the Workbench section in the population sidebar. They will only see links to the specific tools they have access to. If you revoke all tool access for a role, the Workbench section disappears entirely for those members.
+Revoking access does not delete any data or in-progress work. For example, removing a role's Review Queue access does not delete their assigned tasks; if you restore access later, the tasks are still there.
+
+## Other ways to get Workbench tools
+
+- Anyone assigned to an **annotation campaign** gets the Review Queue for it, whatever the matrix says.
+- People a **dataset** has been shared with see **Datasets** in their Workbench, even without a population.
 
 ## Pro plan requirement
 
-Workbench access requires the population to be on the finwave Pro plan. If the population is on the Free tier:
-
-- Administrators see the Workbench section with locked tool entries and an upgrade prompt
-- Non-admin users do not see the Workbench section at all
-- Permission grants that you have configured are preserved even if the plan lapses
-
-This means you do not need to reconfigure permissions if you temporarily downgrade and later re-upgrade. Your permission settings are retained and take effect again as soon as the Pro plan is active.
-
-:::tip
-If you are evaluating whether to upgrade to Pro, you can review the available tools in the [Workbench Overview](/web/workbench/overview/) to understand what your team would gain access to.
-:::
+Workbench tools are part of finwave Pro. Members without the workbench feature don't see the Workbench in the navigation. The grants you configure are kept if the plan lapses and take effect again when it is active.
 
 ## Related
 

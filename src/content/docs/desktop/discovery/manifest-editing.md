@@ -1,123 +1,151 @@
 ---
 title: "Manifest Editing"
-description: "Adjusting rules, previewing, and approving manifests"
+description: "The manifest page: approval checklist, tabs, encounter editor and approving"
 sidebar:
   order: 3
 quickRef:
-  - "Editor has two panels: field configuration (left) + preview (right)"
-  - "Field sources: Date (EXIF/folder/file), Location (EXIF/folder/IPTC), GPS (EXIF/spreadsheet), Photographer (IPTC/EXIF/folder), Individuals (folder/file/IPTC)"
-  - "Date formats supported: YYYY-MM-DD, YYYYMMDD, DD-MM-YYYY, MM-DD-YYYY plus underscore/dot variants"
-  - "Path patterns use a segment syntax — editor shows sample paths from your scan to test the pattern"
-  - "ID verifier from your population auto-loads as compiled regex with example matches"
-  - "Preview generates ≤20 sample encounters with field coverage stats — run before approving"
-  - "Each save creates a new version. Approve locks rules + records user/timestamp. Revert to draft is allowed"
-  - "Approval doesn't upload anything — onboarding is a separate (forthcoming) step"
+  - "Header: Tree view, Approve (draft) or Go to Sync (approved), Sources & rules, and More actions (⋮)"
+  - "Approval checklist: organizations match photographers, photographers mapped, locations with GPS (held back if failing); identifiers in catalog, low-confidence reviewed (optional)"
+  - "Failing required checks hold those encounters back from sync; Approve is only blocked when every encounter is held back"
+  - "Tabs: Encounters, Photographers, Individuals, Locations, Attribution, Field rules"
+  - "Click an encounter to edit date, location (search, type coordinates or click the map), photographer, individuals, organizations, license"
+  - "Tree view: Skip a folder (keep, don't sync), Exclude it, or move it to another or a new encounter"
+  - "Approve opens 'Review before approving': tick which encounters sync, then Approve vN with N encounters"
+  - "More actions: switch version, Regenerate preview / Revert to draft, copy or send rules and preview, export, delete"
 ---
 
 In this guide you will learn:
 
-- How the manifest editor is structured
-- How to configure field sources for each encounter property
-- How path patterns and ID verifier integration work
-- How to preview, approve, and version manifests
+- How the manifest page is laid out
+- How to use the approval checklist
+- How to fix encounters, locations and folders
+- How to approve a manifest
 
-## The manifest editor
+## The manifest page
 
-The manifest editor is where you define how your data maps to finwave encounters. Each manifest is linked to a scan job and a population, and consists of field mapping rules that tell the client where to find each encounter property -- dates, locations, photographer names, and individual IDs.
+Open a manifest from the sidebar, or with **Generate manifest** / **Open manifest** on a scan page. The header shows the population, the scan name, the version (for example `v2`) and its status: **Draft**, **Approved**, **Synced** or **Superseded**.
 
-The editor has two main areas: the **field configuration panel** on the left, and the **preview panel** on the right.
+Header actions:
 
-## Field sources
+- **Tree view** -- the folder tree and the encounters built from it. See [Folders and the tree view](#folders-and-the-tree-view).
+- **Approve** (drafts) -- opens [Review before approving](#approving). Hover it for the reason if it is disabled.
+- **Go to Sync** (approved versions) -- opens the Sync page.
+- **Sources & rules** -- the data sources, the source trust order, identifier verification and identifier alias rules. See [Sources and rules](#sources-and-rules).
+- **More actions** (⋮) -- switch between versions; **Regenerate preview** (drafts) or **Revert to draft** (approved); **Copy rules as JSON**, **Send rules to finwave**, **Copy preview as JSON**, **Send preview to finwave**; **Export manifest file**; **Delete manifest**.
 
-For each encounter property, you choose a **source** that tells the client where to extract the value from. The available sources vary by field.
+When a manifest is first opened, finlaunch builds a **preview** of its encounters. Progress shows on the Encounters tab and in the task center.
 
-### Date and time
+## The approval checklist
 
-| Source | How it works |
-|--------|-------------|
-| EXIF | Uses DateTimeOriginal or DateTimeDigitized from image EXIF data |
-| Folder name | Extracts a date from the folder name using a path pattern and date format |
-| File name | Extracts a date from the image file name using a path pattern and date format |
+**Before you approve** (titled **Approval checklist** on approved versions) lists what still needs attention. Click an item to jump to the tab that fixes it.
 
-When using folder or file name sources, you also select a **date format** to tell the client how to parse the extracted string. Supported formats include `YYYY-MM-DD`, `YYYYMMDD`, `DD-MM-YYYY`, `MM-DD-YYYY`, and variants with underscores or dots as separators.
+| Check | Required | When it fails |
+|-------|----------|---------------|
+| Organizations match their photographers | Yes | Encounters assigned to an organization their photographer is not a member of |
+| Every photographer maps to a finwave user | Yes | Names not mapped yet, or encounters with no photographer and no default |
+| Every encounter has a location with coordinates | Yes | Encounters missing a location name or GPS point |
+| Individual identifiers match the catalog | Optional | Identifiers not in the population catalog are left off on sync |
+| Low-confidence encounters reviewed | Optional | Low-confidence encounters nobody has opened and saved or marked reviewed |
 
-### Location
+Encounters that fail a required check are **held back**: they are left out of the sync while the rest of the manifest can still be approved. **Approve** is only disabled while checks are still running, or when every encounter is held back. Passed checks collapse into a **Passed** row.
 
-| Source | How it works |
-|--------|-------------|
-| EXIF | Uses GPS coordinates from image EXIF data |
-| Folder name | Extracts a location name from the folder path using a path pattern |
-| IPTC | Uses the Location or City field from IPTC metadata |
+Next to the checklist, **This manifest** shows the encounter, image, photographer and individual counts, the date range, the source scan and, once approved, who approved it.
 
-### GPS coordinates
+## Tabs
 
-| Source | How it works |
-|--------|-------------|
-| EXIF | Uses GPS latitude and longitude from image EXIF data |
-| Spreadsheet | Maps latitude and longitude from spreadsheet columns you select |
+### Encounters
 
-When using the spreadsheet source, you choose which columns contain the latitude and longitude values from the columns detected during discovery.
+Every encounter with its date, location, photographer, image count, individuals, license and confidence. An icon at the start of each row shows its most important problem (for example unresolved photographer, no date, no location, or an identifier not in the catalog).
 
-### Photographer
+Filter chips narrow the list: **All**, **Needs review**, **Unresolved photographer**, **No location**, **Unknown individual**, **Outside organization**, **Low confidence, not reviewed**, **Reviewed**, and (once approved) **Skipped on sync**. With the low-confidence filter on, **Mark N reviewed** clears that checklist item for the encounters shown. Search matches date, location and photographer. Click a row to open the encounter editor.
 
-| Source | How it works |
-|--------|-------------|
-| IPTC | Uses the Creator or Caption field from IPTC metadata |
-| EXIF | Uses the Artist field from EXIF data |
-| Folder name | Extracts a photographer name from the folder path using a path pattern |
+### Photographers
+
+Maps every photographer name found in the data to a finwave user. See [Photographer Resolution](/desktop/discovery/photographer-resolution/).
 
 ### Individuals
 
-| Source | How it works |
-|--------|-------------|
-| Folder name | Extracts individual IDs from folder names using a path pattern |
-| File name | Extracts individual IDs from file names using a path pattern |
-| IPTC | Extracts IDs from the Caption or Keywords IPTC fields |
+Matches identifiers found in folder names, file names and spreadsheets against the population catalog. See [Individuals and the Catalog](/desktop/discovery/individual-resolution/).
 
-:::tip
-Manifest-level rules apply to the whole scan. If discovery misses an individual on a single encounter (typo, mixed case, individual not in the folder name), you can add or remove individuals on that encounter directly in the [pre-sync review chip grid](/desktop/onboarding/pre-sync-review/#editing-known-individuals) without touching the manifest rules.
-:::
+### Locations
 
-## Path patterns
+Groups encounters by location, showing where each location came from, how many encounters use it and its coordinates. Every encounter needs a location name **and** GPS coordinates to sync.
 
-When a field source is set to "folder name" or "file name," you define a **path pattern** that tells the client which part of the path contains the relevant data. Path patterns use a segment-based syntax to match directory levels and extract values.
+- **Set coordinates** on a named location that has no GPS point, or **Change** one that does.
+- **Set one location for** **All encounters**, **Missing location**, or **Selected** encounters you choose, then **Select location**. Setting a location for all encounters replaces existing ones; encounters you edited one by one keep their own. **Undo** reverses the last batch.
 
-For example, if your folders are structured as `/Photos/2024/2024-07-15_HaroStrait/`, you would define a pattern that extracts the date from the third segment.
+Pick a location by searching locations already on finwave or typing a new name, then click the map to place the point or type the latitude and longitude.
 
-The editor shows sample paths from your scan results so you can see what the pattern matches.
+### Attribution
 
-## ID verifier integration
+Which organizations the encounters are submitted under and which license they carry. See [Attribution and Licenses](/desktop/discovery/attribution-and-licenses/).
 
-If your population has an identifier verifier configured (defining the format of individual ID codes like `T002B` or `J047`), the manifest editor automatically loads it and compiles a regex pattern. This pattern is used to extract and validate individual IDs from whatever source you choose (folder names, file names, or IPTC data).
+### Field rules
 
-The editor shows the compiled regex and example IDs that the pattern would match.
+How each field (date, location name, GPS coordinates, photographer, individuals and encounter grouping) is derived, in priority order, and the share of encounters it filled. For fusion manifests the order is changed in **Sources & rules**. For older rule-based manifests, **Edit rules** opens the field rule editor, where each field's source can be EXIF, IPTC, folder name, file name, spreadsheet columns, manual or none. Folder and file name sources use a path pattern and a date format such as `YYYY-MM-DD`, `YYYYMMDD`, `DD-MM-YYYY` or `MM-DD-YYYY`. Change a rule and regenerate to apply it.
 
-## Previewing the manifest
+## Editing an encounter
 
-Click **Preview** to generate a sample of up to 20 encounters using your current field mappings. The preview shows:
+Click an encounter to open the editor. You can change:
 
-- **Sample encounters** with all mapped fields visible
-- **Field coverage statistics** -- what percentage of encounters have a value for each field
-- How each field was extracted (which source provided the value)
+- **Date** (required)
+- **Photographer** (required)
+- **Location** (required) -- search, type coordinates, or click the map
+- **Individuals** -- add animals from the population catalog; catalog matches show in green. Add missing animals on the Individuals tab first
+- **Organizations** -- organizations you belong to; the photographer must also be a member of each one
+- **License** -- or **Use derived licence** to go back to the automatic license
 
-Review the preview to verify your mappings are producing correct results before approving.
+**Where each value came from** shows the source of each field. Saving a low-confidence encounter marks it reviewed. On approved manifests, **Include in sync** / **Skip on sync** controls whether the encounter syncs.
 
-## Versioning
+Editing an approved version creates a new draft version; the approved version stays as it is.
 
-Manifests support versioning. Each time you save changes, a new version is created. You can view all versions of a manifest for a given scan job, and each version shows its status (draft or approved).
+## Folders and the tree view
 
-The sidebar shows the active manifest version for each scan job, along with the encounter count badge if a preview has been generated.
+**Tree view** shows the scanned folders next to the encounters built from them. On a draft, each folder's menu offers:
 
-## Approving the manifest
+- **Skip (keep, don't sync)** -- the folder stays in its encounter but its images are not synced.
+- **Exclude (wrong or irrelevant)** -- detaches the folder from its encounter.
+- **Move to an encounter…** -- then click the encounter to move it into.
+- **Move to a new encounter**.
+- **Undo skip** / **Undo exclude**.
 
-When you are satisfied with the mapping, click **Approve** to finalize the manifest. Approval records your username and a timestamp. You can revert an approved manifest back to draft if you need to make further changes.
+Skipped folders stay on disk and are not onboarded. Excluded folders leave this and future versions. An image belongs to only one encounter. Folder changes regenerate the preview, and are locked once the manifest has been synced.
 
-:::note
-Approving a manifest does not trigger any uploads. It only finalizes the mapping rules. Upload functionality will be available when [onboarding](/desktop/onboarding/overview/) ships.
-:::
+## Moved or missing files
+
+If files were moved, renamed or deleted after the scan, a banner shows how many. Click **See files** to list them by folder. In that drawer:
+
+- **Re-run discovery** searches the scan's folders for each file by name and size, or for a renamed file by size, EXIF capture time and camera, and re-links the ones it finds without creating a new version.
+- **Look in another folder** searches a folder outside the scan.
+- **Check again** and **Copy file list** are also available.
+
+Files still missing are skipped on sync.
+
+## Sources and rules
+
+The **Sources & rules** drawer shows:
+
+- **Data sources** -- how many images and spreadsheets feed the manifest, and how each spreadsheet is used.
+- **Source trust order** (fusion manifests) -- drag sources or use the arrows to reorder, then **Save order and regenerate**. Applies to this manifest only; locked on approved versions.
+- **Identifier verification** -- the population's ID format. Shared by every manifest in the population.
+- **Identifier alias rules** -- collapse identifier variants (for example `ML001` / `MR001` to `M001`, recording the side) with a live tester. Shared with the web app's population settings; saving needs a population administrator or professional role.
+
+## Approving
+
+When the checklist is ready, click **Approve**. **Review before approving** lists every encounter:
+
+- Encounters missing a photographer, location or date start unticked and are held back; ready encounters are ticked.
+- **Select all**, **Only ready** and **Include flagged** change the selection; filter by **All**, **Ready** or **Flagged**.
+- Select an encounter to see thumbnails, its fields and their sources, and **Include in sync** or **Hold back from sync**. **Fix fields in the encounter editor** opens the editor.
+
+The footer shows how many encounters will sync and how many are held back. Click **Approve vN with N encounters**. finlaunch approves the version, prepares the encounters for sync and marks the ticked ones to sync. Nothing is uploaded at this point. When it finishes you are back on the manifest page, with a shortcut to **Go to Sync**.
+
+Approving registers a summary of the manifest (version, grouping rules, and encounter and image counts) with finwave, where population administrators can see it. To fine-tune individual encounters after approval, use the [pre-sync review](/desktop/onboarding/pre-sync-review/).
 
 ## Related
 
-- [Manifesting](/desktop/discovery/manifesting/) -- how manifests are generated and the iterative workflow
-- [Discovery](/desktop/discovery/discovery/) -- how scan results feed into manifesting
-- [Directory Management](/desktop/discovery/directory-management/) -- version history, rescanning, and re-manifesting
+- [Manifesting](/desktop/discovery/manifesting/) -- how encounters are built and versions work
+- [Photographer Resolution](/desktop/discovery/photographer-resolution/) -- the Photographers tab
+- [Individuals and the Catalog](/desktop/discovery/individual-resolution/) -- the Individuals tab
+- [Attribution and Licenses](/desktop/discovery/attribution-and-licenses/) -- the Attribution tab
+- [How Sync Works](/desktop/sync/how-sync-works/) -- what happens after approval

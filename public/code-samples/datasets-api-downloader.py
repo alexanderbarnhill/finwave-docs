@@ -4,29 +4,36 @@ finwave datasets API — sample downloader.
 
 Demonstrates the full handshake → download → verify flow:
 
-    1. POST your API key + dataset version id  (handshake)
-    2. Receive a short-lived SAS URL + content fingerprint
-    3. Stream the zip from Azure Blob Storage
-    4. Re-hash the bytes and verify the digest matches
+    1. GET the handshake with your API key + dataset version id
+    2. Receive the content fingerprint plus EITHER
+         - a short-lived download URL for a zip (detector datasets), OR
+         - `manifestJson`: a manifest whose items each carry a pre-signed `Url`
+           (identification / training datasets)
+    3. Download the zip, or every item in the manifest
+    4. Check the fingerprint
 
 The handshake bumps a server-side download counter for audit, but the actual byte
 transfer goes directly between you and Azure. Each call mints a fresh SAS — re-call
 the handshake whenever the URL expires (default 4 hours).
 
-Three independent kill-switches gate every handshake:
+Independent checks gate every handshake:
     - The dataset.api feature flag (global)
     - Your API key validity (per-user)
     - Your per-dataset grant (per-dataset, with optional expiry)
+    - The dataset itself (unregistered or deleted datasets answer 410 DATASET_UNAVAILABLE)
 Any one of these can be revoked instantly by an admin; existing SAS URLs may complete
 in flight (worst case: SAS lifetime tail, default 4h).
 
 Usage:
     python datasets-api-downloader.py \\
         --base-url https://app.finwave.io \\
-        --api-key fwds_... \\
+        --api-key <your key> \\
         --dataset-version-id 8b91... \\
         --format Coco \\
-        --output ./dataset.zip
+        --output ./dataset
+
+--output is the zip path for zip datasets, or a directory for manifest datasets
+(the manifest is saved as manifest.json and each item is downloaded beside it).
 
 Requires: requests (pip install requests). Standard library otherwise.
 """
@@ -73,7 +80,7 @@ def handshake(base_url: str, api_key: str, dataset_version_id: str, fmt: str) ->
         401: "Invalid or missing API key.",
         403: "API key valid, but lacks dataset:download scope or no grant on this dataset.",
         404: "Dataset version (or requested format) not found.",
-        410: "Grant has expired.",
+        410: "Grant has expired, or the dataset is no longer available (see detail).",
         503: "The dataset.api feature is disabled. Ask an admin to re-enable it for your account.",
     }
     msg = status_messages.get(response.status_code, f"HTTP {response.status_code}")
@@ -108,14 +115,46 @@ def hash_file(path: Path) -> str:
     return hasher.hexdigest()
 
 
+def download_manifest(manifest_json: str, expected_fp: str, out_dir: Path) -> int:
+    """Manifest datasets: save the manifest, then fetch every item's pre-signed Url."""
+    import json
+    manifest = json.loads(manifest_json)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    items = manifest.get("Items") or []
+    print(f"-> Manifest with {len(items)} items; downloading into {out_dir}")
+    skipped = 0
+    for i, item in enumerate(items, 1):
+        url = item.get("Url")
+        key = item.get("BlobKey")
+        if not url or not key:
+            skipped += 1  # no URL minted for this item; the server leaves it out
+            continue
+        target = out_dir / "items" / key
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            continue  # resume support: re-run the script after the URLs expire
+        with requests.get(url, stream=True, timeout=DOWNLOAD_TIMEOUT) as r:
+            r.raise_for_status()
+            with target.open("wb") as fp:
+                for chunk in r.iter_content(chunk_size=CHUNK_SIZE):
+                    fp.write(chunk)
+        print(f"  {i:>6} / {len(items)}", end="\r", flush=True)
+    print()
+    if skipped:
+        print(f"   {skipped} item(s) had no download URL and were skipped.")
+    print(f"   Fingerprint from handshake: {expected_fp}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base-url", required=True, help="finwave Hub base URL, e.g. https://app.finwave.io")
     parser.add_argument("--api-key", required=True, help="Your API key (X-API-KEY header value)")
     parser.add_argument("--dataset-version-id", required=True, help="The frozen dataset version id")
-    parser.add_argument("--format", default="Coco", choices=["Coco", "Yolo"],
+    parser.add_argument("--format", default="Coco", choices=["Coco", "Yolo", "PascalVoc"],
                         help="Export format (default: Coco)")
-    parser.add_argument("--output", required=True, type=Path, help="Where to write the downloaded zip")
+    parser.add_argument("--output", required=True, type=Path, help="Zip path (zip datasets) or directory (manifest datasets)")
     parser.add_argument("--skip-verify", action="store_true",
                         help="Skip SHA-256 verification (not recommended)")
     args = parser.parse_args()
@@ -132,6 +171,10 @@ def main() -> int:
     print(f"   Format:          {payload['format']}")
     print(f"   Fingerprint:     {expected_fp}")
     print(f"   SAS expires at:  {sas_expires}")
+
+    manifest_json = payload.get("manifestJson")
+    if manifest_json:
+        return download_manifest(manifest_json, expected_fp, args.output)
 
     print(f"-> Downloading to {args.output}")
     args.output.parent.mkdir(parents=True, exist_ok=True)

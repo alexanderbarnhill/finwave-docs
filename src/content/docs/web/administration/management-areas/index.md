@@ -11,6 +11,8 @@ quickRef:
   - "Each layer contributes 0 or 1 assignments per encounter, never more"
   - "Three workflows: Import GeoJSON (DFO/NOAA datasets), Draw on map (custom zones), Paste GeoJSON (small surgical edits)"
   - "Each layer has two independent toggles: Active (assigns) and Show on encounter map (renders). Can assign silently in background"
+  - "Where: population administration → Analysis & ML → Management Areas (only shown when your plan includes management areas)"
+  - "Read-only Study Area panel on top: drawn study area + auto convex hull of located sightings, with layer overlays"
 ---
 
 ## What you'll learn
@@ -53,7 +55,9 @@ When an encounter has GPS coordinates, finwave checks every active management-ar
 - **Import a layer from a GeoJSON file** — pull in DFO PFMAs from BC Data Catalogue, or NOAA stocks, or a colleague's shapefile.
 - **Draw your own polygons on a map** — click points to define a custom zone.
 - **Edit existing polygons** by dragging vertices.
-- **See all your layers stacked at once** in the **Overlap Viewer** to sanity-check that boundaries align.
+- **See all your layers stacked at once** in the **Overlap viewer** to sanity-check that boundaries align.
+- **Filter encounters by area** -- the encounters page's search filters include management areas; picking an area that has sub-areas includes the encounters in all of them.
+- **Restrict a social network analysis** to one or more areas, either to measure ties only from encounters inside the areas, or to choose which animals appear (those seen in the areas).
 
 Read on:
 
@@ -65,6 +69,16 @@ Read on:
 
 ## Where to find it
 
-In the FinWave web app: open your population's administration page, then click **Management Areas** in the left sidebar. The page lists every layer in the population.
+In the finwave web app: open your population's administration, then click **Management Areas** in the **Analysis & ML** group of the left rail. The entry only appears when your plan includes management areas. The page (titled **Management Area Layers**) lists every layer in the population, with toolbar buttons **Overlap viewer**, **Recompute all** and **New layer**.
+
+Population administrators manage management areas; platform administrators can manage them in every population.
+
+## The study area
+
+Above the layer list sits a read-only **Study Area** panel ("View only"):
+
+- **Drawn study area** -- the boundary drawn when the population was requested. Populations created from a single point have none.
+- **Convex hull** (marked "auto") -- an outline computed from the population's located sightings, with its area in km². It needs at least three sightings with real coordinates.
+- **Overlay layers** -- a toggle per management-area layer, so you can compare your areas with the study area.
 
 ![The Management Areas section on a population's administration page, listing two layers (DFO PFMAs and Internal Study Areas) with their area counts and per-layer toggles.](/screenshots/web/management-areas/01-layer-list.png)

@@ -6,13 +6,14 @@ sidebar:
 quickRef:
   - "Core principle: history can tolerate uncertainty, the image corpus cannot"
   - "Four tiers: 0 Attested, 1 ModelSuggested, 2 ModelCorroborated, 3 Confirmed"
-  - "Attested = contributor claim, no bounding box, no image extracted, but appears in sighting history"
-  - "ModelSuggested = ML guess with no corroboration; lives in confirmation queue, NOT in sighting history"
+  - "Attested = contributor report (desktop client list, photo caption, filename/folder ID), no box, no crop, but in sighting history"
+  - "ModelSuggested = ML guess with no corroboration; review it in the annotator. NOT in sighting history"
   - "ModelCorroborated = ML + Attested agree above threshold. In history but no image extraction"
   - "Confirmed = human-verified bounding box + identity. Only tier that extracts crops into the image corpus"
   - "Tiers only promote upward. To 'demote' you delete and recreate at the correct tier"
   - "Same animal can have multiple tiers per encounter (e.g. Attested + Confirmed) — they merge on promotion"
-  - "UI icons: confirmed = pill, attested = person, corroborated = sparkle, suggested = question mark"
+  - "Confirmation queue (Workbench) lists ModelCorroborated items only"
+  - "Icons: Confirmed = verified check, Attested = person outline, Model-corroborated = sparkle, Model-suggested = light bulb"
 ---
 
 ## What you'll learn
@@ -22,6 +23,7 @@ quickRef:
 - Which tiers appear in sighting histories and which do not
 - Why only confirmed identifications produce images in an individual's profile
 - How the confirmation queue helps work through the backlog
+- How tiers are shown in the app
 
 ## Why evidence tiers?
 
@@ -53,14 +55,15 @@ An attested identification is a claim that "this animal was at this encounter," 
 Attested is **not** a historical-only tier. It is the standard way of recording "I saw individual X at this encounter" any time you don't yet have a confirmed bounding box for it. Attested records are created in several ways, which apply equally to brand-new uploads and to historical archive imports:
 
 - **Desktop client import metadata** — when bulk-onboarding an archive through the [desktop client](/desktop/getting-started/what-is-it/), each encounter folder can declare a list of individuals known to be present. Those individuals become attested records on the encounter when the manifest is synced.
-- **IPTC caption tags** — when uploading photos through the web app, finwave reads identifier tokens from each photo's IPTC caption metadata. If the population has auto-tagging enabled and the tokens match known individuals, attested records are created automatically. This is the bridge for photographers who already write IDs into their photo metadata as part of their normal workflow.
-- **Contributor "known individuals" lists** — population-level lists of "individuals routinely seen in this area" maintained by the contributor. When new encounters land, finwave can seed attested records from this list as a starting point for review.
+- **Photo captions, filenames and folders** — when the population has auto-tagging switched on, finwave reads identifier tokens from each photo's IPTC caption, its filename, or (for desktop uploads) the catalog folder it was filed under. Tokens that match known individuals — using the population's identifier aliases, ignoring case and leading zeros — become attested records. This is the bridge for photographers who already write IDs into their photos as part of their normal workflow.
+
+A caption or filename never produces a **Confirmed** identification on its own: free text is always attested. Confirmation needs a confirmed box on a photo. If a name matches more than one individual, nothing is recorded rather than guessing.
 
 #### Adding visual IDs to encounters today
 
-> **A note on what's currently in the UI.** finwave's data model fully supports attested-tier records, and the backend has an endpoint that accepts "I saw individual X at this encounter" without a bounding box. At present, the **web app's submission form does not yet expose a 'list individuals you saw' field** — attested records on web-uploaded encounters come from IPTC tags or known-individual lists, not from a free-form picker on the form. A direct in-app picker for adding visual IDs to an encounter (after the fact, or at submission time) is on the roadmap.
+> **What's currently in the web app.** The web submission form does not have a "list individuals you saw" field. Attested records on web-uploaded encounters come from photo captions and filenames (with auto-tagging on).
 >
-> If you want every individual you saw to appear immediately as an attested record on a freshly uploaded encounter today, the two reliable paths are: (1) **embed the IDs in the photo's IPTC caption** before uploading, or (2) **submit through the desktop client**, which has an explicit "individuals present in this encounter" list.
+> If you want every individual you saw to appear immediately as an attested record on a freshly uploaded encounter, either (1) **put the IDs in the photo captions or filenames** before uploading, or (2) **submit through the desktop client**, where you can list the individuals present in each encounter.
 
 Attested records have no bounding box and no image crop. They will only contribute photos to an individual's image collection once a human promotes them to **Confirmed** by drawing and verifying a bounding box.
 
@@ -69,7 +72,7 @@ Attested records have no bounding box and no image crop. They will only contribu
 A model-suggested identification means an ML model detected an animal in a photo and proposed an identity, but there is no corroborating evidence from the contributor's records. This is a candidate for review, not a historical record.
 
 :::caution
-ModelSuggested identifications do **not** appear in an animal's sighting history. They exist only in the [confirmation queue](/web/features/confirmation-queue/) until a human reviews them. This prevents unreliable model predictions from polluting an animal's timeline.
+ModelSuggested identifications do **not** appear in an animal's sighting history. They are reviewed box by box in the annotator; in an encounter's gallery, the **Model-suggested** filter shows the photos that have them. This prevents unreliable model predictions from polluting an animal's timeline.
 :::
 
 ### ModelCorroborated (Tier 2)
@@ -92,18 +95,24 @@ A confirmed identification means a human has reviewed the bounding box and the i
 
 ## The confirmation queue
 
-Identifications at tiers 0 through 2 enter the [confirmation queue](/web/features/confirmation-queue/) -- a prioritized work queue where experts review and confirm identifications. The queue is ordered so that the easiest items to confirm (model-corroborated, which just need a human to verify the box) are reviewed first.
+The [confirmation queue](/web/features/confirmation-queue/) in the Workbench lists **model-corroborated** identifications only: the model drew a box on a specific fin *and* agrees with a contributor's report. Every item is something you can confirm on a specific photo. More recent encounters come first.
+
+Attested records (no box yet) and model-suggested ones (no corroboration) are not in the queue. Attested records are promoted by drawing and confirming a box in the annotator; model-suggested boxes are reviewed in the annotator directly.
 
 Over time, as identifications are confirmed, the animal's sighting history fills in with photo-backed records and the individual's image collection grows.
 
 ## How tiers appear in the UI
 
-In the encounter sidebar, animals are shown with visual indicators of their evidence tier:
+Every animal pill on encounter cards, the encounter page and the Workbench carries an icon for its tier, with a tooltip:
 
-- **Confirmed** identifications appear as normal animal pills
-- **Attested** identifications show a person icon, indicating contributor-reported presence without photo annotation
-- **ModelCorroborated** identifications show a sparkle icon, indicating ML agreement awaiting human review
-- **ModelSuggested** identifications show a question mark icon (visible in the confirmation queue, not in sighting history)
+| Tier | Label in the app | Icon |
+|---|---|---|
+| 3 | **Confirmed** | verified check mark |
+| 2 | **Model-corroborated** | sparkle |
+| 1 | **Model-suggested** | light bulb |
+| 0 | **Attested** | person outline |
+
+When you filter the Encounters page by an individual, that individual's pill is highlighted on each result so you can see the tier of the match. In an encounter's gallery, the annotation filter switches between **All**, **Confirmed only** and **Model-suggested** boxes.
 
 ## Related
 

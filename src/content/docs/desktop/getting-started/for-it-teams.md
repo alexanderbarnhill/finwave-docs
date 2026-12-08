@@ -1,100 +1,75 @@
 ---
 title: "For IT Teams"
-description: "Security overview, audit log, and network requirements"
+description: "Security, network, data handling and deployment at a glance"
 sidebar:
-  order: 4
+  order: 6
 quickRef:
-  - "Discovery + manifesting are 100% local — no data leaves the machine until upload is approved"
-  - "Network: HTTPS-only, single configurable API domain. Allow outbound 443 to that domain. No inbound rules"
-  - "Zero telemetry, zero analytics, zero crash reporting to third parties"
-  - "Tauri capability list: filesystem read/write (user-selected dirs only), folder picker, notifications, HTTPS, OS info, autostart"
-  - "Excluded capabilities: clipboard, shell:execute, global shortcuts, screen capture"
-  - "Local SQLite is encrypted with SQLCipher (256-bit per-org random key, 0600 perms, unlocked at sign-in)"
-  - "Activity log is append-only, always on, JSON-line files. Exports to JSON or CSV. Never includes file contents, tokens, or spreadsheet values"
-  - "JWT auth against finwave API. Org binding is part of setup, not a system policy"
-  - "Enterprise deployment (silent install, MDM, group policy, managed settings): planned, not yet available"
+  - "finlaunch reads the folders users pick; it never changes, renames or deletes source files"
+  - "Scans and discovery are local. Photos upload only when a user confirms a sync"
+  - "Outbound HTTPS only, no inbound ports: finwave server, Azure Blob Storage, update feed, map tiles, web font"
+  - "Local SQLite database encrypted with SQLCipher (256-bit random key, key file 0600 on macOS/Linux)"
+  - "Anonymous diagnostics are opt-in and off by default; sending logs is always a manual action"
+  - "Activity log: JSON lines per day, kept 30 days, exportable as JSON lines or CSV"
+  - "Access is granted per account by a finwave admin; the app gets a sync-scoped API key on approval"
+  - "Installers: Windows .exe/.msi, signed and notarized macOS .dmg, Linux .deb/.rpm/.AppImage plus signed APT/RPM repos"
 ---
 
 In this guide you will learn:
 
-- What filesystem and network access the desktop client has
-- How the Tauri permission model restricts the application
-- How local data is encrypted
-- What the activity log records and how to export it
+- What finlaunch can access on a workstation
+- What it sends over the network, and where
+- How local data is protected
+- How access is granted and how to deploy it
 
 ## Security posture at a glance
 
-The FinLaunch client scans local directories, extracts image metadata, and builds manifests that map your data to finwave's encounter format. All scanning and manifesting runs locally -- no data leaves your machine during these operations.
+| Area | Behaviour |
+|------|-----------|
+| Source files | Read only. finlaunch never changes, renames or deletes the files it scans |
+| Local data | Encrypted SQLite database in the user's application data folder |
+| Uploads | Only approved encounters, only after the user confirms a sync |
+| Network | Outbound HTTPS only; no listening ports |
+| Telemetry | Opt-in anonymous diagnostics, off by default |
+| Activity log | Always on, kept for 30 days, exportable |
+| Updates | Signed update packages; Linux repositories with signed metadata |
 
-| Capability | Status |
-|-----------|--------|
-| Read user-selected directories | Allowed (user selects directories through folder picker) |
-| Write to application data directory | Allowed (encrypted database, logs, config) |
-| Network requests | HTTPS to a single configurable API domain only |
-| Telemetry or analytics | None. No data sent to third parties. |
-| Clipboard, screen capture, shell execution | Not permitted (capabilities not declared) |
-| Activity log | Always on. Cannot be disabled. |
+## Permissions
 
-## Tauri permission model
+finlaunch is built on Tauri v2, which restricts what the interface can do through declared capabilities: file read and write, the native file and folder dialogs, notifications, opening links in the default browser, HTTP requests, operating-system information, launch at login, the updater and restarting the app after an update. Clipboard access and running other programs are not declared. See [Security Model](/desktop/it-security/security-model/) for the full list and what each is used for.
 
-The client is built on Tauri v2, which uses a capability-based permission system. The declared permissions are:
+## Network
 
-- `fs:allow-read-file` -- Read files in directories selected by the user
-- `fs:allow-read-dir` -- List directory contents for scanning
-- `fs:allow-write-file` -- Write application data (database, logs, config)
-- `dialog:allow-open` -- Native folder picker dialogs
-- `notification:default` -- Desktop notifications
-- `shell:allow-open` -- Open URLs in the default browser
-- `http:default` -- HTTPS requests to the finwave API
-- `os:default` -- OS information for diagnostics
-- `autostart:default` -- Launch on system startup (user-configurable)
+All connections are outbound HTTPS. finlaunch connects to:
 
-Notably excluded: `clipboard`, `shell:execute`, `global-shortcut`.
+- the finwave server (sign-in, catalog and user lookups, sync, support uploads)
+- Azure Blob Storage: finwave's storage for photo uploads, and any storage accounts a user adds as a source
+- the public finwave release feed, for updates
+- a map tile service and a web font service, when the app displays maps and text
 
-## Local data encryption
+See [Network Requirements](/desktop/it-security/network/) for host names and firewall rules.
 
-The client stores scan data and manifests in a local SQLite database encrypted with SQLCipher:
+## Local data
 
-- 256-bit random key generated per organization
-- Key stored with restricted file permissions (`0600` on Unix)
-- Database unlocked on sign-in, locked (connection closed) on sign-out
-- Automatic migration from any unencrypted legacy database
+finlaunch keeps scans, manifests and sync state in a SQLite database encrypted with SQLCipher. A random 256-bit key is generated per install and stored in a key file next to the database (permissions `0600` on macOS and Linux). The database is opened after sign-in and closed on sign-out. Azure storage credentials a user adds are stored in this database. The session and the sync key are kept in the app's webview storage; a per-device identifier is kept in the operating-system keychain.
 
-## Network transparency
+## Access control
 
-The client communicates exclusively with your configured finwave API domain. All traffic is HTTPS. There are no third-party analytics, crash reporting, or telemetry endpoints.
+- **Per-account access.** A user requests finlaunch access in the app; a finwave administrator approves or declines it. On approval, finwave issues a sync-scoped API key for that user.
+- **Population membership.** Users can only scan for and sync to populations they belong to.
+- **Submitting for others.** Encounters are submitted under each photographer's account; this needs the contributor proxy role in the population, otherwise those encounters are skipped.
 
-For firewall rules, allow outbound HTTPS (port 443) to your finwave API domain. No inbound rules are required.
+## Diagnostics and logs
 
-## Activity log
+The [activity log](/desktop/it-security/audit-log/) records what the app did, on the machine, for 30 days. Nothing from it leaves the machine unless the user turns on anonymous diagnostics or sends logs manually. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/) for exactly what each sends.
 
-The client maintains an append-only activity log recording application startup, filesystem operations, database events, and errors. Logs are stored as daily JSON line files in the application data directory.
+## Deployment
 
-Users can review, filter, and export the log from **Settings > Activity Log** in the application. Exports are available in JSON or CSV format.
-
-The log never contains file contents, authentication tokens, or spreadsheet values.
-
-## Authentication
-
-The client uses JWT-based authentication with the finwave API. Users sign in with their finwave credentials. After signing in, users bind the client to their organization and selected populations.
-
-## Current feature scope
-
-The desktop client currently supports:
-
-- **Discovery** -- Scanning directories, extracting image metadata, analyzing spreadsheets and folder patterns
-- **Manifesting** -- Building and editing encounter field mappings with versioning and preview
-- **Directory management** -- Adding, pausing, resuming, removing, and rescanning directories
-
-**Not yet available:** Onboarding (uploading encounters to finwave) and automatic synchronization are under development.
-
-## Enterprise deployment
-
-Enterprise deployment features (silent installation, MDM/group policy, managed settings) are planned but not yet available. See [Deployment](/desktop/it-security/deployment/) for current installation steps.
+Installers are available for Windows (`.exe` and `.msi`), macOS (`.dmg`, signed and notarized) and Linux (`.deb`, `.rpm`, `.AppImage`, and APT/RPM repositories). See [Deployment](/desktop/it-security/deployment/).
 
 ## Related
 
-- [Security Model](/desktop/it-security/security-model/) -- Full security architecture and encryption details
-- [Activity Log](/desktop/it-security/audit-log/) -- Detailed activity log reference
-- [Network Requirements](/desktop/it-security/network/) -- Firewall rules and telemetry policy
-- [Installation](/desktop/getting-started/installation/) -- Download and install steps
+- [Security Model](/desktop/it-security/security-model/) -- permissions, encryption and authentication
+- [Activity Log](/desktop/it-security/audit-log/) -- what the client logs
+- [Network Requirements](/desktop/it-security/network/) -- hosts and firewall rules
+- [Diagnostics and Support Data](/desktop/it-security/diagnostics/) -- what can be sent to finwave
+- [Deployment](/desktop/it-security/deployment/) -- installing across an organization

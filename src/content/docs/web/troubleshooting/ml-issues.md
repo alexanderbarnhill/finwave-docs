@@ -1,94 +1,101 @@
 ---
 title: "ML Issues"
-description: "When the ML Center looks broken — what each empty/placeholder state actually means"
+description: "When the ML Center looks broken — what each empty or placeholder state actually means"
 sidebar:
   order: 3
 quickRef:
-  - "Metrics shown as '—' (em-dash) mean the metric is null/undefined for that model — not zero. The model may simply not have any reviewed annotations yet"
-  - "'Preliminary' badge: the model has fewer than the configured threshold of reviewed annotations (default 100). Numbers can swing significantly until you cross that line"
-  - "ML Center metrics are materialized nightly. New reviews you just did won't show until the next refresh — the page banner shows the 'Last updated' timestamp"
-  - "Admin Refresh queues an immediate recomputation; the snackbar 'Metrics refresh queued. Results will update shortly.' confirms it was accepted"
-  - "Fusion shadow card showing 'No shadow data yet for the last N days' — fusion hasn't been observed running on any encounter yet in that window"
-  - "Junk Review showing 'No rejected detections recorded yet' — gate models haven't rejected anything, which is fine, not an error"
-  - "Fusion debounce queue showing 'No fusion fires pending' — there are no pending re-runs; this is the steady state"
-  - "If a metric you expect to see is missing entirely (no row, not '—'), the model probably isn't in your population's catalog — check Active Models"
+  - "'—' means no data for that metric (e.g. no reviewed annotations yet), not zero"
+  - "'Preliminary' badge: fewer reviewed annotations than the population's threshold (default 100) — numbers can still swing"
+  - "Metrics are recomputed nightly; 'Metrics as of …' shows when. Refresh queues an immediate recomputation"
+  - "'Metrics refresh queued. Results will update shortly.' = accepted; 'Failed to queue metrics refresh.' = retry"
+  - "Overview 'No inference runs in this period' = nothing ran in the chosen 7/30/90 days; pick a longer period"
+  - "Fusion card 'No shadow data yet for the last N days' = no encounter has been scored with fusion in that window yet"
+  - "Debounce queue 'No fusion fires pending' = steady state; confirming an annotation queues one for ~20 s"
+  - "Rejected detections are reviewed as a standing review task (Catalog → Review Tasks), no longer in the ML Center"
+  - "A model missing entirely (no row) is probably not deployed for this population"
 ---
 
 ## What you'll learn
 
-- How to tell an empty state from a real problem on the ML Center
-- Where the placeholder text on each subpage actually comes from
+- How to tell an empty state from a real problem in a population's ML Center
 - When to refresh and when to wait
+- What to capture if something genuinely looks wrong
+
+The population ML Center is in **Administration → Analysis & ML → ML Center**. Its sections are **Overview** (recent inference runs), **Co-occurrence** (fusion), **Models** (per-model metrics and trends) and **History** (recent revisions).
 
 ## Read this first
 
-The ML Center has many empty states by design. A model with no reviews shows "—". A new population with no junk-bucketed detections shows "No rejected detections recorded yet." A queue with no debounce timers active shows "No fusion fires pending." None of these are errors — they are accurate steady states.
+The ML Center has many empty states by design. A model with no reviews shows "—". A population where nothing ran recently shows no inference runs. A queue with nothing waiting says so. None of these are errors — they are accurate steady states.
 
-Before reporting an issue, match what you see against the table below.
+Before reporting an issue, match what you see against the list below.
 
 ## Common placeholder states
 
 ### "—" instead of a percentage
 
-`formatMetric` renders `null` or `undefined` numeric metrics as `—` (a single em-dash) so you can tell *no data* from a real `0%` or `100%`. If a column shows `—`:
+A metric with no data is shown as `—` (an em-dash) so you can tell *no data* from a real `0%` or `100%`. If a column shows `—`:
 
 - The model has no reviewed annotations contributing to that metric, **or**
-- The metric isn't applicable to that model (e.g., a side-classification metric on an identification model)
+- The metric doesn't apply to that model (e.g., a side-classification metric on an identification model)
 
-Wait for reviews to accumulate, or pick a different model — there isn't an action you take to "fix" this.
+Wait for reviews to accumulate, or pick a different model — there is nothing to "fix".
 
 ### "Preliminary" badge
 
-The badge appears next to a model row when the count of reviewed annotations is below the population's `metricSampleThreshold` (default **100**). The tooltip reads:
+The badge appears next to a model when its number of reviewed annotations is below the population's sample threshold (default **100**). The tooltip reads:
 
 > Fewer than 100 annotations. Metrics are preliminary.
 
-The threshold is configurable on the population's ML settings — bigger populations may want a higher bar. Below it, swings of a few reviews change the metrics noticeably; above it, the numbers stabilise.
+The threshold is part of the population's ML settings — larger populations may want a higher bar. Below it, a few reviews change the metrics noticeably; above it, the numbers stabilise.
 
-### "Last updated" is in the past
+### "Metrics as of" is in the past
 
-ML Center metrics are *materialized* — a nightly job aggregates revisions into model-level snapshots. The page reads those snapshots; it does not recompute on load. So:
+ML Center metrics are *materialized*: a nightly job aggregates review history into snapshots, and the page reads those snapshots instead of recomputing on load. So:
 
-- Reviews you just did won't appear until the next nightly run
-- The header shows the timestamp the snapshot was last refreshed
-- An admin can press **Refresh** to queue an immediate recomputation; you'll see the snackbar `Metrics refresh queued. Results will update shortly.` Watch the timestamp to know when it lands.
+- Reviews you just did won't show until the next nightly run
+- The header shows **Metrics as of** with the snapshot's date and time
+- The **Refresh** button queues an immediate recomputation. You'll see `Metrics refresh queued. Results will update shortly.` — watch the timestamp to know when it lands.
 
-If Refresh fails, the snackbar reads `mlCenter.refreshFailed` — usually a transient backend error; retry.
+If Refresh fails you'll see `Failed to queue metrics refresh.` — usually a transient problem; try again.
 
-### Fusion shadow: "No shadow data yet for the last N days"
+The Models section's trend chart shows *"No trend data available yet. Metrics snapshots are recorded nightly."* until at least one nightly snapshot exists.
 
-The fusion potential-lift card shows this exact message when no encounter has been scored under shadow mode in the configured window. The remediation is the literal next sentence in the message:
+### Overview: "No inference runs in this period"
+
+The Overview summarises identification pipeline runs for the chosen period (7, 30 or 90 days). If nothing ran in that window you see this message. If the population has run before, choose a longer period; if it never has, runs appear once photos go through the identification pipeline.
+
+### Fusion: "No shadow data yet for the last N days"
+
+The *Potential lift if you enable fusion* card shows this when no encounter has been scored with fusion in shadow mode in that window. The fix is in the message itself:
 
 > Run an encounter through the pipeline to populate this.
 
-It's not an error — it just means the data hasn't accumulated yet on this population.
-
-### Junk Review: "No rejected detections recorded yet"
-
-This empty state on the Junk Review page reads:
-
-> No rejected detections recorded yet. Buckets fill as gate models reject upstream detections.
-
-A gate-model rejection is what populates the junk buckets. If your population has no gates configured, or gates haven't fired, this list will stay empty — and that's expected.
+Other fusion notices — *Co-occurrence fusion is not enabled for this population*, *No fusion artifact has been built yet* — describe the configuration, not a fault. A population administrator can enable fusion in the population's settings and build the artifact.
 
 ### Fusion debounce queue: "No fusion fires pending"
 
-When the debounce queue is empty, you see:
+The **Debounce queue** button opens a live view of encounters waiting to re-run fusion. When it is empty you see:
 
 > No fusion fires pending. Confirm an annotation to see one queued here.
 
-The queue polls every 2 seconds. Confirming any annotation in the annotator should produce a queued entry within a few seconds — if you're testing the system, this is how to verify it.
+Each confirmation or ID change pushes the encounter's timer back by 20 seconds, and the view refreshes every 2 seconds. Confirming an annotation in the annotator should produce an entry within a few seconds.
+
+### Where did Junk Review go?
+
+Detections that gate models reject are no longer reviewed on an ML Center page. They are a standing **review task**: open **Administration → Catalog → Review Tasks** and work through the rejected detections photo by photo. An empty task simply means nothing has been rejected.
 
 ## When something genuinely looks wrong
 
 If you see a state that doesn't match any of the above, capture:
 
-- The model name and id (visible on the row)
+- The model name (visible on the row)
 - The exact text of any empty state or error
-- The `Last updated` timestamp shown on the page
-- Whether refreshing changes anything
+- The **Metrics as of** timestamp
+- Whether **Refresh** changes anything
 
-For metric definitions (what each percentage actually counts), don't troubleshoot by guessing — the metric pages document each formula:
+and send it with **Report a Problem** in the user menu.
+
+For metric definitions (what each percentage counts), the metric pages document each formula:
 
 - [Detection Metrics](/web/ml-center/detection-metrics/) — precision, recall, IoU
 - [Classification Metrics](/web/ml-center/classification-metrics/) — side accuracy
@@ -98,4 +105,4 @@ For metric definitions (what each percentage actually counts), don't troubleshoo
 ## Related
 
 - [ML Center Overview](/web/ml-center/overview/) — what the page is and how the metrics are computed
-- [Common Issues](/web/troubleshooting/common-issues/) — generic HTTP error toasts (Refresh failures often surface here too)
+- [Common Issues](/web/troubleshooting/common-issues/) — generic error messages
