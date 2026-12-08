@@ -13,7 +13,7 @@ quickRef:
   - "Tiers only promote upward. To 'demote' you delete and recreate at the correct tier"
   - "Same animal can have multiple tiers per encounter (e.g. Attested + Confirmed) — they merge on promotion"
   - "Confirmation queue (Workbench) lists ModelCorroborated items only"
-  - "Icons: Confirmed = verified check, Attested = person outline, Model-corroborated = sparkle, Model-suggested = light bulb"
+  - "Pill icons: Confirmed = verified check, Model-corroborated = sparkle, Attested = person outline; model-suggested records get no pill"
 ---
 
 ## What you'll learn
@@ -107,14 +107,15 @@ Over time, as identifications are confirmed, the animal's sighting history fills
 
 ## How tiers appear in the UI
 
-Every animal pill on encounter cards, the encounter page and the Workbench carries an icon for its tier, with a tooltip:
+Animal pills on encounter cards, and the animal list in the encounter page's inspector, carry an icon for their tier, with a tooltip:
 
 | Tier | Label in the app | Icon |
 |---|---|---|
-| 3 | **Confirmed** | verified check mark |
+| 3 | **Confirmed** | verified check mark (a check in a circle in the encounter page's inspector) |
 | 2 | **Model-corroborated** | sparkle |
-| 1 | **Model-suggested** | light bulb |
 | 0 | **Attested** | person outline |
+
+**Model-suggested** (tier 1) identifications get no pill: they are left out of encounter cards and the inspector's animal list, because they are only candidates. You review them box by box in the annotator.
 
 ![An encounter card with animal pills: confirmed pills with a verified check, J38 and K20 with a sparkle (model-corroborated) and L87 with a person outline (attested); the tooltip on J38 reads "Model corroborated: ML prediction agrees with an attested record, awaiting human review".](/screenshots/web/core-concepts/cc-evidence-tier-pills.png)
 

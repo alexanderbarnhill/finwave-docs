@@ -23,7 +23,7 @@ In this guide you will learn:
 
 ## The Sync page
 
-Open **Sync** from the sidebar footer. The header shows the finwave server and the sync key status, and **How sync works** opens this page.
+Open **Sync** from the sidebar footer. The header shows the finwave server and the sync key status (**API key ready** when it is valid), and **How sync works** opens this page.
 
 The table lists every approved manifest:
 
@@ -41,6 +41,8 @@ Each row has **Preview sync** (when there is something to sync), **Pipeline** (a
 - **Resync individuals only** (after a sync) -- add animals to encounters already on finwave, without re-uploading images.
 - **Reset to pending** (after a sync) -- mark every encounter for a full re-sync. See [Sync Configuration](/desktop/sync/configuration/#reset-to-pending).
 
+![The Sync page listing approved manifests with their state, Preview sync and Pipeline buttons, and the row menu.](/screenshots/desktop/sync/desk-sync-page.png)
+
 If an approved manifest references files that have moved since discovery, a banner at the bottom of the page says how many, with a link to the manifest.
 
 ## Previewing a sync
@@ -57,6 +59,8 @@ Click **Preview sync**. The drawer shows the encounters, images, individuals and
 | Photographers resolved | How many photographers are linked and how many new accounts will be created. Encounters with an unmapped photographer are normally held back at approval (Incomplete). If a name is no longer mapped by the time you sync, this check warns: link or create it in the pre-sync review, otherwise its encounters are submitted under your account |
 
 Under **Settings for this sync**, choose **Parallel uploads** (1–4). **Skip files that moved since discovery** is always on. Click **Start sync: N encounters**. Nothing uploads before this.
+
+![The sync preview drawer with totals, pre-flight checks, the parallel uploads setting and the Start sync button.](/screenshots/desktop/sync/desk-sync-preview-drawer.png)
 
 ## What happens during a sync
 

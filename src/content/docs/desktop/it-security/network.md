@@ -9,7 +9,7 @@ quickRef:
   - "*.blob.core.windows.net: photo uploads to finwave's storage, and your own Azure storage accounts if you add them"
   - "finwavepublic.blob.core.windows.net: update checks and downloads (also the APT/RPM repositories and installers)"
   - "server.arcgisonline.com: map tiles where finlaunch shows a map. fonts.googleapis.com / fonts.gstatic.com: interface font"
-  - "No third-party analytics or crash reporting. Opt-in anonymous diagnostics go only to finwave"
+  - "No third-party analytics or crash reporting. Opt-in diagnostics (linked to your account) go only to finwave"
   - "Offline: scans and discovery work; sign-in, manifest previews, approval and sync need finwave"
 ---
 
@@ -51,7 +51,7 @@ If photo uploads fail while everything else works, check that `*.blob.core.windo
 
 finlaunch includes no third-party analytics, usage tracking or crash reporting services.
 
-**Anonymous diagnostics** is an opt-in setting, off by default. When it is on, finlaunch sends error and warning counts by category, the app version, build and platform to finwave when it starts. Sending logs is always a manual action. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
+**Diagnostics (linked to your account)** is an opt-in setting, off by default. When it is on, finlaunch sends error and warning counts by category, the app version, build and platform to finwave when it starts. Sending logs is always a manual action. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
 
 ## Transport security
 

@@ -91,7 +91,7 @@ On the server, syncs are limited to populations you are a member of, and submitt
 ## What the client does not do
 
 - **No automatic uploads** -- photos are uploaded only when you start a sync.
-- **No background telemetry by default** -- anonymous diagnostics are opt-in. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
+- **No background telemetry by default** -- diagnostics are opt-in, and are linked to your account when on. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
 - **No inbound connections** -- finlaunch does not listen on any port.
 - **No arbitrary code execution** -- the shell execute capability is not declared.
 

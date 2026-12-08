@@ -48,6 +48,8 @@ Click **Activity log** in the sidebar footer. Entries are listed newest first an
 - **Category** -- pick one category.
 - **Search** -- match text in actions and details.
 
+![The finlaunch activity log grouped by day, with level filters, a category filter, search and the Export button.](/screenshots/desktop/it-security/desk-audit-log-viewer.png)
+
 Older entries load as you scroll. The footer shows how many entries are shown and that the log is kept for 30 days.
 
 ## Exporting

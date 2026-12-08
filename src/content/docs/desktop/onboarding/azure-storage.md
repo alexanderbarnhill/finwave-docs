@@ -39,6 +39,8 @@ Open **Settings** and find **Storage connections**. Click **Add storage connecti
 - **Storage account name** -- the name before `.blob.core.windows.net`
 - **Authentication** -- **SAS token** or **Connection string**, and the value
 
+![Settings, Storage connections: the Add storage connection form with display name, storage account name and SAS token.](/screenshots/desktop/onboarding/desk-azure-add-connection.png)
+
 Click **Add connection**. Use the test button on a connection to check it, and the menu to **Edit** or **Remove** it. When editing, re-enter the token or connection string to save changes.
 
 Credentials are stored in finlaunch's encrypted local database on this machine. finlaunch uses them to browse your containers directly from your computer and, at sync, to give finwave read access to the images being copied (see below).

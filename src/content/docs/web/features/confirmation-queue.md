@@ -77,11 +77,7 @@ Within each group, the items that have waited longest come first.
 
 When an item is resolved it disappears from the grid, the next item is selected, and a short message confirms what happened (for example *"T123 confirmed"*).
 
-:::note
-**Confirm** succeeds only when the box behind the identification has itself been confirmed. If you see an error, open the item with **Annotate**, check and confirm the box in the annotator, then return to the queue.
-:::
-
-Confirming an identification also generates the individual's catalog picture if it doesn't have one yet, and replaces any Attested record for the same individual and encounter.
+Confirming an identification also confirms the box behind it as it is (use **Annotate** first if the box needs adjusting), creates the crop, generates the individual's catalog picture if it doesn't have one yet, and replaces any Attested record for the same individual and encounter.
 
 ## Disputed and Unverifiable
 

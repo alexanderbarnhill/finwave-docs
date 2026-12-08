@@ -40,7 +40,7 @@ Other encounter tasks live elsewhere:
 ### When & where
 
 - **Encounter date** — the calendar date of the encounter.
-- **Status** — the analysis status (**New**, **In progress**, **Finished**). Shown to population professionals and administrators.
+- **Status** — the analysis status (**New**, **In progress**, **Finished**).
 - **Location** — the location name plus a map: click the map to move the point, or type coordinates directly. Renaming the location or moving the point updates the encounter's site.
 
 If your population uses location privacy and you are shown generalized coordinates, saving other changes does not move the encounter.
@@ -79,14 +79,14 @@ Reassigning hands ownership and attribution to someone else and can change who c
 
 ## Changing status and coverage in place
 
-You don't need the drawer for the two most common changes. In the encounter page's left panel, click the **Status** value (population professionals and administrators) or the **Coverage** value (anyone who can edit the encounter) to change it from a menu.
+You don't need the drawer for the two most common changes. In the encounter page's left panel, click the **Status** or **Coverage** value to change it from a menu. Both are clickable for anyone who can edit the encounter.
 
 ## Permissions
 
 | Capability | Who |
 |---|---|
 | Edit date, location, coverage, behaviors, predation, encounter notes | The encounter's submitter, or population professionals and administrators |
-| Set analysis status | Population professionals and administrators |
+| Set analysis status | The encounter's submitter, or population professionals and administrators |
 | See and edit analyst notes | Population professionals and administrators |
 | Reassign submitter, change organizations | Population professionals and administrators |
 | Split an encounter | The encounter's submitter, or population professionals and administrators |

@@ -42,7 +42,7 @@ Wait for reviews to accumulate, or pick a different model — there is nothing t
 
 ### "Preliminary" badge
 
-The badge appears next to a model when its number of reviewed annotations is below the population's sample threshold (default **100**). The tooltip reads:
+The badge appears next to a model when the number of annotations it produced (reviewed or not) is below the population's **Metric sample threshold** (default **100**). The tooltip reads:
 
 > Fewer than 100 annotations. Metrics are preliminary.
 

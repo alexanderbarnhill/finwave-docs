@@ -42,7 +42,7 @@ Each individual can have:
 - **[Health concerns](/web/core-concepts/health-concerns/)** -- recorded injuries, entanglements, skin conditions and so on, with severity, evidence photos and history (visible to population members only)
 - **Missing** -- an optional flag with who set it, when, and why
 
-An individual's profile page opens on its large profile photo, with its record facts, a sightings chart, **Timeline** and **Map** tabs, and **Health** and **Co-occurrence** in the side panel. Professionals and Administrators edit the details with **Edit details**. See [Individual Profiles](/web/features/individuals/profiles/).
+An individual's profile page has its record facts and a sightings chart on the left, **Photos** (profile photos grouped by category; the tab it opens on), **Timeline** and **Map** tabs in the centre, and **Health** and **Co-occurrence** in the side panel. Professionals and Administrators edit the details with **Edit details**. See [Individual Profiles](/web/features/individuals/profiles/).
 
 ![J26's profile on the Timeline tab: the record rail with alternate IDs, sex, birth year, notes, sightings chart and health; the timeline of encounters grouped by year; and the Health panel on the right.](/screenshots/web/core-concepts/cc-individual-profile.png)
 

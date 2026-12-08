@@ -8,7 +8,7 @@ quickRef:
   - "The assignment e-mail links straight to the campaign; the list covers campaigns in every population"
   - "Roles: Assignee (score stages), Editor (score + agreement reports, can't grant access), Administrator (full control)"
   - "A campaign in Draft is not open for scoring — your queue stays empty until an administrator activates it"
-  - "Campaign page: Stages / Sample pool / Agreement tabs. Click Score on a stage to open its annotator"
+  - "Campaign page: assignees see the stages table only; editors and administrators get Stages / Sample pool / Agreement tabs. Click Score on a stage to open its annotator"
   - "Scoring opens full-screen. Leaving mid-sample asks: Keep labelling or End session & leave"
   - "Quality: 1–9 answers the highlighted question and moves on, ↑/↓ change question, 0 reset view, Enter save and next"
   - "Scar drawing: D draw, S select, P pan, E new event, Enter commit line, Esc cancel, Ctrl+Z / Ctrl+Shift+Z undo/redo, H hide markings. Save and next is click-only"
@@ -61,13 +61,17 @@ Click a row to open the campaign.
 
 ## The campaign page
 
-The left column holds the campaign facts (status, population, your role, raters, stage count, created and updated dates) and the sample-pool facts. Bands at the top explain states such as **Draft: not open for scoring yet** or **No assignment on this campaign**.
+The left column holds the campaign facts (status, population, your role, stage count, created and updated dates) and the sample-pool facts. Bands at the top explain states such as **Draft: not open for scoring yet**, **No assignment on this campaign**, or **You are assigned as an Assignee** / **an Editor**.
 
-The main area has three tabs:
+What the main area shows depends on your role on the campaign:
 
-- **Stages** -- every stage with its kind (Quality questionnaire, Polyline drawing, Cross-image matching or Body-condition scoring) and progress. Click **Score** to open the stage's annotator; it serves you the next sample in your queue.
-- **Sample pool** -- the sample crops, shown whole. Loads when you open the tab.
-- **Agreement** -- inter-labeller agreement per stage, run on demand (editors and administrators).
+- **Assignees** see only the stages table: every stage with its type (Quality questionnaire, Polyline drawing, Cross-image matching or Body-condition scoring), image presentation and disqualifying rule. Click **Score** to open the stage's annotator; it serves you the next sample in your queue.
+- **Editors and administrators** get three tabs:
+  - **Stages** -- the same stages table with **Score** buttons.
+  - **Sample pool** -- the sample crops, shown whole. Loads when you open the tab.
+  - **Agreement** -- inter-labeller agreement per stage, run on demand.
+
+![An annotation campaign page seen by an assignee: campaign facts (status, population, your role, stages, dates) and the sample pool on the left, and the stages table with four stages, their kind, image presentation and a Score button.](/screenshots/web/workbench/wb-camp-detail.png)
 
 When your queue for a stage is empty, the annotator says **You're caught up** and offers **Back to campaign**.
 

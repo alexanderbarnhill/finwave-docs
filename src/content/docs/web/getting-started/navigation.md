@@ -11,7 +11,7 @@ quickRef:
   - "Bell = one panel with Notifications and Jobs tabs; blue count = unread notifications, second count = running jobs"
   - "User menu: Dashboard (Pro), Profile, Administration (population admins), Workbench, organizations, Documentation, Platform status, Changelog, Roadmap, tours, Report a Problem, My Reports, Settings, theme, Log Out"
   - "Phones and tablets: main links move to a bottom tab bar; the population switcher opens as a bottom sheet"
-  - "Detail views open as side drawers; the browser Back button closes them"
+  - "Encounters and individuals open as full pages; edit, manage and filter views open as side drawers (Back closes them)"
   - "Workbench, administration, account settings and the job center have their own left-hand section menu"
 ---
 
@@ -28,7 +28,7 @@ quickRef:
 
 - **Top bar** — the finwave logo, the population switcher, the main links, the bell (notifications and jobs) and your user menu.
 - **Main content** — the page you are on. Larger areas such as the Workbench, population administration, account settings and the job center have their own section menu down the left side.
-- **Side drawers** — encounter details, edit forms, individual details, notifications and many other views open as drawers from the right instead of new pages. Press your browser's **Back** button or click outside the drawer to close it.
+- **Full pages and side drawers** — an encounter or individual opens as its own page. Editing, managing, health concerns, filters and many other views open as drawers from the right on top of the page. Press your browser's **Back** button or click outside the drawer to close it.
 
 The finwave logo takes you to the public home page. Your dashboard (if your plan includes it) is in the user menu.
 

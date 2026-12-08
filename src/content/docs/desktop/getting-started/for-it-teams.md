@@ -8,7 +8,7 @@ quickRef:
   - "Scans and discovery are local. Photos upload only when a user confirms a sync"
   - "Outbound HTTPS only, no inbound ports: finwave server, Azure Blob Storage, update feed, map tiles, web font"
   - "Local SQLite database encrypted with SQLCipher (256-bit random key, key file 0600 on macOS/Linux)"
-  - "Anonymous diagnostics are opt-in and off by default; sending logs is always a manual action"
+  - "Diagnostics (linked to the user's account) are opt-in and off by default; sending logs is always a manual action"
   - "Activity log: JSON lines per day, kept 30 days, exportable as JSON lines or CSV"
   - "Access is granted per account by a finwave admin; the app gets a sync-scoped API key on approval"
   - "Installers: Windows .exe/.msi, signed and notarized macOS .dmg, Linux .deb/.rpm/.AppImage plus signed APT/RPM repos"
@@ -29,7 +29,7 @@ In this guide you will learn:
 | Local data | Encrypted SQLite database in the user's application data folder |
 | Uploads | Only approved encounters, only after the user confirms a sync |
 | Network | Outbound HTTPS only; no listening ports |
-| Telemetry | Opt-in anonymous diagnostics, off by default |
+| Telemetry | Opt-in diagnostics, linked to the user's account, off by default |
 | Activity log | Always on, kept for 30 days, exportable |
 | Updates | Signed update packages; Linux repositories with signed metadata |
 
@@ -62,7 +62,7 @@ finlaunch keeps scans, manifests and sync state in a SQLite database encrypted w
 
 ## Diagnostics and logs
 
-The [activity log](/desktop/it-security/audit-log/) records what the app did, on the machine, for 30 days. Nothing from it leaves the machine unless the user turns on anonymous diagnostics or sends logs manually. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/) for exactly what each sends.
+The [activity log](/desktop/it-security/audit-log/) records what the app did, on the machine, for 30 days. Nothing from it leaves the machine unless the user turns on diagnostics or sends logs manually. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/) for exactly what each sends.
 
 ## Deployment
 

@@ -47,6 +47,8 @@ Open population administration → **Sighting Intelligence** (in the Data Source
 | **Cross-References** | Links between external individual IDs and your individuals |
 | **Gap Analysis** | Where and when external sightings have no finwave encounter nearby |
 
+![The Sighting Intelligence map showing finwave encounters, external sightings and matched sightings together over the Salish Sea.](/screenshots/web/administration/adm-esi-map.png)
+
 The **Overview** lists anything that needs attention -- no search area (the population has no usable location), a taxon to confirm, or a last sync that failed or found nothing -- and facts such as species, taxon, search area, number of sightings and matches, date range, contributors and last import. **Activity** shows the latest syncs, imports and cross-references. While a sync runs, a progress card appears at the top.
 
 ## Importing data

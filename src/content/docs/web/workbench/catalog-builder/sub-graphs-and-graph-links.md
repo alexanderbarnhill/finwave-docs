@@ -75,7 +75,7 @@ If the population has no other graphs, the section says *"No other graphs in thi
 A graph-link node looks like a normal node but:
 
 - It renders as a rounded rectangle with a dashed green border, labelled with the linked graph's name.
-- Selecting it shows a **Sub-graph** section with an **Open sub-graph** button in the Inspector.
+- Selecting it shows a **Sub-graph** section with an **Open sub-graph** button in the Inspector. Because the node isn't tied to an individual, the Inspector also shows the same **Edit details** form and **Profile image** section as a manually added individual, and the note *"This node isn't linked to an animal record."* — you can ignore those for a graph link.
 - It's skipped by profile-image loading and by the Find overlay's property filters.
 - Selecting it in edge-draw mode and connecting it to another node creates an edge into the link itself — a useful pattern for "this matriline is associated with these other individuals."
 

@@ -56,6 +56,8 @@ The settings cards are:
 - **Call to Action** -- **CTA Text**, **Button Label** and **Button URL**.
 - **Social Links** -- Website, Instagram, Twitter / X, Facebook and YouTube. Empty links are not shown.
 
+![Public Page settings: the Subdomain card with the Approved chip, and the Hero Image, Call to Action and Social Links cards, with the Enabled toggle, Preview Page and Save Settings in the top bar.](/screenshots/web/administration/adm-public-settings.png)
+
 ## Page sections
 
 Your public page displays the following sections from top to bottom. Some are auto-generated; others you configure directly.

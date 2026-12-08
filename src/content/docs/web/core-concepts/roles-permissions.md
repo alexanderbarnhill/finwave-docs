@@ -66,10 +66,11 @@ An administrator can mark a member as a **contributor proxy**. Contributor proxi
 
 ## Adjustable permissions
 
-Several permissions are set **per population** by its administrators under **Administration → Settings → Permissions**. Each row can be switched on or off for each role. The defaults are:
+Several permissions are set **per population** by its administrators under **Administration → Settings → Permissions**. Each row has a checkbox per role. The defaults are:
 
 | Permission | Novice | Expert | Professional | Administrator |
 |---|---|---|---|---|
+| Co-occurrence (see an individual's co-occurrence panel) | ✓ | ✓ | ✓ | ✓ |
 | Create / Edit Annotations (draw, correct and confirm boxes and IDs) | — | — | ✓ | ✓ |
 | Manage Health Concerns | — | — | ✓ | ✓ |
 | Edit Image Information (side, category, quality …) | — | — | ✓ | ✓ |

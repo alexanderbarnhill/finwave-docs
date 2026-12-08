@@ -66,6 +66,8 @@ Click a supporter to see its finwave organization link, logos and details (group
 
 The table lists each item with its **Published** date, **Views**, **Readers** and **Link clicks**. Click an item to open its drawer with engagement counts (views, readers, link clicks and how many people clicked), when it was last read, a preview, and **Edit** / **Delete**. **View article** opens it on the news page.
 
+![The population News table listing three articles, and one article open in a drawer with its engagement counts (views, readers, link clicks, clicked by), when it was last read, a preview, and Edit and Delete.](/screenshots/web/administration/adm-community-news.png)
+
 To publish, click **Add news item** and fill in:
 
 - **Title** -- the headline on the news page and the dashboard, up to 300 characters.

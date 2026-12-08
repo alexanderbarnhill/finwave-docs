@@ -33,7 +33,7 @@ The dialog has two tabs at the top:
 
 Either way, finwave parses the input as you type/select and shows a confirmation just below: *"Ready to import 581 features."* If parsing fails you'll see "Invalid JSON." or "Expected a Feature or FeatureCollection." -- run the file through a JSON validator to find the problem.
 
-![The Import GeoJSON dialog with the Paste tab active, the property-mapping fields below, and the parse-status confirmation row.](/screenshots/web/management-areas/03-import-dialog.png)
+![The Import GeoJSON dialog on the Upload tab with a file loaded and 'Ready to import 4 features.' confirmed, the Code, Name and Parent code properties set to LABEL, MANAGEMENT_AREA_NAME and MANAGEMENT_AREA, and the overwrite option.](/screenshots/web/administration/adm-ma-import-dialog.png)
 
 ## Property mappings
 

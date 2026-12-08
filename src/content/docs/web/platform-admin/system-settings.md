@@ -44,6 +44,8 @@ The Overview has two panels: **Needs attention** and **At a glance**.
 
 **At a glance** summarizes the current state: parallel uploads per browser, e-mail languages and their lowest coverage, static pages and how many are published, active API keys, e-mail delivery (sent and failed in the last 24 hours), whether drift monitoring is on, and how many storage accounts there are. Click a row to open its section.
 
+![System Settings Overview with a Needs attention item for an offline inference runner, and the At a glance summary.](/screenshots/web/platform-admin/pa-system-settings-overview.png)
+
 ### Needs attention
 
 **Needs attention** lists what is wrong right now, worst first. Click an item to open the section that fixes it.

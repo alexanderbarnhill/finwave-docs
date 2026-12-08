@@ -29,6 +29,8 @@ If you have access, finwave opens the dashboard when you sign in. To land somewh
 
 The header shows your current population's name and species. Apart from **Population News**, every card reads data from that population, so switching population changes them.
 
+![The finwave dashboard for a population: cards for population news, random shot of the day, most and least recently seen individuals, active export requests, newest individuals and longest distance.](/screenshots/web/features/feat-dash-overview.png)
+
 | Card | What it shows |
 |---|---|
 | **Population News** | The latest finwave news items |

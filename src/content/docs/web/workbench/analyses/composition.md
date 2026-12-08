@@ -38,7 +38,7 @@ If no cohorts are configured, the page shows a **No age cohorts configured** war
 
 ## Running a composition breakdown
 
-Open **Workbench → Analyze → Composition** and click **New Analysis**. The drawer asks for:
+Open **Workbench → Analyze → Composition** — the page is titled **Composition Breakdown** — and click **New Analysis**. The **New Composition Breakdown** drawer asks for:
 
 | Setting | What it does |
 |---|---|

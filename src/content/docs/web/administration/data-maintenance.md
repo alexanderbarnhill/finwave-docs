@@ -51,9 +51,7 @@ The suggester is notified of your decision in the app (not by e-mail), together 
 
 Many photographers write an individual's identifier into a photo's IPTC caption. **Maintenance › Caption Integrity** checks those captions against what finwave has recorded and lists the encounters where they disagree. Only captions that name a single individual are counted.
 
-:::note
-Caption Integrity currently loads only for platform administrators. Population administrators see the entry, but its data does not load for them.
-:::
+Population administrators and platform administrators can open the page and apply its fixes.
 
 The page shows totals for captioned photos and the three kinds of issue, and when the check last ran ("nightly, or Recompute" -- use the refresh icon to recompute now):
 

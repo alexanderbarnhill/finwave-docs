@@ -6,7 +6,7 @@ sidebar:
 quickRef:
   - "Optional per-encounter review of an approved manifest. Open it from Sync → ⋮ → Open pre-sync review, or from the Attribution tab"
   - "Approving a manifest already prepares the encounters and marks the ticked ones Approved; use this page to fine-tune"
-  - "Statuses: Pending, Approved (will sync), Denied (excluded), Incomplete (missing data, can't be approved)"
+  - "Statuses: Pending, Approved (will sync), Denied (counted as excluded), Incomplete (missing data, can't be approved; the row shows why)"
   - "Needed to sync: date, location name, GPS, resolved photographer, license"
   - "Edit date, photographer, location name and coordinates, and known individuals (chips: Enter to add, × to remove)"
   - "License row: Apply to selected, Use derived licence, Re-derive all. A warning shows when a pick is less restrictive than derived"
@@ -53,7 +53,7 @@ Encounters missing a date, location or photographer are **Incomplete** and show 
 
 ![Pre-sync review statuses: incomplete encounters become pending when fixed, then approved for the next sync or denied; Reset All returns them to pending.](/diagrams/desktop/desk-presync-status-machine.svg)
 
-The stats bar shows the counts and image totals for each status, plus how many encounters are already synced.
+The stats bar shows the total and the **approved**, **pending** and **excluded** (denied) counts with their image totals, plus how many encounters are already synced or partly synced. Incomplete encounters have no count of their own: each incomplete row shows its status and the reason.
 
 ## Approving and denying
 
@@ -62,6 +62,8 @@ Select encounters with the checkboxes, then use the **Review** row:
 - **Approve (N)** / **Deny (N)** -- the selected encounters
 - **Approve All** -- every pending encounter
 - **Reset All** -- every encounter back to pending
+
+![The pre-sync review: status counts, review, license and tools actions, and encounter rows with approve and deny buttons.](/screenshots/desktop/onboarding/desk-presync-review-page.png)
 
 Each row also has approve and deny buttons. The **Tools** row has **Re-materialize** (regenerate the encounters from the manifest) and **Copy JSON** (copy to clipboard or **Send to finwave**).
 
@@ -111,7 +113,7 @@ If source files were renamed, moved or deleted after discovery, an amber banner 
 
 ## Filtering and views
 
-Filter by **All**, **Pending**, **Approved** or **Denied**, and switch between the list view and a map view of encounter locations.
+Filter by **All**, **Pending**, **Approved** or **Denied** (there is no Incomplete filter; incomplete rows appear under **All**), and switch between the list view and a map view of encounter locations.
 
 ## Related
 

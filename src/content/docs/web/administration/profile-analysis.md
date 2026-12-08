@@ -51,6 +51,8 @@ Click an individual to open its drawer: its slots as pictures, grouped Left and 
 2. The drawer shows the proposed image for each empty slot. Click an image to leave that slot out ("Left out").
 3. Click **Apply N images**, then confirm **Set N images**. Or **Discard preview**.
 
+![An individual's Profile Analysis drawer previewing auto-fill: the proposed image for an empty slot highlighted with a check, the filled slots, and the Discard preview and Apply 1 image buttons.](/screenshots/web/administration/adm-profile-autofill-preview.png)
+
 Auto-fill only fills **empty** slots; nothing already set is replaced. For each slot it prefers photos showing a single animal, then the highest quality, then the newest.
 
 ## Auto-fill the whole population

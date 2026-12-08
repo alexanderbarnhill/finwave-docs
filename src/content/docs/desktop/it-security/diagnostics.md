@@ -1,10 +1,10 @@
 ---
 title: "Diagnostics and Support Data"
-description: "Anonymous diagnostics, sending logs, and what finlaunch reports to finwave"
+description: "Diagnostics, sending logs, and what finlaunch reports to finwave"
 sidebar:
   order: 5
 quickRef:
-  - "Anonymous diagnostics: opt-in, off by default (Settings → Privacy and diagnostics). Sent once at startup"
+  - "Diagnostics (linked to your account): opt-in, off by default (Settings → Privacy and diagnostics). Sent once at startup"
   - "Diagnostics contain error/warning counts per category for the last two days, app version, build, platform, an install ID and population IDs. No paths, names, locations or messages"
   - "Send logs: manual; last hour, 24 hours or 7 days of full activity-log entries plus an optional note and build info"
   - "Activity log → Export → Send to finwave sends the entries matching the current filters"
@@ -15,22 +15,22 @@ quickRef:
 
 In this guide you will learn:
 
-- What anonymous diagnostics send, and when
+- What diagnostics send, and when
 - How to send logs and other support data to finwave
 - What finlaunch reports to finwave as part of normal work
 - Who at finwave can see it
 
-![Data finlaunch can send: opt-in anonymous diagnostics, manually sent logs and manifest details, and automatic manifest and sync reports, with who can see each.](/diagrams/desktop/desk-diag-what-leaves.svg)
+![Data finlaunch can send: opt-in diagnostics linked to your account, manually sent logs and manifest details, and automatic manifest and sync reports, with who can see each.](/diagrams/desktop/desk-diag-what-leaves.svg)
 
-## Anonymous diagnostics
+## Diagnostics (linked to your account)
 
-**Settings → Privacy and diagnostics → Anonymous diagnostics** is off by default. When you turn it on, finlaunch sends a small report to finwave each time it starts. The report contains:
+**Settings → Privacy and diagnostics → Diagnostics (linked to your account)** is off by default. When you turn it on, finlaunch sends a small report to finwave each time it starts. The report contains:
 
 - the number of errors and warnings in the activity log over the last two days, per category (for example "2 scan errors, 1 sync warning")
 - the app version, build (commit and build time) and platform
 - an ID for this installation and the IDs of the populations in the app
 
-It never includes the text of log entries, so no file paths, folder names, locations, photographer or individual names, or error messages. It is sent with your sync key, so finwave can relate it to your account.
+It never includes the text of log entries, so no file paths, folder names, locations, photographer or individual names, or error messages. The report is not anonymous: it is sent with your sync key, so finwave can link it to your account.
 
 ## Sending logs
 

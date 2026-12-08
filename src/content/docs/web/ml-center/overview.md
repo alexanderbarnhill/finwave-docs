@@ -80,6 +80,8 @@ One table per phase -- **Object Detection**, **Classification**, **Identificatio
 - **Matching-configuration history** -- who changed the model's fusion weights or novelty threshold, and when.
 - **Metrics Trend** -- daily snapshots over 30, 60 or 90 days (default 90), including the revision rate.
 
+![The population ML Center's Models section with the Object Detection, Classification and Identification tables, and the identification model's drawer open showing its metrics, usage, novelty threshold and 90-day metrics trend.](/screenshots/web/ml-center/ml-population-ml-center-models.png)
+
 ### History
 
 **Recent Revisions** lists the latest review actions: date, type (Category Changed, Side Changed, Box Resized, ID Changed, Deleted, Confirmed, Human Added, Fusion Re-ranked), annotation, model and actor. Expand a row to see the old and new value.

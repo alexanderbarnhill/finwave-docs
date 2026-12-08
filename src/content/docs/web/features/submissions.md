@@ -32,7 +32,7 @@ Click an entry to open the encounter. You can also find your encounters on the [
 
 ## While the upload runs
 
-After you press submit on the [submission form](/web/features/encounters/creating/), the form is replaced by a progress card:
+After you press submit on the [submission form](/web/features/encounters/creating/), a progress card appears below the form and the page scrolls to it:
 
 1. **Encounter saved** — the encounter record is created first, with all its metadata.
 2. **Files (N of M)** — an overall progress bar plus one row per photo with its own progress bar. Photos upload directly to storage a few at a time rather than all at once, so a large batch on a slow connection keeps moving.
