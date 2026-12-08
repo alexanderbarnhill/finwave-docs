@@ -26,6 +26,8 @@ Open population administration from the administration area's scope switcher (or
 
 It opens on an **Overview**: facts about the population, a **Needs attention** list (animals to review, membership requests, deleted encounters, caption-integrity issues) and **Recent activity** from the last seven days (new encounters, comments, finished analyses, new members). Every item links to the page where you act on it.
 
+![Population administration Overview: the grouped tool rail on the left, a Needs attention list, recent activity and the About and Administrators panels.](/screenshots/web/administration/adm-popadmin-overview.png)
+
 The left rail groups the tools by task:
 
 | Group | Tools |
@@ -95,6 +97,8 @@ A matrix of actions (rows) by role (Administrator, Professional, Expert, Novice)
 | Mark Individuals Missing | Administrator, Professional |
 | Delete Attested Identifications | Administrator |
 | Download Original Image | Administrator |
+
+![The Permissions matrix in population Settings: actions as rows, Administrator, Professional, Expert and Novice as columns of checkboxes.](/screenshots/web/administration/adm-popsettings-permissions.png)
 
 Workbench tools have their own matrix: see [Workbench Access](/web/administration/workbench-access/).
 

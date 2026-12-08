@@ -53,6 +53,8 @@ Click a tile to select it. The inspector shows a larger preview, the same detail
 
 The queue shows 24 items per page. The page number is part of the URL, so you can bookmark or share a page.
 
+![The confirmation queue: a grid of model-corroborated crops with confidence and individual, and the inspector showing the selected item with Confirm, Annotate, Open encounter, Dispute and Unverifiable.](/screenshots/web/features/feat-cq-grid.png)
+
 ## Order
 
 Items are ordered so the most useful reviews come first:

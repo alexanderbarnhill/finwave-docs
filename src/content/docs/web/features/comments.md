@@ -56,6 +56,8 @@ Replies are shown indented under the comment they answer. Replies to replies are
 
 When two encounters are merged, the comments of the encounter being merged in are added to the other encounter's thread. When an encounter is permanently deleted, its comments are deleted with it.
 
+![The encounter inspector on the Comments tab: Add a comment, and threads of top-level comments with indented replies, each with author, date and a reply button.](/screenshots/web/features/feat-comments-thread.png)
+
 ## Notifications
 
 Posting a comment notifies one person:

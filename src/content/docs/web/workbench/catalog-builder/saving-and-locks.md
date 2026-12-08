@@ -120,6 +120,8 @@ You enter read-only mode whenever you don't hold the lock — either because som
 - Most write actions are blocked at the persistence layer (e.g. category changes are silently ignored if `isReadOnly` is true).
 - You can still: pan, zoom, search, switch graphs, open the inspector, change styles temporarily *in the UI* (these won't persist), and export PNG/SVG.
 
+![The Catalog Builder toolbar in read-only mode: a red closed lock icon with the tooltip Locked by another user - click to take over, a Read-only badge and a disabled Save button.](/screenshots/web/workbench/wb-cb-readonly.png)
+
 To leave read-only mode, click the lock icon and force-acquire (if the previous holder is gone), or close and re-open the graph after they release.
 
 ## Version conflicts

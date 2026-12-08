@@ -39,7 +39,7 @@ Open the [profile](/web/features/individuals/profiles/) of the individual you wa
 
 The option only appears for **Administrators** and **Professionals** in the population.
 
-<!-- screenshot: Manage drawer with the Merge into another individual row -->
+![The Manage drawer on L22's profile with Missing status, Move to population and Merge into another individual.](/screenshots/web/features/feat-ind-merge-manage.png)
 
 ## The merge flow
 

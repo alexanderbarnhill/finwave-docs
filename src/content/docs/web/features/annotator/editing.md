@@ -42,6 +42,8 @@ Click the row's pencil (**Relabel**) button. The label panel opens at the top of
 - **Category** — chips for the population's enabled categories
 - **Identifier** — type to search individuals in the population by identifier or alternate ID
 
+![The label panel open for a relabel: Side Right, the Dorsal fin category chip selected, and "T999" typed in Identifier with the option Register "T999" as new animal.](/screenshots/web/features/feat-ann-edit-label-panel.png)
+
 Pick an individual and click **Save** (or press Enter). Saving sets the box's individual, category and side, marks it **confirmed**, and credits you. Relabelling a machine suggestion therefore confirms it in one step.
 
 If you type an identifier without picking from the list, finwave looks for an individual with exactly that identifier (ignoring case) and assigns it if one exists.

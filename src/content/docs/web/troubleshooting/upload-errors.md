@@ -57,6 +57,8 @@ If any file is still failed at the end of the pass, the upload pauses and shows 
 - **Retry Failed** — re-uploads only the failed files, with fresh upload links. If some still fail, you'll see *"Some uploads still failed."* and the same choice again.
 - **Skip & Continue** — finishes the encounter with only the files that uploaded. The failed files are not retried later automatically.
 
+![The progress card after an upload pass with two failed photos: each failed row shows Upload failed and a retry icon, and below it "2 uploads failed" with Retry Failed and Skip & Continue.](/screenshots/web/troubleshooting/ts-upload-retry-skip.png)
+
 If you chose Skip & Continue and need those photos, add them to the encounter afterwards with **Add images** on the encounter page — see [Gallery Management](/web/features/encounters/gallery-management/). The Add images drawer keeps uploading even if you close it, and tells you next to each file if the server could not add it (for example an unreadable image).
 
 ## Cancelling a stuck upload

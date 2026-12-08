@@ -29,7 +29,7 @@ A capture history is a binary matrix of individuals and sampling occasions. Each
 
 This matrix is the standard input for capture-mark-recapture (CMR) population models. It is used by tools such as Program MARK, R packages RMark and marked, and other population analysis software to estimate population size, survival rates, and detection probability.
 
-<!-- screenshot: Capture history matrix preview showing individuals as rows and monthly periods as columns with 0/1 values -->
+![Capture history result with the summary strip (15 individuals, 22 periods, 162 total sightings, mean capture probability 49.1%) and a preview matrix of individuals by monthly periods filled with 0s and 1s.](/screenshots/web/workbench/an-capture-history-result.png)
 
 ## Creating an export
 

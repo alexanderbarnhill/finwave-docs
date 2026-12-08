@@ -48,6 +48,8 @@ Under **Already on finwave?**, type at least two characters of their name or e-m
 
 Fill in **First Name**, **Last Name** and **Email**, choose an **Assigned Role**, and optionally edit **Personalize your invitation** (pre-filled with "We're looking forward to your contribution!"). Click **Send invitation**.
 
+![The Members page with the Invite new member drawer open: quick add for existing finwave users above an e-mail invitation form with name, e-mail, role and personal message.](/screenshots/web/administration/adm-members-invite.png)
+
 The role list only contains roles you are allowed to assign, and defaults to the lowest one (Novice), so adjust it before sending if you want to grant more.
 
 The person becomes a member with that role straight away; there is no pending invitation to accept or expire. The e-mail depends on whether they already have an account:

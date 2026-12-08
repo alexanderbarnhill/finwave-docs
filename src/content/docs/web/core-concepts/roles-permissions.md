@@ -79,6 +79,8 @@ Several permissions are set **per population** by its administrators under **Adm
 | Download Original Image (full-resolution upload) | — | — | — | ✓ |
 | Mark Individuals Missing | — | — | ✓ | ✓ |
 
+![The Permissions matrix in a population's Settings: one row per adjustable permission and a checkbox for each of Administrator, Professional, Expert and Novice.](/screenshots/web/core-concepts/cc-permissions-matrix.png)
+
 The same page also decides which roles can see an individual's **co-occurrence** (who it is seen with). When a population **generalizes coordinates** for privacy, **Settings → General settings** decides which roles still see exact locations (Professionals and Administrators by default).
 
 ## Fixed rules

@@ -48,6 +48,8 @@ Some populations run exports without the approval workflow. In that case only **
 
 **New export** is a form with a summary panel beside it listing what is still missing.
 
+![The New export form with Data source Encounter metadata, Export mode, Date field and date range filled and a purpose entered; the Summary panel and the Requirements checklist on the right.](/screenshots/web/features/feat-export-new-form.png)
+
 ### Source and mode
 
 - **Data source** — **Encounter metadata** (one row per encounter) or **File metadata** (one row per photo)
@@ -147,6 +149,8 @@ From the list or drawer you can:
 - **Download** — when the export has finished
 - **Re-run export** — generate a fresh file with the same scope and the current approvals. Available for 30 days after the original export finished, a limited number of times.
 - **Cancel export** — while the request is open or has failed. This can't be undone.
+
+![My exports with a request drawer open: admin decision Approved, authors Partially approved, export status, the request and research context, and Cancel export and Start export buttons.](/screenshots/web/features/feat-export-my-exports.png)
 
 ## E-mails
 

@@ -39,6 +39,8 @@ The parent page stays mounted behind the workspace. Closing the annotator (Esc o
 
 ## Layout
 
+![The annotator: the toolbar (Close, file name, All changes saved, help, previous/next, draw status, show/hide boxes, image adjustments, Aspect), the photo with the selected J35 box, and the sidebar with the Crop preview open above the annotation list.](/screenshots/web/features/feat-ann-overview-workspace.png)
+
 **Toolbar (top)** — from left to right:
 
 - **Close** and the photo's file name

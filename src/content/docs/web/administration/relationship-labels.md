@@ -48,6 +48,8 @@ The table has one row per type:
 - **Type** -- the internal type id, which is what exports, the API, comparison snapshots and cross-population analyses use.
 - **Shown** -- where the label appears.
 
+![The Relationship Labels settings table listing the six types with their labels, and the Label for mother-of drawer open with a custom label typed in.](/screenshots/web/administration/adm-rellabels-table.png)
+
 Click a row to open **Label for *type***. Type a **Label** (up to 60 characters) and click **Save label**; the change applies immediately. Leave the field empty -- or click **Use default** -- to go back to the platform default.
 
 **Reset all to defaults** in the top bar (enabled when any override exists) asks "Reset all labels?" and then restores all six defaults at once.

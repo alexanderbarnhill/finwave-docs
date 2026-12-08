@@ -48,17 +48,7 @@ Population administrators can reach the same list in population administration u
 
 ## The builder layout
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  Toolbar:  graph name · undo/redo · save · lock · menus      │
-├────────┬─────────────────────────────────────────────┬───────┤
-│ Add to │                                             │ In-   │
-│ graph  │               Graph canvas                  │ spec- │
-│ (pal-  │                                             │ tor / │
-│ ette)  │                                             │ Styles│
-│        │                                             │ / Act.│
-└────────┴─────────────────────────────────────────────┴───────┘
-```
+![The Catalog Builder: the two-row toolbar across the top, the Add to graph palette listing the population's individuals on the left, the graph canvas with individuals and relationship edges in the middle, and the right panel showing the Inspector for the selected individual L22.](/screenshots/web/workbench/wb-cb-layout.png)
 
 - **Toolbar** — graph name, undo/redo, save, lock indicator, save-state indicator, the **Build / Layout / Associations / Graph** menus, a **Delete selected** button, and quick actions. See [Getting Around](/web/workbench/catalog-builder/getting-around/).
 - **Add to graph palette** (left, open by default) — searchable lists of the population's **Individuals** and **Other graphs**. Drag an entry onto the canvas or click it to add it. See [Adding & Editing Individuals](/web/workbench/catalog-builder/adding-individuals/).

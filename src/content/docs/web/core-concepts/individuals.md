@@ -44,6 +44,8 @@ Each individual can have:
 
 An individual's profile page opens on its large profile photo, with its record facts, a sightings chart, **Timeline** and **Map** tabs, and **Health** and **Co-occurrence** in the side panel. Professionals and Administrators edit the details with **Edit details**. See [Individual Profiles](/web/features/individuals/profiles/).
 
+![J26's profile on the Timeline tab: the record rail with alternate IDs, sex, birth year, notes, sightings chart and health; the timeline of encounters grouped by year; and the Health panel on the right.](/screenshots/web/core-concepts/cc-individual-profile.png)
+
 ## Creating individuals
 
 Population administrators add individuals under **Administration → Individuals**, or in bulk through catalog onboarding. At minimum an identifier is required; everything else can be added later.

@@ -40,6 +40,8 @@ The Administrator role gives full control over every population, user and settin
 
 Open **Administration**. The **Overview** lists every platform tool in groups. The same list appears in the rail on the left of each tool, under a **Platform tools** back link. The rail entry for **Problem Reports** shows how many reports are new.
 
+![The platform administration Overview listing the tools in groups, with the same groups in the rail on the left.](/screenshots/web/platform-admin/pa-admin-overview.png)
+
 ### People & Organizations
 
 | Tool | What it does |

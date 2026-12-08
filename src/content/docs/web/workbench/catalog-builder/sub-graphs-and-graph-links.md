@@ -79,6 +79,8 @@ A graph-link node looks like a normal node but:
 - It's skipped by profile-image loading and by the Find overlay's property filters.
 - Selecting it in edge-draw mode and connecting it to another node creates an edge into the link itself — a useful pattern for "this matriline is associated with these other individuals."
 
+![A graph-link node, J35 matriline (draft), selected on the canvas with a dashed border, and the Inspector showing its Sub-graph section with an Open sub-graph button.](/screenshots/web/workbench/wb-cb-graphlink-inspector.png)
+
 The link is by **graph id**, not by name. If the linked graph is renamed later, the link still works (the displayed name on the link node may need a refresh).
 
 If the linked graph is **deleted**, the graph-link node remains as a dead pointer until you remove it manually.

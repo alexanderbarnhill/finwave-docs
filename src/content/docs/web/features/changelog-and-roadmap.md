@@ -32,6 +32,8 @@ At the top, a bar chart shows how many updates shipped on each of the last 30 da
 
 Entries are grouped by day. Each shows its type, title and the part of finwave it affects. Click an entry to expand its full description and a link to the pull request.
 
+![The finwave changelog: a 30-day activity chart, filters for All, Features, Improvements, Fixes, Performance and Docs, a search box, and entries grouped by day with one expanded to show its description and pull-request link.](/screenshots/web/features/feat-changelog-page.png)
+
 ## Roadmap
 
 The roadmap at `/roadmap` shows what the finwave team is building and considering, with the reasoning behind each item. You need to be signed in. Open your user menu and choose **Roadmap**.
@@ -45,6 +47,8 @@ The left rail groups items by status:
 | **Back burner** | Parked on purpose, behind higher priorities or a blocker |
 | **Ideas** | On the radar, not yet scoped |
 | **Shipped** | Built and available now |
+
+![The roadmap filtered to In progress, with one item expanded to show Why it matters, Expected impact, Use cases, Open questions and Where we are.](/screenshots/web/features/feat-roadmap-page.png)
 
 Use **Search the roadmap** in the top bar to find an item. Click an item to expand it: **Why it matters**, **Expected impact**, **Use cases**, **Open questions**, **Where we are**, when it was last reviewed, and links to related pull requests.
 

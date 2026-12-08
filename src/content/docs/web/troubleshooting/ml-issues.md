@@ -48,6 +48,8 @@ The badge appears next to a model when its number of reviewed annotations is bel
 
 The threshold is part of the population's ML settings — larger populations may want a higher bar. Below it, a few reviews change the metrics noticeably; above it, the numbers stabilise.
 
+![ML Center Models section with every model marked Preliminary and dashes instead of metrics; the Preliminary tooltip reads "Fewer than 100 annotations. Metrics are preliminary." and the header shows Metrics as of.](/screenshots/web/troubleshooting/ts-ml-center-placeholders.png)
+
 ### "Metrics as of" is in the past
 
 ML Center metrics are *materialized*: a nightly job aggregates review history into snapshots, and the page reads those snapshots instead of recomputing on load. So:

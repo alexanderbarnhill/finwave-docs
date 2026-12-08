@@ -35,7 +35,7 @@ The Workbench has its own side menu. At the top, a **population switcher** shows
 
 The first page is the **Overview**: every tool, grouped as in the side menu, with a one-line description. At the bottom of the side menu, **About the workbench** links to this page.
 
-<!-- screenshot: Workbench overview with the side menu, population switcher and tool list -->
+![The Workbench Overview: a side menu headed by the population switcher, with Curate, Analyze and Assignments groups and badges on Confirmation queue and Review tasks; the main area lists every tool with a one-line description.](/screenshots/web/workbench/wb-overview-shell.png)
 
 ## Tools
 

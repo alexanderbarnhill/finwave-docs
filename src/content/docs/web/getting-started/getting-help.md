@@ -39,6 +39,8 @@ Choose **Report a Problem** in the user menu. Fill in:
 
 Click **Submit Report**. finwave attaches the page address, your browser, window size, the app version, the active population and your role there automatically, so you don't need to describe those.
 
+![The Report a Problem dialog with a description filled in, Category set to Upload and Impact Level Medium, and the Cancel and Submit Report buttons.](/screenshots/web/getting-started/gs-report-problem.png)
+
 :::tip
 If an error message showed a **trace id**, paste it into the description. It lets the team find the exact request in the server logs.
 :::
@@ -53,6 +55,8 @@ Exports, analyses and other long-running work run in the background so you can k
 
 - **Quick check:** click the bell and open the **Jobs** tab. The bell's jobs count shows how many are running; a red ring means a job failed since you last opened the tab.
 - **Full history:** the **All jobs** button in that tab opens the **job center** (`/jobs`). Jobs are grouped by kind in the left menu; each row shows the status, details or error, progress, when it was queued and when it finished. Click a job to see its details.
+
+![The job center: categories (Analysis, Annotation, Discovery, ESI Sync, Export, Inference, Ingestion, Public Artifact, Training Dataset, Other) in the left menu and a job row showing its status, details, progress, queued and finished times.](/screenshots/web/getting-started/gs-job-center.png)
 
 ## Tours
 

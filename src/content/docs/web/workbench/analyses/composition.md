@@ -28,7 +28,7 @@ Composition Analysis produces a demographic breakdown of the individuals sighted
 
 Understanding composition is essential for assessing population health, reproductive potential, and long-term viability. A population skewed toward older individuals or one sex may face different conservation challenges than a balanced one.
 
-<!-- screenshot: Composition breakdown showing a Sex × Age bar chart -->
+![A composition breakdown with Sex × Age and Counts selected: a bar chart of individuals per age cohort, coloured by female, male and unknown sex.](/screenshots/web/workbench/an-composition-result.png)
 
 ## Before you start: age cohorts
 

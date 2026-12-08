@@ -116,6 +116,8 @@ Every animal pill on encounter cards, the encounter page and the Workbench carri
 | 1 | **Model-suggested** | light bulb |
 | 0 | **Attested** | person outline |
 
+![An encounter card with animal pills: confirmed pills with a verified check, J38 and K20 with a sparkle (model-corroborated) and L87 with a person outline (attested); the tooltip on J38 reads "Model corroborated: ML prediction agrees with an attested record, awaiting human review".](/screenshots/web/core-concepts/cc-evidence-tier-pills.png)
+
 When you filter the Encounters page by an individual, that individual's pill is highlighted on each result so you can see the tier of the match. In an encounter's gallery, the annotation filter switches between **All**, **Confirmed** (confirmed boxes only) and **Suggested** (model-suggested boxes only).
 
 ## Related

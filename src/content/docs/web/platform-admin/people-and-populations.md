@@ -51,6 +51,8 @@ The drawer footer has the actions:
 - **Deactivate** / **Activate.** Deactivating asks for confirmation. The user can't sign in until an administrator activates the account again. This option isn't offered for unclaimed accounts.
 - **Delete.** Removes the user and their account. This cannot be undone, and it asks for confirmation.
 
+![User Management with a user's drawer open, showing account status, activity, population memberships and the Change role, Deactivate and Delete actions.](/screenshots/web/platform-admin/pa-user-drawer.png)
+
 :::caution
 Changing someone's system role to **Administrator** gives them every platform tool described in this section. See [Platform administration overview](/web/platform-admin/#who-has-access).
 :::

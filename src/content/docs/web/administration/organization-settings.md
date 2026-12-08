@@ -50,6 +50,8 @@ The section you open is part of the address (`?module=Members`, `?module=Permits
 - **About** -- location, founding year, website, contact, members, populations and verification status, plus the list of administrators.
 - **Recent activity** -- encounters submitted under the organization, new members, join requests and permit changes. Choose the period (Today, 7, 30 or 90 days, 12 months, or custom dates; default 7 days).
 
+![An organization's settings Overview with data counts, Quick export, Needs attention, recent activity with its period selector, and the About panel with the administrators, beside the section rail.](/screenshots/web/administration/adm-org-settings-overview.png)
+
 ### Profile Information
 
 Two summaries, **Basic Information** and **Social Links** (Website, X (Twitter), LinkedIn, Instagram, Facebook, YouTube, GitHub). Click **Edit** on either to change it in a drawer. If you named someone else as the organization's contact and they haven't confirmed yet, a "Contact pending" callout lets you **Withdraw** the invitation.

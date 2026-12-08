@@ -54,6 +54,8 @@ On the **Global Settings** tab:
 - **Email Notifications** — a master switch. Turn it off to stop all notification emails at once; in-app notifications continue.
 - A list of categories, each with its own **Email** and **In-App** toggle. Expand a category to see which notification types it covers.
 
+![Account Settings, Notifications section on the Global Settings tab: the Email Notifications master switch and per-category Email and In-App toggles, with the Comments category expanded to show its New Reply notification type.](/screenshots/web/getting-started/gs-settings-notifications.png)
+
 | Category | Covers |
 |---|---|
 | Encounters — Created / Updated / Deleted | New, changed and deleted encounters |

@@ -31,6 +31,8 @@ The form is organized into sections: **Required Information**, **Organization As
 
 If you have a large backlog to bring in, the **Need to upload bulk data?** link at the top of the page points to the [bulk onboarding paths](/onboarding/) instead.
 
+![The top of the submission form: Encounter Date filled, Location named Haro Strait with a pin on the map and decimal coordinates, and four photos added in the Images card.](/screenshots/web/features/feat-enc-create-form.png)
+
 ## Required information
 
 The **Submit Encounter** button stays disabled until the date, location, at least one image, a valid license, and the rights confirmation are all in place. Hints under the button list whatever is still missing.
@@ -40,8 +42,6 @@ The **Submit Encounter** button stays disabled until the date, location, at leas
 Pick the date the encounter occurred, or type it as **DD/MM/YYYY**. Future dates are not allowed.
 
 The date becomes part of the encounter's identity. It is used throughout finwave for chronological ordering, seasonal filtering, and time-series analyses such as discovery curves and capture history exports. An encounter is confined to a single day -- observations of the same group on a later date are recorded as a separate encounter.
-
-<!-- screenshot: Date picker showing a calendar for selecting the encounter date -->
 
 ### Location
 
@@ -62,8 +62,6 @@ Consistent location naming makes filtering much more useful. Agree on standard l
 :::note
 Some populations generalize locations for certain roles. Other members may then see an approximate position for your encounter, but you always see your own submissions exactly.
 :::
-
-<!-- screenshot: Location card showing the name field, map, and coordinate input -->
 
 ### Images
 

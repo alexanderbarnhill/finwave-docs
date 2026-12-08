@@ -51,6 +51,8 @@ When the animal is seen again, you can record a **follow-up** on its open concer
 - On the **individual's profile**, in the **Health** side panel.
 - As a health badge on individuals and as "has health concern" filters when searching.
 
+![A health concern opened from J26's profile: status Active, subject, reported date, reporter, notes, a link to the encounter, its history, and Edit and Change status buttons.](/screenshots/web/core-concepts/cc-health-panel.png)
+
 ## Who can see and record them
 
 Health concerns, the health badge and the health filters are shown only to **members of the population** (and to platform administrators).

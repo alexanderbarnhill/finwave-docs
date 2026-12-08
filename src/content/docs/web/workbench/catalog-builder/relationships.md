@@ -37,6 +37,8 @@ Switch the canvas into **edge-draw mode** and click-and-drag from one node to an
 
 While in edge-draw mode, the toolbar shows an **Edge Drawing Mode** sub-bar with a *Start from selection (Shift+E)* button, a *Press Esc to cancel* hint, and a **Cancel** button. Each successful click-drag creates a new edge. Edge-draw mode and [select-region mode](/web/workbench/catalog-builder/getting-around/#selecting) are mutually exclusive — turning one on turns the other off.
 
+![Edge-draw mode in the Catalog Builder: the green Edge Drawing Mode bar under the toolbar with Start from selection (Shift+E), a Press Esc to cancel hint and a Cancel button, above the canvas.](/screenshots/web/workbench/wb-cb-edge-draw.png)
+
 To leave edge-draw mode, press `Esc`, click *Cancel* in the sub-bar, or right-click the canvas and choose *Exit edge draw*.
 
 ### 2. Start from a selected node
@@ -106,6 +108,8 @@ Click an edge to select it. The right panel's **Inspector** tab shows the **edge
 | **Note** | Free-text scratch space, multi-line. |
 
 Press **Apply** to commit; **Cancel** to discard.
+
+![The edge Inspector: read-only edge ID, Relationship type set to Mother of, the Presumed / uncertain toggle switched on, the Note field and Cancel / Apply buttons.](/screenshots/web/workbench/wb-cb-edge-inspector.png)
 
 ## Presumed relationships
 

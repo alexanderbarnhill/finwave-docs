@@ -34,6 +34,8 @@ To add an individual:
 - **Drag** it onto the canvas — the node lands where you drop it, or
 - **Click** it — the node is added to the canvas.
 
+![The Add to graph palette: a searchable list of the population's individuals with nicknames and alternate IDs; individuals already on the graph are greyed out and hovering one shows Already on graph (drag/click to add anyway).](/screenshots/web/workbench/wb-cb-palette.png)
+
 An individual that's already on the graph is flagged as a duplicate (*"Already on graph"*), but you can still add it again if you want a second node.
 
 Turn on **Show profile images** at the top of the palette to see a thumbnail beside each individual.
@@ -67,6 +69,8 @@ For an individual added from the palette, the Inspector is a read-only summary o
 - **Notes** — the individual's notes, if any.
 - **Profile image** — see [Profile Images](/web/workbench/catalog-builder/profile-images/#choosing-the-image-for-one-node).
 - Links to **Open individual profile** and **Edit in population administration** (both open in a new tab).
+
+![The Inspector for a linked individual, L41: identifier with a copy button, demographics with sex, birth year and status Deceased, the profile-image section, and links to Open individual profile and Edit in population administration.](/screenshots/web/workbench/wb-cb-inspector-node.png)
 
 Identity, sex, alternate IDs and notes are edited on the individual's profile or in population administration — not in the builder.
 

@@ -44,7 +44,7 @@ Every analysis uses the same three-column workspace:
 
 You can drag the column edges to resize them; widths are remembered.
 
-<!-- screenshot: Analysis workspace with the job list, a discovery curve result and the details panel -->
+![The analysis workspace: the job list on the left, a discovery curve result in the middle and the details panel on the right.](/screenshots/web/workbench/an-workspace.png)
 
 ### Finding a job
 

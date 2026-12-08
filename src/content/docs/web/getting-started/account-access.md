@@ -45,6 +45,8 @@ Until your address is confirmed, the banner reminds you that confirming unlocks 
 
 Click **Log In** in the top bar and enter your email and password. After signing in you land on the page chosen under **Settings → Preferences → Home page** (see [Account Settings](/web/getting-started/account-settings/#preferences-1)).
 
+![The finwave sign-in page: a Welcome back card with Email and Password fields, Forgot password?, Sign in, a Create an account link and Platform status below.](/screenshots/web/getting-started/gs-sign-in-page.png)
+
 If you were sent a link to a page that needs you to be signed in, finwave returns you to that page after you sign in.
 
 ### When you get signed out

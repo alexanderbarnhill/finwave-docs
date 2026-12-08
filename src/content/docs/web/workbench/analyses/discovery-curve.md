@@ -26,7 +26,7 @@ A discovery curve plots the running total of distinct individuals identified in 
 
 This is one of the most fundamental analyses in population ecology. It tells you whether you are still finding new members of the population or whether you have identified most of them.
 
-<!-- screenshot: Discovery curve chart showing cumulative new individuals over time with the curve beginning to flatten -->
+![A discovery curve rising steeply then flattening, with a tooltip showing a point's date, encounter number, new individuals and cumulative total.](/screenshots/web/workbench/an-discovery-curve-result.png)
 
 ## Running a discovery curve
 

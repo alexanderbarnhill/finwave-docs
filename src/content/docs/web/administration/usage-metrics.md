@@ -48,6 +48,8 @@ Days and hours are counted in your own time zone. The filters are kept in the ad
 
 Seven tiles for the selected period: **Active users**, **Sessions**, **Encounters created**, **Images uploaded**, **Encounters analysed**, **Annotations reviewed** and **Problem reports**. Each shows the change against the previous period of the same length (for example "+12% vs the previous 30 days"). Click a tile to open the section behind it.
 
+![The Usage Metrics Overview: population, role and period filters above seven tiles with change against the previous period, beside the section rail.](/screenshots/web/administration/adm-usage-overview.png)
+
 ## Activity
 
 - **Daily Active Users** -- distinct users active each day.

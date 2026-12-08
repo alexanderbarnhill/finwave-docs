@@ -41,6 +41,8 @@ The page shows:
 - **Active version** -- the cohorts in use now (#, cohort label and key, sex, age in years, description), with **Edit**. If there is none: "No active age cohorts".
 - **Versions** -- every version with its short id (and an "Active" chip), number of cohorts, when and by whom it was created, and its note. Click a row to open it; the row menu has **Activate**, **Edit** and **Delete**.
 
+![The Age cohorts view of a population's Individuals page: the active version's cohorts in order with sex and age bounds, and a Versions list with the active version chipped Active.](/screenshots/web/administration/adm-cohorts-page.png)
+
 ## Cohort fields
 
 | Field | Required | Purpose |

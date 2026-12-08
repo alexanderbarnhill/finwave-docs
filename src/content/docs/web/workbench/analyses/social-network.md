@@ -40,7 +40,7 @@ This is valuable for:
 
 To look at one group and everyone seen with it rather than the whole population, use [Seeded Cohort Analysis](/web/workbench/analyses/seeded-network/).
 
-<!-- screenshot: Social network graph showing clusters of connected individuals with color-coded communities -->
+![A social network graph of the population with nodes coloured by age/sex cohort, the Show known kinship toggle and cohort legend above it, and the diagnostics strip showing nodes, edges, communities, modularity and index.](/screenshots/web/workbench/an-sna-graph-result.png)
 
 ## Prerequisites
 

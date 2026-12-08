@@ -35,6 +35,8 @@ Click **Add Individual**, or **Edit** in a row's menu. The drawer has:
 - **Birth** and **Death** -- month and year.
 - **Missing status** (when editing) -- mark the individual missing with a required **Reason**. This is significant: it records who set it and when, and shows a "Missing" tag to everyone who views the individual.
 
+![The population Individuals table with an individual's edit drawer open, showing identifier, alternate IDs, sex, birth and death, and missing status with its reason.](/screenshots/web/administration/adm-individuals-edit.png)
+
 ## Other row actions
 
 - **View profile** -- opens the individual's profile.

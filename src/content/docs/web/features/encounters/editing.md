@@ -28,6 +28,8 @@ Click **Edit details** in the encounter's top bar. A drawer slides in from the r
 
 If you close the drawer, or leave the page, with unsaved changes, finwave asks whether to **Keep editing** or **Discard**.
 
+![The Edit encounter drawer in its read view: When & where, Coverage, Behaviours, Predation, Notes and Ownership sections, each with its own Edit (or Reassign) button.](/screenshots/web/features/feat-enc-edit-drawer.png)
+
 Other encounter tasks live elsewhere:
 
 - **Photos** — adding, deleting, rotating, setting side or quality, finding duplicates: see [Gallery Management](/web/features/encounters/gallery-management/).

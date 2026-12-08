@@ -77,6 +77,8 @@ If you typed an ID in **Filter by ID** and then run an advanced search without p
 
 Results load in batches as you scroll. Above the results, sort by **Date**, **Quality**, **Creator**, **Location**, or **Animal ID**, ascending or descending. Each result tile shows the identifier, alternate IDs, photographer, side, date and location.
 
+![Catalog photo search results for J35 and J57, right side: one tile per identified photo with the individual, side, date, location and photographer, sorted by date, and the filter badge showing 2.](/screenshots/web/features/feat-ind-browse-advanced.png)
+
 The search is stored in the page URL, so you can bookmark it or send the link to a colleague. The drawer remembers whether you left it open or closed.
 
 ### Working with a search result
