@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 512" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="511" rx="12"/>
+  <rect class="node primary" x="120" y="32" width="220" height="44" rx="8"/>
+  <text class="label primary-text" x="230" y="59" text-anchor="middle">Sign in</text>
+
+  <rect class="node neutral" x="120" y="108" width="220" height="44" rx="8"/>
+  <text class="label" x="230" y="135" text-anchor="middle">finlaunch access enabled?</text>
+
+  <rect class="node neutral" x="120" y="288" width="220" height="44" rx="8"/>
+  <text class="label" x="230" y="315" text-anchor="middle">Choose populations</text>
+
+  <rect class="node neutral" x="120" y="364" width="220" height="44" rx="8"/>
+  <text class="label" x="230" y="391" text-anchor="middle">You're set up</text>
+
+  <rect class="node primary" x="120" y="440" width="220" height="44" rx="8"/>
+  <text class="label primary-text" x="230" y="467" text-anchor="middle">Open workspace</text>
+
+  <path class="edge" d="M230,76 V100" marker-end="url(#arrow)"/>
+  <path class="edge" d="M230,152 V280" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="240" y="220">yes</text>
+  <path class="edge" d="M230,332 V356" marker-end="url(#arrow)"/>
+  <path class="edge" d="M230,408 V432" marker-end="url(#arrow)"/>
+
+  <rect class="node neutral" x="440" y="108" width="240" height="52" rx="8"/>
+  <text class="label" x="560" y="130" text-anchor="middle">Request access</text>
+  <text class="sub" x="560" y="148" text-anchor="middle">optional message for the admins</text>
+  <path class="edge" d="M340,130 H432" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="386" y="122" text-anchor="middle">no</text>
+
+  <rect class="node warn" x="440" y="192" width="240" height="68" rx="8"/>
+  <text class="label" x="560" y="214" text-anchor="middle">Under review</text>
+  <text class="sub" x="560" y="232" text-anchor="middle">checks every minute;</text>
+  <text class="sub" x="560" y="248" text-anchor="middle">you can close finlaunch</text>
+  <path class="edge" d="M560,160 V184" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M680,212 H704 V240 H688" marker-end="url(#arrow)"/>
+
+  <rect class="node neutral" x="440" y="288" width="240" height="44" rx="8"/>
+  <text class="label" x="560" y="315" text-anchor="middle">Decision e-mailed</text>
+  <path class="edge" d="M560,260 V280" marker-end="url(#arrow)"/>
+
+  <path class="edge" d="M440,310 H348" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="392" y="302" text-anchor="middle">approved</text>
+  <text class="edge-label" x="392" y="328" text-anchor="middle">sync key</text>
+  <text class="edge-label" x="392" y="343" text-anchor="middle">issued</text>
+  <text class="edge-label" x="392" y="358" text-anchor="middle">automatically</text>
+
+  <rect class="node bad" x="440" y="376" width="240" height="52" rx="8"/>
+  <text class="label" x="560" y="398" text-anchor="middle">Reason shown</text>
+  <text class="sub" x="560" y="416" text-anchor="middle">if one was given</text>
+  <path class="edge" d="M560,332 V368" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="570" y="355">declined</text>
+
+  <path class="edge" d="M680,402 H732 V134 H688" marker-end="url(#arrow)"/>
+  <text class="sub" x="756" y="268" text-anchor="middle" transform="rotate(-90 756 268)">submit a new request</text>
+
+  <path class="edge async" d="M120,54 H64 V462 H112" marker-end="url(#arrow)"/>
+  <text class="sub" x="54" y="262" text-anchor="middle" transform="rotate(-90 54 262)">later launches: session remembered, memberships refreshed</text>
+</svg>

@@ -8,7 +8,7 @@ quickRef:
   - "Visitors see curated content + aggregate stats only — no search, filter, or export"
   - "Where: population administration → Public Page group (Public Page, Highlights). finwave Pro; population administrators"
   - "Enabled/Disabled toggle in the top bar saves at once; Save Settings saves the cards (slug, hero, CTA, social links)"
-  - "Slug rules: 3–24 chars, lowercase letters/numbers/hyphens, no leading/trailing hyphen, unique. Request Slug → platform approval; approved = locked"
+  - "Slug rules: 3–24 chars, lowercase letters/numbers/hyphens, no leading/trailing hyphen, unique. Request Slug → platform admin approves (then locked) or rejects (request another)"
   - "Sections: hero (your image), stats bar (auto), about, featured individuals, highlights feed, CTA, footer"
   - "Featured individuals: by default the 4 most-encountered individuals"
   - "Highlights: Story / Paper / Announcement / Milestone. Feed shows 3 published, pinned first. Image upload after first save"
@@ -36,12 +36,14 @@ Public pages are not part of the finwave app. Visitors see curated highlights an
 
 Open population administration → **Public Page** (in the Public Page group). Public pages are part of finwave Pro; without it the entry is locked with an upgrade prompt.
 
-1. In the **Subdomain** card, enter a **Slug** -- this becomes the `{slug}.finwave.io` URL -- and click **Request Slug**. The request is reviewed by finwave's platform administrators; its status chip shows Pending until then (use **Update Request** to change a pending slug).
+1. In the **Subdomain** card, enter a **Slug** -- this becomes the `{slug}.finwave.io` URL -- and click **Request Slug**. The request is reviewed by finwave's platform administrators; its status chip shows Pending until then (use **Update Request** to change a pending slug). A platform administrator either approves the slug or rejects it; a rejected request clears the slug, the chip shows Rejected, and you can enter a different slug and click **Request Slug** again.
 2. Fill in the other cards (below) and click **Save Settings** in the top bar.
 3. Switch the top-bar toggle to **Enabled**. The toggle saves immediately.
 4. Use **Preview Page** to open the page once it has an address.
 
 The slug must be 3--24 characters of lowercase letters, numbers and hyphens, must not start or end with a hyphen, and must be unique across all populations. Examples: `srkw`, `biggs`, `norkw`.
+
+![A requested slug is pending until a platform administrator approves it, after which it is permanent, or rejects it, after which you can request another; enabling the page makes it live at the slug's address.](/diagrams/administration/adm-public-slug-lifecycle.svg)
 
 :::caution
 Once your slug is approved, it cannot be changed ("Approved slugs cannot be changed to preserve external links."). Choose carefully before requesting it.

@@ -37,6 +37,8 @@ When the server sends an explanation (for example a validation message such as a
 | "… Server error. Please try again later." | A problem on finwave's side. | Try again in a minute. If it persists, report it with the trace id. |
 | "… An unexpected error occurred." | finwave didn't recognise the response. | Try again; if it repeats, report it. |
 
+![Error triage: what to do for connection, validation, session-expired, not-found, conflict and server errors, and for permission messages shown on the page.](/diagrams/troubleshooting/ts-error-triage.svg)
+
 ### Permission messages
 
 When you aren't allowed to do something, the page usually tells you in place rather than with a pop-up — for example a disabled button, a locked Workbench tool, or a note that you are **not a member** of the population. If you open population administration for a population you don't administer, finwave explains your current role and offers to switch population or request administrator access. See [Roles & Permissions](/web/core-concepts/roles-permissions/) for who can do what.

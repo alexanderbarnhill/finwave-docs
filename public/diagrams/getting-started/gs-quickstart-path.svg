@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 160" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="159" rx="12"/>
+  <rect class="node neutral" x="24" y="60" width="140" height="64" rx="8"/>
+  <text class="label" x="94" y="87" text-anchor="middle">1 Account</text>
+  <text class="sub" x="94" y="107" text-anchor="middle">sign up and confirm</text>
+  <rect class="node neutral" x="177" y="60" width="140" height="64" rx="8"/>
+  <text class="label" x="247" y="87" text-anchor="middle">2 Population</text>
+  <text class="sub" x="247" y="107" text-anchor="middle">join or request to join</text>
+  <path class="edge" d="M164,92 H174" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="330" y="60" width="140" height="64" rx="8"/>
+  <text class="label primary-text" x="400" y="87" text-anchor="middle">3 Submit</text>
+  <text class="sub" x="400" y="107" text-anchor="middle">your first encounter</text>
+  <path class="edge" d="M317,92 H327" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="483" y="60" width="140" height="64" rx="8"/>
+  <text class="label" x="553" y="87" text-anchor="middle">4 ML pipeline</text>
+  <text class="sub" x="553" y="107" text-anchor="middle">runs automatically</text>
+  <path class="edge" d="M470,92 H480" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="636" y="60" width="140" height="64" rx="8"/>
+  <text class="label" x="706" y="87" text-anchor="middle">5 Review</text>
+  <text class="sub" x="706" y="107" text-anchor="middle">in the annotator</text>
+  <path class="edge" d="M623,92 H633" marker-end="url(#arrow)"/>
+  <path d="M24,48 V40 H470 V48" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="247" y="32" text-anchor="middle">about 10 minutes</text>
+  <text class="sub" x="553" y="146" text-anchor="middle">usually a few minutes</text>
+</svg>

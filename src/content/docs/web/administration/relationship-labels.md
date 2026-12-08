@@ -36,6 +36,8 @@ The six [Catalog Builder](/web/workbench/catalog-builder/) relationship types ar
 | `association` | Association | Same (soft type) |
 | `often-seen-with` | Often seen with | Same (soft type) |
 
+![Two populations share the same stable relationship type ids in their data and comparisons, while each shows its own display labels on profiles and in the social network legend.](/diagrams/administration/adm-rellabels-layers.svg)
+
 ## Editing labels
 
 Open population administration → **Settings** → **Relationship Labels** (Annotation group).

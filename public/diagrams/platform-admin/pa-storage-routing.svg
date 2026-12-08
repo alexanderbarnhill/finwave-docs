@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="379" rx="12"/>
+  <text class="caption" x="24" y="36">Populations</text>
+  <text class="caption" x="270" y="36">Storage accounts</text>
+  <rect class="node neutral" x="24" y="56" width="170" height="48" rx="8"/>
+  <text class="label" x="109" y="85" text-anchor="middle">Population A</text>
+  <rect class="node neutral" x="24" y="140" width="170" height="52" rx="8"/>
+  <text class="label" x="109" y="163" text-anchor="middle">Population B</text>
+  <text class="sub" x="109" y="180" text-anchor="middle">no assignment</text>
+  <g opacity=".55">
+  <rect class="node neutral" x="24" y="212" width="170" height="48" rx="8"/>
+  <text class="label" x="109" y="233" text-anchor="middle">Every other</text>
+  <text class="sub" x="109" y="250" text-anchor="middle">unassigned population</text>
+  </g>
+  <rect class="node neutral" x="270" y="56" width="190" height="48" rx="8"/>
+  <text class="label" x="365" y="85" text-anchor="middle">Account 2</text>
+  <rect class="node primary" x="270" y="170" width="190" height="56" rx="8"/>
+  <text class="label primary-text" x="365" y="195" text-anchor="middle">Account 1</text>
+  <text class="sub" x="365" y="212" text-anchor="middle">default</text>
+  <path class="edge" d="M194,80 L268,80" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="231" y="72" text-anchor="middle">assignment</text>
+  <path class="edge" d="M194,168 L232,168 L232,190 L268,190" marker-end="url(#arrow)"/>
+  <path class="edge" d="M194,236 L232,236 L232,206 L268,206" marker-end="url(#arrow)"/>
+  <text class="sub" x="365" y="248" text-anchor="middle">photos read and written here</text>
+  <text class="sub" x="365" y="264" text-anchor="middle">managed identity, never keys</text>
+
+  <!-- regions -->
+  <rect class="group" x="560" y="24" width="216" height="122" rx="10"/>
+  <text class="caption" x="574" y="44">Region eu</text>
+  <rect class="node neutral" x="576" y="58" width="184" height="32" rx="8"/>
+  <text class="label" x="668" y="79" text-anchor="middle">Command queues</text>
+  <rect class="node neutral" x="576" y="100" width="184" height="32" rx="8"/>
+  <text class="label" x="668" y="121" text-anchor="middle">Regional workers</text>
+  <rect class="group" x="560" y="164" width="216" height="122" rx="10"/>
+  <text class="caption" x="574" y="184">Region us</text>
+  <rect class="node neutral" x="576" y="198" width="184" height="32" rx="8"/>
+  <text class="label" x="668" y="219" text-anchor="middle">Command queues</text>
+  <rect class="node neutral" x="576" y="240" width="184" height="32" rx="8"/>
+  <text class="label" x="668" y="261" text-anchor="middle">Regional workers</text>
+  <path class="edge" d="M460,80 L558,80" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="509" y="72" text-anchor="middle">jobs go to</text>
+  <path class="edge" d="M460,198 L558,198" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="509" y="190" text-anchor="middle">jobs go to</text>
+
+  <!-- warning -->
+  <rect class="node warn" x="24" y="304" width="752" height="48" rx="8"/>
+  <text class="label" x="400" y="325" text-anchor="middle">Changing an assignment applies within a minute</text>
+  <text class="sub" x="400" y="342" text-anchor="middle">files are NOT copied: copy the population’s container to the new account first</text>
+</svg>

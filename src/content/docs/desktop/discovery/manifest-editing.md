@@ -5,8 +5,8 @@ sidebar:
   order: 3
 quickRef:
   - "Header: Tree view, Approve (draft) or Go to Sync (approved), Sources & rules, and More actions (⋮)"
-  - "Approval checklist: organizations match photographers, photographers mapped, locations with GPS (held back if failing); identifiers in catalog, low-confidence reviewed (optional)"
-  - "Failing required checks hold those encounters back from sync; Approve is only blocked when every encounter is held back"
+  - "Held back from sync: no date, no location name or GPS, unmapped or missing photographer, organization conflict"
+  - "Checklist: organizations, photographers, locations (required); identifiers, low confidence (optional). Approve is only blocked when every encounter is held back"
   - "Tabs: Encounters, Photographers, Individuals, Locations, Attribution, Field rules"
   - "Click an encounter to edit date, location (search, type coordinates or click the map), photographer, individuals, organizations, license"
   - "Tree view: Skip a folder (keep, don't sync), Exclude it, or move it to another or a new encounter"
@@ -48,6 +48,21 @@ When a manifest is first opened, finlaunch builds a **preview** of its encounter
 | Low-confidence encounters reviewed | Optional | Low-confidence encounters nobody has opened and saved or marked reviewed |
 
 Encounters that fail a required check are **held back**: they are left out of the sync while the rest of the manifest can still be approved. **Approve** is only disabled while checks are still running, or when every encounter is held back. Passed checks collapse into a **Passed** row.
+
+### Why an encounter is held back
+
+This is the complete list. An encounter is held back if it has:
+
+| Reason | Shown in | After approval |
+|--------|----------|----------------|
+| No date | Encounters tab (**No date** icon). There is no checklist item for it | **Incomplete**: can't sync until the date is filled in |
+| No location name, or no GPS point | Checklist: location item; Locations tab | **Incomplete** until both are set |
+| A photographer name that is not mapped, or no photographer and no default photographer | Checklist: photographer item; Photographers tab | **Incomplete** until mapped or a default is set |
+| An organization its photographer is not a member of | Checklist: organization item; Attribution tab | Left unticked, but you can include it; finwave keeps only the organizations the photographer belongs to |
+
+Held-back encounters start unticked in [Review before approving](#approving). Ticking one that is missing a date, location or photographer doesn't make it sync: it stays **Incomplete** in the [pre-sync review](/desktop/onboarding/pre-sync-review/) until the data is fixed. Identifiers not in the catalog and low confidence never hold an encounter back. Licenses don't either: every encounter gets a derived license when it is prepared (see [Attribution and Licenses](/desktop/discovery/attribution-and-licenses/)). If an approved encounter has no license anyway (for example one prepared by an older finlaunch), the sync leaves it out until it has one.
+
+![Required for sync (organization, photographer, location, date) hold an encounter back when they fail; optional checks (identifiers, low confidence) do not block approval.](/diagrams/desktop/desk-manedit-holdback-logic.svg)
 
 Next to the checklist, **This manifest** shows the encounter, image, photographer and individual counts, the date range, the source scan and, once approved, who approved it.
 
@@ -134,7 +149,7 @@ The **Sources & rules** drawer shows:
 
 When the checklist is ready, click **Approve**. **Review before approving** lists every encounter:
 
-- Encounters missing a photographer, location or date start unticked and are held back; ready encounters are ticked.
+- Encounters that are [held back](#why-an-encounter-is-held-back) (missing a date, location or photographer, or with an organization conflict) start unticked; ready encounters are ticked.
 - **Select all**, **Only ready** and **Include flagged** change the selection; filter by **All**, **Ready** or **Flagged**.
 - Select an encounter to see thumbnails, its fields and their sources, and **Include in sync** or **Hold back from sync**. **Fix fields in the encounter editor** opens the editor.
 

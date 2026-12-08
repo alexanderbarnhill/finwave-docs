@@ -60,6 +60,8 @@ If Refresh fails you'll see `Failed to queue metrics refresh.` — usually a tra
 
 The Models section's trend chart shows *"No trend data available yet. Metrics snapshots are recorded nightly."* until at least one nightly snapshot exists.
 
+![Metrics come from a nightly job that turns review history into a snapshot shown as 'Metrics as of'; Refresh queues an immediate recomputation.](/diagrams/troubleshooting/ts-ml-metrics-refresh-cycle.svg)
+
 ### Overview: "No inference runs in this period"
 
 The Overview summarises identification pipeline runs for the chosen period (7, 30 or 90 days). If nothing ran in that window you see this message. If the population has run before, choose a longer period; if it never has, runs appear once photos go through the identification pipeline.
@@ -79,6 +81,8 @@ The **Debounce queue** button opens a live view of encounters waiting to re-run 
 > No fusion fires pending. Confirm an annotation to see one queued here.
 
 Each confirmation or ID change pushes the encounter's timer back by 20 seconds, and the view refreshes every 2 seconds. Confirming an annotation in the annotator should produce an entry within a few seconds.
+
+![Each confirmation or ID change restarts the encounter's 20-second fusion timer; fusion re-runs when the timer elapses, and the debounce queue lists the encounter meanwhile.](/diagrams/troubleshooting/ts-fusion-debounce.svg)
 
 ### Where did Junk Review go?
 

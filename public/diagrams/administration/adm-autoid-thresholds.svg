@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 318" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="317" rx="12"/>
+
+  <!-- bands -->
+  <rect class="node warn" x="56.0" y="104" width="481.6" height="60" rx="8"/>
+  <rect class="node primary" x="537.6" y="104" width="172.0" height="60"/>
+  <rect class="node ok" x="709.6" y="104" width="34.39999999999998" height="60" rx="4"/>
+  <text class="label" x="296.8" y="131" text-anchor="middle">Suggestion</text>
+  <text class="sub" x="296.8" y="148" text-anchor="middle">reviewed in the annotator, not queued</text>
+  <text class="label primary-text" x="623.6" y="131" text-anchor="middle">Model-corroborated</text>
+  <text class="sub" x="623.6" y="148" text-anchor="middle">in the individual's history</text>
+
+  <!-- axis -->
+  <path class="edge" d="M56,186 L744,186"/>
+  <path class="edge" d="M56,186 v6"/>
+  <text class="sub" x="56" y="208" text-anchor="middle">0%</text>
+  <path class="edge" d="M124.8,186 v6"/>
+  <text class="sub" x="124.8" y="208" text-anchor="middle">10%</text>
+  <path class="edge" d="M193.6,186 v6"/>
+  <text class="sub" x="193.6" y="208" text-anchor="middle">20%</text>
+  <path class="edge" d="M262.4,186 v6"/>
+  <text class="sub" x="262.4" y="208" text-anchor="middle">30%</text>
+  <path class="edge" d="M331.2,186 v6"/>
+  <text class="sub" x="331.2" y="208" text-anchor="middle">40%</text>
+  <path class="edge" d="M400,186 v6"/>
+  <text class="sub" x="400" y="208" text-anchor="middle">50%</text>
+  <path class="edge" d="M468.8,186 v6"/>
+  <text class="sub" x="468.8" y="208" text-anchor="middle">60%</text>
+  <path class="edge" d="M537.6,186 v6"/>
+  <text class="sub" x="537.6" y="208" text-anchor="middle">70%</text>
+  <path class="edge" d="M606.4,186 v6"/>
+  <text class="sub" x="606.4" y="208" text-anchor="middle">80%</text>
+  <path class="edge" d="M675.2,186 v6"/>
+  <text class="sub" x="675.2" y="208" text-anchor="middle">90%</text>
+  <path class="edge" d="M744,186 v6"/>
+  <text class="sub" x="744" y="208" text-anchor="middle">100%</text>
+
+  <!-- threshold markers -->
+  <path class="edge async" d="M537.6,40 V178"/>
+  <text class="label" x="527.6" y="50" text-anchor="end">Corroboration threshold</text>
+  <text class="sub" x="527.6" y="68" text-anchor="end">30–100%, default 70%</text>
+  <path class="edge async" d="M709.6,78 V178"/>
+  <text class="label" x="744" y="50" text-anchor="end">Auto-confirm threshold</text>
+  <text class="sub" x="744" y="68" text-anchor="end">50–100%, default 95%</text>
+  <path class="edge" d="M726.8,222 L726.8,236"/>
+  <text class="label" x="744" y="252" text-anchor="end">Auto-confirmed*</text>
+  <text class="sub" x="24" y="282">* Only if Confirm corroborated matches automatically is on and the individual has at least</text>
+  <text class="sub" x="24" y="300">Minimum catalog images (default 5); otherwise the match waits in the confirmation queue.</text>
+</svg>

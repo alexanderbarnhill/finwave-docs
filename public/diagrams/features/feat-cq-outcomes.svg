@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <rect x="24" y="24" width="752" height="28" rx="6" fill="#f3f4f6"/>
+  <text class="sub" x="400" y="43" text-anchor="middle">Queue order: encounters from the last year → last 5 years → older; within each, longest waiting first</text>
+  <rect class="node neutral" x="300" y="76" width="200" height="44" rx="8"/>
+  <text class="label" x="400" y="103" text-anchor="middle">Queue item</text>
+  <path class="edge async" d="M500,98 H600" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="550" y="90" text-anchor="middle">Annotate</text>
+  <rect class="node neutral" x="600" y="72" width="176" height="52" rx="8"/>
+  <text class="label" x="688" y="94" text-anchor="middle">Annotator</text>
+  <text class="sub" x="688" y="112" text-anchor="middle">fix the box, then return</text>
+  <path class="edge" d="M400,120 V150 H144 V196" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="144" y="178" text-anchor="middle">Confirm</text>
+  <rect class="node ok" x="24" y="196" width="240" height="92" rx="8"/>
+  <text class="label" x="40" y="220">Confirmed</text>
+  <text class="sub" x="40" y="242">· adds crops to the individual</text>
+  <text class="sub" x="40" y="259">· creates catalog picture if missing</text>
+  <text class="sub" x="40" y="276">· replaces any Attested record</text>
+  <path class="edge" d="M400,120 V196" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="400" y="178" text-anchor="middle">Dispute (reason)</text>
+  <rect class="node bad" x="280" y="196" width="240" height="92" rx="8"/>
+  <text class="label" x="296" y="220">Disputed</text>
+  <text class="sub" x="296" y="242">· removed from sighting history</text>
+  <text class="sub" x="296" y="259">· kept with the reason for audit</text>
+  <text class="sub" x="296" y="276">· no crops</text>
+  <path class="edge" d="M400,120 V150 H656 V196" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="656" y="178" text-anchor="middle">Unverifiable (reason)</text>
+  <rect class="node warn" x="536" y="196" width="240" height="92" rx="8"/>
+  <text class="label" x="552" y="220">Unverifiable</text>
+  <text class="sub" x="552" y="242">· stays in sighting history, marked</text>
+  <text class="sub" x="552" y="259">· no crops</text>
+</svg>

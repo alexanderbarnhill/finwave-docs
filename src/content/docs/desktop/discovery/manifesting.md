@@ -39,6 +39,8 @@ New manifests use **fusion**. finlaunch reads every available source for every p
 
 You can reorder the sources for one manifest under **Sources & rules**; saving regenerates the preview.
 
+![Fusion: spreadsheet, folder names, file names, IPTC and EXIF feed each encounter field, with the most trusted source winning, and each encounter gets a High, Medium or Low confidence.](/diagrams/desktop/desk-manifest-fusion.svg)
+
 **Grouping.** Photos are grouped into encounters by date, location and photographer. If the archive uses one folder per encounter (folder names like `20240715_001`) and a spreadsheet has a matching encounter-key column, finlaunch groups by those folders and matches each one to its spreadsheet row instead.
 
 **Spreadsheet matching.** Spreadsheet rows are matched to photos using the individuals in each photo, place names in file or folder names, the photographer, GPS and camera. When finlaunch can't tell which row applies, it leaves the value blank and gives the encounter a lower confidence instead of guessing.
@@ -57,9 +59,9 @@ Regenerating a manifest from the same scan produces the same encounters every ti
 | Location | Yes | A location name **and** GPS coordinates |
 | Photographer | Yes | A name mapped to a finwave user, or a default photographer. See [Photographer Resolution](/desktop/discovery/photographer-resolution/) |
 | Individuals | No | Identifiers must match the population catalog to be included. See [Individuals and the Catalog](/desktop/discovery/individual-resolution/) |
-| License | Yes | Derived automatically. See [Attribution and Licenses](/desktop/discovery/attribution-and-licenses/) |
+| License | Yes | Derived automatically for every encounter, so it never holds one back. See [Attribution and Licenses](/desktop/discovery/attribution-and-licenses/) |
 
-Encounters missing a date, location or photographer are **held back** from sync. The rest of the manifest can still be approved and synced.
+Encounters missing a date, location or photographer are **held back** from sync, and so are encounters assigned to an organization their photographer is not a member of. The rest of the manifest can still be approved and synced. See [Why an encounter is held back](/desktop/discovery/manifest-editing/#why-an-encounter-is-held-back).
 
 ## Identifier parsing
 
@@ -73,6 +75,8 @@ Individual IDs are recognized using your population's identifier verification (t
 | **Approved** | Locked and ready to sync |
 | **Synced** | Encounters from this version have been uploaded |
 | **Superseded** | Any other version of the same scan, once a version is approved |
+
+![Manifest versions: a draft is approved and then synced; editing an approved version creates a new draft; approving a version supersedes the others.](/diagrams/desktop/desk-manifest-version-states.svg)
 
 Editing an approved or superseded version (for example, changing a location or an encounter) creates a new draft version and leaves the approved one as it is. **Revert to draft** makes an approved version editable again. Switch versions from the manifest page's **More actions** menu or from the version label in the sidebar.
 

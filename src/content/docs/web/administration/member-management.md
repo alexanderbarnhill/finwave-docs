@@ -21,6 +21,8 @@ quickRef:
 - How to change a member's role, confirm and remove members
 - How to answer join requests
 
+![Four ways into a population: quick add and e-mail invitations create confirmed members, join requests become confirmed Novices when accepted, and direct joins start unconfirmed until an administrator confirms them.](/diagrams/administration/adm-members-ways-in.svg)
+
 ## The Members page
 
 Open population administration and choose **Community › Members**. The top bar shows the member count, a **Search by name or email** box and **Invite member**.

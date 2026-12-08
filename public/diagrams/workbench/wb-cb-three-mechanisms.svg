@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 316" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="315" rx="12"/>
+  <rect class="group" x="24" y="24" width="240" height="268" rx="10"/>
+  <text class="caption" x="38" y="44">visual group</text>
+  <rect class="group" x="280" y="24" width="240" height="268" rx="10"/>
+  <text class="caption" x="294" y="44">sub-graph</text>
+  <rect class="group" x="536" y="24" width="240" height="268" rx="10"/>
+  <text class="caption" x="550" y="44">graph-link node</text>
+  <rect x="44" y="58" width="200" height="168" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="label" x="144.0" y="80" text-anchor="middle">Graph A</text>
+  <rect x="62" y="92" width="164" height="120" rx="8" fill="#d6e7ff" fill-opacity="0.35" stroke="#1f6fe6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="sub" style="fill:#0e3f85" x="144" y="110" text-anchor="middle">Matriline T049</text>
+  <path d="M144,140 V158 M144,158 H110 V176 M144,158 H178 V176" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect class="node neutral" x="127.0" y="123" width="34" height="18" rx="5"/>
+  <rect class="node neutral" x="93.0" y="175" width="34" height="18" rx="5"/>
+  <rect class="node neutral" x="161.0" y="175" width="34" height="18" rx="5"/>
+  <text class="sub" x="144" y="252" text-anchor="middle">one graph</text>
+  <text class="sub" x="144" y="268" text-anchor="middle">reorganises the canvas</text>
+  <rect x="296" y="58" width="96" height="168" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="label" x="344.0" y="80" text-anchor="middle">Graph A</text>
+  <rect class="node primary" x="327.0" y="95" width="34" height="18" rx="5"/>
+  <rect class="node primary" x="309.0" y="131" width="34" height="18" rx="5"/>
+  <rect class="node primary" x="345.0" y="161" width="34" height="18" rx="5"/>
+  <rect class="node neutral" x="309.0" y="191" width="34" height="18" rx="5"/>
+  <rect x="424" y="58" width="80" height="168" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="label" x="464.0" y="80" text-anchor="middle">Graph B</text>
+  <rect class="node neutral" x="447.0" y="95" width="34" height="18" rx="5"/>
+  <rect class="node neutral" x="447.0" y="131" width="34" height="18" rx="5"/>
+  <rect class="node neutral" x="447.0" y="167" width="34" height="18" rx="5"/>
+  <path class="edge" d="M392,142 H422" marker-end="url(#arrow)"/>
+  <text class="sub" x="400" y="252" text-anchor="middle">Group selection to new graph</text>
+  <text class="sub" x="400" y="268" text-anchor="middle">B is a new record: own id, version, lock</text>
+  <rect x="552" y="58" width="112" height="168" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="label" x="608.0" y="80" text-anchor="middle">Graph A</text>
+  <rect class="node neutral" x="567.0" y="95" width="34" height="18" rx="5"/>
+  <rect class="node neutral" x="615.0" y="95" width="34" height="18" rx="5"/>
+  <rect class="node neutral" x="567.0" y="135" width="34" height="18" rx="5"/>
+  <rect x="572" y="170" width="84" height="26" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text class="sub" x="614" y="188" text-anchor="middle">Graph B ↗</text>
+  <rect x="694" y="112" width="68" height="70" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="label" x="728.0" y="134" text-anchor="middle">Graph B</text>
+  <rect class="node neutral" x="714.0" y="151" width="28" height="18" rx="5"/>
+  <path class="edge async" d="M656,183 H676 V147 H692" marker-end="url(#arrow)"/>
+  <text class="sub" x="656" y="252" text-anchor="middle">references B by id</text>
+  <text class="sub" x="656" y="268" text-anchor="middle">double-click opens it</text>
+</svg>

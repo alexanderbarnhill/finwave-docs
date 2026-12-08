@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="409" rx="12"/>
+  <rect class="node neutral" x="40.0" y="28" width="460" height="40" rx="8"/>
+  <text class="label" x="270" y="53" text-anchor="middle">All identifications</text>
+  <rect class="node neutral" x="75.0" y="82" width="390" height="40" rx="8"/>
+  <text class="label" x="270" y="107" text-anchor="middle">Confirmed only</text>
+  <path class="edge" d="M270,68 V80" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="110.0" y="136" width="320" height="40" rx="8"/>
+  <text class="label" x="270" y="161" text-anchor="middle">Visible encounters</text>
+  <path class="edge" d="M270,122 V134" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="145.0" y="190" width="250" height="40" rx="8"/>
+  <text class="label" x="270" y="215" text-anchor="middle">One per animal per encounter</text>
+  <path class="edge" d="M270,176 V188" marker-end="url(#arrow)"/>
+  <text class="sub" x="520" y="103" style="fill:#dc2626">drops attested, model-suggested, removed</text>
+  <text class="sub" x="520" y="150" style="fill:#dc2626">drops hidden, deleted, being deleted</text>
+  <text class="sub" x="520" y="168" style="fill:#16a34a">imported encounters kept</text>
+  <text class="sub" x="520" y="211">repeats within one encounter count once</text>
+  <path class="edge" d="M270,228 V246" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="170" y="254" width="200" height="40" rx="8"/>
+  <text class="label primary-text" x="270" y="279" text-anchor="middle">Counted sightings</text>
+  <rect class="node neutral" x="36" y="350" width="136" height="36" rx="8"/>
+  <text class="label" x="104" y="373" text-anchor="middle" font-size="13">Social network</text>
+  <path class="edge" d="M270,294 V316 H104 V342" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="184" y="350" width="136" height="36" rx="8"/>
+  <text class="label" x="252" y="373" text-anchor="middle" font-size="13">Seeded cohort</text>
+  <path class="edge" d="M270,294 V316 H252 V342" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="332" y="350" width="136" height="36" rx="8"/>
+  <text class="label" x="400" y="373" text-anchor="middle" font-size="13">Discovery curve</text>
+  <path class="edge" d="M270,294 V316 H400 V342" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="480" y="350" width="136" height="36" rx="8"/>
+  <text class="label" x="548" y="373" text-anchor="middle" font-size="13">Composition</text>
+  <path class="edge" d="M270,294 V316 H548 V342" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="628" y="350" width="136" height="36" rx="8"/>
+  <text class="label" x="696" y="373" text-anchor="middle" font-size="13">Capture history</text>
+  <path class="edge" d="M270,294 V316 H696 V342" marker-end="url(#arrow)"/>
+</svg>

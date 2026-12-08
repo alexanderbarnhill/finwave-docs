@@ -27,6 +27,8 @@ In this guide you will learn:
 - **Activity log** (sidebar footer) records everything the app did. Click **Errors** to show only failures. Entries that belong to a scan or manifest open it. See [Activity Log](/desktop/it-security/audit-log/).
 - **Sync page** groups sync errors by encounter.
 
+![Troubleshooting path: check Needs your attention, then the task center, then the activity log filtered to errors, then send logs, build info or manifest details to finwave.](/diagrams/desktop/desk-help-triage-path.svg)
+
 ## Sending details to finwave
 
 - **Send logs** -- In **Settings → Privacy and diagnostics**, pick **Last hour**, **Last 24 hours** or **Last 7 days**, optionally describe what you were doing, and click **Send logs**. You can also send the entries that match the current filters from the activity log's **Export → Send to finwave**.

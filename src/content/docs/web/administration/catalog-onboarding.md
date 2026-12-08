@@ -27,6 +27,8 @@ Many research groups already have a curated photo-ID catalog: a list of known in
 
 Open your population's administration and choose **Catalog Onboarding** in the **Data Sources** group. The page has two sections in its rail: **Import** and **Previous imports**. Only population administrators can onboard a catalog.
 
+![Catalog onboarding flow: a roster creates or matches individuals, then pre-cropped photos are matched by file name while full-scene photos go through a detector, and every attached photo becomes the profile image for the chosen slot, without creating encounters.](/diagrams/administration/adm-onboard-flow.svg)
+
 :::note
 The photo steps are currently in beta. If they fail with "Catalog onboarding is not enabled for your account.", ask the finwave team to enable catalog onboarding for you. Creating an import and uploading a roster work without it.
 :::

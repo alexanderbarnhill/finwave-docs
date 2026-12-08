@@ -41,6 +41,8 @@ Click **Reject…** and answer "Who is it?":
 
 The suggester is notified of your decision in the app (not by e-mail), together with your comment if you wrote one.
 
+![Provisional individuals from suggestions, imports, attestations and rosters wait in Review Animals; an administrator approves them, merges them into an existing individual, or sends them to a review task, and the suggester is notified.](/diagrams/administration/adm-maint-review-animals.svg)
+
 :::caution
 **Accept All** in the top bar approves every pending individual at once. Use it only when you trust the whole list.
 :::
@@ -61,6 +63,8 @@ The page shows totals for captioned photos and the three kinds of issue, and whe
 | **Missing attestations** | A caption names an individual the encounter does not list | **Add attestations** records the individual as reported for the encounter (with a note that it came from a caption). Individuals whose attestation was removed earlier are skipped |
 | **Unsupported attestations** | The encounter lists an individual that no caption or box supports | **Remove attestations** removes it from the encounter (kept in its history as removed) |
 
+![Caption Integrity's three issue types: a captioned photo without boxes, a captioned individual missing from the encounter, and an encounter individual no caption or box supports, each with its fix.](/diagrams/administration/adm-maint-caption-issues.svg)
+
 Search by date, place, photographer or ID, or filter by issue. Click an encounter to see each animal with its captioned photos, how they are boxed, and its encounter record, plus each captioned photo and whether it is boxed as the captioned animal. Fix one row at a time with the icon buttons, or use the buttons in the drawer footer for the whole encounter. **Fix the whole population** applies a fix to every affected encounter. Every fix asks you to confirm first.
 
 ## Deleted Encounters
@@ -70,6 +74,8 @@ Deleting an encounter (from the encounter page's **Manage** drawer) requires a r
 ### The retention window
 
 Set it in **Settings › General settings**, under **Deleted encounters**: **Keep deleted encounters for** N days. The default is 30 days, the minimum 1 and the maximum 365. A change applies only to encounters deleted afterwards; encounters already deleted keep the purge date they were given.
+
+![A deleted encounter is hidden and kept for the retention window; it can be restored with a reason until its purge date, purged now, or removed automatically when the date passes.](/diagrams/administration/adm-maint-deleted-lifecycle.svg)
 
 ### The Deleted Encounters page
 

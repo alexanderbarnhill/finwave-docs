@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="559" rx="12"/>
+  <rect class="node neutral" x="32" y="18" width="260" height="36" rx="8"/>
+  <text class="label" x="162" y="41" text-anchor="middle">Member opens a tool</text>
+  <path class="edge" d="M162,54 L162,70" marker-end="url(#arrow)"/>
+
+  <!-- plan -->
+  <path class="node neutral" d="M162,70 L292,114 L162,158 L32,114 Z" stroke-linejoin="round"/>
+  <text class="label" x="162" y="110" text-anchor="middle" style="font-size:13px">Plan includes finwave</text>
+  <text class="label" x="162" y="127" text-anchor="middle" style="font-size:13px">Pro workbench?</text>
+  <path class="edge" d="M292,114 L334,114" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="313" y="106" text-anchor="middle">no</text>
+  <rect class="node neutral" x="336" y="90" width="200" height="48" rx="8"/>
+  <text class="label" x="436" y="111" text-anchor="middle">Workbench hidden</text>
+  <text class="sub" x="436" y="128" text-anchor="middle">grants kept for later</text>
+  <path class="edge" d="M162,158 L162,180" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="170" y="174">yes</text>
+
+  <!-- administrator -->
+  <path class="node neutral" d="M162,180 L292,224 L162,268 L32,224 Z" stroke-linejoin="round"/>
+  <text class="label" x="162" y="220" text-anchor="middle" style="font-size:13px">Population</text>
+  <text class="label" x="162" y="237" text-anchor="middle" style="font-size:13px">administrator?</text>
+  <path class="edge" d="M292,224 L334,224" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="313" y="216" text-anchor="middle">yes</text>
+  <rect class="node ok" x="336" y="200" width="200" height="48" rx="8"/>
+  <text class="label" x="436" y="229" text-anchor="middle">All tools</text>
+  <path class="edge" d="M162,268 L162,290" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="170" y="284">no</text>
+
+  <!-- matrix customised -->
+  <path class="node neutral" d="M162,290 L292,334 L162,378 L32,334 Z" stroke-linejoin="round"/>
+  <text class="label" x="162" y="330" text-anchor="middle" style="font-size:13px">Matrix customised</text>
+  <text class="label" x="162" y="347" text-anchor="middle" style="font-size:13px">(any box checked)?</text>
+  <path class="edge" d="M292,334 L334,334" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="313" y="326" text-anchor="middle">no</text>
+  <rect class="node neutral" x="336" y="302" width="200" height="64" rx="8"/>
+  <text class="label" x="436" y="323" text-anchor="middle">Role defaults</text>
+  <text class="sub" x="436" y="340" text-anchor="middle">Professionals: all tools</text>
+  <text class="sub" x="436" y="356" text-anchor="middle">Experts, Novices: none</text>
+  <path class="edge" d="M162,378 L162,400" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="170" y="394">yes</text>
+  <rect class="node primary" x="52" y="402" width="220" height="44" rx="8"/>
+  <text class="label primary-text" x="162" y="429" text-anchor="middle">Matrix: row × role</text>
+  <path class="edge async" d="M162,446 L162,466"/>
+  <rect class="node warn" x="32" y="466" width="260" height="72" rx="8"/>
+  <text class="sub" x="162" y="491" text-anchor="middle">First click saves the matrix exactly</text>
+  <text class="sub" x="162" y="507" text-anchor="middle">as shown: check every tool</text>
+  <text class="sub" x="162" y="523" text-anchor="middle">Professionals should keep</text>
+
+  <!-- result per tool -->
+  <rect class="group" x="328" y="390" width="216" height="148" rx="10"/>
+  <text class="caption" x="342" y="410">Result per tool</text>
+  <rect class="node ok" x="344" y="420" width="184" height="44" rx="8"/>
+  <text class="label" x="436" y="447" text-anchor="middle">Tool available</text>
+  <rect class="node neutral" x="344" y="474" width="184" height="52" rx="8"/>
+  <text class="label" x="436" y="497" text-anchor="middle">Listed but locked</text>
+  <text class="sub" x="436" y="514" text-anchor="middle">reason shown</text>
+  <path class="edge" d="M436,366 L436,388" marker-end="url(#arrow)"/>
+  <path class="edge" d="M272,424 L326,424" marker-end="url(#arrow)"/>
+
+  <!-- other routes -->
+  <rect class="group" x="560" y="20" width="216" height="318" rx="10"/>
+  <text class="caption" x="574" y="40">Other routes</text>
+  <rect class="node neutral" x="574" y="52" width="188" height="80" rx="8"/>
+  <text class="label" x="668" y="80" text-anchor="middle">Annotation</text>
+  <text class="label" x="668" y="98" text-anchor="middle">campaign assignee</text>
+  <text class="sub" x="668" y="115" text-anchor="middle">Review Queue for it</text>
+  <rect class="node neutral" x="574" y="144" width="188" height="80" rx="8"/>
+  <text class="label" x="668" y="172" text-anchor="middle">Dataset shared</text>
+  <text class="label" x="668" y="190" text-anchor="middle">with you</text>
+  <text class="sub" x="668" y="207" text-anchor="middle">Datasets in Workbench</text>
+  <rect class="node neutral" x="574" y="236" width="188" height="86" rx="8"/>
+  <text class="label" x="668" y="267" text-anchor="middle">Social Network</text>
+  <text class="label" x="668" y="285" text-anchor="middle">Analysis access</text>
+  <text class="sub" x="668" y="302" text-anchor="middle">also Capture history</text>
+</svg>

@@ -79,6 +79,8 @@ Population notifications go to the people who can act on them:
 - **Decisions** — join requests, export reviews, plan limits and imported sightings to review — go to **Administrators** only.
 - The "analysis finished" email for an encounter is on by default for the encounter's submitter, Administrators and Professionals. If you saved your notification settings before this default changed, your saved choice is kept.
 
+![Notification routing: population activity goes to administrators and professionals, decisions to administrators only; your per-population override or global toggles then decide email (also gated by the master switch) and in-app delivery.](/diagrams/getting-started/gs-notification-routing.svg)
+
 #### Unsubscribing from email
 
 Every notification email has an unsubscribe link at the bottom. It opens a finwave page — no sign-in needed — where you can unsubscribe from that one category, **Unsubscribe from all emails**, or **Manage notification preferences** for each category. Unsubscribing only affects email; in-app notifications are not changed.

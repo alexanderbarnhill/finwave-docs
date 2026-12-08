@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 298" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="297" rx="12"/>
+  <rect class="group" x="24" y="24" width="166" height="250" rx="10"/>
+  <text class="caption" x="38" y="44">encounters</text>
+  <path class="edge" d="M193,149.0 H215" marker-end="url(#arrow)"/>
+  <rect class="group" x="218" y="24" width="166" height="250" rx="10"/>
+  <text class="caption" x="232" y="44">pair weights (SRI)</text>
+  <path class="edge" d="M387,149.0 H409" marker-end="url(#arrow)"/>
+  <rect class="group" x="412" y="24" width="166" height="250" rx="10"/>
+  <text class="caption" x="426" y="44">significance test</text>
+  <path class="edge" d="M581,149.0 H603" marker-end="url(#arrow)"/>
+  <rect class="group" x="606" y="24" width="166" height="250" rx="10"/>
+  <text class="caption" x="620" y="44">communities (Louvain)</text>
+  <rect class="node neutral" x="40" y="64" width="134" height="34" rx="8"/>
+  <text class="label" x="107.0" y="86" text-anchor="middle">E1: A B C</text>
+  <rect class="node neutral" x="40" y="108" width="134" height="34" rx="8"/>
+  <text class="label" x="107.0" y="130" text-anchor="middle">E2: A B</text>
+  <rect class="node neutral" x="40" y="152" width="134" height="34" rx="8"/>
+  <text class="label" x="107.0" y="174" text-anchor="middle">E3: C D</text>
+  <rect class="node neutral" x="40" y="196" width="134" height="34" rx="8"/>
+  <text class="label" x="107.0" y="218" text-anchor="middle">E4: A D</text>
+  <text class="sub" x="107.0" y="256" text-anchor="middle">min encounter size 2</text>
+  <text class="sub" x="301.0" y="70" text-anchor="middle">together ÷ with either</text>
+  <text class="label" x="236" y="104" font-size="13">A–B</text>
+  <text class="sub" x="284" y="104">2 ÷ 3 =</text>
+  <text class="label" x="366" y="104" text-anchor="end" font-size="13">0.67</text>
+  <text class="label" x="236" y="136" font-size="13">A–C</text>
+  <text class="sub" x="284" y="136">1 ÷ 4 =</text>
+  <text class="label" x="366" y="136" text-anchor="end" font-size="13">0.25</text>
+  <text class="label" x="236" y="168" font-size="13">A–D</text>
+  <text class="sub" x="284" y="168">1 ÷ 4 =</text>
+  <text class="label" x="366" y="168" text-anchor="end" font-size="13">0.25</text>
+  <text class="label" x="236" y="200" font-size="13">B–C</text>
+  <text class="sub" x="284" y="200">1 ÷ 3 =</text>
+  <text class="label" x="366" y="200" text-anchor="end" font-size="13">0.33</text>
+  <text class="label" x="236" y="232" font-size="13">C–D</text>
+  <text class="sub" x="284" y="232">1 ÷ 3 =</text>
+  <text class="label" x="366" y="232" text-anchor="end" font-size="13">0.33</text>
+  <text class="sub" x="301.0" y="256" text-anchor="middle">B and D: never together</text>
+  <text class="sub" x="495.0" y="70" text-anchor="middle">200 permutations</text>
+  <line x1="458" y1="104" x2="532" y2="104" stroke="#9ca3af" stroke-width="7"/>
+  <line x1="458" y1="104" x2="532" y2="184" stroke="#9ca3af" stroke-width="2"/>
+  <line x1="532" y1="104" x2="532" y2="184" stroke="#9ca3af" stroke-width="3"/>
+  <line x1="532" y1="184" x2="458" y2="184" stroke="#9ca3af" stroke-width="3"/>
+  <line x1="458" y1="104" x2="458" y2="184" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <circle cx="458" cy="104" r="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="458" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1c">A</text>
+  <circle cx="532" cy="104" r="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="532" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1c">B</text>
+  <circle cx="532" cy="184" r="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="532" y="189" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1c">C</text>
+  <circle cx="458" cy="184" r="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="458" y="189" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1c">D</text>
+  <text class="edge-label" x="458" y="148" text-anchor="middle" font-size="11">A–D</text>
+  <text class="sub" x="495.0" y="240" text-anchor="middle" font-size="11">A–D: effort artifact,</text>
+  <text class="sub" x="495.0" y="256" text-anchor="middle" font-size="11">hidden by default</text>
+  <line x1="652" y1="104" x2="726" y2="104" stroke="#9ca3af" stroke-width="7"/>
+  <line x1="652" y1="104" x2="726" y2="184" stroke="#9ca3af" stroke-width="2"/>
+  <line x1="726" y1="104" x2="726" y2="184" stroke="#9ca3af" stroke-width="3"/>
+  <line x1="726" y1="184" x2="652" y2="184" stroke="#9ca3af" stroke-width="3"/>
+  <circle class="node primary" cx="652" cy="104" r="17"/>
+  <text x="652" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#0e3f85">A</text>
+  <circle class="node primary" cx="726" cy="104" r="17"/>
+  <text x="726" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#0e3f85">B</text>
+  <circle class="node warn" cx="726" cy="184" r="17"/>
+  <text x="726" y="189" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1c">C</text>
+  <circle class="node warn" cx="652" cy="184" r="17"/>
+  <text x="652" y="189" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1c">D</text>
+  <text class="sub" x="689.0" y="240" text-anchor="middle" font-size="11">modularity above ~0.4</text>
+  <text class="sub" x="689.0" y="256" text-anchor="middle" font-size="11">is meaningful</text>
+</svg>

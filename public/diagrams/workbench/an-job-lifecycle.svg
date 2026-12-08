@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="371" rx="12"/>
+  <rect class="node primary" x="24" y="96" width="200" height="76" rx="8"/>
+  <text class="label primary-text" x="124" y="122" text-anchor="middle">New analysis drawer</text>
+  <text class="sub" x="124" y="142" text-anchor="middle">settings checked as you type;</text>
+  <text class="sub" x="124" y="158" text-anchor="middle">Submit disabled while invalid</text>
+
+  <rect class="node neutral" x="316" y="114" width="100" height="40" rx="8"/>
+  <text class="label" x="366" y="139" text-anchor="middle">Queued</text>
+  <rect class="node neutral" x="440" y="106" width="164" height="56" rx="8"/>
+  <text class="label" x="522" y="129" text-anchor="middle">Running</text>
+  <text class="sub" x="522" y="148" text-anchor="middle">large networks 20+ min</text>
+  <text class="sub" x="453" y="190" text-anchor="middle">updates by itself, no refresh</text>
+
+  <rect class="node ok" x="640" y="60" width="120" height="40" rx="8"/>
+  <text class="label" x="700" y="85" text-anchor="middle">Ready</text>
+  <rect class="node bad" x="640" y="168" width="120" height="40" rx="8"/>
+  <text class="label" x="700" y="193" text-anchor="middle">Failed</text>
+
+  <rect class="node neutral" x="560" y="300" width="180" height="48" rx="8"/>
+  <text class="label" x="650" y="320" text-anchor="middle">Delete</text>
+  <text class="sub" x="650" y="338" text-anchor="middle">confirm, cannot be undone</text>
+
+  <path class="edge" d="M224,134 H308" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="266" y="152" text-anchor="middle">Request</text>
+  <text class="edge-label" x="266" y="124" text-anchor="middle">Submit</text>
+  <path class="edge" d="M416,134 H432" marker-end="url(#arrow)"/>
+  <path class="edge" d="M604,122 H620 V80 H632" marker-end="url(#arrow)"/>
+  <path class="edge" d="M604,148 H620 V188 H632" marker-end="url(#arrow)"/>
+
+  <path class="edge async" d="M700,60 V30 H124 V88" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="400" y="34" text-anchor="middle">Run again with these settings: new job, pre-filled</text>
+  <path class="edge async" d="M670,208 V262 H124 V180" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="380" y="266" text-anchor="middle">Change the settings</text>
+  <text class="sub" x="380" y="288" text-anchor="middle">when the same settings would fail again</text>
+
+  <path class="edge async" d="M720,208 V292" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M760,80 H780 V324 H748" marker-end="url(#arrow)"/>
+</svg>

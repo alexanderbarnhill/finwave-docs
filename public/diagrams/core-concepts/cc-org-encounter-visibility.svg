@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="371" rx="12"/>
+  <rect class="group" x="24" y="24" width="246" height="300" rx="10"/>
+  <text class="caption" x="40" y="44">Can see</text>
+  <rect class="group" x="530" y="24" width="246" height="300" rx="10"/>
+  <text class="caption" x="546" y="44">Cannot see</text>
+  <path class="edge" d="M300,170 L258,82" marker-end="url(#arrow)"/>
+  <path class="edge" d="M300,180 L258,146" marker-end="url(#arrow)"/>
+  <path class="edge" d="M300,200 L258,210" marker-end="url(#arrow)"/>
+  <path class="edge" d="M300,212 L258,280" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M500,170 L546,108"/>
+  <path class="edge async" d="M500,190 L546,184"/>
+  <path class="edge async" d="M500,212 L546,262"/>
+  <path d="M518,134 l10,10 M528,134 l-10,10" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+  <path d="M518,182 l10,10 M528,182 l-10,10" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+  <path d="M518,232 l10,10 M528,232 l-10,10" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+  <rect class="node ok" x="40" y="60" width="214" height="52" rx="8"/>
+  <text class="label" x="56" y="81">Approved members</text>
+  <text class="sub" x="56" y="99">of Salish Sea Research</text>
+  <rect class="node ok" x="40" y="124" width="214" height="52" rx="8"/>
+  <text class="label" x="56" y="145">Approved members</text>
+  <text class="sub" x="56" y="163">of Orca Tours</text>
+  <rect class="node ok" x="40" y="188" width="214" height="52" rx="8"/>
+  <text class="label" x="56" y="209">The submitter</text>
+  <text class="sub" x="56" y="227">always sees their own</text>
+  <rect class="node ok" x="40" y="252" width="214" height="64" rx="8"/>
+  <text class="label" x="56" y="273">Population roles</text>
+  <text class="sub" x="56" y="291">Administrators, Professionals,</text>
+  <text class="sub" x="56" y="307">contributor proxies</text>
+  <rect class="node" x="546" y="82" width="214" height="52" rx="8" fill="#ffffff" stroke="#dc2626"/>
+  <text class="label" x="562" y="103">Pending join requests</text>
+  <text class="sub" x="562" y="121">not yet approved</text>
+  <rect class="node" x="546" y="158" width="214" height="52" rx="8" fill="#ffffff" stroke="#dc2626"/>
+  <text class="label" x="562" y="179">Other population members</text>
+  <text class="sub" x="562" y="197">Novices, Experts not in the orgs</text>
+  <rect class="node" x="546" y="236" width="214" height="44" rx="8" fill="#ffffff" stroke="#dc2626"/>
+  <text class="label" x="562" y="262">The public</text>
+  <rect class="node primary" x="300" y="130" width="200" height="110" rx="8"/>
+  <text class="label primary-text" x="400" y="154" text-anchor="middle">Encounter</text>
+  <text class="sub" x="400" y="172" text-anchor="middle">Private within organization</text>
+  <rect x="312" y="182" width="176" height="22" rx="11" fill="#ffffff" stroke="#1f6fe6"/>
+  <text class="sub" x="400" y="197" text-anchor="middle">linked: Salish Sea Research</text>
+  <rect x="312" y="210" width="176" height="22" rx="11" fill="#ffffff" stroke="#1f6fe6"/>
+  <text class="sub" x="400" y="225" text-anchor="middle">linked: Orca Tours</text>
+  <text class="sub" x="400" y="352" text-anchor="middle">Comments and searches follow the same rule.</text>
+</svg>

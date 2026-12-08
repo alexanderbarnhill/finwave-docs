@@ -32,9 +32,9 @@ A minimal GeoJSON file looks like:
         "coordinates": [[[ -123.5, 49.0 ], [ -123.0, 49.0 ], [ -123.0, 49.5 ], [ -123.5, 49.5 ], [ -123.5, 49.0 ]]]
       },
       "properties": {
-        "AREA": 28,
-        "SUBAREA": 1,
-        "NAME": "Subarea 28-1",
+        "MANAGEMENT_AREA": 28,
+        "MANAGEMENT_SUBAREA": 1,
+        "MANAGEMENT_AREA_NAME": "Subarea 28-1",
         "LABEL": "28-1"
       }
     }
@@ -63,6 +63,8 @@ Property names you'll see in the DFO file:
 | `MANAGEMENT_AREA` | Parent code (`28`, `102` — the integer that subareas roll up to) |
 | `MANAGEMENT_SUBAREA` | The subarea number — usually combined with `MANAGEMENT_AREA` to form the LABEL |
 
+![Anatomy of a GeoJSON file: a FeatureCollection of Features, each with polygon geometry in longitude/latitude and properties; for DFO, LABEL maps to Code, MANAGEMENT_AREA_NAME to Name and MANAGEMENT_AREA to Parent code.](/diagrams/administration/adm-ma-geojson-anatomy.svg)
+
 Note: DFO ships the dataset at **subarea** granularity. There are ~480 real subareas plus ~100 unlabeled buffer/edge fragments (where `MANAGEMENT_AREA = 0` and `LABEL` is empty). Those unlabeled rows are listed as errors in the import result ("Code must be 1-32 chars…") and are not imported; the rest of the file imports normally.
 
 If you want **parent-area** polygons (the ~42 numbered areas like `28`, `121`, `142`), import the subarea file with **Parent code property** = `MANAGEMENT_AREA` — finwave will synthesize the parent polygons by unioning the children of each parent code. You then get a clean two-level hierarchy in one import.
@@ -84,6 +86,8 @@ If you've got polygons in a **shapefile** (`.shp`), convert to GeoJSON with [map
 If you've got polygons in a **KML / KMZ**, the same mapshaper tool handles those too.
 
 If you have **just coordinates in a spreadsheet**, draw the polygons on the map directly using finwave's draw tool — see [Drawing & editing](../drawing/).
+
+![Routes into finwave: GeoJSON downloads import directly, shapefiles and KML go through mapshaper first, ArcGIS REST queries need outSR=4326, and spreadsheet coordinates are drawn on the map.](/diagrams/administration/adm-ma-source-paths.svg)
 
 ## What to look for when opening a file
 

@@ -31,6 +31,8 @@ Identification is the final phase of finwave's ML pipeline. After a feature is d
 
 When a researcher reviews an ML annotation and changes the predicted individual ID before confirming, that generates an AnimalIdChanged revision. The metric subtracts those corrections from the total to determine how often the model's ID prediction was right.
 
+![Identification accuracy: confirmed identifications minus those whose individual a reviewer changed, including auto-confirmed matches in the total; example 88%.](/diagrams/ml-center/ml-id-accuracy.svg)
+
 In the ML Center's **Models** section this is the **Accuracy** column of the Identification table. A model's drawer also shows it with an "ID Accuracy" trend chart.
 
 ### What is included
@@ -65,6 +67,8 @@ A drop in ID accuracy over time -- visible in the model drawer's **Metrics Trend
 - **Changing image conditions** such as new camera equipment or different survey locations.
 
 The trend data in the ML Center helps you distinguish between a gradual decline (likely needs retraining) and a one-time dip (possibly a batch of unusual images).
+
+![Two illustrative ID accuracy trends over 90 days: a gradual decline from about 94% to 76% suggesting retraining, and a short dip that recovers, pointing to an unusual batch of images.](/diagrams/ml-center/ml-id-accuracy-trends.svg)
 
 ## Related
 

@@ -20,6 +20,8 @@ quickRef:
 - How to manage the supporters shown on your public page
 - How to publish news to your population's members
 
+![Stewards look after a population and beneficiaries receive its data; supporters, linked to a finwave organization or added by hand, are acknowledged on the public page, and hand-added ones can be linked through Suggested matches.](/diagrams/administration/adm-community-orgs.svg)
+
 ## Stewards and beneficiaries
 
 Open population administration → **Configuration › Relationships** → **Stewards & Beneficiaries**.

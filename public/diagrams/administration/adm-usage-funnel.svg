@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="403" rx="12"/>
+  <text class="caption" x="24" y="36">Workflow funnel: distinct items per stage</text>
+  <rect x="60.0" y="52" width="520" height="40" rx="8" fill="#d6e7ff" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label primary-text" x="320" y="77" text-anchor="middle">Encounters</text>
+  <rect x="110.0" y="110" width="420" height="40" rx="8" fill="#bcd6fd" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label primary-text" x="320" y="135" text-anchor="middle">Images</text>
+  <path class="edge" d="M632,80 L632,122" marker-end="url(#arrow)"/>
+  <text class="sub" x="644" y="105">conversion %</text>
+  <rect x="160.0" y="168" width="320" height="40" rx="8" fill="#a3c5fb" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label primary-text" x="320" y="193" text-anchor="middle">Reviews</text>
+  <path class="edge" d="M632,138 L632,180" marker-end="url(#arrow)"/>
+  <text class="sub" x="644" y="163">conversion %</text>
+  <rect x="210.0" y="226" width="220" height="40" rx="8" fill="#89b4f8" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label primary-text" x="320" y="251" text-anchor="middle">Matches</text>
+  <path class="edge" d="M632,196 L632,238" marker-end="url(#arrow)"/>
+  <text class="sub" x="644" y="221">conversion %</text>
+
+  <!-- engagement buckets -->
+  <text class="caption" x="24" y="300">Engagement distribution: events per user in the period</text>
+  <rect x="24" y="316" width="144" height="56" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="label" x="96" y="340" text-anchor="middle">Casual</text>
+  <text class="sub" x="96" y="358" text-anchor="middle">1–5 events</text>
+  <rect x="176" y="316" width="144" height="56" rx="8" fill="#ebf0f8" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="label" x="248" y="340" text-anchor="middle">Light</text>
+  <text class="sub" x="248" y="358" text-anchor="middle">6–20 events</text>
+  <rect x="328" y="316" width="144" height="56" rx="8" fill="#e2ebfb" stroke="#7c9fd9" stroke-width="1.5"/>
+  <text class="label" x="400" y="340" text-anchor="middle">Active</text>
+  <text class="sub" x="400" y="358" text-anchor="middle">21–50 events</text>
+  <rect x="480" y="316" width="144" height="56" rx="8" fill="#dbe9fe" stroke="#4d86e0" stroke-width="1.5"/>
+  <text class="label" x="552" y="340" text-anchor="middle">Heavy</text>
+  <text class="sub" x="552" y="358" text-anchor="middle">51–100 events</text>
+  <rect x="632" y="316" width="144" height="56" rx="8" fill="#d6e7ff" stroke="#1f6fe6" stroke-width="1.5"/>
+  <text class="label primary-text" x="704" y="340" text-anchor="middle">Power</text>
+  <text class="sub" x="704" y="358" text-anchor="middle">more than 100 events</text>
+</svg>

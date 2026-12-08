@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <rect class="node warn" x="300" y="24" width="170" height="52" rx="8"/>
+  <text class="label" x="385" y="46" text-anchor="middle">Access denied</text>
+  <text class="sub" x="385" y="64" text-anchor="middle">request finlaunch access</text>
+
+  <rect class="node neutral" x="24" y="120" width="146" height="56" rx="8"/>
+  <text class="label" x="97" y="153" text-anchor="middle">Not provisioned</text>
+  <rect class="node" x="300" y="120" width="170" height="56" rx="8" fill="#ffffff" stroke="#1f6fe6"/>
+  <text class="label primary-text" x="385" y="153" text-anchor="middle">Provisioning…</text>
+  <rect class="node ok" x="606" y="120" width="170" height="56" rx="8"/>
+  <text class="label" x="691" y="143" text-anchor="middle">Valid</text>
+  <text class="sub" x="691" y="161" text-anchor="middle">you can sync</text>
+  <rect class="node bad" x="606" y="236" width="170" height="52" rx="8"/>
+  <text class="label" x="691" y="258" text-anchor="middle">Invalid</text>
+  <text class="sub" x="691" y="276" text-anchor="middle">finwave rejected the key</text>
+
+  <path class="edge" d="M170,148 H292" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="235" y="140" text-anchor="middle">automatic</text>
+  <text class="edge-label" x="235" y="166" text-anchor="middle">or Re-provision</text>
+
+  <path class="edge" d="M350,120 V84" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="342" y="104" text-anchor="end">no finlaunch access</text>
+  <path class="edge" d="M420,76 V112" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="428" y="104">approved, then Re-provision</text>
+
+  <path class="edge" d="M470,136 H598" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="538" y="128" text-anchor="middle">key fetched</text>
+  <path class="edge async" d="M606,162 H478" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="542" y="184" text-anchor="middle">revoked: discarded</text>
+
+  <path class="edge" d="M691,176 V228" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="699" y="206">rejected</text>
+  <path class="edge" d="M606,262 H385 V184" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="500" y="266" text-anchor="middle">Re-provision</text>
+
+  <rect class="node neutral" x="24" y="224" width="250" height="64" rx="8"/>
+  <text class="label" x="149" y="248" text-anchor="middle">Enter manually</text>
+  <text class="sub" x="149" y="267" text-anchor="middle">fallback: Validate and replace</text>
+</svg>

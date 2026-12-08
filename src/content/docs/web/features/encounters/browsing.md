@@ -79,6 +79,8 @@ Population administrators also see encounters that have been deleted but not yet
 
 Click the tune icon to open **Filter encounters**. Encounters must match every filter you set; empty filters are ignored. Click **Apply filters** to run the search, or **Reset** to clear everything.
 
+![Diagram: each filter accepts any of its chosen values, and an encounter must match every non-empty filter to be shown; empty filters are ignored and the search is kept in the page address.](/diagrams/features/feat-enc-browse-filter-logic.svg)
+
 **Scope and date**
 - **Data sources** — whose data to include: **Public**, **My organizations**, and **Mine**. All three are on by default.
 - **Date** — encounter date range, both ends included.
@@ -116,7 +118,7 @@ If your population uses location privacy, coordinates are generalized on the lis
 An encounter page has four parts:
 
 - **Top bar** — a link back to Encounters, **previous / next** buttons, **Edit details** (see [Editing Encounters](/web/features/encounters/editing/)), and **Manage** (see [Managing Encounters](/web/features/encounters/managing/)).
-- **Left panel** — the encounter's facts, grouped into **Record** (population, date, location, status, photographer, organizations, images, coverage, licence), **Observed** (predation and behaviours), and **Location** (a map centred on the encounter, coordinates, and the management areas it falls in). Predation kill sites recorded with their own position appear on the map as separate markers. If you can edit the encounter, the **Status** and **Coverage** values are clickable to change them in place.
+- **Left panel** — the encounter's facts, grouped into **Record** (population, date, location, status, photographer, organizations, images, coverage, licence), **Observed** (**Predation** and **Behaviours**), and **Location** (a map centred on the encounter, coordinates, and the management areas it falls in). Predation kill sites recorded with their own position appear on the map as separate markers. If you can edit the encounter, the **Status** and **Coverage** values are clickable to change them in place.
 - **Gallery** — the encounter's photos, filling the middle of the page. See [Gallery Management](/web/features/encounters/gallery-management/).
 - **Inspector** — toggled from the gallery toolbar, with three tabs:
   - **Animals** — who labelled the encounter (each contributor's share of confirmed annotations; automatic labelling is credited to "finwave"), the animals identified in it with their evidence tier, and active health concerns with their evidence photos. Use the focus button on an animal to show only its photos in the gallery.

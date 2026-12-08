@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 396" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="395" rx="12"/>
+  <rect class="node primary" x="24" y="100" width="120" height="52" rx="8"/>
+  <text class="label primary-text" x="84" y="131" text-anchor="middle">New</text>
+  <rect class="node neutral" x="250" y="100" width="140" height="52" rx="8"/>
+  <text class="label" x="320" y="131" text-anchor="middle">In Review</text>
+  <rect class="node bad" x="524" y="50" width="140" height="52" rx="8"/>
+  <text class="label" x="594" y="81" text-anchor="middle">Rejected</text>
+  <rect class="node ok" x="524" y="164" width="140" height="52" rx="8"/>
+  <text class="label" x="594" y="195" text-anchor="middle">Accepted</text>
+  <path class="edge" d="M144,126 L248,126" marker-end="url(#arrow)"/>
+  <path class="glyph" d="M150,104 h14 v10 h-14 z M150,104 l7,5 l7,-5"/>
+  <text class="edge-label" x="168" y="114">Acknowledge</text>
+  <path class="edge" d="M390,118 L440,118 L440,76 L522,76" marker-end="url(#arrow)"/>
+  <path class="glyph" d="M448,54 h14 v10 h-14 z M448,54 l7,5 l7,-5"/>
+  <text class="edge-label" x="466" y="64">Reject</text>
+  <path class="edge" d="M390,134 L440,134 L440,190 L522,190" marker-end="url(#arrow)"/>
+  <path class="glyph" d="M448,168 h14 v10 h-14 z M448,168 l7,5 l7,-5"/>
+  <text class="edge-label" x="466" y="178">Approve</text>
+  <path class="edge async" d="M594,50 L594,30 L320,30 L320,98" marker-end="url(#arrow)"/>
+  <path class="glyph" d="M400,18 h14 v10 h-14 z M400,18 l7,5 l7,-5"/>
+  <text class="edge-label" x="418" y="28">Re-open</text>
+
+  <!-- notification note -->
+  <path class="glyph" d="M680,104 h14 v10 h-14 z M680,104 l7,5 l7,-5"/>
+  <text class="sub" x="680" y="132">Applicant notified</text>
+  <text class="sub" x="680" y="148">at every change;</text>
+  <text class="sub" x="680" y="164">comments included</text>
+  <text class="sub" x="680" y="180">on approve and</text>
+  <text class="sub" x="680" y="196">reject</text>
+
+  <!-- what approving creates -->
+  <path class="edge" d="M594,216 L594,252" marker-end="url(#arrow)"/>
+  <rect class="group" x="24" y="254" width="752" height="118" rx="10"/>
+  <text class="caption" x="38" y="274">Approve creates</text>
+  <rect class="node neutral" x="40" y="288" width="232" height="60" rx="8"/>
+  <text class="label" x="156" y="315" text-anchor="middle">1  Population</text>
+  <text class="sub" x="156" y="332" text-anchor="middle">applicant is its administrator</text>
+  <rect class="node neutral" x="284" y="288" width="232" height="60" rx="8"/>
+  <text class="label" x="400" y="315" text-anchor="middle">2  Study area copied</text>
+  <text class="sub" x="400" y="332" text-anchor="middle">from the application</text>
+  <rect class="node neutral" x="528" y="288" width="232" height="60" rx="8"/>
+  <text class="label" x="644" y="315" text-anchor="middle">3  Organization linked</text>
+  <text class="sub" x="644" y="332" text-anchor="middle">as Steward, if one was named</text>
+</svg>

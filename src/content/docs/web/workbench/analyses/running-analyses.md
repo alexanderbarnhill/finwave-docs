@@ -64,6 +64,8 @@ Your filters are remembered separately for each kind of analysis. When filters h
 - **Running** -- the result appears when it is done. Large populations with many permutations can take 20 minutes or more.
 - **Failed** -- the error message is shown. If the same settings would fail again, the page says so and **Run again** becomes **Change the settings**.
 
+![An analysis goes from the New analysis drawer to Queued, Running and then Ready or Failed; re-running opens the drawer pre-filled as a new job.](/diagrams/workbench/an-job-lifecycle.svg)
+
 ## Starting an analysis
 
 Click the primary button in the top bar (for example **New analysis** or **New export**). A drawer opens with the analysis settings; each field has a short explanation underneath.
@@ -92,6 +94,8 @@ All Workbench analyses count sightings the same way:
 - Only **confirmed** identifications count. Attested, model-suggested and removed identifications are left out (see [Evidence Tiers](/web/core-concepts/evidence-tiers/)).
 - Hidden encounters and encounters that are deleted or being deleted are left out. Imported encounters are included.
 - An animal seen several times in one encounter counts once for that encounter.
+
+![Every Workbench analysis counts the same sightings: confirmed identifications on visible encounters, imported ones included, with each animal counted once per encounter.](/diagrams/workbench/an-what-counts.svg)
 
 ## Access
 

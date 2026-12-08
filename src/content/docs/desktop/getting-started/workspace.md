@@ -27,6 +27,8 @@ The sidebar has one section per population. Click a population's name to expand 
 - A coloured **dot** shows the row's state: scan running, discovery running, failed, scanned (ready for discovery), discovered (ready for a manifest), draft manifest, approved (ready to sync), synced with errors, or synced.
 - **New scan** at the bottom starts a scan for that population.
 
+![Lifecycle of a sidebar row: scan running, scanned, discovery running, discovered, draft manifest, approved, synced, with failed and synced-with-errors branches.](/diagrams/desktop/desk-workspace-row-states.svg)
+
 The population header shows a count when items need attention, and a **SYNC** badge while a sync runs for it.
 
 The sidebar footer links to **Sync**, the **Activity log** and **Settings**. You can collapse the sidebar with the menu button in the top bar, and drag its edge to resize it.

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="459" rx="12"/>
+  <rect class="node neutral" x="300" y="24" width="200" height="40" rx="8"/>
+  <text class="label" x="400" y="49" text-anchor="middle">Population event</text>
+
+  <rect class="node neutral" x="24" y="96" width="360" height="68" rx="8"/>
+  <text class="label" x="204" y="119" text-anchor="middle">Activity</text>
+  <text class="sub" x="204" y="138" text-anchor="middle">new, changed, deleted, merged or split encounters;</text>
+  <text class="sub" x="204" y="154" text-anchor="middle">merged individuals and new individuals</text>
+  <rect class="node neutral" x="416" y="96" width="360" height="68" rx="8"/>
+  <text class="label" x="596" y="119" text-anchor="middle">Decisions</text>
+  <text class="sub" x="596" y="138" text-anchor="middle">join requests, export reviews, plan limits,</text>
+  <text class="sub" x="596" y="154" text-anchor="middle">imported sightings to review</text>
+
+  <text class="caption" x="204" y="186" text-anchor="middle">to administrators and professionals</text>
+  <text class="caption" x="596" y="186" text-anchor="middle">to administrators only</text>
+
+  <rect class="node primary" x="250" y="216" width="300" height="52" rx="8"/>
+  <text class="label primary-text" x="400" y="238" text-anchor="middle">Your settings for the category</text>
+  <text class="sub" x="400" y="257" text-anchor="middle">Per-Population override, else Global Settings</text>
+
+  <rect class="node neutral" x="24" y="316" width="172" height="52" rx="8"/>
+  <text class="label" x="110" y="338" text-anchor="middle">Master switch on</text>
+  <text class="sub" x="110" y="357" text-anchor="middle">Email Notifications</text>
+  <rect class="node neutral" x="220" y="316" width="172" height="52" rx="8"/>
+  <text class="label" x="306" y="338" text-anchor="middle">Email toggle on</text>
+  <text class="sub" x="306" y="357" text-anchor="middle">for the category</text>
+  <rect class="node ok" x="220" y="396" width="172" height="40" rx="8"/>
+  <text class="label" x="306" y="421" text-anchor="middle">Email sent</text>
+  <text class="sub" x="24" y="420">unsubscribing only</text>
+  <text class="sub" x="24" y="436">affects email</text>
+
+  <rect class="node neutral" x="408" y="316" width="172" height="52" rx="8"/>
+  <text class="label" x="494" y="338" text-anchor="middle">In-App toggle on</text>
+  <text class="sub" x="494" y="357" text-anchor="middle">for the category</text>
+  <rect class="node ok" x="604" y="316" width="172" height="52" rx="8"/>
+  <text class="label" x="690" y="338" text-anchor="middle">Bell notification</text>
+  <text class="sub" x="690" y="357" text-anchor="middle">in-app</text>
+
+  <path class="edge" d="M400,64 V80 H204 V88" marker-end="url(#arrow)"/>
+  <path class="edge" d="M400,80 H596 V88" marker-end="url(#arrow)"/>
+  <path class="edge" d="M204,164 V170 M204,194 V242 H242" marker-end="url(#arrow)"/>
+  <path class="edge" d="M596,164 V170 M596,194 V242 H558" marker-end="url(#arrow)"/>
+  <path class="edge" d="M350,268 V292 H110 V308" marker-end="url(#arrow)"/>
+  <path class="edge" d="M450,268 V292 H494 V308" marker-end="url(#arrow)"/>
+  <path class="edge" d="M196,342 H212" marker-end="url(#arrow)"/>
+  <path class="edge" d="M306,368 V388" marker-end="url(#arrow)"/>
+  <path class="edge" d="M580,342 H596" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="240" y="285" text-anchor="middle">email</text>
+  <text class="edge-label" x="476" y="285" text-anchor="middle">in-app</text>
+</svg>

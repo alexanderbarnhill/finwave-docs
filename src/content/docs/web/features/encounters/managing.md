@@ -38,6 +38,8 @@ The merge drawer has two modes:
 - **Current → one target** — move this encounter into another one you pick.
 - **Many sources → current** — pick several encounters to merge into this one.
 
+![Diagram: merge either moves this encounter into one target, or merges several source encounters into this one; merges stay in one population, need an administrator across photographers, keep each photo's credit, and e-mail you when done.](/diagrams/features/feat-enc-manage-merge-modes.svg)
+
 Rules:
 
 - Both encounters must be in the same population.
@@ -91,6 +93,8 @@ Deleting doesn't remove the encounter straight away. It is hidden and scheduled 
 ### Restoring or purging
 
 Population administrators still see deleted encounters, with a red **Being deleted** ribbon and removal date on the encounters page, and a banner on the encounter itself that links to the deleted-encounters review.
+
+![Diagram: deleting hides an encounter in a Being deleted state; a population administrator can restore it or purge it now, and otherwise it is purged when the retention window (30 days by default) ends.](/diagrams/features/feat-enc-manage-delete-lifecycle.svg)
 
 In population administration, the **Deleted encounters** panel lists encounters waiting for removal. Open one to see its details, the deletion reason and note, and choose:
 

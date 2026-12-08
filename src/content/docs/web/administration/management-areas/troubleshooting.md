@@ -42,11 +42,15 @@ Check, in order:
 4. If you just imported or edited a layer, the **recompute job** runs in the background. Check your jobs panel — assignments appear after the job finishes, not instantly.
 5. If you turned a layer on after the encounter was saved, run **Recompute layer** on that layer (toggling Active does not recompute by itself).
 
+![Checklist for an untagged encounter: real GPS, an active layer, a point inside a polygon, a finished recompute job, and a Recompute layer if the layer was activated later.](/diagrams/administration/adm-ma-untagged-checklist.svg)
+
 ## A polygon shows up but in the wrong place
 
 Most likely the source file is in a non-WGS84 projection. Authoritative public datasets use WGS84 by default; if you're working with custom data, run it through mapshaper and explicitly export as WGS84.
 
 If you're working with the DFO ArcGIS REST API, **append `&outSR=4326` to your query URL** to force WGS84. Without it you'll get Web Mercator coordinates (in metres), which finwave can't use as longitude/latitude — the import typically fails with "Import failed."
+
+![WGS84 coordinates are degrees and import correctly; Web Mercator coordinates are millions of metres and fail, so reproject with mapshaper or request outSR=4326.](/diagrams/administration/adm-ma-projection.svg)
 
 ## Recompute job failed
 

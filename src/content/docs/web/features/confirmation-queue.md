@@ -36,6 +36,8 @@ Other tiers are handled elsewhere:
 
 Identifications that meet the population's automatic-confirmation rules never reach the queue; see [Automatic confirmation](#automatic-confirmation) below.
 
+![Diagram: attested and model-suggested identifications are handled in the annotator; model-corroborated ones are confirmed automatically when the population's rules are met, otherwise they enter the confirmation queue.](/diagrams/features/feat-cq-tier-routing.svg)
+
 ## The queue layout
 
 The queue is a grid of tiles with an inspector panel beside it.
@@ -80,6 +82,8 @@ When an item is resolved it disappears from the grid, the next item is selected,
 Confirming an identification also generates the individual's catalog picture if it doesn't have one yet, and replaces any Attested record for the same individual and encounter.
 
 ## Disputed and Unverifiable
+
+![Diagram: confirming adds the identification and its crops to the individual; disputing removes it from the sighting history but keeps it for audit; unverifiable keeps it marked in the history; neither produces crops. Items are ordered by encounter recency, then by waiting time.](/diagrams/features/feat-cq-outcomes.svg)
 
 ### Disputed
 

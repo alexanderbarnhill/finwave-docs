@@ -51,6 +51,8 @@ Encounters missing a date, location or photographer are **Incomplete** and show 
 - **Denied** -- excluded from sync, along with its images.
 - **Incomplete** -- missing required data.
 
+![Pre-sync review statuses: incomplete encounters become pending when fixed, then approved for the next sync or denied; Reset All returns them to pending.](/diagrams/desktop/desk-presync-status-machine.svg)
+
 The stats bar shows the counts and image totals for each status, plus how many encounters are already synced.
 
 ## Approving and denying

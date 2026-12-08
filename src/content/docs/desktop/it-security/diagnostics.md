@@ -20,6 +20,8 @@ In this guide you will learn:
 - What finlaunch reports to finwave as part of normal work
 - Who at finwave can see it
 
+![Data finlaunch can send: opt-in anonymous diagnostics, manually sent logs and manifest details, and automatic manifest and sync reports, with who can see each.](/diagrams/desktop/desk-diag-what-leaves.svg)
+
 ## Anonymous diagnostics
 
 **Settings → Privacy and diagnostics → Anonymous diagnostics** is off by default. When you turn it on, finlaunch sends a small report to finwave each time it starts. The report contains:

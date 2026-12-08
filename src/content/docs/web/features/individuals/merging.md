@@ -49,6 +49,8 @@ The option only appears for **Administrators** and **Professionals** in the popu
 4. **Continue.** Click **Continue**. A warning appears: "This cannot be undone. This permanently moves all data from {source} to {target} and deletes {source}." Use **Back** to change your choices.
 5. **Merge.** Click **Merge**. The drawer can't be closed while the merge runs. On success a message reports how many records moved and you land on the target's profile. On failure you stay on the source's profile with an error.
 
+![Diagram: pick a target, resolve conflicts, review carried-over fields, confirm the irreversible warning and merge; on success you land on the target, on failure nothing changes and the source remains.](/diagrams/features/feat-ind-merge-flow.svg)
+
 :::caution
 Merging is one-way. Once you click **Merge** the source individual is deleted and there is no built-in undo. The audit trail tells you what moved where, but reversing a merge means manual cleanup.
 :::
@@ -67,13 +69,15 @@ Merging is one-way. Once you click **Merge** the source individual is deleted an
 
 ## How fields resolve
 
-| Field | Behaviour |
+| Field | Behavior |
 |---|---|
 | **Identifier** | Target wins. The source's identifier is added to the target's alternate IDs so it stays searchable. |
 | **Alternate IDs** | Union of both lists plus the source's identifier, without the target's own identifier. |
 | **Sex, Nickname, Birth year, Death year** | Your choice when both differ; otherwise the value that exists is kept. |
 | **Notes** | Concatenated: `{target notes}` then `--- Merged from {source identifier} ---` then `{source notes}`. |
 | **Needs review** | Flagged if either record was flagged. |
+
+![Diagram: merging J-JUV-07 into T137B keeps the target identifier, adds the source identifier to alternate IDs, moves sightings, annotations, images and health concerns, fills empty profile-photo slots, de-duplicates relationships, concatenates notes and deletes the source.](/diagrams/features/feat-ind-merge-result.svg)
 
 ## The audit trail
 

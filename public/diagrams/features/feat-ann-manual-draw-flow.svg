@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 644" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="643" rx="12"/>
+  <rect class="node neutral" x="300" y="24" width="200" height="36" rx="8"/>
+  <text class="label" x="400" y="47" text-anchor="middle">Press on the canvas</text>
+  <path class="edge" d="M400,60 V76" marker-end="url(#arrow)"/>
+  <path class="node neutral" d="M345,104 L400,76 L455,104 L400,132 Z"/>
+  <text class="label" x="400" y="109" text-anchor="middle">Where?</text>
+
+  <path class="edge" d="M345,104 H104 V156" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="224" y="96" text-anchor="middle">outside the photo</text>
+  <rect class="node neutral" x="24" y="156" width="160" height="40" rx="8"/>
+  <text class="label" x="104" y="181" text-anchor="middle">Pan the view</text>
+
+  <path class="edge" d="M455,104 H688 V156" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="575" y="96" text-anchor="middle">on a box (no Shift)</text>
+  <rect class="node neutral" x="600" y="156" width="176" height="40" rx="8"/>
+  <text class="label" x="688" y="181" text-anchor="middle">Select / move box</text>
+
+  <path class="edge" d="M400,132 V156" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="410" y="148">on the photo, or Shift + drag</text>
+  <rect class="node neutral" x="280" y="156" width="240" height="64" rx="8"/>
+  <text class="label" x="400" y="177" text-anchor="middle">Draw a box</text>
+  <text class="sub" x="400" y="195" text-anchor="middle">Aspect 1:1 by default</text>
+  <text class="sub" x="400" y="211" text-anchor="middle">or 4:3, 3:4, 16:9, 12:5, Free</text>
+
+  <path class="edge" d="M400,220 V240" marker-end="url(#arrow)"/>
+  <path class="node neutral" d="M265,272 L400,240 L535,272 L400,304 Z"/>
+  <text class="label" x="400" y="268" text-anchor="middle" style="font-size:13px">At least 10 px per side,</text>
+  <text class="label" x="400" y="285" text-anchor="middle" style="font-size:13px">on screen and in image?</text>
+  <path class="edge" d="M265,272 H184" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="225" y="264" text-anchor="middle">no</text>
+  <rect class="node bad" x="24" y="248" width="160" height="48" rx="8"/>
+  <text class="label" x="104" y="268" text-anchor="middle">Discarded</text>
+  <text class="sub" x="104" y="285" text-anchor="middle">“Box too small”</text>
+
+  <path class="edge" d="M400,304 V324" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="410" y="318">yes</text>
+  <rect class="node neutral" x="280" y="324" width="240" height="48" rx="8"/>
+  <text class="label" x="400" y="344" text-anchor="middle">Label panel + crop preview</text>
+  <text class="sub" x="400" y="362" text-anchor="middle">side, category, identifier</text>
+  <path class="edge async" d="M280,348 H184" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="232" y="340" text-anchor="middle">Cancel, Esc</text>
+  <text class="edge-label" x="232" y="366" text-anchor="middle">or Ctrl/Cmd+Z</text>
+  <rect class="node bad" x="24" y="328" width="160" height="40" rx="8"/>
+  <text class="label" x="104" y="353" text-anchor="middle">Box discarded</text>
+
+  <path class="edge" d="M400,372 V392" marker-end="url(#arrow)"/>
+  <path class="node neutral" d="M305,420 L400,392 L495,420 L400,448 Z"/>
+  <text class="label" x="400" y="416" text-anchor="middle" style="font-size:13px">Identifier</text>
+  <text class="label" x="400" y="432" text-anchor="middle" style="font-size:13px">exists?</text>
+
+  <path class="edge" d="M495,420 H537" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="516" y="412" text-anchor="middle">no</text>
+  <path class="node neutral" d="M537,420 L655,386 L773,420 L655,454 Z"/>
+  <text class="label" x="655" y="416" text-anchor="middle" style="font-size:12.5px">Suggest New Animals</text>
+  <text class="label" x="655" y="432" text-anchor="middle" style="font-size:12.5px">+ valid identifier?</text>
+  <path class="edge" d="M655,386 V368" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="665" y="382">no</text>
+  <rect class="node neutral" x="575" y="328" width="160" height="40" rx="8"/>
+  <text class="label" x="655" y="353" text-anchor="middle">Save disabled</text>
+  <path class="edge" d="M655,454 V484" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="665" y="473">yes</text>
+  <rect class="node warn" x="565" y="484" width="180" height="48" rx="8"/>
+  <text class="label" x="655" y="504" text-anchor="middle">Provisional individual</text>
+  <text class="sub" x="655" y="522" text-anchor="middle">pending admin review</text>
+
+  <path class="edge" d="M400,448 V474" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="410" y="466">yes</text>
+  <path class="node neutral" d="M252,508 L400,474 L548,508 L400,542 Z"/>
+  <text class="label" x="400" y="504" text-anchor="middle" style="font-size:13px">Same individual + category</text>
+  <text class="label" x="400" y="520" text-anchor="middle" style="font-size:13px">already on this photo?</text>
+  <path class="edge" d="M565,508 H548" marker-end="url(#arrow)"/>
+  <path class="edge" d="M252,508 H184" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="218" y="500" text-anchor="middle">yes</text>
+  <rect class="node bad" x="24" y="484" width="160" height="48" rx="8"/>
+  <text class="label" x="104" y="504" text-anchor="middle">Discarded</text>
+  <text class="sub" x="104" y="522" text-anchor="middle">already has a box</text>
+
+  <path class="edge" d="M400,542 V564" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="410" y="556">no</text>
+  <rect class="node ok" x="250" y="564" width="300" height="56" rx="8"/>
+  <text class="label" x="400" y="587" text-anchor="middle">Saved as confirmed</text>
+  <text class="sub" x="400" y="606" text-anchor="middle">not machine-generated · credited to you</text>
+  <path class="edge async" d="M550,592 H590" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="590" y="568" width="186" height="48" rx="8"/>
+  <text class="label" x="683" y="588" text-anchor="middle">Crop extracted</text>
+  <text class="sub" x="683" y="606" text-anchor="middle">in the background</text>
+</svg>

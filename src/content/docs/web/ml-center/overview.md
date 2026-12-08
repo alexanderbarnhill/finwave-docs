@@ -25,6 +25,8 @@ quickRef:
 
 The ML Center is a population administration page that shows how your population's ML models are running and how well they perform. Every time a researcher reviews an ML-generated annotation in the annotator -- confirming it, correcting it, or deleting it -- that action is recorded as a **revision**. The ML Center aggregates revisions into performance metrics so you can see whether your models are improving, degrading, or ready for retraining.
 
+![Flow: uploaded photos pass through detection, classification and identification; reviewer actions and automatic steps are recorded as revisions; a daily background job turns revisions into per-model metric snapshots shown in the ML Center.](/diagrams/ml-center/ml-revisions-to-metrics.svg)
+
 Open your population's administration and choose **ML Center** in the **Analysis & ML** group of the left rail. The entry is always there; if no models serve the population, the Models section says "No inference models are deployed for this population."
 
 Any member of the population can open the ML Center (platform administrators can open it for every population). A few actions -- refreshing metrics, setting a model's novelty threshold, and viewing its matching-configuration history -- are limited to population administrators.
@@ -41,7 +43,9 @@ When you upload encounter images, finwave runs them through up to three ML phase
 2. **Classification** -- Side determination models classify each detection as left or right.
 3. **Identification** -- Identification models compare each detection against known individuals in the population and predict which animal it belongs to.
 
-Each phase has its own headline metrics: detection models are measured by precision, recall, F1 and box accuracy; classification models by side accuracy; identification models by ID accuracy. Every model also gets review coverage metrics (**Reviewed %**, **Acc (Reviewed)** and **Min Acc**) and a revision-rate trend.
+Each phase has its own headline metrics: detection models are measured by precision, recall, F1 and **Avg IoU** (how far off the boxes reviewers resized were); classification models by side accuracy; identification models by ID accuracy. Every model also gets review coverage metrics (**Reviewed %**, **Acc (Reviewed)** and **Min Acc**) and a revision-rate trend.
+
+![The three ML phases, detection, classification and identification, each with their headline metrics, plus the review-coverage metrics every model gets.](/diagrams/ml-center/ml-three-phases-metrics.svg)
 
 ## Sections
 

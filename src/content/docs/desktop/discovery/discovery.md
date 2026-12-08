@@ -29,6 +29,8 @@ Every scan has its own page with three stages:
 2. **Discover** -- Reads image EXIF, spreadsheets and folder names for dates, places, photographers and IDs.
 3. **Manifest** -- Generates a manifest that groups the photos into encounters. See [Manifesting](/desktop/discovery/manifesting/).
 
+![A scan's three stages: Scan indexes files, Discover reads EXIF, spreadsheets and folder names, and Manifest groups the photos into encounters.](/diagrams/desktop/desk-disc-scan-stages.svg)
+
 Each stage shows its progress and the action for the next step. Scanning and discovery of local folders run entirely on your machine.
 
 ## Creating a scan

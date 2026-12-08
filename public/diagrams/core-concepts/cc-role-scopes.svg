@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 352" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="351" rx="12"/>
+  <rect class="group" x="24" y="56" width="218" height="272" rx="10"/>
+  <text class="caption" x="40" y="76">Platform</text>
+  <rect class="group" x="272" y="56" width="248" height="272" rx="10"/>
+  <text class="caption" x="288" y="76">Organization (per organization)</text>
+  <rect class="group" x="550" y="56" width="226" height="272" rx="10"/>
+  <text class="caption" x="566" y="76">Population (per population)</text>
+  <text class="sub" transform="translate(261,192) rotate(-90)" text-anchor="middle">no spillover</text>
+  <text class="sub" transform="translate(539,192) rotate(-90)" text-anchor="middle">no spillover</text>
+
+  <rect class="node neutral" x="40" y="92" width="186" height="48" rx="8"/>
+  <text class="label" x="133" y="113" text-anchor="middle">Administrator</text>
+  <text class="sub" x="133" y="130" text-anchor="middle">finwave team</text>
+  <rect class="node neutral" x="40" y="272" width="186" height="40" rx="8"/><text class="label" x="133" y="297" text-anchor="middle">User</text>
+  <rect class="node neutral" x="288" y="92" width="216" height="40" rx="8"/><text class="label" x="396" y="117" text-anchor="middle">Administrator</text>
+  <rect class="node neutral" x="288" y="152" width="216" height="40" rx="8"/><text class="label" x="396" y="177" text-anchor="middle">Member</text>
+  <rect class="node primary" x="566" y="92" width="194" height="40" rx="8"/><text class="label primary-text" x="663" y="117" text-anchor="middle">Administrator</text>
+  <rect class="node neutral" x="566" y="152" width="194" height="40" rx="8"/><text class="label" x="663" y="177" text-anchor="middle">Professional</text>
+  <rect class="node neutral" x="566" y="212" width="194" height="40" rx="8"/><text class="label" x="663" y="237" text-anchor="middle">Expert</text>
+  <rect class="node neutral" x="566" y="272" width="194" height="40" rx="8"/><text class="label" x="663" y="297" text-anchor="middle">Novice</text>
+  <path class="edge" d="M663,272 V256" marker-end="url(#arrow)"/>
+  <path class="edge" d="M663,212 V196" marker-end="url(#arrow)"/>
+  <path class="edge" d="M663,152 V136" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M133,92 V34 H663 V52" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M396,34 V52" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="530" y="27" text-anchor="middle">can act in every population and organization</text>
+</svg>

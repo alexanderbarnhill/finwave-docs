@@ -61,6 +61,8 @@ Click **Export**:
 
 The log is stored in the `logs/` folder of finlaunch's application data folder (see [Installation](/desktop/getting-started/installation/#where-finlaunch-keeps-its-data)). There is one file per day, named `audit.YYYY-MM-DD.log`, with one JSON object per line. finlaunch appends to these files and does not edit existing entries. At startup, files older than 30 days are deleted.
 
+![Activity log entries are appended to one file per day, kept for 30 days, and leave the machine only when you export or send them.](/diagrams/desktop/desk-audit-log-lifecycle.svg)
+
 ## What is and isn't in the log
 
 Entries can contain file paths, folder and scan names, population identifiers and error messages, because those are what make the log useful for diagnosing problems. finlaunch does not log file contents or pixel data, and does not write passwords, session tokens, the sync key or Azure credentials to the log. Uncaught interface errors are logged with their message, so review an export before sharing it outside your organization.

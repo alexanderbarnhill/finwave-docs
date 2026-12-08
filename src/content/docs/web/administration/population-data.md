@@ -65,6 +65,8 @@ How a request is approved:
 2. **Contributor consent.** After you approve, contributors whose encounters can't be exported without their consent (for example photos licensed "Public with Attribution") are asked by e-mail to **Accept** or **Reject**. They answer under **Approvals for my data**.
 3. **Export.** Once the required contributors have agreed, the requester can start the export. They get one "Your encounter export is ready" e-mail with a download link.
 
+![An export request goes through administrator review (skipped for population administrators), then contributor consent with periodic reminders, then the requester starts the export and gets a download link by e-mail.](/diagrams/administration/adm-popdata-export-approval.svg)
+
 In the review queue you can approve or decline a request, exclude contributors and **Save with exclusions**, and reopen a declined or expired request. Toolbar filters include **Only mine**, **Show cancelled** and **Pending author approvals only**. A completed export can be re-run up to 10 times within 30 days.
 
 ### Export-request rules
@@ -103,6 +105,8 @@ Click an entry to see its status, contents preview, scope (encounters, categorie
 - **Register as dataset** -- lists it on the platform **Datasets** page, where platform administrators can share it with researchers. Until registered, only this population's administrators can download it.
 - **Unregister** -- people it was shared with lose access immediately. You can register it again at any time.
 - **Delete** -- removes its manifest (and, if registered, takes it off the platform's Datasets).
+
+![Training data is scoped and confirmed, built into a manifest of confirmed crops, then downloaded or registered as a dataset that platform administrators can share; unregistering ends shared access.](/diagrams/administration/adm-popdata-training-lifecycle.svg)
 
 ## Related
 

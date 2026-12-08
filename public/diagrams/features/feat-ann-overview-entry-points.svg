@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <rect class="node neutral" x="48" y="36" width="210" height="52" rx="8"/>
+  <text class="label" x="153" y="58" text-anchor="middle">Encounter gallery</text>
+  <text class="sub" x="153" y="76" text-anchor="middle">click a photo</text>
+  <rect class="node neutral" x="48" y="108" width="210" height="52" rx="8"/>
+  <text class="label" x="153" y="130" text-anchor="middle">Review task</text>
+  <text class="sub" x="153" y="148" text-anchor="middle">workbench or task link</text>
+  <rect class="node neutral" x="48" y="180" width="210" height="52" rx="8"/>
+  <text class="label" x="153" y="202" text-anchor="middle">Confirmation queue</text>
+  <text class="sub" x="153" y="220" text-anchor="middle">open a suggestion</text>
+
+  <rect class="node neutral" x="360" y="24" width="300" height="200" rx="8"/>
+  <text class="sub" x="376" y="46">parent page stays mounted</text>
+  <rect x="406" y="70" width="300" height="164" rx="8" fill="#9ca3af" opacity="0.35"/>
+  <rect class="node primary" x="400" y="64" width="300" height="164" rx="8"/>
+  <text class="label primary-text" x="550" y="138" text-anchor="middle">Annotator</text>
+  <text class="sub" x="550" y="158" text-anchor="middle">opens over the page on that photo</text>
+
+  <path class="edge" d="M258,62 H320 V116 H400" marker-end="url(#arrow)"/>
+  <path class="edge" d="M258,134 H320 V146 H400" marker-end="url(#arrow)"/>
+  <path class="edge" d="M258,206 H320 V176 H400" marker-end="url(#arrow)"/>
+
+  <path class="edge async" d="M550,228 V264 H153 V232" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="352" y="288" text-anchor="middle">Esc or Close: back where you were, gallery position kept</text>
+</svg>

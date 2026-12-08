@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="371" rx="12"/>
+  <rect class="node neutral" x="24" y="56" width="150" height="160" rx="8"/>
+  <text class="label" x="99" y="82" text-anchor="middle">Original encounter</text>
+  <rect x="43" y="104" width="32" height="32" rx="4" fill="#d1d5db"/>
+  <rect x="83" y="104" width="32" height="32" rx="4" fill="#1f6fe6"/><path d="M92,120 l5,5 l9,-10" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <rect x="123" y="104" width="32" height="32" rx="4" fill="#d1d5db"/>
+  <rect x="43" y="148" width="32" height="32" rx="4" fill="#1f6fe6"/><path d="M52,164 l5,5 l9,-10" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <rect x="83" y="148" width="32" height="32" rx="4" fill="#d1d5db"/>
+  <rect x="123" y="148" width="32" height="32" rx="4" fill="#d1d5db"/>
+  <text class="sub" x="99" y="204" text-anchor="middle">2 photos selected</text>
+
+  <path class="edge" d="M174,136 H273" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="224" y="112" text-anchor="middle">Manage, select,</text>
+  <text class="edge-label" x="224" y="127" text-anchor="middle">then Split</text>
+
+  <rect class="node primary" x="274" y="56" width="200" height="160" rx="8"/>
+  <text class="label primary-text" x="374" y="82" text-anchor="middle">Edit drawer (split mode)</text>
+  <path d="M290,110 l4,4 l8,-9" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text class="sub" x="310" y="114" font-weight="600" fill="#1c1c1c">Copied, editable</text>
+  <text class="sub" x="310" y="132">date and location</text>
+  <path d="M291,157 l8,8 M299,157 l-8,8" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text class="sub" x="310" y="166" font-weight="600" fill="#1c1c1c">Not copied</text>
+  <text class="sub" x="310" y="184">behaviors, prey, notes</text>
+
+  <path class="edge" d="M474,136 H573" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="524" y="127" text-anchor="middle">Queue split</text>
+
+  <rect class="node neutral" x="574" y="96" width="202" height="80" rx="8" stroke-dasharray="5 4"/>
+  <text class="label" x="675" y="122" text-anchor="middle">Background job</text>
+  <text class="sub" x="675" y="142" text-anchor="middle">banner shows progress;</text>
+  <text class="sub" x="675" y="159" text-anchor="middle">you can leave the page</text>
+
+  <path class="edge async" d="M620,96 V32 H99 V55" marker-end="url(#arrow)"/>
+  <rect x="262" y="24" width="276" height="16" fill="#ffffff"/>
+  <text class="edge-label" x="400" y="36" text-anchor="middle">fails: no data lost, photos stay in the original</text>
+
+  <path class="edge" d="M703,176 V235" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="711" y="210">done</text>
+
+  <rect class="node ok" x="630" y="236" width="146" height="84" rx="8"/>
+  <text class="label" x="703" y="260" text-anchor="middle">New encounter</text>
+
+  <rect x="663" y="276" width="32" height="32" rx="4" fill="#1f6fe6"/><path d="M672,292 l5,5 l9,-10" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <rect x="711" y="276" width="32" height="32" rx="4" fill="#1f6fe6"/><path d="M720,292 l5,5 l9,-10" fill="none" stroke="#ffffff" stroke-width="2"/>
+
+  <path class="edge async" d="M630,278 H475" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="552" y="268" text-anchor="middle">notified</text>
+  <rect class="node neutral" x="274" y="254" width="200" height="48" rx="8"/>
+  <text class="label" x="374" y="274" text-anchor="middle">You</text>
+  <text class="sub" x="374" y="292" text-anchor="middle">notification + banner link</text>
+
+  <text class="sub" x="24" y="352">Not available for archived or deleted encounters.</text>
+</svg>

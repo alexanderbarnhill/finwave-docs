@@ -27,6 +27,8 @@ quickRef:
 
 An annotation campaign is a structured scoring project run by finwave administrators: a pool of sample images and one or more **stages**, each asking scorers to do one kind of work on each sample. Several people score the same samples so their agreement can be measured.
 
+![Diagram of an annotation campaign: a sample pool is scored through one or more stages (quality questionnaire, scar polyline drawing, cross-image matching and body-condition scoring) by several raters, whose scores feed a per-stage agreement report; roles are Assignee, Editor and Administrator.](/diagrams/workbench/wb-camp-structure.svg)
+
 This page is for the people assigned to a campaign. Creating and configuring campaigns is done in platform administration.
 
 ## Getting there
@@ -121,6 +123,8 @@ Two images of the same animal at different times (T and T+1) are shown side by s
 - Link a T event to the T+1 event it continues as.
 - Mark a T event **Healed** (confidently gone in T+1) or, where the stage allows it, **Not visible**.
 - Mark a leftover T+1 event **New** (acquired since T) or **Not labeled** (present in T but never drawn).
+
+![Diagram of cross-image matching: each scar event in image T is linked to the event it continues as in image T+1, or marked Healed or Not visible; each leftover T+1 event is marked New or Not labeled before Save & next is enabled.](/diagrams/workbench/wb-camp-matching.svg)
 
 You can click a line of a T event and then a line of a T+1 event to link them, or use the focus bench below the images, which works through one scar at a time:
 

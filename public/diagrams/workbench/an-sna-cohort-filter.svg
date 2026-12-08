@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="409" rx="12"/>
+  <rect class="node ok" x="24" y="24" width="52" height="26" rx="13"/>
+  <text x="50" y="41" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c1c">Calf</text>
+  <rect class="node warn" x="84" y="24" width="83" height="26" rx="13"/>
+  <text x="126" y="41" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c1c">Juvenile</text>
+  <rect x="175" y="24" width="60" height="26" rx="13" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="205" y="41" text-anchor="middle" font-size="12" font-weight="600" fill="#9ca3af">Adult</text>
+  <text class="sub" x="247" y="41">Calf and Juvenile selected; Adult not (the chips filter only in the two filter modes)</text>
+  <rect class="group" x="24" y="64" width="236" height="300" rx="10"/>
+  <text class="label" x="142.0" y="90" text-anchor="middle">All edges</text>
+  <line x1="64" y1="164" x2="142" y2="144" stroke="#6b7280" stroke-width="2"/>
+  <line x1="142" y1="144" x2="220" y2="164" stroke="#6b7280" stroke-width="2"/>
+  <line x1="64" y1="164" x2="74" y2="244" stroke="#6b7280" stroke-width="2"/>
+  <line x1="142" y1="144" x2="142" y2="216" stroke="#6b7280" stroke-width="2"/>
+  <line x1="220" y1="164" x2="210" y2="244" stroke="#6b7280" stroke-width="2"/>
+  <line x1="74" y1="244" x2="142" y2="216" stroke="#6b7280" stroke-width="2"/>
+  <line x1="142" y1="216" x2="210" y2="244" stroke="#6b7280" stroke-width="2"/>
+  <line x1="142" y1="216" x2="142" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <line x1="74" y1="244" x2="142" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <line x1="210" y1="244" x2="142" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <circle class="node neutral" cx="64" cy="164" r="16"/><text x="64" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">A1</text>
+  <circle class="node neutral" cx="142" cy="144" r="16"/><text x="142" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">A2</text>
+  <circle class="node neutral" cx="220" cy="164" r="16"/><text x="220" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">A3</text>
+  <circle class="node warn" cx="74" cy="244" r="16"/><text x="74" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">J1</text>
+  <circle class="node ok" cx="142" cy="216" r="16"/><text x="142" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">C1</text>
+  <circle class="node warn" cx="210" cy="244" r="16"/><text x="210" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">J2</text>
+  <circle class="node ok" cx="142" cy="300" r="16"/><text x="142" y="304" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">C2</text>
+  <text class="sub" x="142.0" y="348" text-anchor="middle">every edge</text>
+  <rect class="group" x="294" y="64" width="236" height="300" rx="10"/>
+  <text class="label" x="412.0" y="90" text-anchor="middle">Touching any selected cohort</text>
+  <line x1="334" y1="164" x2="412" y2="144" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <line x1="412" y1="144" x2="490" y2="164" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <line x1="334" y1="164" x2="344" y2="244" stroke="#6b7280" stroke-width="2"/>
+  <line x1="412" y1="144" x2="412" y2="216" stroke="#6b7280" stroke-width="2"/>
+  <line x1="490" y1="164" x2="480" y2="244" stroke="#6b7280" stroke-width="2"/>
+  <line x1="344" y1="244" x2="412" y2="216" stroke="#6b7280" stroke-width="2"/>
+  <line x1="412" y1="216" x2="480" y2="244" stroke="#6b7280" stroke-width="2"/>
+  <line x1="412" y1="216" x2="412" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <line x1="344" y1="244" x2="412" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <line x1="480" y1="244" x2="412" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <circle class="node neutral" cx="334" cy="164" r="16"/><text x="334" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">A1</text>
+  <circle class="node neutral" cx="412" cy="144" r="16"/><text x="412" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">A2</text>
+  <circle class="node neutral" cx="490" cy="164" r="16"/><text x="490" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">A3</text>
+  <circle class="node warn" cx="344" cy="244" r="16"/><text x="344" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">J1</text>
+  <circle class="node ok" cx="412" cy="216" r="16"/><text x="412" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">C1</text>
+  <circle class="node warn" cx="480" cy="244" r="16"/><text x="480" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">J2</text>
+  <circle class="node ok" cx="412" cy="300" r="16"/><text x="412" y="304" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">C2</text>
+  <text class="sub" x="412.0" y="348" text-anchor="middle">boundary edges</text>
+  <rect class="group" x="564" y="64" width="236" height="300" rx="10"/>
+  <text class="label" x="682.0" y="90" text-anchor="middle">Between selected cohorts</text>
+  <line x1="604" y1="164" x2="682" y2="144" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <line x1="682" y1="144" x2="760" y2="164" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <line x1="604" y1="164" x2="614" y2="244" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <line x1="682" y1="144" x2="682" y2="216" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <line x1="760" y1="164" x2="750" y2="244" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <line x1="614" y1="244" x2="682" y2="216" stroke="#6b7280" stroke-width="2"/>
+  <line x1="682" y1="216" x2="750" y2="244" stroke="#6b7280" stroke-width="2"/>
+  <line x1="682" y1="216" x2="682" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <line x1="614" y1="244" x2="682" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <line x1="750" y1="244" x2="682" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <circle class="node neutral" cx="604" cy="164" r="16"/><text x="604" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">A1</text>
+  <circle class="node neutral" cx="682" cy="144" r="16"/><text x="682" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">A2</text>
+  <circle class="node neutral" cx="760" cy="164" r="16"/><text x="760" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">A3</text>
+  <circle class="node warn" cx="614" cy="244" r="16"/><text x="614" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">J1</text>
+  <circle class="node ok" cx="682" cy="216" r="16"/><text x="682" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">C1</text>
+  <circle class="node warn" cx="750" cy="244" r="16"/><text x="750" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">J2</text>
+  <circle class="node ok" cx="682" cy="300" r="16"/><text x="682" y="304" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1c1c">C2</text>
+  <text class="sub" x="682.0" y="348" text-anchor="middle">within-group structure</text>
+  <text class="sub" x="400" y="392" text-anchor="middle">Simplified: one cohort per animal. The real filter checks each animal's cohort at every shared encounter.</text>
+</svg>

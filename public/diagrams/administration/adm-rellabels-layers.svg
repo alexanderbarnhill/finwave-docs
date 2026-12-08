@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="419" rx="12"/>
+
+  <!-- Population A (default labels) -->
+  <rect class="group" x="24" y="20" width="360" height="232" rx="10"/>
+  <text class="caption" x="38" y="40">Population A (default labels)</text>
+  <rect class="node neutral" x="40" y="52" width="156" height="52" rx="8"/>
+  <text class="label" x="118" y="75" text-anchor="middle">Profile Relations</text>
+  <text class="sub" x="118" y="92" text-anchor="middle">heading "Mother of"</text>
+  <rect class="node neutral" x="212" y="52" width="156" height="52" rx="8"/>
+  <text class="label" x="290" y="75" text-anchor="middle">SNA kinship legend</text>
+  <text class="sub" x="290" y="92" text-anchor="middle">"Mother of"</text>
+  <rect class="node neutral" x="84" y="156" width="240" height="64" rx="8"/>
+  <text class="label" x="204" y="177" text-anchor="middle">Display labels</text>
+  <text class="sub" x="204" y="194" text-anchor="middle">mother-of → "Mother of"</text>
+  <text class="sub" x="204" y="210" text-anchor="middle">mate-of → "Mate"</text>
+  <path class="edge" d="M174,156 L174,130 L118,130 L118,106" marker-end="url(#arrow)"/>
+  <path class="edge" d="M234,156 L234,130 L290,130 L290,106" marker-end="url(#arrow)"/>
+  <path class="edge" d="M204,278 L204,222" marker-end="url(#arrow)"/>
+
+  <!-- Population B (custom labels) -->
+  <rect class="group" x="416" y="20" width="360" height="232" rx="10"/>
+  <text class="caption" x="430" y="40">Population B (custom labels)</text>
+  <rect class="node neutral" x="432" y="52" width="156" height="52" rx="8"/>
+  <text class="label" x="510" y="75" text-anchor="middle">Profile Relations</text>
+  <text class="sub" x="510" y="92" text-anchor="middle">heading "Dam of"</text>
+  <rect class="node neutral" x="604" y="52" width="156" height="52" rx="8"/>
+  <text class="label" x="682" y="75" text-anchor="middle">SNA kinship legend</text>
+  <text class="sub" x="682" y="92" text-anchor="middle">"Dam of"</text>
+  <rect class="node neutral" x="476" y="156" width="240" height="64" rx="8"/>
+  <text class="label" x="596" y="177" text-anchor="middle">Display labels</text>
+  <text class="sub" x="596" y="194" text-anchor="middle">mother-of → "Dam of"</text>
+  <text class="sub" x="596" y="210" text-anchor="middle">mate-of → "Pair-bond"</text>
+  <path class="edge" d="M566,156 L566,130 L510,130 L510,106" marker-end="url(#arrow)"/>
+  <path class="edge" d="M626,156 L626,130 L682,130 L682,106" marker-end="url(#arrow)"/>
+  <path class="edge" d="M596,278 L596,222" marker-end="url(#arrow)"/>
+
+  <!-- stable ids band -->
+  <rect class="node primary" x="24" y="280" width="752" height="60" rx="8"/>
+  <text class="label primary-text" x="400" y="307" text-anchor="middle">Stable type ids</text>
+  <text class="sub" x="400" y="324" text-anchor="middle">mother-of · father-of · sibling-of · mate-of · association · often-seen-with</text>
+  <text class="sub" x="400" y="362" text-anchor="middle">stored in the catalog graph, exports, the API and comparison snapshots</text>
+  <path class="edge" d="M204,392 L596,392" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="edge-label" x="400" y="386" text-anchor="middle">cross-population comparison still works</text>
+</svg>

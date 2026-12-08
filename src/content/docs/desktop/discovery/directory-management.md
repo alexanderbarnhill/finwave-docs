@@ -45,12 +45,16 @@ When you approve a manifest, finlaunch registers its scan's local folders as **w
 
 finlaunch does not monitor these folders for new files and does not sync automatically. To bring in photos added since the last scan, open the scan and click **Run again** in the Scan stage, run discovery again, and generate a new manifest version.
 
+![To add new photos: run the scan again, run discovery, generate a new manifest version, then approve and sync; finlaunch does not watch folders automatically.](/diagrams/desktop/desk-dirmgmt-new-photos-cycle.svg)
+
 ## Files moved or renamed after discovery
 
 If you rename, move or delete files after discovery, the manifest page shows a banner with the number of files moved or missing. Click **See files**, then:
 
 - **Re-run discovery** searches the scan's folders for each file by name and size (or, for renamed files, by size, EXIF capture time and camera) and re-links the ones it finds, without creating a new manifest version.
 - **Look in another folder** searches somewhere outside the scan's folders.
+
+![Recovering moved files: the banner opens the file list, re-run discovery or look in another folder re-links them, and files still missing are skipped at sync.](/diagrams/desktop/desk-dirmgmt-relink-moved-files.svg)
 
 Files that are still missing are skipped at sync; the rest of each encounter still uploads. See [Sync Troubleshooting](/desktop/sync/troubleshooting/#files-moved-or-renamed-since-discovery).
 

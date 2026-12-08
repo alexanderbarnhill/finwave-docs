@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 488" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="487" rx="12"/>
+  <defs>
+    <marker id="arrow-mother" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect class="group" x="24" y="24" width="752" height="196" rx="10"/>
+  <text class="caption" x="38" y="44">fixed (edge registry)</text>
+  <rect class="node neutral" x="52" y="64" width="36" height="24" rx="6"/>
+  <rect class="node neutral" x="212" y="64" width="36" height="24" rx="6"/>
+  <path d="M88,76 H208" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow-mother)"/>
+  <text class="label" x="276" y="81">mother-of</text>
+  <text class="sub" x="456" y="80">directed (mother → calf) · Mother colour</text>
+  <rect class="node neutral" x="52" y="104" width="36" height="24" rx="6"/>
+  <rect class="node neutral" x="212" y="104" width="36" height="24" rx="6"/>
+  <path d="M88,116 H208" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow-mother)"/>
+  <text class="label" x="276" y="121">father-of</text>
+  <text class="sub" x="456" y="120">directed (father → calf) · Mother colour</text>
+  <rect class="node neutral" x="52" y="144" width="36" height="24" rx="6"/>
+  <rect class="node neutral" x="212" y="144" width="36" height="24" rx="6"/>
+  <path d="M88,156 H212" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  <text class="label" x="276" y="161">sibling-of</text>
+  <text class="sub" x="456" y="160">undirected · Sibling colour</text>
+  <rect class="node neutral" x="52" y="184" width="36" height="24" rx="6"/>
+  <rect class="node neutral" x="212" y="184" width="36" height="24" rx="6"/>
+  <path d="M88,196 H212" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  <text class="label" x="276" y="201">mate-of</text>
+  <text class="sub" x="456" y="200">undirected · Assoc colour</text>
+  <rect class="group" x="24" y="236" width="752" height="116" rx="10"/>
+  <text class="caption" x="38" y="256">soft (inline)</text>
+  <rect class="node neutral" x="52" y="276" width="36" height="24" rx="6"/>
+  <rect class="node neutral" x="212" y="276" width="36" height="24" rx="6"/>
+  <path d="M88,288 H212" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  <text class="label" x="276" y="293">association</text>
+  <text class="sub" x="456" y="292">undirected · Assoc colour</text>
+  <rect class="node neutral" x="52" y="316" width="36" height="24" rx="6"/>
+  <rect class="node neutral" x="212" y="316" width="36" height="24" rx="6"/>
+  <path d="M88,328 H212" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text class="label" x="276" y="333">often-seen-with</text>
+  <text class="sub" x="456" y="332">undirected · Assoc colour, dashed</text>
+  <rect class="group" x="24" y="368" width="752" height="76" rx="10"/>
+  <text class="caption" x="38" y="388">presumed / uncertain (any type)</text>
+  <rect class="node neutral" x="52" y="404" width="36" height="24" rx="6"/>
+  <rect class="node neutral" x="212" y="404" width="36" height="24" rx="6"/>
+  <path d="M88,416 H208" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow-mother)"/>
+  <text class="label" x="276" y="421">mother-of, presumed</text>
+  <text class="sub" x="456" y="420">dashed, keeps type colour and arrowhead</text>
+  <text class="sub" x="24" y="472">Drawn edges start as association; change the type in the Inspector.</text>
+</svg>

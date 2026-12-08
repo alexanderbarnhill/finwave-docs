@@ -6,7 +6,7 @@ sidebar:
 quickRef:
   - "Platform administration lives at /administration. Every tool under it needs the platform Administrator role"
   - "Anyone else who opens a platform tool URL is sent to the Forbidden page; the server also refuses its data"
-  - "Population and organization admins can open /administration itself, but only to pick a scope from the rail switcher"
+  - "/administration itself has no guard: any signed-in non-admin (incl. population/org admins) sees only a Select a scope prompt"
   - "Overview lists every tool, grouped: People & Organizations, Populations & Data, Data Sources, Platform, Monitoring & Support"
   - "Problem Reports shows a count of new reports on the Overview and in the rail"
   - "Platform admins also pass every population administrator check, so they can open any population's tools"
@@ -26,9 +26,11 @@ Platform administration is for the people who run finwave itself, not for the pe
 - **Platform administrators** are accounts with the platform-wide **Administrator** role. You set this role in [User management](/web/platform-admin/people-and-populations/#user-management).
 - Every platform tool route is protected by the admin guard. Anyone without the Administrator role who opens one, for example from a shared link, is sent to the **Forbidden** page. The server checks the role on every request as well, so hiding a link is never the only protection.
 - An account can hold several platform roles (Administrator and Expert, for example). Each role counts, so an administrator who is also an Expert keeps the admin pages.
-- **Population and organization administrators** can open **Administration** (`/administration`), but they don't see the platform tools there. They see a "Select a scope" prompt and pick the organization or population they manage from the switcher in the rail.
+- The **Administration** overview itself (`/administration`) has no admin guard. Any signed-in account without the Administrator role -- population and organization administrators, but also everyone else -- sees no platform tools there, only a "Select a scope" prompt. The switcher in the rail lists the organizations and populations the account belongs to; population and organization administrators pick the one they manage. Each of those administration pages checks its own rights.
 
 Platform administrators also pass every *population* administrator check. You can open any population's administration pages, ML Center, workbench access settings and review tools without being a member. For population-level administration, see [Population Settings](/web/administration/population-settings/) and [Member Management](/web/administration/member-management/).
+
+![Who can use platform administration: administrators get every tool, any other signed-in user who opens /administration only gets a Select a scope prompt, and a non-admin who opens a platform tool's URL is sent to the Forbidden page.](/diagrams/platform-admin/pa-admin-access-scopes.svg)
 
 :::caution
 The Administrator role gives full control over every population, user and setting on the platform. Give it only to people who operate finwave.
@@ -89,6 +91,8 @@ finwave watches a few things that, when they break, affect every user:
 - Background jobs being **dead-lettered** (set aside as undeliverable).
 
 When one of these goes wrong, every platform administrator gets **one in-app notification per incident**. The notification links to System Settings, where the **Overview** lists every open problem until it clears. See [Needs attention](/web/platform-admin/system-settings/#needs-attention) for what each alert means and what to do first.
+
+![Four platform health checks feed incidents; each incident sends one in-app notification to every platform administrator and stays listed on System Settings until it clears.](/diagrams/platform-admin/pa-health-alerts.svg)
 
 ## Related pages
 

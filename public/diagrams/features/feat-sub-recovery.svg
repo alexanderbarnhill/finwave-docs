@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="379" rx="12"/>
+  <rect class="node primary" x="24" y="40" width="160" height="64" rx="8"/>
+  <text class="label primary-text" x="104" y="68" text-anchor="middle">Saving encounter</text>
+  <text class="sub" x="104" y="87" text-anchor="middle">record created first</text>
+  <path class="edge" d="M184,72 H219" marker-end="url(#arrow)"/>
+
+  <rect class="node primary" x="220" y="40" width="180" height="64" rx="8"/>
+  <text class="label primary-text" x="310" y="68" text-anchor="middle">Uploading files</text>
+  <text class="sub" x="310" y="87" text-anchor="middle">Files N of M</text>
+  <path class="edge" d="M400,64 H435" marker-end="url(#arrow)"/>
+
+  <rect class="node ok" x="436" y="40" width="160" height="64" rx="8"/>
+  <text class="label" x="516" y="68" text-anchor="middle">Submission</text>
+  <text class="label" x="516" y="87" text-anchor="middle">complete!</text>
+  <path class="edge" d="M596,72 H631" marker-end="url(#arrow)"/>
+
+  <rect class="node neutral" x="632" y="24" width="144" height="150" rx="8"/>
+  <text class="label" x="704" y="48" text-anchor="middle">Processing</text>
+  <rect x="652" y="60" width="104" height="24" rx="12" fill="#fee2e2" stroke="#dc2626"/>
+  <text class="sub" x="704" y="77" text-anchor="middle">New</text>
+  <path class="edge" d="M704,84 V97" marker-end="url(#arrow)"/>
+  <rect x="652" y="98" width="104" height="24" rx="12" fill="#fef3c7" stroke="#d97706"/>
+  <text class="sub" x="704" y="115" text-anchor="middle">In progress</text>
+  <path class="edge" d="M704,122 V135" marker-end="url(#arrow)"/>
+  <rect x="652" y="136" width="104" height="24" rx="12" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="sub" x="704" y="153" text-anchor="middle">Finished</text>
+  <text class="sub" x="704" y="198" text-anchor="middle">An empty gallery right</text>
+  <text class="sub" x="704" y="214" text-anchor="middle">after upload is normal.</text>
+
+  <path class="edge async" d="M104,104 V149" marker-end="url(#arrow)"/>
+  <rect class="node bad" x="24" y="150" width="160" height="96" rx="8"/>
+  <text class="label" x="104" y="173" text-anchor="middle">Save failed</text>
+  <text class="sub" x="104" y="192" text-anchor="middle">network error or</text>
+  <text class="sub" x="104" y="207" text-anchor="middle">encounter limit reached;</text>
+  <text class="sub" x="104" y="222" text-anchor="middle">stay on the form,</text>
+  <text class="sub" x="104" y="237" text-anchor="middle">nothing uploaded</text>
+
+  <path class="edge async" d="M232,104 V178 H247" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M232,178 V294 H247" marker-end="url(#arrow)"/>
+  <rect class="node warn" x="248" y="154" width="152" height="48" rx="8"/>
+  <text class="label" x="324" y="183" text-anchor="middle">Some files failed</text>
+  <path class="edge" d="M352,154 V105" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="344" y="134" text-anchor="end">Retry failed</text>
+  <path class="edge" d="M400,186 H418 V88 H435" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="426" y="124">Skip &amp; continue</text>
+  <text class="sub" x="426" y="140" style="font-size:11px">add photos later</text>
+
+  <rect class="node neutral" x="248" y="266" width="152" height="64" rx="8"/>
+  <text class="label" x="324" y="290" text-anchor="middle">Cancel upload</text>
+  <text class="sub" x="324" y="308" text-anchor="middle">Never mind: keep</text>
+  <text class="sub" x="324" y="322" text-anchor="middle">uploading</text>
+
+  <path class="edge async" d="M560,104 V149" marker-end="url(#arrow)"/>
+  <rect class="node warn" x="476" y="150" width="140" height="64" rx="8"/>
+  <text class="label" x="546" y="173" text-anchor="middle">Finalization failed</text>
+  <text class="sub" x="546" y="192" text-anchor="middle">you can still view</text>
+  <text class="sub" x="546" y="206" text-anchor="middle">your encounter</text>
+
+  <path class="edge" d="M400,282 H475" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="438" y="274" text-anchor="middle">Keep the N</text>
+  <rect class="node neutral" x="476" y="258" width="180" height="48" rx="8"/>
+  <text class="label" x="566" y="278" text-anchor="middle">Encounter kept</text>
+  <text class="sub" x="566" y="296" text-anchor="middle">finish it later</text>
+
+  <path class="edge" d="M380,330 V340 H475" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="438" y="356" text-anchor="middle">Discard all</text>
+  <rect class="node bad" x="476" y="318" width="180" height="44" rx="8"/>
+  <text class="label" x="566" y="345" text-anchor="middle">Encounter deleted</text>
+</svg>

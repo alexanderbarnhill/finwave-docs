@@ -25,6 +25,8 @@ The flow has three steps:
 2. **Download.** The caller fetches the files directly from storage using the returned links. finwave is not in the byte path.
 3. **Verify.** The caller compares the fingerprint with the one in the downloaded manifest.
 
+![Datasets API sequence: the partner's script calls the handshake with its API key, finwave checks the key and grant and returns short-lived links plus a fingerprint, the script downloads directly from storage and verifies the fingerprint.](/diagrams/administration/adm-dsapi-handshake.svg)
+
 ## Sharing a dataset
 
 Platform administrators manage datasets on **Platform tools → Datasets** (`/administration/datasets`). The page lists detector and identification datasets separately, with filters for population, stage and "Out of date", and a **New dataset** wizard. Population administrators can also register a population's training data as an identification dataset (see [Population Data](/web/administration/population-data/#training-data)), which then appears here.
@@ -40,6 +42,8 @@ The person gets workbench access, an API key (if they don't have one with the `d
 ### What recipients see
 
 Shared datasets appear in the recipient's **Workbench → Datasets** under "Shared with you", with one-click **Download** and a copyable download link per format. The **Scripted downloads** panel shows the last characters of their API key; **Show a new key** creates a new key and replaces the old one. Their own download history is listed there too. See [Datasets in the Workbench](/web/workbench/datasets/).
+
+![Sharing a dataset gives the recipient a grant, workbench access, an API key and an e-mail, so it appears in their Workbench; access ends by revoking the grant, invalidating the key, or expiry.](/diagrams/administration/adm-dsapi-sharing.svg)
 
 ## Auditing
 
@@ -64,6 +68,7 @@ Download links already handed out keep working until they expire (by default 4 h
 A Python reference implementation is published at [`/code-samples/datasets-api-downloader.py`](/code-samples/datasets-api-downloader.py). It handles the handshake and both delivery shapes: a single zip (`downloadUrl`), or a manifest (`manifestJson`), in which case it saves `manifest.json` and downloads every listed item beside it. Re-running it after the links expire resumes where it stopped.
 
 :::note
+The sample needs Python 3 and the `requests` package; everything else is standard library.
 :::
 
 ## API reference

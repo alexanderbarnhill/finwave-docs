@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 316" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="315" rx="12"/>
+  <rect class="group" x="24" y="24" width="428" height="268" rx="10"/>
+  <text class="caption" x="38" y="44">linked individual (added from the palette)</text>
+  <rect class="group" x="476" y="24" width="300" height="268" rx="10"/>
+  <text class="caption" x="490" y="44">manual node</text>
+
+  <rect class="node primary" x="44" y="64" width="192" height="52" rx="8"/>
+  <text class="label primary-text" x="140" y="86" text-anchor="middle">Graph node</text>
+  <text class="sub" x="140" y="105" text-anchor="middle">T049A</text>
+  <path class="edge" d="M140,116 V210" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="140" y="168" text-anchor="middle">birth / death year (Apply)</text>
+  <rect class="node ok" x="44" y="212" width="192" height="56" rx="8"/>
+  <text class="label" x="140" y="236" text-anchor="middle">Individual record</text>
+  <text class="sub" x="140" y="255" text-anchor="middle">changes everywhere in finwave</text>
+
+  <rect class="node neutral" x="290" y="212" width="146" height="56" rx="8"/>
+  <text class="label" x="363" y="236" text-anchor="middle">Profile page</text>
+  <text class="sub" x="363" y="255" text-anchor="middle">or population admin</text>
+  <path class="edge async" d="M363,212 V90 H238" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="354" y="150" text-anchor="end">identity, sex, alt IDs,</text>
+  <text class="edge-label" x="354" y="166" text-anchor="end">notes: edited here</text>
+
+  <rect class="node neutral" x="500" y="64" width="180" height="52" rx="8"/>
+  <text class="label" x="590" y="86" text-anchor="middle">Graph node</text>
+  <text class="sub" x="590" y="105" text-anchor="middle">"Old Tom" (manual)</text>
+  <path class="edge" d="M680,80 H704 V100 H682" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="556" y="144">ID, sex, birth &amp; death year</text>
+  <text class="edge-label" x="556" y="160">edited with Apply</text>
+
+  <path class="edge" style="stroke:#dc2626;stroke-dasharray:4 4" d="M540,116 V212"/>
+  <path d="M532,180 L548,196 M548,180 L532,196" stroke="#dc2626" stroke-width="2"/>
+  <text class="edge-label" x="556" y="193">no link: stays in this graph</text>
+  <g opacity="0.45">
+    <rect class="node neutral" x="500" y="214" width="180" height="54" rx="8"/>
+    <text class="label" x="590" y="246" text-anchor="middle">Individual record</text>
+  </g>
+</svg>

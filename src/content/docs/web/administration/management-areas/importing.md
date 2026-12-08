@@ -57,6 +57,8 @@ When set, the importer:
 3. If a parent area with that code already exists in this layer, links the child to it.
 4. If no parent exists, **synthesizes** one — its geometry is the union of all children pointing at it, and its name defaults to its code (e.g. `Code = 28, Name = "28"`). You can rename synthesized parents afterwards from the layer's canvas page.
 
+![When sub-areas name a parent code that doesn't exist, the importer creates the parent area from the union of its children's polygons.](/diagrams/administration/adm-ma-parent-synthesis.svg)
+
 This is what gives you a clean two-level hierarchy from a single subarea-level file.
 
 ### Overwrite existing areas with matching codes
@@ -77,6 +79,8 @@ Under **Import complete** the importer reports four counts:
   - "Geometry must be Polygon or MultiPolygon (got Point)" — your data has Points or Lines mixed in. Filter the source.
   - "Geometry is empty."
   - "Geometry is invalid (self-intersecting or malformed)" — the publisher's polygon has a topology issue. Open in QGIS or mapshaper to inspect.
+
+![For each feature the importer reports an error, creates a new area, skips an existing code, or updates it when overwrite is on, then queues a layer recompute if anything changed.](/diagrams/administration/adm-ma-import-outcomes.svg)
 
 When an import creates or updates at least one area, finwave automatically queues a **layer-scoped recompute** to re-tag the population's encounters against the layer. You'll see the job in your jobs panel.
 

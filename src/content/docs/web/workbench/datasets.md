@@ -66,6 +66,8 @@ curl -H "X-API-KEY: <your key>" "https://<finwave host>/api/datasets-api/<datase
 
 The page fills in an example with one of your datasets.
 
+![Diagram: an administrator shares a dataset, you get an e-mail linking to Workbench Datasets; downloading in the browser, copying a link, or calling the datasets API with your API key all produce a short-lived download link, and every download is recorded in Your downloads.](/diagrams/workbench/wb-datasets-flow.svg)
+
 ### Your API key
 
 You get one personal key for dataset downloads; it covers every dataset shared with you, now and later.

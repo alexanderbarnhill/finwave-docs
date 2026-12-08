@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 304" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="303" rx="12"/>
+  <rect class="group" x="24" y="20" width="616" height="124" rx="10"/>
+  <text class="caption" x="38" y="39">local folders</text>
+  <rect class="group" x="24" y="160" width="616" height="124" rx="10"/>
+  <text class="caption" x="38" y="179">Azure Blob Storage</text>
+
+  <rect class="node neutral" x="40" y="56" width="120" height="68" rx="8"/>
+  <text class="label" x="100" y="95" text-anchor="middle">Your drive</text>
+  <rect class="node neutral" x="192" y="56" width="200" height="68" rx="8"/>
+  <text class="label" x="292" y="84" text-anchor="middle">finlaunch scans</text>
+  <text class="sub" x="292" y="104" text-anchor="middle">on your machine, full EXIF / IPTC</text>
+  <rect class="node neutral" x="424" y="56" width="200" height="68" rx="8"/>
+  <text class="label" x="524" y="84" text-anchor="middle">finlaunch uploads</text>
+  <text class="sub" x="524" y="104" text-anchor="middle">each image, over your network</text>
+
+  <rect class="node neutral" x="40" y="196" width="120" height="68" rx="8"/>
+  <text class="label" x="100" y="226" text-anchor="middle">Your storage</text>
+  <text class="label" x="100" y="245" text-anchor="middle">account</text>
+  <rect class="node neutral" x="192" y="196" width="200" height="68" rx="8"/>
+  <text class="label" x="292" y="224" text-anchor="middle">Cloud worker scans</text>
+  <text class="sub" x="292" y="244" text-anchor="middle">finwave, first 128 KB per image</text>
+  <rect class="node neutral" x="424" y="196" width="200" height="68" rx="8"/>
+  <text class="label" x="524" y="218" text-anchor="middle">Copied server side</text>
+  <text class="sub" x="524" y="237" text-anchor="middle">no image data crosses</text>
+  <text class="sub" x="524" y="253" text-anchor="middle">your network</text>
+
+  <rect class="node primary" x="664" y="56" width="112" height="208" rx="8"/>
+  <text class="label primary-text" x="720" y="155" text-anchor="middle">finwave</text>
+  <text class="label primary-text" x="720" y="174" text-anchor="middle">storage</text>
+
+  <path class="edge" d="M160,90 H184" marker-end="url(#arrow)"/>
+  <path class="edge" d="M392,90 H416" marker-end="url(#arrow)"/>
+  <path class="edge" d="M624,90 H656" marker-end="url(#arrow)"/>
+  <path class="edge" d="M160,230 H184" marker-end="url(#arrow)"/>
+  <path class="edge" d="M392,230 H416" marker-end="url(#arrow)"/>
+  <path class="edge" d="M624,230 H656" marker-end="url(#arrow)"/>
+</svg>

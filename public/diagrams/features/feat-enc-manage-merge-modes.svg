@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 376" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="375" rx="12"/>
+  <rect class="group" x="24" y="24" width="364" height="188" rx="10"/>
+  <text class="caption" x="38" y="44">Current → one target</text>
+  <rect class="node primary" x="48" y="102" width="140" height="56" rx="8"/>
+  <text class="label primary-text" x="118" y="135" text-anchor="middle">This encounter</text>
+  <path class="edge" d="M188,130 H243" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="244" y="102" width="124" height="56" rx="8"/>
+  <text class="label" x="306" y="125" text-anchor="middle">Target</text>
+  <text class="sub" x="306" y="143" text-anchor="middle">you pick one</text>
+
+  <rect class="group" x="412" y="24" width="364" height="188" rx="10"/>
+  <text class="caption" x="426" y="44">Many sources → current</text>
+  <rect class="node neutral" x="436" y="58" width="110" height="38" rx="8"/>
+  <text class="label" x="491" y="82" text-anchor="middle">Source A</text>
+  <rect class="node neutral" x="436" y="111" width="110" height="38" rx="8"/>
+  <text class="label" x="491" y="135" text-anchor="middle">Source B</text>
+  <rect class="node neutral" x="436" y="164" width="110" height="38" rx="8"/>
+  <text class="label" x="491" y="188" text-anchor="middle">Source C</text>
+  <path class="edge" d="M546,77 L615,120" marker-end="url(#arrow)"/>
+  <path class="edge" d="M546,130 H615" marker-end="url(#arrow)"/>
+  <path class="edge" d="M546,183 L615,140" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="616" y="102" width="140" height="56" rx="8"/>
+  <text class="label primary-text" x="686" y="135" text-anchor="middle">This encounter</text>
+
+  <rect class="node neutral" x="24" y="232" width="752" height="60" rx="8"/>
+  <text class="caption" x="38" y="250">Rules for both</text>
+  <text class="sub" x="150" y="275" text-anchor="middle">Same population only</text>
+  <line x1="276" y1="258" x2="276" y2="284" stroke="#9ca3af"/>
+  <text class="sub" x="400" y="268" text-anchor="middle">Different photographers:</text>
+  <text class="sub" x="400" y="284" text-anchor="middle">administrators only, extra confirmation</text>
+  <line x1="524" y1="258" x2="524" y2="284" stroke="#9ca3af"/>
+  <text class="sub" x="650" y="275" text-anchor="middle">Each photo keeps its uploader's credit</text>
+
+  <path class="edge async" d="M400,292 V319" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="250" y="320" width="300" height="34" rx="17"/>
+  <text class="sub" x="400" y="342" text-anchor="middle">Runs in the background → e-mail when done</text>
+</svg>

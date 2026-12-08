@@ -26,6 +26,8 @@ Ensure individuals goes through the encounters in a manifest that can sync, coll
 
 It is optional. Individuals that are not on finwave yet are also created with their encounters during sync. Running Ensure first lets you see and fix any failures before uploading.
 
+![Ensure individuals collects identifiers from syncable encounters and creates the ones missing from the catalog, reporting existing, created and failed counts.](/diagrams/desktop/desk-ensure-individuals-flow.svg)
+
 ## When to run it
 
 The sync preview's pre-flight check **Individuals exist on finwave** tells you how many individuals are already in the catalog and how many are not on finwave yet, with an **Ensure** button. You can also run it any time from the manifest row on the Sync page: **⋮ → Ensure individuals**.

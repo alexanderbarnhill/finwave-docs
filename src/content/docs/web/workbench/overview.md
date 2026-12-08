@@ -86,6 +86,8 @@ The Workbench requires finwave Pro. Within a population, access to each tool is 
 - **Professionals** have access to all tools by default.
 - **Experts and novices** start with no Workbench access.
 
+![Diagram of Workbench access: administrators always reach every tool, professionals by default, experts and novices only when granted through Workbench Access; finwave Pro gates all tools; campaign assignees get the Review Queue and Annotation campaigns; dataset recipients get Datasets even without a population.](/diagrams/workbench/wb-overview-access.svg)
+
 Administrators change this in [Workbench Access](/web/administration/workbench-access/). The access grants are: Catalog Builder (Catalogs), Review Queue (Confirmation queue and Review tasks), Social Network Analysis (Social network, Seeded cohort and Capture history), Discovery Curve, and Population Composition. Each analysis also needs its Pro feature.
 
 Two kinds of access come from assignments rather than roles:
@@ -93,7 +95,9 @@ Two kinds of access come from assignments rather than roles:
 - Being assigned to an **annotation campaign** grants the Review Queue tool in the campaign's population.
 - Having a **dataset shared** with you shows Datasets in every Workbench.
 
-The **Workbench** link in the top bar and user menu appears only when you have access to at least one tool in the current population (or, without a population, a shared dataset).
+Without a current population, the Workbench opens at `/workbench` and offers only **Datasets** (if a dataset is shared with you) and **Annotation campaigns** (if you're assigned to one); population tools are listed locked until you pick a population (or left out if you belong to none).
+
+The **Workbench** link in the top bar and user menu appears only when you have access to at least one tool in the current population. Without a population it appears only when a dataset is shared with you — a campaign assignee with no population opens the campaign from the link in their assignment e-mail, which goes to the campaign population's Workbench.
 
 ## Related
 

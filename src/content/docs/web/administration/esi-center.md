@@ -32,6 +32,8 @@ External sightings are kept separate from your population's encounter data. They
 External sighting data is metadata only -- dates, locations, species, group sizes, and observer names. No images are imported. Photographs remain on the source platform.
 :::
 
+![Sighting Intelligence imports OBIS-SEAMAP, GBIF and OBIS records, removes duplicates and keeps them as a separate layer that is matched to encounters, linked to individuals through cross-references, and compared in a gap analysis.](/diagrams/administration/adm-esi-pipeline.svg)
+
 ## Getting started
 
 Open population administration → **Sighting Intelligence** (in the Data Sources group). Population administrators manage it. The rail has six sections:
@@ -101,6 +103,8 @@ Start by cross-referencing your most frequently sighted individuals. Even a few 
 ## Gap analysis
 
 The gap analysis compares your encounters with the external sighting layer. An external sighting counts as covered when a finwave encounter is nearby (±1 day, within 5 km).
+
+![An encounter with a 5 km coverage circle and a 25 km matching circle: sightings inside 5 km on the same day count as covered, sightings within 25 km are linked but can still be gaps, and sightings farther away or on other days are gaps.](/diagrams/administration/adm-esi-radii.svg)
 
 - **Coverage summary** -- external sightings, how many match an encounter, how many have no finwave encounter nearby, and the match rate.
 - **Coverage by area** -- a grid of cells showing where external sightings have no finwave encounters. These are areas where your species is present but you are not surveying.

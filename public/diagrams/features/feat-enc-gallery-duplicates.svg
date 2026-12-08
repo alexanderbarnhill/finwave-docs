@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="391" rx="12"/>
+
+  <rect class="node neutral" x="24" y="40" width="140" height="64" rx="8"/>
+  <text class="label" x="94" y="67" text-anchor="middle">All photos</text>
+  <text class="sub" x="94" y="86" text-anchor="middle">in this encounter</text>
+  <path class="edge" d="M164,72 H199" marker-end="url(#arrow)"/>
+
+  <rect class="node primary" x="200" y="40" width="200" height="64" rx="8"/>
+  <text class="label primary-text" x="300" y="67" text-anchor="middle">Pass 1: hash match</text>
+  <text class="sub" x="300" y="86" text-anchor="middle">identical content (SHA-256)</text>
+  <path class="edge" d="M400,72 H499" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="450" y="63" text-anchor="middle">remaining</text>
+
+  <rect class="node primary" x="500" y="40" width="276" height="64" rx="8"/>
+  <text class="label primary-text" x="638" y="67" text-anchor="middle">Pass 2: metadata match</text>
+  <text class="sub" x="638" y="86" text-anchor="middle">same filename, dimensions and capture date</text>
+
+  <path class="edge" d="M300,104 V151" marker-end="url(#arrow)"/>
+  <path class="edge" d="M638,104 V151" marker-end="url(#arrow)"/>
+
+  <rect class="group" x="200" y="152" width="576" height="120" rx="10"/>
+  <text class="caption" x="214" y="172">Duplicate groups</text>
+  <rect x="230" y="184" width="40" height="40" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <rect x="280" y="184" width="40" height="40" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="330" y="184" width="40" height="40" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text class="sub" x="250" y="244" text-anchor="middle">kept</text>
+  <text class="sub" x="325" y="244" text-anchor="middle">to remove</text>
+  <rect x="568" y="184" width="40" height="40" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <rect x="618" y="184" width="40" height="40" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="668" y="184" width="40" height="40" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text class="sub" x="588" y="244" text-anchor="middle">kept</text>
+  <text class="sub" x="663" y="244" text-anchor="middle">to remove</text>
+  <text class="sub" x="488" y="262" text-anchor="middle">first copy kept · others selected for removal</text>
+
+  <path class="edge" d="M300,272 V303" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="200" y="304" width="200" height="48" rx="8"/>
+  <text class="label" x="300" y="324" text-anchor="middle">You adjust the selection</text>
+  <text class="sub" x="300" y="342" text-anchor="middle">to keep a different copy</text>
+  <path class="edge" d="M400,328 H499" marker-end="url(#arrow)"/>
+  <rect class="node bad" x="500" y="304" width="276" height="48" rx="8"/>
+  <text class="label" x="638" y="324" text-anchor="middle">Remove duplicates</text>
+  <text class="sub" x="638" y="342" text-anchor="middle">same delete confirmation, permanent</text>
+
+  <text class="sub" x="24" y="376">Compares photos within one encounter only.</text></svg>

@@ -30,6 +30,8 @@ It's worth being precise here, because three different mechanisms in the Catalog
 | **Sub-graph** (a separate graph extracted from a selection) | A *separate* graph record in the API, with its own version, lock, and persistence | A new top-level graph in the population | When a subset is interesting enough to warrant its own canvas (e.g. a single matriline you want to view, style, and export independently). |
 | **Graph-link node** | A placeholder node on graph A that *references* graph B by id | One graph | When you want a "see also: this other graph" handle on the canvas — clicking it navigates to the other graph. |
 
+![Diagram of three look-alike mechanisms: a visual group wraps a matriline inside one graph; a sub-graph is a separate graph record created from a selection; a graph-link node is a dashed green placeholder on one graph that opens another graph.](/diagrams/workbench/wb-cb-three-mechanisms.svg)
+
 The **Group selection to new graph** action (described below) creates a sub-graph **and** drops a graph-link node into the parent graph in one step. Adding a graph link from the palette's **Other graphs** section only does the second half (it references an *existing* graph, doesn't create a new one).
 
 ## Extracting a selection into a sub-graph
@@ -43,6 +45,8 @@ The **Group selection to new graph** action (described below) creates a sub-grap
    - The selected nodes are **removed** from the current graph.
    - A **graph-link node** replacing them is added to the current graph at the centroid of the previous selection.
    - A notification (*Created "<name>"*) appears with an *Open* action that navigates to the new graph.
+
+![Before and after diagram of Group selection to new graph: three selected nodes move into a new graph with the edges between them, a graph-link node replaces them on the original graph, and an edge with only one end in the selection is dropped.](/diagrams/workbench/wb-cb-extract-subgraph.svg)
 
 Group nodes in the selection are ignored; if only group nodes are selected, you'll see *"Select one or more nodes first"*.
 

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 296" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="295" rx="12"/>
+  <rect class="node neutral" x="24" y="30" width="200" height="52" rx="8"/>
+  <text class="label" x="124" y="52" text-anchor="middle">Attested</text>
+  <text class="sub" x="124" y="70" text-anchor="middle">contributor report, no box</text>
+  <rect class="node warn" x="24" y="100" width="200" height="52" rx="8"/>
+  <text class="label" x="124" y="122" text-anchor="middle">Model-suggested</text>
+  <text class="sub" x="124" y="140" text-anchor="middle">box, nothing corroborating</text>
+  <rect class="node primary" x="24" y="190" width="200" height="52" rx="8"/>
+  <text class="label primary-text" x="124" y="212" text-anchor="middle">Model-corroborated</text>
+  <text class="sub" x="124" y="230" text-anchor="middle">box agrees with the report</text>
+
+  <rect class="node neutral" x="300" y="58" width="170" height="56" rx="8"/>
+  <text class="label" x="385" y="81" text-anchor="middle">Annotator</text>
+  <text class="sub" x="385" y="99" text-anchor="middle">draw or check the box</text>
+  <path class="edge" d="M224,56 H262 V78 H300" marker-end="url(#arrow)"/>
+  <path class="edge" d="M224,126 H262 V96 H300" marker-end="url(#arrow)"/>
+
+  <path class="node neutral" d="M300,216 L385,180 L470,216 L385,252 Z"/>
+  <text class="label" x="385" y="212" text-anchor="middle" style="font-size:13px">Auto-confirm</text>
+  <text class="label" x="385" y="228" text-anchor="middle" style="font-size:13px">rules met?</text>
+  <path class="edge" d="M224,216 H300" marker-end="url(#arrow)"/>
+  <text class="sub" x="385" y="276" text-anchor="middle">promotion on · confidence ≥ threshold · enough reference images</text>
+
+  <rect class="node ok" x="600" y="58" width="176" height="56" rx="8"/>
+  <text class="label" x="688" y="91" text-anchor="middle">Confirmed</text>
+  <path class="edge async" d="M470,78 H600" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="535" y="70" text-anchor="middle">box confirmed</text>
+
+  <path class="edge" d="M470,216 H540 V100 H600" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="548" y="160">yes</text>
+  <path class="edge" d="M540,216 H600" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="570" y="208" text-anchor="middle">no</text>
+
+  <rect class="node primary" x="600" y="190" width="176" height="52" rx="8"/>
+  <text class="label primary-text" x="688" y="212" text-anchor="middle">Confirmation queue</text>
+  <text class="sub" x="688" y="230" text-anchor="middle">Workbench</text>
+  <path class="edge async" d="M688,190 V114" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="696" y="156">a person reviews</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 384" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="383" rx="12"/>
+  <rect class="group" x="24" y="24" width="216" height="290" rx="10"/>
+  <text class="caption" x="40" y="44">Observational record</text>
+  <rect class="group" x="280" y="24" width="190" height="290" rx="10"/>
+  <text class="caption" x="296" y="44">Interpretation (editable)</text>
+  <text class="caption" x="576" y="44">Individuals</text>
+
+  <g class="edge" stroke-width="1.5">
+    <path class="edge" d="M224,90 L327,72"/><path class="edge" d="M224,90 L327,116"/>
+    <path class="edge" d="M224,176 L327,176"/>
+    <path class="edge" d="M224,262 L327,236"/><path class="edge" d="M224,262 L327,280"/>
+  </g>
+  <path class="edge" d="M423,72 L572,96" marker-end="url(#arrow)"/>
+  <path class="edge" d="M423,116 L572,170" marker-end="url(#arrow)"/>
+  <path class="edge" d="M423,176 L572,106" marker-end="url(#arrow)"/>
+  <path class="edge" d="M423,236 L572,114" marker-end="url(#arrow)"/>
+  <path class="edge" d="M423,280 L572,262" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect class="node neutral" x="40" y="64" width="184" height="52" rx="8"/>
+    <text class="label" x="132" y="86" text-anchor="middle">Encounter 2026-05-02</text>
+    <text class="sub" x="132" y="104" text-anchor="middle">photos</text>
+    <rect class="node neutral" x="40" y="150" width="184" height="52" rx="8"/>
+    <text class="label" x="132" y="172" text-anchor="middle">Encounter 2026-06-19</text>
+    <text class="sub" x="132" y="190" text-anchor="middle">photos</text>
+    <rect class="node neutral" x="40" y="236" width="184" height="52" rx="8"/>
+    <text class="label" x="132" y="258" text-anchor="middle">Encounter 2026-07-14</text>
+    <text class="sub" x="132" y="276" text-anchor="middle">photos</text>
+  </g>
+  <g>
+    <rect class="node primary" x="327" y="56" width="96" height="32" rx="8"/>
+    <rect class="node primary" x="327" y="100" width="96" height="32" rx="8"/>
+    <rect class="node primary" x="327" y="160" width="96" height="32" rx="8"/>
+    <rect class="node primary" x="327" y="220" width="96" height="32" rx="8"/>
+    <rect class="node primary" x="327" y="264" width="96" height="32" rx="8"/>
+  </g>
+  <g class="label primary-text" text-anchor="middle">
+    <text class="label primary-text" x="375" y="77">box</text>
+    <text class="label primary-text" x="375" y="121">box</text>
+    <text class="label primary-text" x="375" y="181">box</text>
+    <text class="label primary-text" x="375" y="241">box</text>
+    <text class="label primary-text" x="375" y="285">box</text>
+  </g>
+  <g>
+    <rect class="node ok" x="576" y="82" width="160" height="40" rx="8"/>
+    <text class="label" x="656" y="107" text-anchor="middle">HW-001</text>
+    <rect class="node ok" x="576" y="156" width="160" height="40" rx="8"/>
+    <text class="label" x="656" y="181" text-anchor="middle">HW-002</text>
+    <rect class="node ok" x="576" y="242" width="160" height="40" rx="8"/>
+    <text class="label" x="656" y="267" text-anchor="middle">HW-014</text>
+  </g>
+  <text class="sub" x="400" y="344" text-anchor="middle">One sighting = one confirmed box linking an individual to an encounter.</text>
+  <text class="sub" x="400" y="362" text-anchor="middle">Many individuals per encounter · many encounters per individual.</text>
+</svg>

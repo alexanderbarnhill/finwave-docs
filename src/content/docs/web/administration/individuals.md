@@ -45,6 +45,8 @@ Click **Add Individual**, or **Edit** in a row's menu. The drawer has:
 
 Some individuals got a profile image whose left/right side was guessed. **Needs side review** in the top bar shows only those individuals (with a count), and a callout offers **Open side and category review**: a standing review task where you set the side of the box. Setting it clears the flag.
 
+![Individuals whose profile side was guessed appear under Needs side review; setting the side in the side-and-category review task clears the flag.](/diagrams/administration/adm-individuals-side-review.svg)
+
 ## Related
 
 - [Data Maintenance](/web/administration/data-maintenance/#review-animals) -- approving individuals suggested by members

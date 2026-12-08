@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 316" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="315" rx="12"/>
+  <rect class="node neutral" x="36" y="40" width="164" height="48" rx="24"/>
+  <circle cx="56" cy="64" r="5" fill="#1f6fe6"/>
+  <text class="label" x="130" y="69" text-anchor="middle">Scan running</text>
+  <rect class="node neutral" x="224" y="40" width="164" height="48" rx="24"/>
+  <circle cx="244" cy="64" r="5" fill="#9ca3af"/>
+  <text class="label" x="318" y="61" text-anchor="middle">Scanned</text>
+  <text class="sub" x="318" y="77" text-anchor="middle">ready for discovery</text>
+  <rect class="node neutral" x="412" y="40" width="164" height="48" rx="24"/>
+  <circle cx="432" cy="64" r="5" fill="#1f6fe6"/>
+  <text class="label" x="506" y="69" text-anchor="middle">Discovery running</text>
+  <rect class="node neutral" x="600" y="40" width="164" height="48" rx="24"/>
+  <circle cx="620" cy="64" r="5" fill="#9ca3af"/>
+  <text class="label" x="694" y="61" text-anchor="middle">Discovered</text>
+  <text class="sub" x="694" y="77" text-anchor="middle">ready for a manifest</text>
+  <rect class="node neutral" x="318" y="132" width="164" height="48" rx="24"/>
+  <circle cx="338" cy="156" r="5" fill="#dc2626"/>
+  <text class="label" x="412" y="153" text-anchor="middle">Failed</text>
+  <text class="sub" x="412" y="169" text-anchor="middle">Run again to retry</text>
+  <rect class="node neutral" x="36" y="236" width="164" height="48" rx="24"/>
+  <circle cx="56" cy="260" r="5" fill="#d97706"/>
+  <text class="label" x="130" y="265" text-anchor="middle">Draft manifest</text>
+  <rect class="node neutral" x="224" y="236" width="164" height="48" rx="24"/>
+  <circle cx="244" cy="260" r="5" fill="#ffffff" stroke="#1f6fe6" stroke-width="2"/>
+  <text class="label" x="318" y="257" text-anchor="middle">Approved</text>
+  <text class="sub" x="318" y="273" text-anchor="middle">ready to sync</text>
+  <rect class="node neutral" x="412" y="236" width="164" height="48" rx="24"/>
+  <circle cx="432" cy="260" r="5" fill="#16a34a"/>
+  <text class="label" x="506" y="265" text-anchor="middle">Synced</text>
+  <rect class="node neutral" x="600" y="236" width="164" height="48" rx="24"/>
+  <circle cx="620" cy="260" r="5" fill="#dc2626"/>
+  <text class="label" x="694" y="257" text-anchor="middle">Synced</text>
+  <text class="sub" x="694" y="273" text-anchor="middle">with errors</text>
+  <path class="edge" d="M200,64 H216" marker-end="url(#arrow)"/>
+  <path class="edge" d="M388,64 H404" marker-end="url(#arrow)"/>
+  <path class="edge" d="M576,64 H592" marker-end="url(#arrow)"/>
+  <path class="edge" d="M682,88 V208 H118 V228" marker-end="url(#arrow)"/>
+  <path class="edge" d="M200,260 H216" marker-end="url(#arrow)"/>
+  <path class="edge" d="M388,260 H404" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M118,88 V156 H310" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M494,88 V112 H440 V124" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="214" y="150" text-anchor="middle">fails</text>
+  <text class="edge-label" x="507" y="106">fails</text>
+  <path class="edge" d="M576,252 H592" marker-end="url(#arrow)"/>
+  <path class="edge" d="M600,270 H584" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="588" y="300" text-anchor="middle">Retry</text>
+  <text class="edge-label" x="588" y="230" text-anchor="middle">some failed</text>
+</svg>

@@ -25,6 +25,8 @@ In this guide you will learn:
 
 When you start a sync, finlaunch creates each approved encounter on finwave and then uploads its images. How images travel depends on where they are stored.
 
+![Local images: finlaunch gets upload links, uploads each file to finwave storage and commits. Azure images: finlaunch sends read URLs and finwave copies them server side before committing.](/diagrams/desktop/desk-upload-two-paths.svg)
+
 ## Local images: direct upload
 
 For images on a local or external drive:
@@ -82,6 +84,8 @@ finwave tracks each upload session through these statuses:
 | Processing | Ingestion running |
 | Complete | Saved to the encounter |
 | Failed | Upload or ingestion failed |
+
+![Upload session statuses: pending, copied (Azure only), committed, processing, complete, or failed.](/diagrams/desktop/desk-upload-session-status.svg)
 
 The Sync page's **Pipeline** view summarizes where each image is: waiting to upload, in storage, saved to finwave, analyzed, or failed. See [How Sync Works](/desktop/sync/how-sync-works/#pipeline).
 

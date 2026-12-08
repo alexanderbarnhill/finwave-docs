@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="371" rx="12"/>
+  <rect class="node bad" x="24" y="40" width="220" height="72" rx="8"/>
+  <text class="label" x="134" y="64" text-anchor="middle">Deleted · 10</text>
+  <text class="sub" x="134" y="82" text-anchor="middle">model box was wrong</text>
+  <text class="sub" x="134" y="99" text-anchor="middle">(false positive)</text>
+  <rect class="node ok" x="24" y="144" width="220" height="72" rx="8"/>
+  <text class="label" x="134" y="176.5" text-anchor="middle">Confirmed · 90</text>
+  <text class="sub" x="134" y="194.5" text-anchor="middle">model box kept</text>
+  <rect class="node warn" x="24" y="248" width="220" height="72" rx="8"/>
+  <text class="label" x="134" y="280.5" text-anchor="middle">Human added · 15</text>
+  <text class="sub" x="134" y="298.5" text-anchor="middle">feature the model missed</text>
+  <rect class="node neutral" x="316" y="60" width="248" height="80" rx="8"/>
+  <text class="label" x="440" y="88" text-anchor="middle">Precision</text>
+  <text class="sub" x="440" y="106" text-anchor="middle">Confirmed ÷ (Confirmed + Deleted)</text>
+  <text class="sub" x="440" y="123" text-anchor="middle">90 ÷ 100 = 90.0%</text>
+  <rect class="node neutral" x="316" y="200" width="248" height="80" rx="8"/>
+  <text class="label" x="440" y="228" text-anchor="middle">Recall</text>
+  <text class="sub" x="440" y="246" text-anchor="middle">Confirmed ÷ (Confirmed + Human added)</text>
+  <text class="sub" x="440" y="263" text-anchor="middle">90 ÷ 105 = 85.7%</text>
+  <rect class="node neutral" x="616" y="130" width="160" height="80" rx="8"/>
+  <text class="label" x="696" y="158" text-anchor="middle">F1</text>
+  <text class="sub" x="696" y="176" text-anchor="middle">2 × P × R ÷ (P + R)</text>
+  <text class="sub" x="696" y="193" text-anchor="middle">= 87.8</text>
+  <path class="edge" d="M244,76 L308,92" marker-end="url(#arrow)"/>
+  <path class="edge" d="M244,172 L308,112" marker-end="url(#arrow)"/>
+  <path class="edge" d="M244,188 L308,228" marker-end="url(#arrow)"/>
+  <path class="edge" d="M244,284 L308,250" marker-end="url(#arrow)"/>
+  <path class="edge" d="M564,100 L610,154" marker-end="url(#arrow)"/>
+  <path class="edge" d="M564,240 L610,186" marker-end="url(#arrow)"/>
+  <text class="sub" x="400" y="352" text-anchor="middle">Counts are review actions (revisions); automatic confirmations count as Confirmed. No data → shown as —</text>
+</svg>

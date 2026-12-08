@@ -81,6 +81,8 @@ These four types are *fixed* — they are stored in the persistent edge registry
 
 These types are *soft* — they live as inline edges on the graph. They're the right choice when you want to record that two animals are seen together without making a structural claim about kinship.
 
+![Legend of catalog relationship types: fixed types mother-of and father-of (directed arrows, Mother colour), sibling-of and mate-of (undirected); soft types association and often-seen-with (dashed); and a presumed mother-of drawn dashed while keeping its arrow and colour.](/diagrams/workbench/wb-cb-edge-types.svg)
+
 ### Picking a type
 
 A useful default mapping when you're starting out:

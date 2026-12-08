@@ -58,6 +58,8 @@ Ages are in years.
 
 When finwave classifies an individual it walks the list top to bottom and assigns the first cohort whose sex and age range fit. Use open-ended ranges and sex groups to express precedence.
 
+![An individual recorded as female aged 11 is checked against seven ordered cohorts; the first four don't fit, subadult_female matches and wins, and the Unknown fallback sits last.](/diagrams/administration/adm-cohorts-first-match.svg)
+
 A typical orca cohort set might look like:
 
 | Order | Key | Sex | Min age | Max age | Notes |
@@ -99,6 +101,8 @@ Every version must include exactly one **Unknown** fallback. It catches individu
 - **Activate** (row menu) makes a version the set used by every new composition and social network analysis in the population. finwave asks you to confirm.
 - **Edit** opens the same wizard on an existing version and saves your changes **to that version** (**Save changes** or **Save and activate**). The active version can be edited too.
 - **Delete** removes an inactive version after confirmation. The active version can't be deleted -- activate another first.
+
+![The three-step wizard creates a cohort version; one version is active, inactive ones can be activated or deleted, and analyses record the version they used, so edits in place change their meaning.](/diagrams/administration/adm-cohorts-versions.svg)
 
 :::tip[Keep analyses reproducible]
 Analyses record which cohort version they used. Editing a version changes what that version means for every analysis that used it. To change cohorts that past analyses relied on, create a new version instead and activate it.

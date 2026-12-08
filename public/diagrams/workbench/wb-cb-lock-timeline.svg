@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="363" rx="12"/>
+  <text class="caption" x="38" y="121">you</text>
+  <text class="caption" x="38" y="221">colleague</text>
+  <path d="M24,166 H776" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="160" y="110" width="300" height="14" rx="3" fill="#d6e7ff" stroke="#1f6fe6" stroke-width="1"/>
+  <rect x="460" y="110" width="300" height="14" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <circle cx="160" cy="117" r="7" fill="#1f6fe6"/>
+  <text class="label primary-text" x="156" y="74">Open graph: lock acquired</text>
+  <circle cx="260" cy="117" r="5" fill="#ffffff" stroke="#1f6fe6" stroke-width="2"/>
+  <circle cx="360" cy="117" r="5" fill="#ffffff" stroke="#1f6fe6" stroke-width="2"/>
+  <text class="sub" x="310" y="98" text-anchor="middle">heartbeat every 2 min</text>
+  <path d="M453,110 L467,124 M467,110 L453,124" stroke="#dc2626" stroke-width="2.5"/>
+  <text class="label" x="460" y="98" text-anchor="middle">heartbeat fails</text>
+  <text class="sub" x="468" y="146">read-only: "Lock expired. Re-acquire…"</text>
+  <rect x="210" y="210" width="350" height="14" rx="3" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+  <rect x="560" y="210" width="200" height="14" rx="3" fill="#d6e7ff" stroke="#1f6fe6" stroke-width="1"/>
+  <circle cx="210" cy="217" r="6" fill="#9ca3af"/>
+  <text class="sub" x="206" y="200">opens the same graph: read-only (lock icon)</text>
+  <circle cx="560" cy="217" r="7" fill="#1f6fe6"/>
+  <text class="label primary-text" x="556" y="200">Take over</text>
+  <text class="sub" x="556" y="246">click lock icon → Take over editing?</text>
+  <path d="M610,30 V132 M610,154 V176" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4"/>
+  <text class="edge-label" x="604" y="40" text-anchor="end">without the takeover, the server lock lapses</text>
+  <text class="edge-label" x="604" y="56" text-anchor="end">5 min after the last heartbeat</text>
+  <path d="M160,284 H760" stroke="#9ca3af" stroke-width="1"/>
+  <path d="M160,284 V290" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="160" y="306" text-anchor="middle">0</text>
+  <path d="M260,284 V290" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="260" y="306" text-anchor="middle">2</text>
+  <path d="M360,284 V290" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="360" y="306" text-anchor="middle">4</text>
+  <path d="M460,284 V290" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="460" y="306" text-anchor="middle">6</text>
+  <path d="M560,284 V290" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="560" y="306" text-anchor="middle">8</text>
+  <path d="M660,284 V290" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="660" y="306" text-anchor="middle">10</text>
+  <path d="M760,284 V290" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="760" y="306" text-anchor="middle">12</text>
+  <text class="sub" x="772" y="306" text-anchor="end"></text>
+  <text class="sub" x="148" y="306" text-anchor="end">minutes</text>
+  <rect x="40" y="328" width="28" height="12" rx="3" fill="#d6e7ff" stroke="#1f6fe6" stroke-width="1"/>
+  <text class="sub" x="76" y="338">holds the lock (can edit)</text>
+  <rect x="290" y="328" width="28" height="12" rx="3" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+  <text class="sub" x="326" y="338">read-only: locked by another user</text>
+  <rect x="540" y="328" width="28" height="12" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text class="sub" x="576" y="338">read-only: lock lost</text>
+</svg>

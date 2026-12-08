@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="371" rx="12"/>
+
+  <!-- plan view: Area 28 and its sub-area 28-1 (same layer) -->
+  <path d="M60,70 L250,40 L400,90 L420,230 L330,330 L120,320 L44,210 Z" fill="#d6e7ff" fill-opacity=".45" stroke="#1f6fe6" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M250,110 L360,124 L372,226 L270,250 L232,180 Z" fill="#d6e7ff" fill-opacity=".9" stroke="#1f6fe6" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="label primary-text" x="84" y="100">Area 28</text>
+  <text class="sub" x="84" y="118">parent, larger</text>
+  <text class="label primary-text" x="302" y="146" text-anchor="middle">Sub-area 28-1</text>
+  <text class="sub" x="302" y="164" text-anchor="middle">child, smaller in km²</text>
+  <circle cx="300" cy="205" r="6" fill="#1c1c1c" stroke="#ffffff" stroke-width="2"/>
+  <text class="label" x="311" y="210">A</text>
+  <circle cx="150" cy="250" r="6" fill="#1c1c1c" stroke="#ffffff" stroke-width="2"/>
+  <text class="label" x="161" y="255">B</text>
+  <circle cx="450" cy="320" r="6" fill="#1c1c1c" stroke="#ffffff" stroke-width="2"/>
+  <text class="label" x="461" y="325">C</text>
+
+  <!-- result list -->
+  <rect class="group" x="492" y="40" width="284" height="228" rx="10"/>
+  <text class="caption" x="506" y="60">Tag for this layer</text>
+  <text class="label" x="512" y="99">A</text>
+  <path class="edge" d="M534,94 L562,94" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="566" y="72" width="194" height="46" rx="8"/>
+  <text class="label primary-text" x="663" y="92" text-anchor="middle">28-1</text>
+  <text class="sub" x="663" y="109" text-anchor="middle">inside both; smallest wins</text>
+  <text class="label" x="512" y="161">B</text>
+  <path class="edge" d="M534,156 L562,156" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="566" y="134" width="194" height="46" rx="8"/>
+  <text class="label primary-text" x="663" y="154" text-anchor="middle">28</text>
+  <text class="sub" x="663" y="171" text-anchor="middle">inside Area 28 only</text>
+  <text class="label" x="512" y="223">C</text>
+  <path class="edge" d="M534,218 L562,218" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="566" y="196" width="194" height="46" rx="8"/>
+  <text class="label" x="663" y="216" text-anchor="middle">no tag</text>
+  <text class="sub" x="663" y="233" text-anchor="middle">outside every polygon</text>
+  <text class="sub" x="492" y="296">Per active layer: 0 or 1 assignment.</text>
+</svg>

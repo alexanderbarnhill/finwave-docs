@@ -74,11 +74,11 @@ Deceased nodes also get a **dagger marker** (`†`) prepended to their label aut
 
 Two buttons at the bottom of the panel:
 
-- **Apply to all graphs** — copies the current style block to the other graphs loaded in the builder.
+- **Apply to all graphs** — after a confirmation, saves the current graph's styles into every graph in the population, replacing their styles.
 - **Reset** — returns to finwave's defaults for your current theme.
 
 :::note
-The builder loads one graph at a time, so **Apply to all graphs** does not currently reach other saved graphs in the population — they keep their own styles. To reuse a style, set it on each graph, or start new graphs with **Graph → Clone graph** from a graph that's already styled.
+**Apply to all graphs** skips any graph that someone currently has open for editing (it's locked). The result notification says how many graphs were updated and names any that weren't — re-run it later to catch those.
 :::
 
 ## Default styles
@@ -99,6 +99,8 @@ Three auto-layouts are available from **Toolbar → Layout** or the canvas right
 | **Organise A-Z** | Grid layout (six columns) sorted by node label. Also on the toolbar's `grid_view` button. Useful for a clean reference view. |
 | **Organise circle** | Circular layout — every node placed evenly around a circle. |
 | Output of [Auto-Associate & Split](/web/workbench/catalog-builder/auto-associate-and-split/) | Per-matriline hierarchical layout, top-down by parentage. |
+
+![Diagram comparing layouts: Organise A-Z puts nodes in a six-column grid sorted by label, Organise circle spaces them around a circle, and Auto-associate & split groups matrilines top-down by parentage; locked nodes are not moved.](/diagrams/workbench/wb-cb-layouts.svg)
 
 For graphs organised into matrilines, **Layout → Collapse all groups** shrinks each matriline group to a badge with its member count, and **Expand all groups** restores them.
 

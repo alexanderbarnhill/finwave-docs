@@ -23,6 +23,8 @@ quickRef:
 
 **finlaunch** is finwave's desktop app for onboarding and syncing large photo collections. The population's **finlaunch** section (population administration → **Data Sources** → **finlaunch**) shows what finlaunch has sent to this population. It has two sections in its rail, **Sessions** and **Manifests**, each with a **Refresh** button.
 
+![finlaunch turns a photo collection into a manifest; approved or synced manifests and every sync session are recorded in the population's finlaunch section, where matching results are split into confirmed, suggestions and pending by the automatic identification thresholds.](/diagrams/administration/adm-finlaunch-flow.svg)
+
 :::note
 The matching and auto-confirm settings that used to sit here are now in **Settings › Automatic identification** and apply to every upload. See [Automatic Identification](/web/administration/sync-settings/).
 :::

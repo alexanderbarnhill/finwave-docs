@@ -52,6 +52,8 @@ While photos are uploading, **Cancel upload** stops the remaining transfers. A d
 
 ## Handling failures
 
+![Diagram: a submission saves the encounter, uploads files and completes; a failed save leaves you on the form, failed files can be retried or skipped, cancelling lets you keep, discard or continue, and processing then moves the encounter from New to In progress to Finished.](/diagrams/features/feat-sub-recovery.svg)
+
 ### Image upload failures
 
 A photo that fails shows **Upload failed** with a retry button on its row. When the batch finishes with failures, the card shows how many failed and offers:

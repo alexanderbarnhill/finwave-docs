@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 308" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="307" rx="12"/>
+  <rect class="node neutral" x="320" y="24" width="160" height="36" rx="8"/>
+  <text class="label" x="400" y="47" text-anchor="middle">ML models</text>
+  <rect class="group" x="24" y="84" width="752" height="200" rx="10"/>
+  <text class="caption" x="38" y="104">population</text>
+  <rect class="node neutral" x="48" y="124" width="200" height="72" rx="8"/>
+  <text class="label" x="148" y="150" text-anchor="middle">Encounters</text>
+  <text class="sub" x="148" y="169" text-anchor="middle">photos, date, place,</text>
+  <text class="sub" x="148" y="185" text-anchor="middle">photographer</text>
+  <rect class="node primary" x="300" y="124" width="200" height="72" rx="8"/>
+  <text class="label primary-text" x="400" y="156" text-anchor="middle">Identifications</text>
+  <text class="sub" x="400" y="176" text-anchor="middle">each with an evidence tier</text>
+  <rect class="node ok" x="552" y="124" width="200" height="72" rx="8"/>
+  <text class="label" x="652" y="150" text-anchor="middle">Catalog of individuals</text>
+  <text class="sub" x="652" y="169" text-anchor="middle">profiles, sighting history,</text>
+  <text class="sub" x="652" y="185" text-anchor="middle">relationships</text>
+  <path class="edge" d="M248,160 H292" marker-end="url(#arrow)"/>
+  <path class="edge" d="M500,160 H544" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M400,60 V116" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="408" y="80">propose</text>
+  <rect class="node neutral" x="168" y="232" width="76" height="26" rx="13" style="stroke-width:1"/>
+  <text class="sub" x="206" y="249" text-anchor="middle" style="fill:#1c1c1c">Attested</text>
+  <rect class="node warn" x="252" y="232" width="128" height="26" rx="13" style="stroke-width:1"/>
+  <text class="sub" x="316" y="249" text-anchor="middle" style="fill:#1c1c1c">Model-suggested</text>
+  <rect class="node primary" x="388" y="232" width="148" height="26" rx="13" style="stroke-width:1"/>
+  <text class="sub" x="462" y="249" text-anchor="middle" style="fill:#1c1c1c">Model-corroborated</text>
+  <rect class="node ok" x="544" y="232" width="88" height="26" rx="13" style="stroke-width:1"/>
+  <text class="sub" x="588" y="249" text-anchor="middle" style="fill:#1c1c1c">Confirmed</text>
+  <text class="caption" x="158" y="249" text-anchor="end">evidence tiers</text>
+</svg>

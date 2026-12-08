@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="619" rx="12"/>
+  <path d="M100,60 V532" stroke="#d6dde8" stroke-width="1.5"/>
+  <path d="M320,60 V532" stroke="#d6dde8" stroke-width="1.5"/>
+  <path d="M530,60 V532" stroke="#d6dde8" stroke-width="1.5"/>
+  <path d="M700,60 V532" stroke="#d6dde8" stroke-width="1.5"/>
+  <rect class="group" x="24" y="76" width="752" height="240" rx="10"/>
+  <text class="caption" x="36" y="94">local images: direct upload</text>
+  <rect class="group" x="24" y="332" width="752" height="184" rx="10"/>
+  <text class="caption" x="36" y="350">Azure images: server-side copy</text>
+  <rect class="node primary" x="25.0" y="20" width="150" height="40" rx="8"/>
+  <text class="label primary-text" x="100" y="45" text-anchor="middle">finlaunch</text>
+  <rect class="node neutral" x="245.0" y="20" width="150" height="40" rx="8"/>
+  <text class="label" x="320" y="45" text-anchor="middle">finwave</text>
+  <rect class="node neutral" x="455.0" y="20" width="150" height="40" rx="8"/>
+  <text class="label" x="530" y="45" text-anchor="middle">finwave storage</text>
+  <rect class="node neutral" x="618.0" y="20" width="164" height="40" rx="8"/>
+  <text class="label" x="700" y="45" text-anchor="middle">your storage account</text>
+  <path class="edge" d="M100,138 H312" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="210.0" y="131" text-anchor="middle">up to 50 files per request</text>
+  <text class="edge-label" x="210.0" y="116" text-anchor="middle">create upload sessions</text>
+  <path class="edge async" d="M320,174 H108" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="210.0" y="167" text-anchor="middle">short-lived upload link per file</text>
+  <rect class="node neutral" x="34.0" y="186" width="180" height="42" rx="6" style="fill:#ffffff"/>
+  <text class="sub" x="124" y="204" text-anchor="middle">file still where discovery</text>
+  <text class="sub" x="124" y="220" text-anchor="middle">found it? if not, skipped</text>
+  <path class="edge" d="M100,266 H522" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="315.0" y="259" text-anchor="middle">60 s + ~10 s per MB, up to 10 min</text>
+  <text class="edge-label" x="315.0" y="244" text-anchor="middle">upload each file</text>
+  <path class="edge" d="M100,300 H312" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="210.0" y="293" text-anchor="middle">commit</text>
+  <rect class="node neutral" x="34.0" y="362" width="180" height="42" rx="6" style="fill:#ffffff"/>
+  <text class="sub" x="124" y="380" text-anchor="middle">builds read URLs:</text>
+  <text class="sub" x="124" y="396" text-anchor="middle">SAS or 1-hour signed link</text>
+  <path class="edge" d="M100,446 H312" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="210.0" y="439" text-anchor="middle">in batches</text>
+  <text class="edge-label" x="210.0" y="424" text-anchor="middle">read URLs</text>
+  <path class="edge" d="M700,468 H538" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="615.0" y="461" text-anchor="middle">finwave copies each blob</text>
+  <path class="edge" d="M100,500 H312" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="210.0" y="493" text-anchor="middle">commit</text>
+  <rect class="node primary" x="24" y="548" width="752" height="52" rx="8"/>
+  <text class="label primary-text" x="400" y="570" text-anchor="middle">Commit and ingest</text>
+  <text class="sub" x="400" y="589" text-anchor="middle">finwave verifies the files, saves them to the encounter, creates resized versions and queues analysis</text>
+</svg>

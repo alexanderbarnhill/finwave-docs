@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="289" rx="12"/>
+  <rect class="node neutral" x="24" y="30" width="236" height="64" rx="8"/>
+  <text class="label" x="142" y="58.5" text-anchor="middle">Automatic identification</text>
+  <text class="sub" x="142" y="76.5" text-anchor="middle">auto-confirm · also records Confirmed</text>
+  <rect class="node primary" x="24" y="150" width="236" height="70" rx="8"/>
+  <text class="label primary-text" x="142" y="181.5" text-anchor="middle">Model suggests individual</text>
+  <text class="sub" x="142" y="199.5" text-anchor="middle">or leaves the box without one</text>
+  <rect class="node ok" x="310" y="70" width="210" height="64" rx="8"/>
+  <text class="label" x="415" y="98.5" text-anchor="middle">Reviewer keeps the ID</text>
+  <text class="sub" x="415" y="116.5" text-anchor="middle">records Confirmed</text>
+  <rect class="node warn" x="310" y="200" width="210" height="64" rx="8"/>
+  <text class="label" x="415" y="228.5" text-anchor="middle">Reviewer changes the ID</text>
+  <text class="sub" x="415" y="246.5" text-anchor="middle">or fills one in → ID Changed</text>
+  <path class="edge async" d="M260,62 H286 V90 H302" marker-end="url(#arrow)"/>
+  <path class="edge" d="M260,172 H286 V114 H302" marker-end="url(#arrow)"/>
+  <path class="edge" d="M260,200 H286 V232 H302" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="560" y="100" width="216" height="104" rx="8"/>
+  <text class="label" x="668" y="131.5" text-anchor="middle">ID accuracy</text>
+  <text class="sub" x="668" y="149.5" text-anchor="middle">(Confirmed − ID Changed)</text>
+  <text class="sub" x="668" y="166.5" text-anchor="middle">÷ Confirmed</text>
+  <text class="sub" x="668" y="183.5" text-anchor="middle">(200 − 24) ÷ 200 = 88%</text>
+  <path class="edge" d="M520,102 H540 V130 H552" marker-end="url(#arrow)"/>
+  <path class="edge" d="M520,232 H540 V176 H552" marker-end="url(#arrow)"/>
+  <text class="sub" x="668" y="226" text-anchor="middle">Measures how often reviewers kept</text>
+  <text class="sub" x="668" y="243" text-anchor="middle">the model's ID — not how often it</text>
+  <text class="sub" x="668" y="260" text-anchor="middle">missed a known animal</text>
+</svg>

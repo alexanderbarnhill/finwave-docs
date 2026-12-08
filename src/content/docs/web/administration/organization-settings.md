@@ -77,6 +77,8 @@ Each has two slots: **Light theme** and **Dark theme (optional)**. The dark them
 - **Accept submissions from non-members** (off by default) -- lets people who aren't members (for example a tour operator's guests) submit encounters under the organization.
 - **Ask non-members to join** (nested; off by default) -- turns such a submission into a join request, which you handle under Members. Only one request is created while one is pending.
 
+![If the organization accepts submissions from non-members, a non-member's submission is accepted and, when Ask non-members to join is on, also creates a join request for the administrators.](/diagrams/administration/adm-org-nonmember-submissions.svg)
+
 ### Danger Zone
 
 **Leave Organization**, and **Delete Organization**, which requires typing the organization's name to confirm.

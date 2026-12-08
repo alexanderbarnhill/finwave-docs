@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="419" rx="12"/>
+  <rect class="node primary" x="24" y="44" width="136" height="118" rx="8"/>
+  <text class="label primary-text" x="92" y="84" text-anchor="middle">Enroll a runner</text>
+  <text class="sub" x="92" y="101" text-anchor="middle">Mint enrollment key</text>
+  <text class="sub" x="92" y="117" text-anchor="middle">worker:enroll</text>
+  <text class="sub" x="92" y="133" text-anchor="middle">shown once</text>
+  <text class="caption" x="28" y="34">Step 1</text>
+  <rect class="node primary" x="178" y="44" width="136" height="118" rx="8"/>
+  <text class="label primary-text" x="246" y="99" text-anchor="middle">Copy install</text>
+  <text class="label primary-text" x="246" y="117" text-anchor="middle">command</text>
+  <text class="caption" x="182" y="34">Step 2</text>
+  <path class="edge" d="M160,103 L176,103" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="332" y="44" width="136" height="118" rx="8"/>
+  <text class="label" x="400" y="67" text-anchor="middle">On the Linux or</text>
+  <text class="label" x="400" y="85" text-anchor="middle">macOS host</text>
+  <text class="sub" x="400" y="102" text-anchor="middle">download release</text>
+  <text class="sub" x="400" y="118" text-anchor="middle">verify checksum</text>
+  <text class="sub" x="400" y="134" text-anchor="middle">write config</text>
+  <text class="sub" x="400" y="150" text-anchor="middle">build server, worker</text>
+  <text class="caption" x="336" y="34">Step 3</text>
+  <path class="edge" d="M314,103 L330,103" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="486" y="44" width="136" height="118" rx="8"/>
+  <text class="label" x="554" y="92" text-anchor="middle">Runner enrolls</text>
+  <text class="sub" x="554" y="109" text-anchor="middle">gets its own token</text>
+  <text class="sub" x="554" y="125" text-anchor="middle">downloads models</text>
+  <text class="caption" x="490" y="34">Step 4</text>
+  <path class="edge" d="M468,103 L484,103" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="640" y="44" width="136" height="118" rx="8"/>
+  <text class="label" x="708" y="100" text-anchor="middle">First heartbeat</text>
+  <text class="sub" x="708" y="117" text-anchor="middle">listed as Live</text>
+  <text class="caption" x="644" y="34">Step 5</text>
+  <path class="edge" d="M622,103 L638,103" marker-end="url(#arrow)"/>
+
+  <!-- liveness timeline -->
+  <text class="caption" x="24" y="204">Time since last heartbeat</text>
+  <rect class="node ok" x="40" y="230" width="180" height="32" rx="0"/>
+  <text class="label" x="130" y="251" text-anchor="middle">Live</text>
+  <rect class="node warn" x="220" y="230" width="380" height="32" rx="0"/>
+  <text class="label" x="410" y="251" text-anchor="middle">Not heard from</text>
+  <rect class="node neutral" x="600" y="230" width="160" height="32" rx="0"/>
+  <text class="label" x="680" y="251" text-anchor="middle">Treated as retired</text>
+  <rect x="40" y="230" width="720" height="32" rx="6" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <path class="edge" d="M40,262 L40,272"/>
+  <text class="sub" x="40" y="288" text-anchor="middle">0</text>
+  <path class="edge" d="M220,262 L220,272"/>
+  <text class="sub" x="220" y="288" text-anchor="middle">5 min</text>
+  <path class="edge" d="M330,262 L330,272"/>
+  <text class="sub" x="330" y="288" text-anchor="middle">15 min</text>
+  <path class="edge" d="M600,262 L600,272"/>
+  <text class="sub" x="600" y="288" text-anchor="middle">7 days</text>
+
+  <!-- alert marker at 15 min -->
+  <path class="edge bad-edge" d="M330,222 L330,264" stroke-dasharray="4 3"/>
+  <circle cx="330" cy="222" r="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text class="edge-label" x="340" y="219">platform alert opens</text>
+  <text class="sub" x="680" y="288" text-anchor="middle">no alert</text>
+
+  <!-- revoke -->
+  <rect class="node neutral" x="24" y="328" width="752" height="56" rx="8"/>
+  <text class="label" x="400" y="353" text-anchor="middle">Revoke → Offline, gets no jobs</text>
+  <text class="sub" x="400" y="370" text-anchor="middle">re-run the installer with a valid enrollment key to enroll again</text>
+</svg>

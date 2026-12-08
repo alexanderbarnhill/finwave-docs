@@ -50,6 +50,8 @@ finlaunch syncs with an API key that is scoped to syncing and belongs to your ac
 | **Invalid** | finwave rejected the key. Click **Re-provision** |
 | **Access denied** | finlaunch access is not enabled for your account. Request access; once it's approved, click **Re-provision** |
 
+![Sync key states: not provisioned, provisioning, valid, invalid and access denied, with Re-provision moving back to provisioning.](/diagrams/desktop/desk-syncconf-key-states.svg)
+
 If finwave reports the key as revoked, finlaunch discards it and fetches a new one. **Remove** deletes the stored key.
 
 **Enter manually** is a fallback for when provisioning fails: paste a key and click **Validate and replace**. finlaunch checks it against finwave and ignores surrounding spaces; saving an empty value removes the key so a new one can be fetched.

@@ -5,7 +5,7 @@ sidebar:
   order: 5
 quickRef:
   - "Individuals tab: every identifier found in folder names, file names and spreadsheets, checked against the population catalog"
-  - "Only identifiers that match the catalog are attached to encounters; unmatched ones are left off on sync"
+  - "Only identifiers that match the catalog are attached to encounters, except alias-rule variants (created on sync)"
   - "Matching ignores case and zero-padding (M15 = M015) and also checks alternate IDs"
   - "Unmatched identifier: Map to… an existing animal (this manifest only) or Add to catalog"
   - "Import catalog IDs: paste a list of identifiers (one per line or comma-separated) to add them with no photos; the preview re-runs"
@@ -29,7 +29,9 @@ When a photo is filed under a folder for one individual (for example a `Catalogu
 
 ## Matching against the catalog
 
-Identifiers are checked against the population's catalog on finwave. A match ignores upper and lower case and zero-padding (`M15` matches `M015`), and also checks each animal's alternate IDs. Only identifiers that match an animal in the catalog are attached to encounters. This keeps free text in metadata (for example words from an IPTC caption) from turning into animals.
+Identifiers are checked against the population's catalog on finwave. A match ignores upper and lower case and zero-padding (`M15` matches `M015`), and also checks each animal's alternate IDs. Only identifiers that match an animal in the catalog are attached to encounters. This keeps free text in metadata (for example words from an IPTC caption) from turning into animals. The one exception is an identifier that matches one of the population's [identifier alias rules](#identifier-alias-rules): see below.
+
+![Identifiers from folders, file names and spreadsheets are normalized, checked against the population catalog, and either matched or, if unmatched, mapped, added to the catalog or left off.](/diagrams/desktop/desk-indiv-matching-pipeline.svg)
 
 ## The Individuals tab
 
@@ -53,7 +55,9 @@ If the population's catalog is empty or incomplete (common when you onboard a ca
 
 ## Identifier alias rules
 
-Some populations label left and right photos with variants of the catalog ID, for example `ML001` and `MR001` for animal `M001`. Identifier alias rules collapse such variants to the catalog animal and record which side the photo shows. Variants are recognized directly in filenames and metadata, even before the base animal exists in the catalog; it is then created on sync.
+Some populations label left and right photos with variants of the catalog ID, for example `ML001` and `MR001` for animal `M001`. Identifier alias rules collapse such variants to the catalog animal and record which side the photo shows. Variants are recognized directly in filenames and metadata.
+
+A variant is the only kind of identifier that is attached to encounters when its base animal is not in the catalog yet: because it matches an alias rule it can't be free text, so the catalog check is skipped. The encounter carries the base identifier (`M001`), and finwave creates that animal when the encounter syncs, marked for review (if it fails the population's identifier format, it is skipped). On the Individuals tab such an identifier is still listed as **Not in the catalog, left off on sync**; use **Add to catalog** to create it before syncing instead. All other identifiers must match the catalog to be attached.
 
 Alias rules are set per population and shared with the web app's population settings. In finlaunch, open **Sources & rules** on the manifest page to view and test them, and to save changes (population administrator or professional role needed).
 

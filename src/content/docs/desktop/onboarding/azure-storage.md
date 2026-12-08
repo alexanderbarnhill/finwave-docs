@@ -29,6 +29,8 @@ If your photos live in Azure Blob Storage rather than on a local drive, finlaunc
 1. **Cloud scans** -- A finwave cloud worker lists the container and reads image headers, and the results come back into finlaunch like a local scan.
 2. **Server-side copies at sync** -- Images are copied directly from your storage account to finwave's storage. They never pass through your computer.
 
+![Cloud scans run on a finwave worker with finwave's own access; at sync, finlaunch sends read URLs and finwave copies images directly from your storage account.](/diagrams/desktop/desk-azure-cloud-scan-and-copy.svg)
+
 ## Adding a connection
 
 Open **Settings** and find **Storage connections**. Click **Add storage connection** and fill in:
@@ -58,6 +60,8 @@ Generate a SAS in the Azure Portal under the storage account's **Shared access s
 A connection string contains the storage account key, which grants full access. finlaunch keeps the key on your machine and uses it to sign a separate read-only link for each image, valid for one hour, which is what finwave receives at sync.
 
 This avoids handing out a long-lived token, but the key itself gives full access to the account on this machine. Use a SAS token if your policy requires scoped credentials.
+
+![With a SAS token the token is sent to finwave in image URLs; with a connection string the key stays local and only one-hour read-only links are sent.](/diagrams/desktop/desk-azure-sas-vs-connstring.svg)
 
 ## Cloud scans
 

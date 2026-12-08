@@ -53,7 +53,7 @@ Coverage stays editable after submission for a reason. Experts who later recogni
 
 ### Behaviours
 
-Pick from the population's behaviour list. The list comes from the population's settings; ask an administrator if one is missing.
+Pick from the population's behavior list. The list comes from the population's settings; ask an administrator if one is missing.
 
 ### Predation
 
@@ -83,7 +83,7 @@ You don't need the drawer for the two most common changes. In the encounter page
 
 | Capability | Who |
 |---|---|
-| Edit date, location, coverage, behaviours, predation, encounter notes | The encounter's submitter, or population professionals and administrators |
+| Edit date, location, coverage, behaviors, predation, encounter notes | The encounter's submitter, or population professionals and administrators |
 | Set analysis status | Population professionals and administrators |
 | See and edit analyst notes | Population professionals and administrators |
 | Reassign submitter, change organizations | Population professionals and administrators |
@@ -103,8 +103,10 @@ Use a split when one submission bundled two distinct observations (e.g. two non-
 
 1. In the gallery, click **Manage** to enter selection mode.
 2. Select the photos that belong in the new encounter, then click **Split**. (Split is unavailable if nothing, or everything, is selected.)
-3. The edit drawer opens in split mode, showing the photos that will move. Date and location start as copies of this encounter; change the date, rename the site, or move the point if the moved photos belong to a different sighting. Behaviours, prey, and notes are not copied.
+3. The edit drawer opens in split mode, showing the photos that will move. Date and location start as copies of this encounter; change the date, rename the site, or move the point if the moved photos belong to a different sighting. Behaviors, prey, and notes are not copied.
 4. Click **Queue split**.
+
+![Diagram: selected photos are split from the original encounter via the Split drawer, which copies date and location but not behaviors, prey or notes; a background job creates the new encounter and notifies you, or leaves the photos in place if it fails.](/diagrams/features/feat-enc-edit-split-flow.svg)
 
 The split runs in the background. A banner on the encounter shows its progress, and you can leave the page while it runs; you are notified when it's done, and the banner links to the new encounter. If a split fails, no data is lost and the photos stay in the original encounter.
 

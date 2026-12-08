@@ -54,7 +54,7 @@ Click **Preview sync**. The drawer shows the encounters, images, individuals and
 | Approved encounters have licenses | Encounters without a license are left out of the run; **Open review** assigns them |
 | Files on disk | Every local image is still where discovery found it; moved files fail individually. Cloud images are copied server side |
 | Individuals exist on finwave | How many individuals are already in the catalog; **Ensure** creates the rest first |
-| Photographers resolved | How many photographers are linked and how many new accounts will be created; unlinked names are submitted under your account |
+| Photographers resolved | How many photographers are linked and how many new accounts will be created. Encounters with an unmapped photographer are normally held back at approval (Incomplete). If a name is no longer mapped by the time you sync, this check warns: link or create it in the pre-sync review, otherwise its encounters are submitted under your account |
 
 Under **Settings for this sync**, choose **Parallel uploads** (1–4). **Skip files that moved since discovery** is always on. Click **Start sync: N encounters**. Nothing uploads before this.
 
@@ -65,6 +65,8 @@ Under **Settings for this sync**, choose **Parallel uploads** (1–4). **Skip fi
 3. **Create encounters, oldest first** -- one at a time, with date, location, photographer, license and individuals. An encounter that already exists on finwave, or that an earlier run created, is reused rather than duplicated. Population administrators are notified as encounters arrive, as for web uploads.
 4. **Upload images** -- straight to finwave's cloud storage, or copied server side for cloud sources. A failed image is retried, then reported; it never stops the run.
 5. **finwave processes them** -- ingestion and analysis run on the server afterwards.
+
+![A sync registers the manifest, checks permissions, creates encounters oldest first, uploads images with retries, then finwave ingests and analyses them; it can be paused and resumed.](/diagrams/desktop/desk-sync-run-steps.svg)
 
 See [Upload Process](/desktop/onboarding/upload-process/) for the technical details.
 

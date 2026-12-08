@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="423" rx="12"/>
+  <rect class="node neutral" x="24" y="24" width="380" height="48" rx="8"/>
+  <text class="label" x="214" y="45" text-anchor="middle">Encounter has real GPS?</text>
+  <text class="sub" x="214" y="62" text-anchor="middle">neither coordinate exactly 0</text>
+  <path class="edge" d="M404,48 L514,48" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="460" y="42" text-anchor="middle">no</text>
+  <rect class="node bad" x="516" y="28" width="260" height="40" rx="8"/>
+  <text class="label" x="646" y="53" text-anchor="middle">Fix the location</text>
+  <path class="edge" d="M214,72 L214,90" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="222" y="87">yes</text>
+  <rect class="node neutral" x="24" y="92" width="380" height="48" rx="8"/>
+  <text class="label" x="214" y="121" text-anchor="middle">Population has an Active layer?</text>
+  <path class="edge" d="M404,116 L514,116" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="460" y="110" text-anchor="middle">no</text>
+  <rect class="node bad" x="516" y="96" width="260" height="40" rx="8"/>
+  <text class="label" x="646" y="121" text-anchor="middle">Turn a layer Active</text>
+  <path class="edge" d="M214,140 L214,158" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="222" y="155">yes</text>
+  <rect class="node neutral" x="24" y="160" width="380" height="48" rx="8"/>
+  <text class="label" x="214" y="189" text-anchor="middle">GPS inside a polygon?</text>
+  <path class="edge" d="M404,184 L514,184" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="460" y="178" text-anchor="middle">no</text>
+  <rect class="node neutral" x="516" y="164" width="260" height="40" rx="8"/>
+  <text class="label" x="646" y="189" text-anchor="middle">Expected: no tag</text>
+  <path class="edge" d="M214,208 L214,226" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="222" y="223">yes</text>
+  <rect class="node neutral" x="24" y="228" width="380" height="48" rx="8"/>
+  <text class="label" x="214" y="249" text-anchor="middle">Recompute job finished?</text>
+  <text class="sub" x="214" y="266" text-anchor="middle">after an import or edit</text>
+  <path class="edge" d="M404,252 L514,252" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="460" y="246" text-anchor="middle">no</text>
+  <rect class="node warn" x="516" y="232" width="260" height="40" rx="8"/>
+  <text class="label" x="646" y="257" text-anchor="middle">Wait (jobs panel)</text>
+  <path class="edge" d="M214,276 L214,294" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="222" y="291">yes</text>
+  <rect class="node neutral" x="24" y="296" width="380" height="48" rx="8"/>
+  <text class="label" x="214" y="316" text-anchor="middle">Layer turned Active after the</text>
+  <text class="label" x="214" y="334" text-anchor="middle">encounter was saved?</text>
+  <path class="edge" d="M404,320 L514,320" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="460" y="314" text-anchor="middle">yes</text>
+  <rect class="node primary" x="516" y="300" width="260" height="40" rx="8"/>
+  <text class="label primary-text" x="646" y="325" text-anchor="middle">Run Recompute layer</text>
+  <path class="edge" d="M214,344 L214,362" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="222" y="359">no</text>
+  <rect class="node ok" x="24" y="364" width="380" height="44" rx="8"/>
+  <text class="label" x="214" y="391" text-anchor="middle">Tagged</text>
+</svg>

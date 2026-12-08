@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 448" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="447" rx="12"/>
+
+  <!-- desktop side -->
+  <rect class="group" x="24" y="24" width="236" height="400" rx="10"/>
+  <text class="caption" x="38" y="44">finlaunch (desktop app)</text>
+  <rect class="node neutral" x="44" y="72" width="196" height="48" rx="8"/>
+  <text class="label" x="142" y="101" text-anchor="middle">Photo collection</text>
+  <path class="edge" d="M142,120 L142,160" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="44" y="162" width="196" height="132" rx="8"/>
+  <text class="label" x="142" y="193" text-anchor="middle">Manifest</text>
+  <text class="sub" x="142" y="210" text-anchor="middle">plan: which photos</text>
+  <text class="sub" x="142" y="226" text-anchor="middle">become which encounters</text>
+  <text class="sub" x="142" y="242" text-anchor="middle">grouping: Fusion, Folder</text>
+  <text class="sub" x="142" y="258" text-anchor="middle">structure, Spreadsheet,</text>
+  <text class="sub" x="142" y="274" text-anchor="middle">Time proximity, Hybrid</text>
+
+  <!-- web side -->
+  <rect class="group" x="284" y="24" width="492" height="400" rx="10"/>
+  <text class="caption" x="298" y="44">Population → finlaunch section (web)</text>
+  <path class="edge" d="M240,228 L302,228" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="272" y="212" text-anchor="middle">approve</text>
+  <text class="edge-label" x="272" y="252" text-anchor="middle">or sync</text>
+  <rect class="node primary" x="304" y="192" width="204" height="72" rx="8"/>
+  <text class="label primary-text" x="406" y="217" text-anchor="middle">Manifests</text>
+  <text class="sub" x="406" y="234" text-anchor="middle">registered: name, version,</text>
+  <text class="sub" x="406" y="250" text-anchor="middle">counts, status</text>
+  <path class="edge" d="M406,264 L406,310" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="416" y="292">each sync records</text>
+  <rect class="node primary" x="304" y="312" width="204" height="72" rx="8"/>
+  <text class="label primary-text" x="406" y="337" text-anchor="middle">Sync sessions</text>
+  <text class="sub" x="406" y="354" text-anchor="middle">synced, failed, skipped</text>
+  <text class="sub" x="406" y="370" text-anchor="middle">encounters and images</text>
+  <rect class="node neutral" x="540" y="72" width="220" height="56" rx="8"/>
+  <text class="label" x="650" y="97" text-anchor="middle">Automatic identification</text>
+  <text class="sub" x="650" y="114" text-anchor="middle">Settings: thresholds</text>
+  <rect class="node primary" x="540" y="312" width="220" height="48" rx="8"/>
+  <text class="label primary-text" x="650" y="332" text-anchor="middle">Constrained matching</text>
+  <text class="label primary-text" x="650" y="350" text-anchor="middle">results</text>
+  <path class="edge" d="M508,348 L538,348" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M650,128 L650,310" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="658" y="224">decides</text>
+  <rect class="node ok" x="540" y="372" width="68" height="28" rx="8"/>
+  <text class="sub" x="574" y="390" text-anchor="middle">confirmed</text>
+  <rect class="node warn" x="616" y="372" width="68" height="28" rx="8"/>
+  <text class="sub" x="650" y="390" text-anchor="middle">suggestion</text>
+  <rect class="node neutral" x="692" y="372" width="68" height="28" rx="8"/>
+  <text class="sub" x="726" y="390" text-anchor="middle">pending</text>
+</svg>

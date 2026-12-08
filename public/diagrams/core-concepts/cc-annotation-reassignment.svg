@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 388" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="387" rx="12"/>
+  <rect class="group" x="24" y="24" width="300" height="318" rx="10"/>
+  <text class="caption" x="40" y="44">Before</text>
+  <rect class="group" x="476" y="24" width="300" height="318" rx="10"/>
+  <text class="caption" x="492" y="44">After</text>
+  <rect class="node neutral" x="40" y="58" width="268" height="44" rx="8"/>
+  <text class="label" x="174" y="85" text-anchor="middle">Confirmed box on photo IMG_0412</text>
+  <path class="edge" d="M174,102 V134" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="40" y="136" width="268" height="134" rx="8"/>
+  <text class="label" x="174" y="158" text-anchor="middle">HW-001</text>
+  <g fill="#ffffff" stroke="#16a34a" stroke-width="1">
+    <rect x="56" y="168" width="236" height="26" rx="13"/>
+    <rect x="56" y="200" width="236" height="26" rx="13"/>
+    <rect x="56" y="232" width="236" height="26" rx="13"/>
+  </g>
+  <text class="sub" x="174" y="185" text-anchor="middle">sighting in Encounter 2026-07-14</text>
+  <text class="sub" x="174" y="217" text-anchor="middle">crop</text>
+  <text class="sub" x="174" y="249" text-anchor="middle">profile image (Left)</text>
+  <rect class="node neutral" x="492" y="58" width="268" height="44" rx="8"/>
+  <text class="label" x="626" y="85" text-anchor="middle">Confirmed box on photo IMG_0412</text>
+  <path class="edge" d="M626,102 V134" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="492" y="136" width="268" height="134" rx="8"/>
+  <text class="label" x="626" y="158" text-anchor="middle">HW-014</text>
+  <g fill="#ffffff" stroke="#16a34a" stroke-width="1">
+    <rect x="508" y="168" width="236" height="26" rx="13"/>
+    <rect x="508" y="200" width="236" height="26" rx="13"/>
+    <rect x="508" y="232" width="236" height="26" rx="13"/>
+  </g>
+  <text class="sub" x="626" y="185" text-anchor="middle">sighting in Encounter 2026-07-14</text>
+  <text class="sub" x="626" y="217" text-anchor="middle">crop</text>
+  <text class="sub" x="626" y="249" text-anchor="middle">profile image (Left)</text>
+  <path class="edge" d="M332,203 H468" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="400" y="178" text-anchor="middle">change individual</text>
+  <text class="edge-label" x="400" y="194" text-anchor="middle">in the annotator</text>
+  <g opacity="0.5">
+    <rect class="node neutral" x="492" y="282" width="268" height="52" rx="8"/>
+    <text class="label" x="626" y="303" text-anchor="middle">HW-001</text>
+    <text class="sub" x="626" y="322" text-anchor="middle">sighting, crop and profile image moved</text>
+  </g>
+  <text class="sub" x="400" y="368" text-anchor="middle">Changing side or category updates the crop and profile image; Remove identification clears the individual but keeps the box.</text>
+</svg>

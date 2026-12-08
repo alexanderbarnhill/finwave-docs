@@ -57,6 +57,8 @@ If a filter hides everything, the page tells you which one and offers **Clear fi
 
 Click the **tune** icon at the right of the toolbar to open the **Search catalog photos** drawer. Advanced search returns *photos*, not individuals: one tile per identified photo that matches every filter you set. Empty filters are ignored. A badge on the icon counts the filters in use.
 
+![Diagram: quick filters narrow the individual tiles, while advanced search returns matching photos; from a photo you can open the profile or source encounter, edit image details, or set it as a profile image.](/diagrams/features/feat-ind-browse-two-searches.svg)
+
 | Group | Filter | Meaning |
 |---|---|---|
 | Scope and date | **Data sources** | Whose data to include: **Public**, **My organizations**, **Mine**. |

@@ -44,6 +44,8 @@ An area can point at another area as its **parent**, forming a tree. DFO publish
 
 The hierarchy is **per-layer** — parents and children must live in the same layer. This keeps the model simple and the UI predictable.
 
+![A population holds layers, each layer holds areas, and areas can have sub-areas within the same layer, such as Area 28 with sub-areas 28-1 and 28-2.](/diagrams/administration/adm-ma-hierarchy.svg)
+
 In practice DFO uses one level (Area → Subarea); finwave allows deeper nesting if some scheme needs it. Sub-area rows can be expanded and collapsed in the area list (**Expand all** / **Collapse all**).
 
 ## How assignment works
@@ -56,6 +58,8 @@ When an encounter is created or saved, finwave runs this for every active layer 
 4. Record one assignment row: `(encounter, layer, area)`.
 
 So an encounter that falls inside `Area 28` *and* its `Subarea 28-1` ends up tagged with `28-1` (smaller). An encounter that falls inside `Area 28` only ends up tagged with `28`.
+
+![Assignment picks the smallest containing area: an encounter inside sub-area 28-1 is tagged 28-1, one inside only Area 28 is tagged 28, and one outside gets no tag from that layer.](/diagrams/administration/adm-ma-smallest-wins.svg)
 
 Each layer contributes 0 or 1 assignments — never more than one per layer. The encounter detail page surfaces all assignments simultaneously.
 
@@ -75,7 +79,9 @@ Recompute jobs run in the background; their progress and results show up in the 
 
 When you open an encounter page, the location section lists one row per layer that tagged the encounter: the row's label is the layer name and its value is `code — name`. If the assigned area is a sub-area, its parent is listed too, marked "(parent)", with the sub-area indented beneath it. Each row has an eye toggle (**Show on map** / **Hide from map**), and polygons are drawn on the encounter map in the layer's color.
 
-Only layers that are both **Active** and **Show on encounter map** appear here. A layer that is active but hidden still tags the encounter behind the scenes.
+Only layers that are both **Active** and **Show on encounter map** appear here. A layer that is active but has **Show on encounter map** off still tags the encounter behind the scenes, but the encounter page shows no location row, no eye toggle and no polygon for it. The eye toggle only hides or shows a visible layer's polygon on that page; it doesn't change the layer setting.
+
+![The two layer toggles: an active, visible layer tags encounters and draws on the encounter map; an active hidden layer tags silently; an inactive layer neither tags nor draws.](/diagrams/administration/adm-ma-toggles.svg)
 
 ## The overlap viewer
 

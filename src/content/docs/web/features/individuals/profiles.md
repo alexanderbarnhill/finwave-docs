@@ -112,11 +112,15 @@ The Relations panel lists the relationships the [Catalog Builder](/web/workbench
 | **Associations** | `association` partners. |
 | **Often seen with** | `often-seen-with` partners. |
 
+![Diagram (Relations panel currently switched off): incoming mother-of and father-of edges fill Mother and Father, outgoing ones fill Offspring, and sibling-of, mate-of, association and often-seen-with edges fill the matching buckets.](/diagrams/features/feat-ind-profile-relationship-buckets.svg)
+
 Each row shows the related individual's identifier, nickname, sex and a † marker when deceased, and links to that profile. Bucket headings follow the population's [relationship labels](/web/administration/relationship-labels/). The panel cites the catalog version it was drawn from.
 
 :::note[Catalog vs Co-occurrence]
 Relationships are *researcher-curated*: only what has been drawn in the Catalog Builder. Co-occurrence is *data-driven*: everyone identified in the same encounters, whether or not anyone has recorded a relationship.
 :::
+
+![Diagram: relationships come only from what researchers draw in the Catalog Builder, while co-occurrence is computed from everyone identified in the same encounters.](/diagrams/features/feat-ind-profile-catalog-vs-cooccurrence.svg)
 
 ## Editing details
 

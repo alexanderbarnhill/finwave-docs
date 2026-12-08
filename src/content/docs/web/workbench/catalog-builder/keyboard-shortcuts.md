@@ -6,7 +6,7 @@ sidebar:
 quickRef:
   - "Shortcuts only fire when no text input is focused — typing in the inspector, find box, or palette search uses normal text editing"
   - "Editing: Ctrl/Cmd+Z undo, Ctrl/Cmd+Shift+Z redo, Ctrl/Cmd+S save, Delete or Backspace to remove selection"
-  - "Edges: E toggles edge-draw mode, Shift+E starts edge from selection, Esc cancels"
+  - "Edges: E toggles edge-draw mode, Shift+E starts edge from selection, Esc cancels. Esc also clears a traced path"
   - "View: + zoom in, - zoom out, O (or 0) fit all, L fit largest connected component, D focus deceased"
   - "Navigation: Ctrl/Cmd+K opens graph quick-switcher, Ctrl/Cmd+F or / opens find-on-canvas"
   - "Browser shortcuts (Ctrl+S, Ctrl+F) are intercepted only when canvas is focused — text inputs still get the browser default"
@@ -25,7 +25,7 @@ Shortcuts only fire when no text input is focused. Typing in the inspector, the 
 | `Ctrl/Cmd+Shift+Z` | Redo |
 | `Ctrl/Cmd+S` | Save now (creates the API record on first save) |
 | `Delete` or `Backspace` | Delete the selected node(s) and edge(s) |
-| `Esc` | Cancel edge-draw mode if active; otherwise close the right panel if it has focus |
+| `Esc` | Cancel edge-draw mode if active; otherwise clear a traced path (or leave trace mode); otherwise close the right panel if it has focus |
 
 ## Drawing edges
 

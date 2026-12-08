@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 532" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="531" rx="12"/>
+  <rect class="node primary" x="226" y="24" width="244" height="40" rx="8"/>
+  <text class="label primary-text" x="348" y="49" text-anchor="middle">Submit Encounter</text>
+  <rect class="node neutral" x="226" y="88" width="244" height="40" rx="8"/>
+  <text class="label" x="348" y="113" text-anchor="middle">Save the encounter</text>
+  <rect class="group" x="210" y="138" width="276" height="162" rx="10"/>
+  <text class="caption" x="360" y="154">for each group</text>
+  <text class="caption" x="360" y="166">of up to 10 files</text>
+  <rect class="node neutral" x="226" y="172" width="244" height="48" rx="8"/>
+  <text class="label" x="348" y="192" text-anchor="middle">Request upload links</text>
+  <text class="sub" x="348" y="210" text-anchor="middle">fresh for each group, valid 30 min</text>
+  <rect class="node neutral" x="226" y="236" width="244" height="48" rx="8"/>
+  <text class="label" x="348" y="256" text-anchor="middle">Upload to storage</text>
+  <text class="sub" x="348" y="274" text-anchor="middle">directly, with per-file progress</text>
+  <rect class="node neutral" x="226" y="324" width="244" height="48" rx="8"/>
+  <text class="label" x="348" y="344" text-anchor="middle">Register the photos</text>
+  <text class="sub" x="348" y="362" text-anchor="middle">with the encounter</text>
+  <rect class="node neutral" x="226" y="396" width="244" height="48" rx="8"/>
+  <text class="label" x="348" y="416" text-anchor="middle">Finalize</text>
+  <text class="sub" x="348" y="434" text-anchor="middle">start processing</text>
+  <rect class="node ok" x="226" y="468" width="244" height="40" rx="8"/>
+  <text class="label" x="348" y="493" text-anchor="middle">Submission complete!</text>
+  <path class="edge" d="M348,64 V80" marker-end="url(#arrow)"/>
+  <path class="edge" d="M348,128 V164" marker-end="url(#arrow)"/>
+  <path class="edge" d="M348,220 V228" marker-end="url(#arrow)"/>
+  <path class="edge" d="M348,300 V316" marker-end="url(#arrow)"/>
+  <path class="edge" d="M348,372 V388" marker-end="url(#arrow)"/>
+  <path class="edge" d="M348,444 V460" marker-end="url(#arrow)"/>
+  <path class="edge" d="M348,284 V300"/>
+  <rect class="node bad" x="504" y="172" width="272" height="48" rx="8"/>
+  <text class="label" x="640" y="192" text-anchor="middle">Failed to prepare uploads</text>
+  <text class="sub" x="640" y="210" text-anchor="middle" style="fill:#0e3f85;font-weight:600">Retry Failed</text>
+  <rect class="node bad" x="504" y="228" width="272" height="64" rx="8"/>
+  <text class="label" x="640" y="248" text-anchor="middle">Upload failed (a file)</text>
+  <text class="sub" x="640" y="266" text-anchor="middle" style="fill:#0e3f85;font-weight:600">retry icon on the file, or after the pass:</text>
+  <text class="sub" x="640" y="282" text-anchor="middle" style="fill:#0e3f85;font-weight:600">Retry Failed or Skip &amp; Continue</text>
+  <rect class="node bad" x="504" y="324" width="272" height="48" rx="8"/>
+  <text class="label" x="640" y="344" text-anchor="middle">Registration failed</text>
+  <text class="sub" x="640" y="362" text-anchor="middle" style="fill:#0e3f85;font-weight:600">files flip back to failed: Retry Failed</text>
+  <rect class="node bad" x="504" y="396" width="272" height="48" rx="8"/>
+  <text class="label" x="640" y="416" text-anchor="middle">Finalization failed.</text>
+  <text class="sub" x="640" y="434" text-anchor="middle" style="fill:#0e3f85;font-weight:600">View Encounter: nothing is lost</text>
+  <path class="edge" d="M470,196 H496" marker-end="url(#arrow)"/>
+  <path class="edge" d="M470,260 H496" marker-end="url(#arrow)"/>
+  <path class="edge" d="M470,348 H496" marker-end="url(#arrow)"/>
+  <path class="edge" d="M470,420 H496" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="24" y="200" width="160" height="40" rx="8"/>
+  <text class="label" x="104" y="225" text-anchor="middle">Cancel upload</text>
+  <path class="edge async" d="M210,220 H192" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="44" y="256" width="140" height="26" rx="13" style="stroke-width:1"/>
+  <text class="sub" x="114" y="273" text-anchor="middle" style="fill:#1c1c1c">Keep the N</text>
+  <rect class="node neutral" x="44" y="288" width="140" height="26" rx="13" style="stroke-width:1"/>
+  <text class="sub" x="114" y="305" text-anchor="middle" style="fill:#1c1c1c">Discard all</text>
+  <rect class="node neutral" x="44" y="320" width="140" height="26" rx="13" style="stroke-width:1"/>
+  <text class="sub" x="114" y="337" text-anchor="middle" style="fill:#1c1c1c">Never mind</text>
+  <path d="M32,240 V333 M32,269 H44 M32,301 H44 M32,333 H44" fill="none" stroke="#9ca3af" stroke-width="1"/>
+</svg>

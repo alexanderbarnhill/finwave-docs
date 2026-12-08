@@ -63,6 +63,8 @@ Posting a comment notifies one person:
 - **A reply** notifies the author of the comment you replied to.
 - **A top-level comment** notifies the encounter's submitter.
 
+![Diagram: a top-level comment notifies the encounter's submitter and a reply notifies the author of the comment replied to, via the notifications panel and optionally e-mail; nobody is notified about their own comment.](/diagrams/features/feat-comments-notify.svg)
+
 Nobody is notified about their own comment. The notification appears in the notifications panel and, if the recipient allows it, as an e-mail. Recipients control this with the **Comments** category under user menu → **Settings** → **Notifications**, globally or per population.
 
 ## What isn't here

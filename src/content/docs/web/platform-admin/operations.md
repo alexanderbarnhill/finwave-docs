@@ -56,6 +56,8 @@ A message is dead-lettered when its worker keeps failing on it. Open **Dead lett
 - **Requeue** sends a message, or every selected message, back to be processed again. Do this after fixing the cause.
 - **Delete** removes a message for good. It asks for confirmation and cannot be undone.
 
+![A worker takes messages from its command queue and writes results; messages that keep failing go to the dead-letter queue, where an administrator inspects them and requeues or deletes them. Send ping tests the round trip.](/diagrams/platform-admin/pa-dead-letter-flow.svg)
+
 When dead letters on a queue grow quickly, platform administrators are alerted. See [Messages are being dead-lettered](/web/platform-admin/system-settings/#messages-are-being-dead-lettered).
 
 ## Security Findings
@@ -87,6 +89,8 @@ Select a report to see its diagnosis, the full stack trace, its context (page, b
 - **Email Reporter** writes to the reporter outside the conversation.
 - **Admin Notes** are internal and never sent.
 - **Copy JSON to clipboard** and **Download JSON** export the full report for an engineer. **Delete Report** removes it for good.
+
+![Problem report statuses from New through In Progress to Resolved or Dismissed, with reopening; replies reach the reporter by e-mail while admin notes stay internal.](/diagrams/platform-admin/pa-problem-report-lifecycle.svg)
 
 ### Groups
 

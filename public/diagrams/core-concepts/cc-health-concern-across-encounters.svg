@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="339" rx="12"/>
+  <text class="caption" x="40" y="32">Individual HW-007</text>
+  <rect class="node neutral" x="32" y="44" width="216" height="72" rx="8"/>
+  <text class="label" x="140" y="68" text-anchor="middle">Encounter 2026-03-02</text>
+  <rect class="node primary" x="44" y="80" width="192" height="24" rx="12"/>
+  <text class="sub" x="140" y="96" text-anchor="middle">box on HW-007 in the annotator</text>
+  <rect class="node neutral" x="292" y="44" width="216" height="72" rx="8"/>
+  <text class="label" x="400" y="68" text-anchor="middle">Encounter 2026-04-18</text>
+  <rect class="node primary" x="304" y="80" width="192" height="24" rx="12"/>
+  <text class="sub" x="400" y="96" text-anchor="middle">box on HW-007 in the annotator</text>
+  <rect class="node neutral" x="552" y="44" width="216" height="72" rx="8"/>
+  <text class="label" x="660" y="68" text-anchor="middle">Encounter 2026-06-10</text>
+  <rect class="node primary" x="564" y="80" width="192" height="24" rx="12"/>
+  <text class="sub" x="660" y="96" text-anchor="middle">box on HW-007 in the annotator</text>
+  <defs><clipPath id="bar"><rect x="40" y="160" width="720" height="48" rx="8"/></clipPath></defs>
+  <g clip-path="url(#bar)">
+  <rect x="40" y="160" width="360" height="48" fill="#fee2e2"/>
+  <rect x="400" y="160" width="260" height="48" fill="#fef3c7"/>
+  <rect x="660" y="160" width="100" height="48" fill="#dcfce7"/>
+  </g>
+  <path d="M400,160 V208" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M660,160 V208" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="40" y="160" width="720" height="48" rx="8" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <text class="label" x="56" y="181">Entanglement · High · dorsal fin</text>
+  <text class="sub" x="56" y="199">Active</text>
+  <text class="sub" x="530" y="189" text-anchor="middle">Monitoring</text>
+  <text class="sub" x="710" y="189" text-anchor="middle">Resolved</text>
+
+  <path class="edge" d="M140,116 V156" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="150" y="141">raise concern</text>
+  <path class="edge" d="M400,116 V156" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="410" y="141">follow-up</text>
+  <path class="edge" d="M660,116 V156" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="670" y="141">follow-up</text>
+
+  <path class="edge async" d="M140,208 V248" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M400,208 V248" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M660,208 V248" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="40" y="250" width="200" height="40" rx="8"/>
+  <text class="label" x="140" y="275" text-anchor="middle">Encounter inspector</text>
+  <rect class="node neutral" x="300" y="250" width="200" height="40" rx="8"/>
+  <text class="label" x="400" y="275" text-anchor="middle">Health panel on profile</text>
+  <rect class="node neutral" x="560" y="250" width="200" height="40" rx="8"/>
+  <text class="label" x="660" y="275" text-anchor="middle">Health badge &amp; filters</text>
+  <text class="sub" x="400" y="320" text-anchor="middle">Visible to population members and platform administrators only.</text>
+</svg>

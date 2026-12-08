@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 304" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="303" rx="12"/>
+  <path class="edge" d="M36,282 V32" marker-end="url(#arrow)"/>
+  <text class="edge-label" transform="translate(40,157) rotate(-90)" text-anchor="middle">more trusted</text>
+  <rect class="node neutral" x="60" y="30" width="156" height="40" rx="8"/>
+  <text class="label" x="138" y="55" text-anchor="middle">1 Spreadsheet</text>
+  <path class="edge" d="M216,50 H240"/>
+  <rect class="node neutral" x="60" y="82" width="156" height="40" rx="8"/>
+  <text class="label" x="138" y="107" text-anchor="middle">2 Folder names</text>
+  <path class="edge" d="M216,102 H240"/>
+  <rect class="node neutral" x="60" y="134" width="156" height="40" rx="8"/>
+  <text class="label" x="138" y="159" text-anchor="middle">3 File names</text>
+  <path class="edge" d="M216,154 H240"/>
+  <rect class="node neutral" x="60" y="186" width="156" height="40" rx="8"/>
+  <text class="label" x="138" y="211" text-anchor="middle">4 IPTC</text>
+  <path class="edge" d="M216,206 H240"/>
+  <rect class="node neutral" x="60" y="238" width="156" height="40" rx="8"/>
+  <text class="label" x="138" y="263" text-anchor="middle">5 EXIF</text>
+  <path class="edge" d="M216,258 H240"/>
+  <path class="edge" d="M240,50 V258"/>
+  <path class="edge" d="M240,154 H262" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="268" y="118" width="210" height="72" rx="8"/>
+  <text class="label primary-text" x="373" y="144" text-anchor="middle">Fusion</text>
+  <text class="sub" x="373" y="163" text-anchor="middle">the most trusted source</text>
+  <text class="sub" x="373" y="179" text-anchor="middle">wins, field by field</text>
+  <path class="edge" d="M478,154 H530" marker-end="url(#arrow)"/>
+
+  <rect class="node neutral" x="536" y="56" width="240" height="208" rx="8"/>
+  <text class="label" x="656" y="84" text-anchor="middle">Encounter</text>
+  <text class="sub" x="656" y="112" text-anchor="middle">date</text>
+  <text class="sub" x="656" y="132" text-anchor="middle">location</text>
+  <text class="sub" x="656" y="152" text-anchor="middle">photographer</text>
+  <text class="sub" x="656" y="172" text-anchor="middle">individuals</text>
+  <text class="sub" x="656" y="192" text-anchor="middle">encounter grouping</text>
+  <text class="caption" x="656" y="216" text-anchor="middle">confidence</text>
+  <rect class="node ok" x="550" y="226" width="58" height="24" rx="12"/>
+  <text class="sub" x="579" y="242" text-anchor="middle">High</text>
+  <rect class="node neutral" x="614" y="226" width="68" height="24" rx="12" fill="#ffffff"/>
+  <text class="sub" x="648" y="242" text-anchor="middle">Medium</text>
+  <rect class="node warn" x="688" y="226" width="78" height="24" rx="12"/>
+  <text class="sub" x="727" y="242" text-anchor="middle">Low</text>
+  <text class="sub" x="656" y="284" text-anchor="middle">Low: flagged on the approval checklist</text>
+
+  <path class="edge async" d="M373,190 V222" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="268" y="228" width="210" height="56" rx="8"/>
+  <text class="sub" x="373" y="251" text-anchor="middle">Unsure which spreadsheet row?</text>
+  <text class="sub" x="373" y="268" text-anchor="middle">blank value, lower confidence</text>
+</svg>

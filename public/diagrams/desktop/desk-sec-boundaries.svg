@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="539" rx="12"/>
+  <rect class="group" x="24" y="20" width="752" height="312" rx="10"/>
+  <text class="caption" x="38" y="39">finlaunch process</text>
+  <rect class="node neutral" x="48" y="52" width="472" height="56" rx="8"/>
+  <text class="label" x="284" y="76" text-anchor="middle">Interface</text>
+  <text class="sub" x="284" y="95" text-anchor="middle">Angular, in the system webview</text>
+  <rect class="node neutral" x="560" y="52" width="192" height="56" rx="8"/>
+  <text class="label" x="656" y="76" text-anchor="middle">Webview storage</text>
+  <text class="sub" x="656" y="95" text-anchor="middle">session, sync key, preferences</text>
+  <path class="edge" d="M520,80 H552" marker-end="url(#arrow)"/>
+  <path d="M40,128 H760" stroke="#1f6fe6" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text class="caption" x="48" y="146" style="fill:#0e3f85">Tauri capability boundary</text>
+  <text class="sub" x="752" y="146" text-anchor="end">enforced between webview and backend</text>
+  <text class="sub" x="48" y="172" font-weight="600">Declared</text>
+  <rect class="node ok" x="48" y="180" width="121" height="26" rx="13"/>
+  <text class="sub" x="108.5" y="197" text-anchor="middle" fill="#1c1c1c">file read/write</text>
+  <rect class="node ok" x="177" y="180" width="68" height="26" rx="13"/>
+  <text class="sub" x="211.0" y="197" text-anchor="middle" fill="#1c1c1c">dialogs</text>
+  <rect class="node ok" x="253" y="180" width="88" height="26" rx="13"/>
+  <text class="sub" x="297.0" y="197" text-anchor="middle" fill="#1c1c1c">open links</text>
+  <rect class="node ok" x="349" y="180" width="55" height="26" rx="13"/>
+  <text class="sub" x="376.5" y="197" text-anchor="middle" fill="#1c1c1c">HTTPS</text>
+  <rect class="node ok" x="412" y="180" width="68" height="26" rx="13"/>
+  <text class="sub" x="446.0" y="197" text-anchor="middle" fill="#1c1c1c">OS info</text>
+  <rect class="node ok" x="488" y="180" width="107" height="26" rx="13"/>
+  <text class="sub" x="541.5" y="197" text-anchor="middle" fill="#1c1c1c">notifications</text>
+  <rect class="node ok" x="603" y="180" width="127" height="26" rx="13"/>
+  <text class="sub" x="666.5" y="197" text-anchor="middle" fill="#1c1c1c">updates, restart</text>
+  <text class="sub" x="48" y="228" font-weight="600">Not declared</text>
+  <rect class="node bad" x="48" y="236" width="127" height="26" rx="13"/>
+  <text class="sub" x="111.5" y="253" text-anchor="middle" fill="#1c1c1c" text-decoration="line-through">clipboard plugin</text>
+  <rect class="node bad" x="183" y="236" width="107" height="26" rx="13"/>
+  <text class="sub" x="236.5" y="253" text-anchor="middle" fill="#1c1c1c" text-decoration="line-through">shell execute</text>
+  <rect class="node bad" x="298" y="236" width="127" height="26" rx="13"/>
+  <text class="sub" x="361.5" y="253" text-anchor="middle" fill="#1c1c1c" text-decoration="line-through">global shortcuts</text>
+  <rect class="node neutral" x="48" y="280" width="704" height="40" rx="8"/>
+  <text class="label" x="400" y="305" text-anchor="middle">Rust backend</text>
+  <path class="edge" d="M284,108 V120"/>
+  <path class="edge" d="M134,320 V376" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="134" y="352" text-anchor="middle">read only</text>
+  <path class="edge" d="M420,320 V376" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="420" y="352" text-anchor="middle">read / write</text>
+  <path class="edge" d="M686,320 V376" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="24" y="384" width="220" height="56" rx="8"/>
+  <text class="label" x="134" y="408" text-anchor="middle">Folders you add to a scan</text>
+  <text class="sub" x="134" y="427" text-anchor="middle">never changed, renamed or deleted</text>
+  <rect class="node neutral" x="264" y="384" width="312" height="112" rx="8" style="fill:#ffffff"/>
+  <text class="label" x="420" y="406" text-anchor="middle">App data folder</text>
+  <rect class="node primary" x="276" y="418" width="140" height="64" rx="8"/>
+  <text class="label primary-text" x="346" y="444" text-anchor="middle">Database</text>
+  <text class="sub" x="346" y="463" text-anchor="middle">SQLCipher, 256-bit</text>
+  <rect class="node neutral" x="424" y="418" width="140" height="64" rx="8"/>
+  <text class="label" x="494" y="444" text-anchor="middle" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px">.db_keys/</text>
+  <text class="sub" x="494" y="463" text-anchor="middle">key file, 0700 / 0600</text>
+  <rect class="node neutral" x="596" y="384" width="180" height="56" rx="8"/>
+  <text class="label" x="686" y="408" text-anchor="middle">OS keychain</text>
+  <text class="sub" x="686" y="427" text-anchor="middle">device ID</text>
+  <text class="sub" x="420" y="518" text-anchor="middle">Database opened after sign-in, closed on sign-out</text>
+</svg>

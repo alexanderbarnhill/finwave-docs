@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="379" rx="12"/>
+
+  <!-- study area (base) -->
+  <path d="M120,272 L500,272 L420,352 L40,352 Z" fill="#f3f4f6" fill-opacity=".55" stroke="#9ca3af" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="label" x="80" y="330">Study area</text>
+  <text class="sub" x="70" y="346">context only, no tags</text>
+
+  <!-- layer: DFO PFMAs -->
+  <path d="M120,172 L500,172 L420,252 L40,252 Z" fill="#ffffff" fill-opacity=".55" stroke="#1f6fe6" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="label" x="80" y="230">DFO PFMAs</text>
+  <text class="sub" x="70" y="246">layer</text>
+  <path d="M250,182 L410,180 L440,216 L390,244 L260,242 L236,212 Z" fill="#d6e7ff" stroke="#1f6fe6" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M292,194 L382,192 L386,230 L298,232 Z" fill="#b9d5ff" stroke="#1f6fe6" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="label primary-text" x="264" y="220">28</text>
+  <text class="label primary-text" x="358" y="217" text-anchor="middle">28-1</text>
+
+  <!-- layer: Internal Study Areas -->
+  <path d="M120,72 L500,72 L420,152 L40,152 Z" fill="#ffffff" fill-opacity=".55" stroke="#16a34a" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="label" x="80" y="130">Internal Study Areas</text>
+  <text class="sub" x="70" y="146">layer</text>
+  <path d="M280,86 L390,88 L380,134 L274,132 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="label" x="356" y="116" text-anchor="middle">Zone 7</text>
+
+  <!-- encounter point dropping through the stack -->
+  <path d="M320,44 V312" stroke="#1f6fe6" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <circle cx="320" cy="112" r="4" fill="#1f6fe6"/>
+  <circle cx="320" cy="212" r="4" fill="#1f6fe6"/>
+  <circle class="node primary" cx="320" cy="38" r="7"/>
+  <text class="label" x="334" y="43">Encounter GPS</text>
+
+  <!-- result -->
+  <path class="edge" d="M482,140 L556,140" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="558" y="96" width="218" height="88" rx="8"/>
+  <text class="label" x="574" y="120">Encounter tags</text>
+  <text class="sub" x="574" y="146">DFO PFMAs → 28-1</text>
+  <text class="sub" x="574" y="166">Internal Study Areas → Zone 7</text>
+  <text class="sub" x="558" y="208">One tag per active layer:</text>
+  <text class="sub" x="558" y="224">the smallest area that contains</text>
+  <text class="sub" x="558" y="240">the point.</text>
+</svg>

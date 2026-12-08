@@ -8,7 +8,7 @@ quickRef:
   - "What it is: model your population as an interactive graph — individuals as nodes, relationships as typed edges"
   - "Open it from Workbench → Curate → Catalogs: the list of the population's graphs. Click a name to open it in the builder"
   - "Four areas: Toolbar (name, undo/redo, save, lock, menus), Add-to-graph palette (left), Canvas, Right panel (Inspector / Styles / Activity)"
-  - "Each population can have many graphs; one is set as 'Active' (Catalogs row menu) and feeds individual profiles and the SNA kinship tools"
+  - "Each population can have many graphs; at most one is set as 'Active' (Catalogs row menu) and feeds individual profiles and the SNA kinship tools"
   - "Six relationship types: 4 fixed (mother-of, father-of, sibling-of, mate-of) + 2 soft (association, often-seen-with). Any can be marked presumed (dashed)"
   - "Two people on the same graph: only one edits, the other is read-only — see Saving, Locks & Collaboration"
   - "Workbench tool — requires finwave Pro and per-role access"
@@ -30,7 +30,7 @@ Use it when:
 
 - Your population has meaningful **social structure** (matrilines, family groups, persistent associations) that you want to record alongside the per-individual catalogue.
 - You want a **visual reference** of the population you can share with collaborators or include in publications.
-- You want to **bulk-bootstrap** parent/sibling links from existing identifier conventions (e.g. `T049` → `T049A` → `T049A2`) using [Auto-Associate & Split](/web/workbench/catalog-builder/auto-associate-and-split/).
+- You want to **bulk-organise** individuals into matrilines from existing identifier conventions (e.g. `T049` → `T049A` → `T049A2`) using [Auto-Associate & Split](/web/workbench/catalog-builder/auto-associate-and-split/).
 
 If your population is a flat list of individuals with no social structure, the Catalog Builder is optional — the standard [Individuals](/web/core-concepts/individuals/) views may be all you need.
 
@@ -79,13 +79,17 @@ Every graph belongs to one population. A graph stores:
 - **Metadata** — name, optional description, optional category, optional tags, version (for optimistic concurrency on save), and an active-lock holder.
 - **Activity** — a log of what happened to the graph (created, renamed, saved, locks taken, nodes and edges added or removed, images loaded, and so on), shown in the right panel's **Activity** tab once the graph has been saved.
 
-A population can have any number of graphs. Exactly one of them can be the **active** graph for the population — set it with **Set as active** in the Catalogs list.
+![Diagram of what a catalog graph holds: individual nodes (including deceased and manually added animals), typed relationship edges, a matriline group node, and a graph-link node pointing at another graph, plus styles, metadata and an activity log; at most one graph per population is the active graph.](/diagrams/workbench/wb-cb-graph-model.svg)
+
+A population can have any number of graphs. At most one of them is the **active** graph for the population — set it with **Set as active** in the Catalogs list, which moves the flag from whichever graph had it. A population has no active graph until someone sets one (or after the active graph is deleted); until then the tools below have no catalog relationships to use.
 
 ## How catalog data flows into other tools
 
 The active population graph isn't only a visual reference — its relationships feed several other surfaces in finwave:
 
-- **[Individual profiles](/web/features/individuals/profiles/#relationships-catalog-driven)** — the per-animal Relationships section is bucketed directly from the active graph's edges (mother, father, siblings, mate, offspring, associations, often-seen-with).
+![Diagram: the active catalog graph feeds individual profile relationships (panel currently switched off) and five social-network-analysis features (kinship overlay, kinship check, side-by-side compare, kinship-weighted SNA and comparison snapshots); population relationship labels change only the display names.](/diagrams/workbench/wb-cb-data-flow.svg)
+
+- **[Individual profiles](/web/features/individuals/profiles/#relationships-catalog-driven)** — the per-animal Relationships section is bucketed directly from the active graph's edges (mother, father, siblings, mate, offspring, associations, often-seen-with). The Relations panel is currently switched off on profiles, so this surface is not visible yet.
 - **[SNA kinship overlay](/web/workbench/analyses/sna-catalog-compare/#kinship-overlay)** — Social Network Analysis can render catalog kinship as a styled second edge layer on the SNA graph, so you can see at a glance which known relationships the data-driven analysis recovered.
 - **[SNA kinship check](/web/workbench/analyses/sna-catalog-compare/#kinship-check)** — quantifies how many catalog kinship pairs landed in the same SNA community, with mismatch lists for inspection.
 - **[Side-by-side compare](/web/workbench/analyses/sna-catalog-compare/#side-by-side-compare-view)** — two-pane view of catalog kinship vs SNA result with shared spatial layout and synced selection.

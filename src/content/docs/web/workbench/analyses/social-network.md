@@ -29,6 +29,8 @@ quickRef:
 
 Social Network Analysis builds an interactive network graph of your population from encounter co-occurrence data. Two animals identified in the same encounter form a network edge; the more often they are seen together relative to how often each is seen, the heavier the edge. A significance test hides ties that sighting effort alone would explain, and a community-detection algorithm groups densely-connected animals into clusters that often correspond to real social units -- family groups, foraging parties, persistent associations.
 
+![Four encounters turn into pair weights (for example A and B: 2 of 3 encounters, SRI 0.67), a significance test hides effort-artifact edges, and community detection splits the animals into two groups.](/diagrams/workbench/an-sna-cooccurrence-to-graph.svg)
+
 This is valuable for:
 
 - Identifying stable social groups
@@ -132,6 +134,8 @@ When the analysis has cohort data, a **Show** dropdown sits above the graph:
 | **All edges** | Every edge, regardless of cohort. The cohort chips are a colour legend only. |
 | **Edges touching any selected cohort** | Edges where at least one encounter had at least one endpoint in a selected cohort. Surfaces *boundary* edges. |
 | **Edges between selected cohorts** | Edges where at least one encounter had *both* endpoints in selected cohorts. Surfaces *within-group* structure. |
+
+![The same network under the three Show modes: all edges, only edges touching the selected calf and juvenile cohorts, and only edges between them.](/diagrams/workbench/an-sna-cohort-filter.svg)
 
 In the two filter modes the chips are toggleable. With no chips selected, the graph and matrix are empty and a hint says so.
 

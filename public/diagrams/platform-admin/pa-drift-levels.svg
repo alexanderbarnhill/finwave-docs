@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="499" rx="12"/>
+  <rect class="node neutral" x="24" y="24" width="300" height="70" rx="8"/>
+  <text class="label" x="174" y="48" text-anchor="middle">Daily drift run</text>
+  <text class="sub" x="174" y="65" text-anchor="middle">recent window compared with baseline:</text>
+  <text class="sub" x="174" y="81" text-anchor="middle">precision, recall, F1, revision rate</text>
+  <path class="node neutral" d="M174,130 L294,172 L174,214 L54,172 Z" stroke-linejoin="round"/>
+  <text class="label" x="174" y="168" text-anchor="middle">Measures past</text>
+  <text class="label" x="174" y="186" text-anchor="middle">Critical?</text>
+  <path class="node neutral" d="M174,278 L294,320 L174,362 L54,320 Z" stroke-linejoin="round"/>
+  <text class="label" x="174" y="316" text-anchor="middle">Measures past</text>
+  <text class="label" x="174" y="334" text-anchor="middle">Warn?</text>
+  <path class="edge" d="M174,94 L174,128" marker-end="url(#arrow)"/>
+  <path class="edge" d="M174,214 L174,276" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="184" y="250">0</text>
+  <rect class="node bad" x="430" y="112" width="130" height="44" rx="8"/>
+  <text class="label" x="495" y="139" text-anchor="middle">Critical</text>
+  <path class="edge" d="M294,172 L330,172 L330,134 L428,134" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="342" y="126">2 or more</text>
+  <rect class="node bad" x="430" y="178" width="130" height="44" rx="8"/>
+  <text class="label" x="495" y="205" text-anchor="middle">High</text>
+  <path class="edge" d="M330,172 L330,200 L428,200" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="342" y="192">1</text>
+  <rect class="node warn" x="430" y="262" width="130" height="44" rx="8"/>
+  <text class="label" x="495" y="289" text-anchor="middle">Medium</text>
+  <path class="edge" d="M294,320 L330,320 L330,284 L428,284" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="342" y="276">3 or more</text>
+  <rect class="node warn" x="430" y="328" width="130" height="44" rx="8"/>
+  <text class="label" x="495" y="355" text-anchor="middle">Low</text>
+  <path class="edge" d="M330,320 L330,350 L428,350" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="342" y="342">1 or 2</text>
+  <rect class="node ok" x="104" y="400" width="140" height="44" rx="8"/>
+  <text class="label" x="174" y="427" text-anchor="middle">None</text>
+  <path class="edge" d="M174,362 L174,398" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="184" y="386">0</text>
+
+  <!-- brackets -->
+  <path class="edge" d="M574,112 h8 V222 h-8" />
+  <text class="sub" x="592" y="163">alert to population admins</text>
+  <text class="sub" x="592" y="179">(cooldown applies)</text>
+  <path class="edge" d="M574,262 h8 V372 h-8" />
+  <text class="sub" x="592" y="313">shown in ML Center,</text>
+  <text class="sub" x="592" y="329">no alert</text>
+  <text class="sub" x="24" y="476">Data checks: PSI of confidence and categories (~0.1 small, 0.25 large) · P95 latency trend in ms/day</text>
+</svg>

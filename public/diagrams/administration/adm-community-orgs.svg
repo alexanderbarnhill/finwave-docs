@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 352" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="351" rx="12"/>
+
+  <!-- stewards and beneficiaries -->
+  <rect class="node neutral" x="24" y="24" width="230" height="68" rx="8"/>
+  <text class="label" x="139" y="47" text-anchor="middle">Steward organizations</text>
+  <text class="sub" x="139" y="64" text-anchor="middle">logos at the foot of</text>
+  <text class="sub" x="139" y="80" text-anchor="middle">the population pages</text>
+  <rect class="node primary" x="324" y="32" width="152" height="52" rx="8"/>
+  <text class="label primary-text" x="400" y="63" text-anchor="middle">Population</text>
+  <rect class="node neutral" x="546" y="24" width="230" height="68" rx="8"/>
+  <text class="label" x="661" y="47" text-anchor="middle">Beneficiary organizations</text>
+  <text class="sub" x="661" y="64" text-anchor="middle">receive data and research</text>
+  <text class="sub" x="661" y="80" text-anchor="middle">benefits from the catalog</text>
+  <path class="edge" d="M254,58 L322,58" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="288" y="50" text-anchor="middle">look after</text>
+  <path class="edge" d="M476,58 L544,58" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="510" y="50" text-anchor="middle">benefit</text>
+
+  <!-- supporters -->
+  <rect class="group" x="24" y="124" width="584" height="204" rx="10"/>
+  <text class="caption" x="38" y="144">Supporters, acknowledged on the public page</text>
+  <rect class="node neutral" x="44" y="160" width="220" height="68" rx="8"/>
+  <text class="label" x="154" y="183" text-anchor="middle">Added by hand</text>
+  <text class="sub" x="154" y="200" text-anchor="middle">name, group, role, location,</text>
+  <text class="sub" x="154" y="216" text-anchor="middle">contact, website, logos</text>
+  <rect class="node ok" x="388" y="160" width="200" height="68" rx="8"/>
+  <text class="label" x="488" y="183" text-anchor="middle">Linked supporter</text>
+  <text class="sub" x="488" y="200" text-anchor="middle">name, logos and website</text>
+  <text class="sub" x="488" y="216" text-anchor="middle">from the organization</text>
+  <path class="edge async" d="M264,194 L386,194" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="325" y="186" text-anchor="middle">Possible match</text>
+  <text class="edge-label" x="325" y="212" text-anchor="middle">Suggested matches</text>
+  <text class="edge-label" x="325" y="228" text-anchor="middle">→ Link</text>
+  <path class="edge" d="M154,228 L154,260" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="64" y="262" width="180" height="48" rx="8"/>
+  <text class="label" x="154" y="283" text-anchor="middle">Not a match</text>
+  <text class="sub" x="154" y="300" text-anchor="middle">stays added by hand</text>
+
+  <!-- public page -->
+  <path class="edge" d="M608,194 L642,194" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="644" y="168" width="132" height="52" rx="8"/>
+  <text class="label" x="710" y="191" text-anchor="middle">Public page</text>
+  <text class="sub" x="710" y="208" text-anchor="middle">acknowledgements</text>
+</svg>

@@ -30,6 +30,8 @@ Press and drag on the photo to draw a box:
 - **Shift + drag** — starts a new box anywhere on the photo, including on top of an existing box (otherwise pressing on a box selects or moves it)
 - **Outside the photo** (the empty canvas around it) — pans the view instead
 
+![Diagram: pressing on the photo starts a box that must be at least 10 pixels per side; the label panel then assigns an existing or provisional individual, and the box is saved as confirmed unless that individual already has the same category on the photo.](/diagrams/features/feat-ann-manual-draw-flow.svg)
+
 Drawing needs the **Create / Edit Annotations** permission and only works when nothing else is in progress. If you can't draw, the toolbar's status icon and a message tell you why: no permission, the image is still loading, or a label panel is already open — finish or cancel it first. If you start drawing while on another tab, the annotator switches to **Annotate** for you ("Switched to "Annotate" to finish your box.").
 
 ## While dragging

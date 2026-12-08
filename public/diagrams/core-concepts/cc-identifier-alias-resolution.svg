@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 310" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="309" rx="12"/>
+  <rect class="group" x="24" y="24" width="184" height="200" rx="10"/>
+  <text class="caption" x="40" y="44">Inputs</text>
+  <g>
+    <rect class="node neutral" x="36" y="60" width="160" height="30" rx="15"/>
+    <text class="sub" x="116" y="80" text-anchor="middle">filename ML001_0412.jpg</text>
+    <rect class="node neutral" x="36" y="100" width="160" height="30" rx="15"/>
+    <text class="sub" x="116" y="120" text-anchor="middle">caption "mr1"</text>
+    <rect class="node neutral" x="36" y="140" width="160" height="30" rx="15"/>
+    <text class="sub" x="116" y="160" text-anchor="middle">import row m001</text>
+    <rect class="node neutral" x="36" y="180" width="160" height="30" rx="15"/>
+    <text class="sub" x="116" y="200" text-anchor="middle">model ID M001</text>
+  </g>
+  <path class="edge" d="M208,128 H232" marker-end="url(#arrow)"/>
+
+  <rect class="node primary" x="236" y="84" width="144" height="88" rx="8"/>
+  <text class="label primary-text" x="308" y="108" text-anchor="middle">Normalise</text>
+  <text class="sub" x="308" y="128" text-anchor="middle">ignore case and</text>
+  <text class="sub" x="308" y="144" text-anchor="middle">leading zeros</text>
+  <text class="sub" x="308" y="160" text-anchor="middle">M7 = M007</text>
+  <path class="edge" d="M380,128 H404" marker-end="url(#arrow)"/>
+
+  <rect class="node primary" x="408" y="84" width="196" height="88" rx="8"/>
+  <text class="label primary-text" x="506" y="108" text-anchor="middle">Identifier alias rules</text>
+  <text class="sub" x="506" y="130" text-anchor="middle">ML### → M###, side Left</text>
+  <text class="sub" x="506" y="148" text-anchor="middle">MR### → M###, side Right</text>
+  <text class="sub" x="408" y="194">Settings → Identifier aliases</text>
+  <path class="edge" d="M604,128 H636" marker-end="url(#arrow)"/>
+
+  <rect class="node ok" x="640" y="92" width="136" height="72" rx="8"/>
+  <text class="label" x="708" y="116" text-anchor="middle">M001</text>
+  <text class="sub" x="708" y="136" text-anchor="middle">side recorded</text>
+  <text class="sub" x="708" y="152" text-anchor="middle">from the code</text>
+
+  <path class="edge" d="M590,172 V240" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="600" y="214">ambiguous</text>
+  <rect class="node bad" x="470" y="244" width="306" height="52" rx="8"/>
+  <text class="label" x="623" y="266" text-anchor="middle">Matches more than one individual</text>
+  <text class="sub" x="623" y="284" text-anchor="middle">nothing recorded (no guess)</text>
+</svg>

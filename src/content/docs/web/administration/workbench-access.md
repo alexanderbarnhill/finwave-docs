@@ -55,6 +55,8 @@ Until you change the matrix, a population uses the defaults: **Professionals hav
 In this default state the matrix shows every Professional box unchecked, even though Professionals do have access. Your first click saves the matrix exactly as shown, so Professionals then keep only the tools that are checked. When you start customizing, check every tool Professionals should keep. If you later uncheck every box, the population goes back to the defaults.
 :::
 
+![How Workbench access is decided: plan first, then population administrator, then the role defaults or the customised matrix, plus campaign, dataset and capture-history routes.](/diagrams/administration/adm-wbaccess-resolution.svg)
+
 Revoking access does not delete any data or in-progress work. For example, removing a role's Review Queue access does not delete their assigned tasks; if you restore access later, the tasks are still there.
 
 ## Other ways to get Workbench tools

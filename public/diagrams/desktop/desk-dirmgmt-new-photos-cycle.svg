@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 292" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="291" rx="12"/>
+  <rect class="node neutral" x="24" y="24" width="220" height="60" rx="8"/>
+  <text class="label" x="134" y="49" text-anchor="middle">New photos added</text>
+  <text class="sub" x="134" y="68" text-anchor="middle">to a scanned folder</text>
+  <rect class="node primary" x="290" y="24" width="220" height="60" rx="8"/>
+  <text class="label primary-text" x="400" y="49" text-anchor="middle">Run again</text>
+  <text class="sub" x="400" y="68" text-anchor="middle">Scan stage of the scan page</text>
+  <rect class="node primary" x="556" y="24" width="220" height="60" rx="8"/>
+  <text class="label primary-text" x="666" y="49" text-anchor="middle">Run discovery</text>
+  <text class="sub" x="666" y="68" text-anchor="middle">reads the new files</text>
+  <rect class="node primary" x="556" y="208" width="220" height="60" rx="8"/>
+  <text class="label primary-text" x="666" y="233" text-anchor="middle">Generate manifest</text>
+  <text class="sub" x="666" y="252" text-anchor="middle">a new manifest version</text>
+  <rect class="node primary" x="290" y="208" width="220" height="60" rx="8"/>
+  <text class="label primary-text" x="400" y="233" text-anchor="middle">Approve and sync</text>
+  <text class="sub" x="400" y="252" text-anchor="middle">the new photos reach finwave</text>
+
+  <path class="edge" d="M244,54 H282" marker-end="url(#arrow)"/>
+  <path class="edge" d="M510,54 H548" marker-end="url(#arrow)"/>
+  <path class="edge" d="M666,84 V200" marker-end="url(#arrow)"/>
+  <path class="edge" d="M556,238 H518" marker-end="url(#arrow)"/>
+  <path class="edge" d="M290,238 H134 V92" marker-end="url(#arrow)"/>
+
+  <rect class="node neutral" x="190" y="112" width="420" height="64" rx="8" fill="#ffffff"/>
+  <text class="label" x="400" y="138" text-anchor="middle">Watched directories are not monitored</text>
+  <text class="sub" x="400" y="158" text-anchor="middle">recorded on approval; nothing scans or syncs automatically</text>
+</svg>

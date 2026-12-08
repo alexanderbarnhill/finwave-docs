@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 352" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="351" rx="12"/>
+  <text class="caption" x="40" y="44">automatic updates on (default)</text>
+  <rect class="node neutral" x="40" y="56" width="156" height="60" rx="8"/>
+  <text class="label" x="118" y="81" text-anchor="middle">Check</text>
+  <text class="sub" x="118" y="100" text-anchor="middle">on launch, every 6 h</text>
+  <rect class="node neutral" x="232" y="56" width="156" height="60" rx="8"/>
+  <text class="label" x="310" y="81" text-anchor="middle">Download, install</text>
+  <text class="sub" x="310" y="100" text-anchor="middle">in the background</text>
+  <rect class="node warn" x="424" y="56" width="156" height="60" rx="8"/>
+  <text class="label" x="502" y="81" text-anchor="middle">Update banner</text>
+  <text class="sub" x="502" y="100" text-anchor="middle">offers Restart now</text>
+  <rect class="node primary" x="616" y="56" width="156" height="60" rx="8"/>
+  <text class="label primary-text" x="694" y="81" text-anchor="middle">Applied</text>
+  <text class="sub" x="694" y="100" text-anchor="middle">on the next restart</text>
+  <path class="edge" d="M196,86 H224" marker-end="url(#arrow)"/>
+  <path class="edge" d="M388,86 H416" marker-end="url(#arrow)"/>
+  <path class="edge" d="M580,86 H608" marker-end="url(#arrow)"/>
+  <text class="sub" x="772" y="140" text-anchor="end">finlaunch never restarts on its own: a running sync is not interrupted</text>
+
+  <text class="caption" x="40" y="180">automatic updates off</text>
+  <rect class="node neutral" x="40" y="192" width="348" height="60" rx="8"/>
+  <text class="label" x="214" y="217" text-anchor="middle">Check on launch only</text>
+  <text class="sub" x="214" y="236" text-anchor="middle">or when you click Check now</text>
+  <path class="edge" d="M310,192 V124" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="320" y="164">you click Update now</text>
+
+  <rect class="node neutral" x="40" y="284" width="732" height="44" rx="8"/>
+  <g fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M60,298 l9,-4 l9,4 v11 l-9,4 l-9,-4 z"/>
+    <path d="M60,298 l9,4 l9,-4 M69,302 v11"/>
+  </g>
+  <text class="label" x="92" y="311"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">.deb</tspan> / <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">.rpm</tspan> installs</text>
+  <text class="sub" x="236" y="311">no in-app updates: update through your package manager (apt / dnf)</text>
+</svg>

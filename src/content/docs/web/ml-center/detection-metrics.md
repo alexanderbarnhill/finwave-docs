@@ -28,6 +28,8 @@ All detection metrics are derived from review actions (revisions) in the annotat
 
 You find these metrics in the ML Center's **Models** section: the detection table shows **F1** as its headline, and the model's drawer lists **Precision**, **Recall**, **F1** and **Avg IoU**, with "Precision / Recall / F1" and "Average IoU (corrected boxes)" trend charts.
 
+![Worked example: 90 confirmed, 10 deleted and 15 human-added annotations give precision 90.0%, recall 85.7% and F1 87.8.](/diagrams/ml-center/ml-precision-recall-f1.svg)
+
 ## Precision
 
 **What it measures:** Of everything the model detected, how much was correct.
@@ -78,6 +80,8 @@ F1 is useful as a single summary of detection quality, which is why it is the he
 Avg IoU is shown as a value between 0 and 1 (for example 0.8521), not as a percentage.
 
 IoU (Intersection over Union) compares the overlap between the original model-drawn box and the human-corrected box. A value of 1.0 means they are identical; a value of 0.0 means they do not overlap at all.
+
+![Diagram of intersection over union between the model's box and the reviewer's resized box, with example values from 1.0 to 0.0; only resized boxes are averaged.](/diagrams/ml-center/ml-iou-explained.svg)
 
 - **High AvgIoU** (e.g., 0.85) -- When boxes do need correction, the model was already close. Researchers are making minor adjustments.
 - **Low AvgIoU** (e.g., 0.50) -- Corrected boxes were significantly off. The model is finding the right features but placing boxes poorly.

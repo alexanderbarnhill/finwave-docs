@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 296" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="295" rx="12"/>
+  <rect class="group" style="stroke:#16a34a" x="24" y="24" width="368" height="248" rx="10"/>
+  <text class="caption" x="38" y="44">chain (what finwave computes, then discards)</text>
+  <path d="M208,96 V124 H108 V160 M208,124 V160 M208,124 H308 V160" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+  <rect class="node neutral" x="164" y="64" width="88" height="32" rx="8"/>
+  <text class="label" x="208" y="85" text-anchor="middle">Mother</text>
+  <rect class="node neutral" x="84" y="160" width="48" height="32" rx="8"/>
+  <text class="label" x="108" y="181" text-anchor="middle">A</text>
+  <rect class="node neutral" x="184" y="160" width="48" height="32" rx="8"/>
+  <text class="label" x="208" y="181" text-anchor="middle">B</text>
+  <rect class="node neutral" x="284" y="160" width="48" height="32" rx="8"/>
+  <text class="label" x="308" y="181" text-anchor="middle">C</text>
+  <path d="M132,176 H184 M232,176 H284" stroke="#1f6fe6" stroke-width="2.5"/>
+  <text class="label primary-text" x="208" y="236" text-anchor="middle">2 sibling pairs</text>
+  <text class="sub" x="208" y="254" text-anchor="middle">A–B, B–C · not drawn or saved</text>
+
+  <g opacity="0.75">
+  <rect class="group" x="408" y="24" width="368" height="248" rx="10"/>
+  <text class="caption" x="422" y="44">clique (not used)</text>
+  <path d="M592,96 V124 H492 V160 M592,124 V160 M592,124 H692 V160" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+  <rect class="node neutral" x="548" y="64" width="88" height="32" rx="8"/>
+  <text class="label" x="592" y="85" text-anchor="middle">Mother</text>
+  <rect class="node neutral" x="468" y="160" width="48" height="32" rx="8"/>
+  <text class="label" x="492" y="181" text-anchor="middle">A</text>
+  <rect class="node neutral" x="568" y="160" width="48" height="32" rx="8"/>
+  <text class="label" x="592" y="181" text-anchor="middle">B</text>
+  <rect class="node neutral" x="668" y="160" width="48" height="32" rx="8"/>
+  <text class="label" x="692" y="181" text-anchor="middle">C</text>
+  <path d="M516,176 H568 M616,176 H668 M492,192 Q592,236 692,192" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+  <text class="label" x="592" y="242" text-anchor="middle">3 pairs</text>
+  <text class="sub" x="592" y="260" text-anchor="middle">would imply every pair was seen together</text>
+  </g>
+</svg>

@@ -21,6 +21,8 @@ quickRef:
 - Where to see the progress of exports, analyses and other background jobs
 - How to replay the guided tour and follow what's new
 
+![Where to get help: Platform status if finwave is unreachable, Report a Problem and My Reports for errors, the Jobs tab and job center for stuck background work, and the docs and tours for how-to questions.](/diagrams/getting-started/gs-help-decision.svg)
+
 ## Is finwave down?
 
 Open **Platform status** from the user menu or the sign-in page, or go to [docs.finwave.io/status](/status/). It shows live availability, monthly uptime and recent incidents. The status page is served separately from the platform, so it keeps working during an outage.

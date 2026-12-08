@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 648" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="647" rx="12"/>
+  <rect class="node neutral" x="106" y="20" width="260" height="40" rx="8"/>
+  <text class="label" x="236" y="45" text-anchor="middle">Detection finished on a photo</text>
+  <path class="edge" d="M236,60 L236,76" marker-end="url(#arrow)"/>
+
+  <!-- 1 auto-tagging -->
+  <path class="node neutral" d="M236,76 L416,128 L236,180 L56,128 Z" stroke-linejoin="round"/>
+  <text class="label" x="236" y="115.5" text-anchor="middle" style="font-size:13px">Auto-tag on and</text>
+  <text class="label" x="236" y="132.5" text-anchor="middle" style="font-size:13px">exactly one animal detected and</text>
+  <text class="label" x="236" y="149.5" text-anchor="middle" style="font-size:13px">one individual named?</text>
+  <path class="edge" d="M416,128 L484,128" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="450" y="120" text-anchor="middle">yes</text>
+  <rect class="node ok" x="486" y="102" width="290" height="52" rx="8"/>
+  <text class="label" x="631" y="125" text-anchor="middle">Confirmed straight away</text>
+  <text class="sub" x="631" y="142" text-anchor="middle">model not consulted</text>
+  <path class="edge" d="M236,180 L236,206" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="244" y="198">no</text>
+
+  <!-- 2 attested individuals -->
+  <path class="node neutral" d="M236,206 L386,250 L236,294 L86,250 Z" stroke-linejoin="round"/>
+  <text class="label" x="236" y="246" text-anchor="middle" style="font-size:13px">Encounter has</text>
+  <text class="label" x="236" y="263" text-anchor="middle" style="font-size:13px">attested individuals?</text>
+  <path class="edge" d="M386,250 L484,250" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="436" y="242" text-anchor="middle">no</text>
+  <rect class="node warn" x="486" y="226" width="290" height="48" rx="8"/>
+  <text class="label" x="631" y="247" text-anchor="middle">Model suggestion</text>
+  <text class="sub" x="631" y="264" text-anchor="middle">reviewed in the annotator, not queued</text>
+  <path class="edge" d="M236,294 L236,320" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="244" y="312">yes</text>
+
+  <!-- 3 corroboration threshold -->
+  <path class="node neutral" d="M236,320 L416,372 L236,424 L56,372 Z" stroke-linejoin="round"/>
+  <text class="label" x="236" y="359.5" text-anchor="middle" style="font-size:13px">Model match with an attested</text>
+  <text class="label" x="236" y="376.5" text-anchor="middle" style="font-size:13px">individual ≥ corroboration</text>
+  <text class="label" x="236" y="393.5" text-anchor="middle" style="font-size:13px">threshold (default 70%)?</text>
+  <path class="edge" d="M416,372 L484,372" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="450" y="364" text-anchor="middle">no</text>
+  <rect class="node warn" x="486" y="348" width="290" height="48" rx="8"/>
+  <text class="label" x="631" y="369" text-anchor="middle">Suggestion</text>
+  <text class="sub" x="631" y="386" text-anchor="middle">reviewed in the annotator, not queued</text>
+  <path class="edge" d="M236,424 L236,446" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="244" y="440">yes</text>
+  <rect class="node primary" x="106" y="448" width="260" height="48" rx="8"/>
+  <text class="label primary-text" x="236" y="469" text-anchor="middle">Model-corroborated</text>
+  <text class="sub" x="236" y="486" text-anchor="middle">recorded in the individual's history</text>
+  <path class="edge" d="M236,496 L236,520" marker-end="url(#arrow)"/>
+
+  <!-- 4 automatic confirmation -->
+  <path class="node neutral" d="M236,522 L416,574 L236,626 L56,574 Z" stroke-linejoin="round"/>
+  <text class="label" x="236" y="561.5" text-anchor="middle" style="font-size:13px">Confirm automatically on,</text>
+  <text class="label" x="236" y="578.5" text-anchor="middle" style="font-size:13px">confidence ≥ auto-confirm (95%),</text>
+  <text class="label" x="236" y="595.5" text-anchor="middle" style="font-size:13px">≥ 5 catalog images?</text>
+  <path class="edge" d="M416,574 L444,574 L444,544 L484,544" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="452" y="538">yes</text>
+  <path class="edge" d="M444,574 L444,606 L484,606" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="452" y="600">no</text>
+  <rect class="node ok" x="486" y="518" width="290" height="52" rx="8"/>
+  <text class="label" x="631" y="541" text-anchor="middle">Confirmed (Tier 3)</text>
+  <text class="sub" x="631" y="558" text-anchor="middle">cropped into catalog; counted in ML Center</text>
+  <rect class="node warn" x="486" y="584" width="290" height="44" rx="8"/>
+  <text class="label" x="631" y="611" text-anchor="middle">Waits in the confirmation queue</text>
+</svg>

@@ -17,6 +17,8 @@ quickRef:
 
 This page walks you from "I have nothing" to "I have a submitted encounter that the ML pipeline is processing." It should take about 10 minutes.
 
+![Quick start in five steps: create an account, join a population, submit an encounter, let the ML pipeline run, review the results in the annotator.](/diagrams/getting-started/gs-quickstart-path.svg)
+
 ## What you'll learn
 
 - How to create an account and sign in
@@ -77,6 +79,8 @@ After submission, finwave automatically pushes your images through three ML stag
 1. **Detection** — the model finds candidate animals in each photo (typically the dorsal fin).
 2. **Classification** — the body side (left / right / unknown) is assigned to each detection.
 3. **Identification** — each detection is compared against the population's catalog of known individuals.
+
+![The ML pipeline: detection finds the fin, classification assigns its side and identification ranks catalog candidates, producing machine annotations for review.](/diagrams/getting-started/gs-ml-pipeline-stages.svg)
 
 You don't have to do anything to trigger this. It usually takes a few minutes for a small encounter.
 

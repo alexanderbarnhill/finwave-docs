@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="399" rx="12"/>
+  <rect class="group" x="24" y="24" width="516" height="352" rx="10"/>
+  <text class="caption" x="38" y="44">annotation states (any can be deleted)</text>
+
+  <rect class="node warn" x="44" y="56" width="230" height="68" rx="8"/>
+  <text class="label" x="159" y="80" text-anchor="middle">Model suggestion</text>
+  <text class="sub" x="159" y="98" text-anchor="middle">no individual</text>
+  <text class="sub" x="159" y="114" text-anchor="middle">machine-generated</text>
+
+  <rect class="node warn" x="44" y="150" width="230" height="68" rx="8"/>
+  <text class="label" x="159" y="174" text-anchor="middle">Model suggestion</text>
+  <text class="sub" x="159" y="192" text-anchor="middle">individual assigned</text>
+  <text class="sub" x="159" y="208" text-anchor="middle">machine-generated</text>
+
+  <circle cx="58" cy="250" r="6" fill="#6b7280"/>
+  <text class="label" x="72" y="255">Hand-drawn box</text>
+
+  <rect class="node ok" x="340" y="152" width="160" height="60" rx="8"/>
+  <text class="label" x="420" y="177" text-anchor="middle">Confirmed</text>
+  <text class="sub" x="420" y="196" text-anchor="middle">credited to you</text>
+
+  <rect class="node neutral" x="340" y="296" width="160" height="60" rx="8"/>
+  <text class="label" x="420" y="321" text-anchor="middle">Unidentified box</text>
+  <text class="sub" x="420" y="340" text-anchor="middle">unconfirmed</text>
+
+  <path class="edge" d="M274,90 H310 V162 H340" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="306" y="78" text-anchor="middle">Relabel + Save</text>
+  <path class="edge" d="M274,184 H340" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="297" y="180" text-anchor="middle">Confirm</text>
+  <path class="edge" d="M196,250 H320 V202 H340" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="258" y="242" text-anchor="middle">Save</text>
+
+  <path class="edge" d="M380,212 V296" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="372" y="276" text-anchor="end">Remove identification</text>
+  <path class="edge" d="M440,296 V212" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="448" y="276" text-anchor="start">Relabel + Save</text>
+
+  <rect class="node neutral" x="590" y="146" width="186" height="72" rx="8"/>
+  <text class="label" x="683" y="170" text-anchor="middle">On the server</text>
+  <text class="sub" x="683" y="188" text-anchor="middle">sighting updated</text>
+  <text class="sub" x="683" y="204" text-anchor="middle">crop attached to individual</text>
+  <path class="edge async" d="M500,182 H590" marker-end="url(#arrow)"/>
+
+  <rect class="node bad" x="590" y="296" width="186" height="60" rx="8"/>
+  <text class="label" x="683" y="321" text-anchor="middle">Deleted</text>
+  <text class="sub" x="683" y="340" text-anchor="middle">box removed</text>
+  <path class="edge async" d="M540,326 H590" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="565" y="316" text-anchor="middle">Delete</text>
+</svg>

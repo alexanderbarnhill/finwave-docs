@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="399" rx="12"/>
+  <text class="caption" x="38" y="44">parse</text>
+  <text class="sub" x="38" y="86">T049A2B</text>
+  <text class="sub" x="94" y="86">=</text>
+  <rect class="node primary" x="112" y="64" width="72" height="34" rx="8"/>
+  <text class="label primary-text" x="148" y="86" text-anchor="middle">T049</text>
+  <rect class="node neutral" x="192" y="64" width="36" height="34" rx="8"/>
+  <text class="label" x="210" y="86" text-anchor="middle">A</text>
+  <rect class="node neutral" x="236" y="64" width="36" height="34" rx="8"/>
+  <text class="label" x="254" y="86" text-anchor="middle">2</text>
+  <rect class="node neutral" x="280" y="64" width="36" height="34" rx="8"/>
+  <text class="label" x="298" y="86" text-anchor="middle">B</text>
+  <path class="edge" d="M148,104 V112"/>
+  <text class="sub" x="148" y="128" text-anchor="middle">root:</text>
+  <text class="sub" x="148" y="144" text-anchor="middle">letters + digits</text>
+  <path class="edge" d="M196,104 V112 H312 V104"/>
+  <text class="sub" x="254" y="128" text-anchor="middle">segments: alternating</text>
+  <text class="sub" x="254" y="144" text-anchor="middle">letter / digit runs</text>
+
+  <rect class="node neutral" x="32" y="186" width="64" height="34" rx="8"/>
+  <text class="label" x="64" y="208" text-anchor="middle">T049</text>
+  <path class="edge" d="M96,203 H118" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="120" y="186" width="72" height="34" rx="8"/>
+  <text class="label" x="156" y="208" text-anchor="middle">T049A</text>
+  <path class="edge" d="M192,203 H214" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="216" y="186" width="80" height="34" rx="8"/>
+  <text class="label" x="256" y="208" text-anchor="middle">T049A2</text>
+  <path class="edge" d="M296,203 H318" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="320" y="186" width="92" height="34" rx="8"/>
+  <text class="label primary-text" x="366" y="208" text-anchor="middle">T049A2B</text>
+  <text class="sub" x="222" y="244" text-anchor="middle">lineage: parent = the next shorter prefix</text>
+
+  <text class="sub" x="38" y="300">Layout only: mother-of and sibling-of edges</text>
+  <text class="sub" x="38" y="316">are not added to the saved graph.</text>
+
+  <path d="M432,40 V380" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text class="caption" x="456" y="44">result</text>
+  <rect class="group" x="450" y="56" width="326" height="272" rx="10"/>
+  <text class="caption" x="464" y="76">Matriline T049</text>
+
+  <path class="edge" d="M560,124 V144 H504 V164"/>
+  <path class="edge" d="M560,144 H586 V164"/>
+  <path class="edge async" d="M586,144 H680 V164"/>
+  <path class="edge" d="M504,196 V214"/>
+  <path class="edge" d="M504,246 V264"/>
+
+  <rect class="node primary" x="526" y="92" width="68" height="32" rx="8"/>
+  <text class="label primary-text" x="560" y="113" text-anchor="middle">T049</text>
+  <rect class="node neutral" x="470" y="164" width="68" height="32" rx="8"/>
+  <text class="label" x="504" y="185" text-anchor="middle">T049A</text>
+  <rect class="node neutral" x="552" y="164" width="68" height="32" rx="8"/>
+  <text class="label" x="586" y="185" text-anchor="middle">T049B</text>
+  <rect class="node neutral" x="640" y="164" width="80" height="32" rx="8"/>
+  <text class="label" x="680" y="185" text-anchor="middle">T049D2</text>
+  <rect class="node neutral" x="466" y="214" width="76" height="32" rx="8"/>
+  <text class="label" x="504" y="235" text-anchor="middle">T049A2</text>
+  <rect class="node neutral" x="460" y="264" width="88" height="32" rx="8"/>
+  <text class="label" x="504" y="285" text-anchor="middle">T049A2B</text>
+
+  <text class="sub" x="680" y="218" text-anchor="middle">parent T049D not on</text>
+  <text class="sub" x="680" y="234" text-anchor="middle">canvas: joins under</text>
+  <text class="sub" x="680" y="250" text-anchor="middle">the root, no link</text>
+  <text class="sub" x="680" y="266" text-anchor="middle">inferred</text>
+
+  <g opacity="0.5">
+    <rect class="node neutral" x="460" y="344" width="80" height="32" rx="8"/>
+    <text class="label" x="500" y="365" text-anchor="middle">† T049C</text>
+  </g>
+  <text class="sub" x="552" y="357">deceased, no living descendants:</text>
+  <text class="sub" x="552" y="373">left out of the group</text>
+</svg>

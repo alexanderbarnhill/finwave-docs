@@ -9,7 +9,7 @@ quickRef:
   - "502 / 503 / 5xx: transient; retried automatically, then Retry N failed re-uploads only failures"
   - "403 CannotVerifyCopySource / AuthenticationFailed (cloud sources): SAS expired, lacks Read, or IP-restricted"
   - "Files moved or renamed since discovery: they are skipped; manifest page → See files → Re-run discovery to re-link them"
-  - "Encounters held back / Incomplete: missing photographer, date, or location with GPS; fix on the manifest page"
+  - "Held back: missing photographer, date or location with GPS (Incomplete), or organization conflict; fix on the manifest page"
   - "Images missing on finwave after sync: check Pipeline first; then Reset to pending and sync again"
   - "Cloud scan shows failed on huge containers: the worker may still run; Resume cloud scan later"
   - "Legacy 'Conflict' encounters: just sync again; the existing encounter is reused"
@@ -20,6 +20,8 @@ In this guide you will learn:
 - How to diagnose the most common sync errors
 - How to recover from partial syncs and server errors
 - When to use Retry, Resync individuals only and Reset to pending
+
+![Map from sync symptoms to fixes: pre-flight checks, contributor proxy role, Retry, a new SAS token, re-running discovery, Resync individuals only, Reset to pending, Resume cloud scan.](/diagrams/desktop/desk-synctrouble-decision.svg)
 
 ## The sync won't start
 
@@ -75,7 +77,7 @@ The count is of files, not encounters: one renamed file in an encounter of ten i
 
 ## Encounters held back or incomplete
 
-Encounters missing a photographer, a date, or a location with GPS coordinates are held back at approval and shown as **Incomplete** in the pre-sync review, with the reason.
+Encounters missing a photographer, a date, or a location with GPS coordinates are held back at approval and shown as **Incomplete** in the pre-sync review, with the reason. Encounters whose photographer is not a member of an assigned organization are also held back (left unticked), but are not Incomplete. The full list is in [Why an encounter is held back](/desktop/discovery/manifest-editing/#why-an-encounter-is-held-back).
 
 | Reason | Fix |
 |--------|-----|

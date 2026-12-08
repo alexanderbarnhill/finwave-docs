@@ -33,6 +33,8 @@ A **management area** is a named, polygon-bounded zone within a population's stu
 
 When an encounter has GPS coordinates, finwave checks every active management-area polygon and stamps the encounter with the smallest one that contains it — for *each* layer you've defined. So a single encounter in the Strait of Georgia could simultaneously be tagged with **DFO PFMA 28-1** *and* **Internal Study Zone 7** if both layers cover that point.
 
+![Management-area layers stacked like transparent sheets: one encounter's GPS point falls through each layer and gets one tag per layer, the smallest area containing it.](/diagrams/administration/adm-ma-layer-stack.svg)
+
 ## Why bother?
 
 - **Filter encounters by zone.** "Show me everything in PFMA 28 in 2024."

@@ -78,6 +78,8 @@ Three tables; click a value (or **Edit**) to change it in a drawer and **Save ch
 - **Deleted encounters** -- **Keep deleted encounters for** N days (1–365, default 30). See [Data Maintenance](/web/administration/data-maintenance/#deleted-encounters).
 - **Location privacy** -- **Generalize coordinates** (off by default) rounds encounter coordinates to **Decimal places kept** (0–6, default 1, about 11 km) for roles that don't see precise coordinates. Choose per role with **Administrators / Professionals / Experts / Novices see precise coordinates** (by default administrators and professionals do). This applies to existing encounters too.
 
+![With Generalize coordinates on, roles without precise access see coordinates rounded to the chosen decimal places (one place is about 11 km), while administrators and professionals see them precisely by default.](/diagrams/administration/adm-popsettings-location-privacy.svg)
+
 ### Permissions
 
 A matrix of actions (rows) by role (Administrator, Professional, Expert, Novice). Each checkbox saves when you change it. Defaults:

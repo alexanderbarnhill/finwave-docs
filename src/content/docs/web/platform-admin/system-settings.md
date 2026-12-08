@@ -163,6 +163,8 @@ Drift monitoring runs **once a day**. It compares each active model's recent pre
 
 One measure past its critical value makes a model's drift **High**, and two make it **Critical**. Both send an alert. Warnings alone give **Low** (one or two) or **Medium** (three or more). Those levels show in the ML Center without an alert.
 
+![Drift levels: two or more critical measures mean Critical and one means High, both alerting population admins; warnings alone give Medium or Low, shown in the ML Center without an alert.](/diagrams/platform-admin/pa-drift-levels.svg)
+
 **Data thresholds:** distribution shift (PSI) of confidence scores and predicted categories (around 0.1 is a small shift, 0.25 a large one), and the latency trend (how fast the 95th-percentile inference time grows, in ms/day).
 
 **Windows and alerts:**
@@ -184,6 +186,8 @@ Storage routing decides where each population's photos are stored and which regi
 - **Regions.** Each region has a short code (2–4 lowercase letters, fixed once created), a display name, an informational cloud location, and optionally its own message-bus namespace. The **Queues** column shows whether that region's command queues exist and can be reached (**Healthy**, **Missing queues**, **Unreachable**). Use **Re-check queues** to test again.
 - **Storage accounts.** The blob storage accounts population data can live in. Only account names are stored. Access uses managed identity, never keys. Exactly one account is the **default**, and it serves every population that isn't assigned one. An account can belong to a region, which sends its populations' jobs to that region's workers.
 - **Population assignments.** Pick an account per population. A change saves at once.
+
+![Populations are assigned to storage accounts, unassigned ones use the default; each account can belong to a region whose workers process that population's jobs. Changing an assignment does not copy files.](/diagrams/platform-admin/pa-storage-routing.svg)
 
 :::caution
 Changing a population's account applies to existing data within a minute. Every read and write of its photos, including older ones, goes to the new account, and new worker jobs go to that account's region. **Files are not copied.** Copy the population's container to the new account first.
@@ -236,6 +240,8 @@ Features are grouped as **Pro**, **Beta**, **Desktop**, **Datasets** and **Platf
 **Add grant** gives the feature to a **Population**, a **Cohort** or a **User**.
 
 **Platform policies** are plain platform-wide switches (**On** / **Off**) with no grants.
+
+![A feature is either on for everyone or only for granted populations, cohorts and users; cohorts are filled with individual users or everyone in a population at a role.](/diagrams/platform-admin/pa-feature-gate-resolution.svg)
 
 ### Cohorts
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="359" rx="12"/>
+  <g transform="translate(0,-32)">
+  <g stroke="#e5e7eb" stroke-width="1">
+    <path d="M120,56 V336"/><path d="M280,56 V336"/><path d="M440,56 V336"/><path d="M600,56 V336"/><path d="M760,56 V336"/>
+  </g>
+  <text class="caption" x="24" y="116">Photographer A</text>
+  <text class="caption" x="24" y="288">Photographer B</text>
+
+  <text class="sub" x="250" y="92" text-anchor="middle">Group 1 at Haro Strait</text>
+  <rect class="node primary" x="213" y="100" width="74" height="22" rx="6"/>
+  <text class="label primary-text" x="250" y="142" text-anchor="middle">Encounter 1</text>
+
+  <text class="sub" x="507" y="92" text-anchor="middle">Group 2 at Turn Point</text>
+  <rect class="node primary" x="480" y="100" width="53" height="22" rx="6"/>
+  <text class="label primary-text" x="507" y="142" text-anchor="middle">Encounter 2</text>
+  <rect class="node neutral" x="447" y="154" width="120" height="38" rx="6"/>
+  <text class="sub" x="507" y="169" text-anchor="middle">different group</text>
+  <text class="sub" x="507" y="185" text-anchor="middle">→ new encounter</text>
+
+  <text class="sub" x="707" y="76" text-anchor="middle">Group 1 again,</text>
+  <text class="sub" x="707" y="92" text-anchor="middle">two animals joined</text>
+  <rect class="node primary" x="680" y="100" width="53" height="22" rx="6"/>
+  <text class="label primary-text" x="707" y="142" text-anchor="middle">Encounter 3</text>
+  <rect class="node neutral" x="647" y="154" width="120" height="38" rx="6"/>
+  <text class="sub" x="707" y="169" text-anchor="middle">group changed</text>
+  <text class="sub" x="707" y="185" text-anchor="middle">→ new encounter</text>
+
+  <text class="sub" x="253" y="264" text-anchor="middle">Group 1 at Haro Strait</text>
+  <rect class="node neutral" x="227" y="272" width="53" height="22" rx="6"/>
+  <text class="label" x="253" y="314" text-anchor="middle">Encounter 4</text>
+
+  <path class="edge async" d="M250,150 V248"/>
+  <text class="edge-label" x="262" y="214">same group, different photographer → separate encounters</text>
+  <text class="edge-label" x="262" y="230">(merging restricted to population administrators)</text>
+
+  <path class="edge" d="M120,336 H760"/>
+  <g stroke="#6b7280" stroke-width="1.5"><path d="M120,336 v6"/><path d="M280,336 v6"/><path d="M440,336 v6"/><path d="M600,336 v6"/><path d="M760,336 v6"/></g>
+  <g class="sub" text-anchor="middle">
+    <text x="120" y="358">08:00</text><text x="280" y="358">10:00</text><text x="440" y="358">12:00</text><text x="600" y="358">14:00</text><text x="760" y="358">16:00</text>
+  </g>
+  <text class="caption" x="440" y="380" text-anchor="middle">14 July 2026</text>
+  </g>
+</svg>
