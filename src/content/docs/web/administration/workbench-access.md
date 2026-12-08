@@ -43,6 +43,8 @@ The matrix lists the tools as rows and the roles as columns: **Administrator**, 
 | Discovery Curve |
 | Population Composition |
 
+![The Workbench access matrix: Catalog Builder, Review Queue, Social Network Analysis, Discovery Curve and Population Composition as rows, with Administrator always checked.](/screenshots/web/administration/adm-wbaccess-matrix.png)
+
 **Capture history** has no grant of its own: members who have Social Network Analysis can also export capture histories.
 
 Each checkbox saves as soon as you click it ("Saving..."). Changes take effect on the member's next page load. In the Workbench, tools a member can't use stay listed but locked, with the reason: their role has no access, or the tool isn't on the population's plan.

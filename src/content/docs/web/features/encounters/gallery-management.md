@@ -58,7 +58,7 @@ New photos are processed by the ML pipeline like any other upload.
 
 Click **Manage** in the gallery toolbar to enter selection mode. Each photo gets a checkbox, and the toolbar switches to the selection actions. The checkbox at the left of the toolbar selects or clears every photo and shows how many are selected. Click **Done** to leave selection mode.
 
-<!-- screenshot: Gallery in selection mode showing checkboxes on photos and the action toolbar -->
+![The gallery in selection mode: "3 of 8 selected" with Delete, Duplicates, Set side, Set quality, Split and Done, and checkboxes on each photo.](/screenshots/web/features/feat-enc-gallery-select.png)
 
 | Action | What it does |
 |---|---|

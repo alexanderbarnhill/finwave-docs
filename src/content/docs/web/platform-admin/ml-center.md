@@ -148,6 +148,8 @@ The pipeline builder edits one population's DAG pipeline (`/administration/popul
 - **Save** stores your edits. The active switch turns the pipeline on, and every activation is frozen as an immutable version. **History** lists the versions and lets you **Restore this version**.
 - If you try to leave with unsaved changes, the builder asks first.
 
+![The pipeline builder with the node palette, a detection-to-identification graph on the canvas and the Node Inspector open for the identifier node.](/screenshots/web/platform-admin/pa-pipeline-builder.png)
+
 Fusion and reconciliation of identification results happen after the pipeline runs. The platform applies them, and they aren't configured in the builder.
 
 ### Fusion
@@ -173,6 +175,8 @@ Each runner shows its liveness:
 | **Live** | A heartbeat arrived within the last 5 minutes. |
 | **Not heard from** | Enrolled, but no heartbeat for more than 5 minutes (or none yet). |
 | **Offline** | Revoked or marked offline. It gets no jobs. |
+
+![The ML Center's Inference workers section listing three enrolled runners as Live, Not heard from and Offline, with one runner's details, health and advertised models.](/screenshots/web/platform-admin/pa-inference-workers.png)
 
 The strip above the list shows how many runners are live out of those enrolled. You can filter by liveness and search by name.
 

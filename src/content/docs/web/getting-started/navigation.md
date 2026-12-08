@@ -11,7 +11,7 @@ quickRef:
   - "Bell = one panel with Notifications and Jobs tabs; blue count = unread notifications, second count = running jobs"
   - "User menu: Dashboard (Pro), Profile, Administration (population admins), Workbench, organizations, Documentation, Platform status, Changelog, Roadmap, tours, Report a Problem, My Reports, Settings, theme, Log Out"
   - "Phones and tablets: main links move to a bottom tab bar; the population switcher opens as a bottom sheet"
-  - "Detail views open as side drawers; the browser Back button closes them"
+  - "Encounters and individuals open as full pages; edit, manage and filter views open as side drawers (Back closes them)"
   - "Workbench, administration, account settings and the job center have their own left-hand section menu"
 ---
 
@@ -24,20 +24,11 @@ quickRef:
 
 ## The layout
 
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│ finwave │ Population ▾ │ Overview  Submit Data  Individuals  Encounters │ 🔔  👤 │
-├─────────────────────────────────────────────────────────────────────────┤
-│                                                                         │
-│                            Main content                                 │
-│                                                    (side drawers open   │
-│                                                     on the right)       │
-└─────────────────────────────────────────────────────────────────────────┘
-```
+![The finwave web app: the top bar with the logo, population switcher, main links, bell and user menu; the Encounters page as main content; and the filter drawer open on the right.](/screenshots/web/getting-started/gs-app-layout.png)
 
 - **Top bar** — the finwave logo, the population switcher, the main links, the bell (notifications and jobs) and your user menu.
 - **Main content** — the page you are on. Larger areas such as the Workbench, population administration, account settings and the job center have their own section menu down the left side.
-- **Side drawers** — encounter details, edit forms, individual details, notifications and many other views open as drawers from the right instead of new pages. Press your browser's **Back** button or click outside the drawer to close it.
+- **Full pages and side drawers** — an encounter or individual opens as its own page. Editing, managing, health concerns, filters and many other views open as drawers from the right on top of the page. Press your browser's **Back** button or click outside the drawer to close it.
 
 The finwave logo takes you to the public home page. Your dashboard (if your plan includes it) is in the user menu.
 
@@ -46,6 +37,8 @@ The finwave logo takes you to the public home page. Your dashboard (if your plan
 Next to the logo, the **population switcher** shows the active population's name and species. Almost every page in finwave is scoped to a single active population — the encounters and individuals you see, the analyses you can run and the permissions you have.
 
 Click it to see **Your populations**, each with its species and your role, and pick another. **Browse all populations** at the bottom of the list opens the [populations page](/web/core-concepts/populations/#joining-a-population), where you can join new ones.
+
+![The population switcher open under the active population, listing Your populations with species and role for each, and Browse all populations at the bottom.](/screenshots/web/getting-started/gs-population-switcher.png)
 
 Opening an encounter — including from an email or notification link — switches the active population to that encounter's population, so the rest of the app matches what you are looking at.
 
@@ -74,6 +67,8 @@ The bell opens one full-height panel with two tabs:
 
 - **Notifications** — things that happened in your populations, organizations and account. A notification counts as read once it has been on screen in the open panel for a moment; each one also has a mark read / mark unread button, and **Mark all read** is at the top of the panel.
 - **Jobs** — background work you started, such as exports and analyses, with progress. The **All jobs** button opens the full [job center](/web/getting-started/getting-help/#background-jobs).
+
+![The bell panel open on the right with Notifications and Jobs tabs, the unread count, Mark all read and a list of notifications.](/screenshots/web/getting-started/gs-bell-panel.png)
 
 The bell carries two counts: unread notifications (blue) and running jobs. If a job fails and you have not opened the Jobs tab since, the jobs count is ringed in red.
 

@@ -39,11 +39,11 @@ The toolbar at the top of the page has these buttons (when no edit is in progres
 
 The area list has **Expand all** / **Collapse all** for sub-areas and **Show inactive** / **Hide inactive** for deleted areas.
 
-![The per-layer canvas page: areas list on the left, an interactive map on the right with the layer's polygons rendered. The toolbar above hosts the draw, paste-geometry, and import buttons.](/screenshots/web/management-areas/02-canvas.png)
+![The per-layer canvas page for the DFO areas layer: the area list with Area 28 expanded to show its sub-areas 28-1 to 28-5 on the left, the layer's polygons on the map, and the toolbar with Recompute layer, Draw new area, New area, Show all encounters and Import GeoJSON.](/screenshots/web/administration/adm-ma-canvas.png)
 
 ## Drawing a new polygon
 
-1. Click **Draw new area**. The toolbar swaps to a red **Cancel drawing** button.
+1. Click **Draw new area**. **Draw new area** and **New area** are replaced by a red **Cancel drawing** button; the other toolbar buttons stay.
 2. On the map, click each corner of your polygon in order. Each click drops a vertex.
 3. Click the first vertex again to close the polygon. The map won't let you draw edges that cross each other.
 4. The **New management area** dialog opens with the geometry pre-filled.
@@ -57,10 +57,12 @@ You can hit **Cancel drawing** at any time before closing the polygon to discard
 
 1. In the area list (left sidebar), find the area you want to reshape.
 2. Click its `⋮` menu → **Edit geometry**.
-3. The toolbar swaps to a banner reading "Editing geometry — drag vertices, then save" with **Cancel** and **Save geometry** buttons.
+3. In the toolbar, **Draw new area** and **New area** are replaced by a banner reading "Editing geometry — drag vertices, then save" with **Cancel** and **Save geometry** buttons. **Recompute layer**, **Show all encounters** and **Import GeoJSON** stay beside it.
 4. The polygon now shows draggable handles at every vertex, plus midpoint markers between them. Drag a vertex to move it; drag a midpoint to insert a new vertex there.
 5. When you're happy, click **Save geometry**. The polygon is updated and an assignment recompute fires.
 6. **Cancel** discards the in-flight edit and restores the polygon to whatever was on disk.
+
+![Editing a polygon's geometry: draggable vertex handles and midpoint markers on the CORE area, and the toolbar banner 'Editing geometry — drag vertices, then save' with Cancel and Save geometry.](/screenshots/web/administration/adm-ma-edit-geometry.png)
 
 You can only edit one polygon at a time. The list-row menu's Edit geometry option is disabled while another edit (or a draw) is in progress, and selecting another area tells you to "Finish editing geometry first — Save or Cancel in the toolbar."
 

@@ -91,6 +91,8 @@ Drop the photos and click **Upload and detect**. Detection runs in the backgroun
 - **Photos with exactly one detected animal** appear as crops in a grid. For each crop, fill in the **Individual ID** (leave blank to skip) and check **Side** and **Category**, then click **Confirm assignments**.
 - **Photos with more than one animal** go to a standing review task named "Catalog import: *source name*". The import shows "Waiting on the review task" with **Open review task**. In the task, map each box to an individual on the roster, or mark it as not an ID crop. The import completes when the last photo is mapped.
 
+![A full-scene catalog import after detection: a grid of single-animal crops, each with an Individual ID field and Side and Category selectors, two of them filled in, above the Confirm assignments button.](/screenshots/web/administration/adm-onboard-crop-grid.png)
+
 Detection can only run once per import; to detect again, start a new import.
 
 ## What an import changes

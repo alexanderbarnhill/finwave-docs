@@ -53,6 +53,8 @@ Click a tile to select it. The inspector shows a larger preview, the same detail
 
 The queue shows 24 items per page. The page number is part of the URL, so you can bookmark or share a page.
 
+![The confirmation queue: a grid of model-corroborated crops with confidence and individual, and the inspector showing the selected item with Confirm, Annotate, Open encounter, Dispute and Unverifiable.](/screenshots/web/features/feat-cq-grid.png)
+
 ## Order
 
 Items are ordered so the most useful reviews come first:
@@ -75,11 +77,7 @@ Within each group, the items that have waited longest come first.
 
 When an item is resolved it disappears from the grid, the next item is selected, and a short message confirms what happened (for example *"T123 confirmed"*).
 
-:::note
-**Confirm** succeeds only when the box behind the identification has itself been confirmed. If you see an error, open the item with **Annotate**, check and confirm the box in the annotator, then return to the queue.
-:::
-
-Confirming an identification also generates the individual's catalog picture if it doesn't have one yet, and replaces any Attested record for the same individual and encounter.
+Confirming an identification also confirms the box behind it as it is (use **Annotate** first if the box needs adjusting), creates the crop, generates the individual's catalog picture if it doesn't have one yet, and replaces any Attested record for the same individual and encounter.
 
 ## Disputed and Unverifiable
 

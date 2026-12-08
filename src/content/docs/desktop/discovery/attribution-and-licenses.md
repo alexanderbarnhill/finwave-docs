@@ -25,11 +25,13 @@ In this guide you will learn:
 
 Open the manifest page and choose **Attribution**. It shows the organizations the encounters are submitted under, the license each encounter will carry, and any conflicts. The tab's badge counts encounters with an organization conflict.
 
+![The Attribution tab listing organizations, licenses per encounter and an organization conflict holding back six encounters.](/screenshots/desktop/discovery/desk-attr-tab.png)
+
 ## Organizations
 
 Before approval, encounters get the organization the app is bound to, if any. New installs are not bound to an organization, so their encounters start without one. After approval (once encounters are prepared for sync) you can add or remove organizations you belong to, for every encounter on this tab or per encounter in the encounter editor or the [pre-sync review](/desktop/onboarding/pre-sync-review/).
 
-An encounter's photographer must be a member of each organization on it. If not, the tab lists the conflict (photographer, organization and encounter count) and the encounters are **held back** from sync (they start unticked when you approve; see [Why an encounter is held back](/desktop/discovery/manifest-editing/#why-an-encounter-is-held-back)). If you include one anyway, finwave keeps only the organizations the photographer belongs to. Fix it by removing the organization from those encounters, or by asking the organization to add the photographer as a member.
+An encounter's photographer must be a member of each organization on it. If not, the tab lists the conflict (photographer, organization and encounter count) and the encounters are **held back** from sync (they start unticked when you approve; see [Why an encounter is held back](/desktop/discovery/manifest-editing/#why-an-encounter-is-held-back)). If you include one anyway, finwave keeps only the organizations the photographer belongs to. Fix it by removing the organization from those encounters, or by asking the organization to add the photographer as a member. The conflict card says **blocks approval**, but it only holds those encounters back: the rest of the manifest can still be approved.
 
 ## Licenses
 

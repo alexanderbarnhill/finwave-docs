@@ -47,6 +47,8 @@ For an unmatched identifier:
 - **Map to…** resolves it to an animal already in the catalog, for this manifest only. Use it for typos and local nicknames.
 - **Add to catalog** creates the animal in the population catalog.
 
+![The Individuals tab: identifiers with their catalog match status and the Map to and Add to catalog actions for an unmatched one.](/screenshots/desktop/discovery/desk-indiv-tab.png)
+
 The approval checklist item **Individual identifiers match the catalog** is optional: unmatched identifiers don't stop you approving, they are just left off the encounters.
 
 ## Importing catalog IDs

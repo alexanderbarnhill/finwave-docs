@@ -39,6 +39,8 @@ The data views show what is recorded in your encounters and by whom:
 
 Filters are shared between the four views: **Period** (dates or a **Quick period**), **Individuals** present, **Assigners** and **Role**; **Clear filters** resets them. **Export** downloads the current view as **CSV**, **JSON** or a **PDF (printable report)**.
 
+![The Behavior distribution data view filtered to last year, with the Period, Quick period, Individuals, Assigners and Role filters above summary counts, the overall behavior chart, behaviors by month and the by-individual table.](/screenshots/web/administration/adm-popdata-behavior.png)
+
 ### Catalog export
 
 "A complete, portable copy of this catalog. It is your data, to keep or to take anywhere." Click **Export full catalog**. The archive is assembled in the background and you get an e-mail with a download link when it is ready. It contains:

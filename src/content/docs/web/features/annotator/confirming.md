@@ -32,6 +32,8 @@ The **Annotate** tab lists the photo's annotations grouped by individual (with a
 
 Rows also carry action buttons if you can annotate (see below).
 
+![The Annotate tab: a confirmed J35 Dorsal fin row "by Demo Admin" with its More actions menu open (Set as profile image, Remove identification, Delete), and an Unlabelled machine-generated row below.](/screenshots/web/features/feat-ann-confirm-list.png)
+
 ## When the Confirm button appears
 
 The Confirm button — a `check_circle` icon at the start of the row's actions — only shows when the annotation is:

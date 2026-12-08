@@ -9,7 +9,7 @@ quickRef:
   - "A typed identifier that exactly matches an existing individual is assigned to it; otherwise 'Register … as new animal' (needs Suggest New Animals)"
   - "New individuals from the annotator are provisional until an administrator approves them (Review Animals)"
   - "Side options: Left, Right, Front, Back, Other, Unknown — changed per box in the label panel"
-  - "Side and category changes in the label panel apply immediately; Cancel only drops the identifier change — use Ctrl/Cmd+Z to revert"
+  - "Side and category changes in the label panel apply on Save; Cancel discards them"
   - "One box per individual per category per photo — a duplicate is refused"
   - "⋮ → Remove identification keeps the box but takes the individual off it; ⋮ → Delete removes the box. Both undoable with Ctrl/Cmd+Z"
   - "Re-identifying, recategorising or re-siding a confirmed box moves its crop, sighting and profile-image slot to match"
@@ -42,6 +42,8 @@ Click the row's pencil (**Relabel**) button. The label panel opens at the top of
 - **Category** — chips for the population's enabled categories
 - **Identifier** — type to search individuals in the population by identifier or alternate ID
 
+![The label panel open for a relabel: Side Right, the Dorsal fin category chip selected, and "T999" typed in Identifier with the option Register "T999" as new animal.](/screenshots/web/features/feat-ann-edit-label-panel.png)
+
 Pick an individual and click **Save** (or press Enter). Saving sets the box's individual, category and side, marks it **confirmed**, and credits you. Relabelling a machine suggestion therefore confirms it in one step.
 
 If you type an identifier without picking from the list, finwave looks for an individual with exactly that identifier (ignoring case) and assigns it if one exists.
@@ -58,18 +60,18 @@ A new individual created here is **provisional** — "registered as provisional 
 
 Categories describe the body feature the box outlines: **Dorsal fin**, **Eye patch**, **Head**, **Fluke**, **Body**, **Other**. The chips show the categories enabled for the population (Settings → Annotation → Categories), in its configured order. If an existing box uses a category the population has since turned off, that category still shows for the box.
 
-While relabelling, click a category chip. The box outline recolours and the change applies straight away.
+While relabelling, click a category chip. The box outline recolours as a preview; the change is saved when you click **Save**.
 
 **One box per individual per category per photo.** If the individual you pick already has a box of that category on this photo, the save is refused with "This individual already has that category in this image."
 
 ## Changing side
 
-Side is one of **Left**, **Right**, **Front**, **Back**, **Other**, or **Unknown**. Change it from the **Side** dropdown in the label panel (open it with the pencil). The change applies straight away to that box.
+Side is one of **Left**, **Right**, **Front**, **Back**, **Other**, or **Unknown**. Change it from the **Side** dropdown in the label panel (open it with the pencil) and click **Save**.
 
 Only **Left** and **Right** boxes can become profile images (see [Set as profile image](/web/features/annotator/confirming/#set-as-profile-image)).
 
 :::note
-Side and category changes made in the label panel take effect as soon as you pick them. **Cancel** closes the panel and drops an unsaved identifier change, but it doesn't undo a side or category you already picked — use **Ctrl/Cmd+Z** for that.
+Side and category changes made in the label panel are applied when you click **Save**; **Cancel** closes the panel and discards them. For a box with no individual, **Save** works with the Identifier left empty: it changes only the side and category, without assigning an individual or confirming the box.
 :::
 
 ## Removing an identification

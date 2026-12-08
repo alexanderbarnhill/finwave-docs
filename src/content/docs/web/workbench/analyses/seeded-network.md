@@ -29,7 +29,7 @@ The focal individuals are the **seeds**; the individuals found around them are *
 
 ![Seeds from a catalog graph in the centre with every animal seen in an encounter with them around them; edges are classed seed–seed, seed–neighbour and neighbour–neighbour.](/diagrams/workbench/an-seeds-and-neighbours.svg)
 
-<!-- screenshot: Seeded cohort graph with seed nodes in the centre and neighbours around them -->
+![A seeded cohort graph in the Seed-centered layout: the seed animals J35 and J26 in the centre and the neighbours seen with them around them, with the metrics row below.](/screenshots/web/workbench/an-seeded-graph.png)
 
 ## Before you start
 

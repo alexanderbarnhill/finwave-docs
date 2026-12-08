@@ -64,6 +64,8 @@ A notification reports the result:
 - A node whose animal has no image shows a faded **no-photo icon** with the label on top.
 - Loading images doesn't change the **Width** / **Height** settings in the Styles tab; those apply to nodes without images.
 
+![Catalog graph nodes showing dorsal-fin profile photos with labels underneath, and the selected node's Inspector with its Profile image section showing the image as Locked.](/screenshots/web/workbench/wb-cb-images-loaded.png)
+
 ## The saved image setting
 
 Loading images saves the side, category, and fallback choices with the graph. This means:

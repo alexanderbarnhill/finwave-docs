@@ -26,15 +26,19 @@ quickRef:
 
 Every encounter you submit is listed on your profile. Open the user menu and choose **Profile**, then the **Encounters** tab. Encounters are shown as a timeline, newest first and grouped by year; scroll to load older ones. Each entry shows the date, location, photographer, the confirmed individuals (or "No confirmed individuals"), the image count and the organizations the encounter belongs to. A filter at the top narrows the list by organization.
 
+![A profile on the Encounters tab: the organization filter, the timeline grouped by year with date, location, photographer, identified individuals, image count and organization for each encounter.](/screenshots/web/features/feat-sub-profile-encounters.png)
+
 Click an entry to open the encounter. You can also find your encounters on the [Encounters page](/web/features/encounters/browsing/) by filtering on yourself as the photographer.
 
 ## While the upload runs
 
-After you press submit on the [submission form](/web/features/encounters/creating/), the form is replaced by a progress card:
+After you press submit on the [submission form](/web/features/encounters/creating/), a progress card appears below the form and the page scrolls to it:
 
 1. **Encounter saved** — the encounter record is created first, with all its metadata.
 2. **Files (N of M)** — an overall progress bar plus one row per photo with its own progress bar. Photos upload directly to storage a few at a time rather than all at once, so a large batch on a slow connection keeps moving.
 3. **Submission complete!** — every photo has been received. Click **View Encounter** to open it.
+
+![The progress card mid-upload: Encounter saved, Files (5 of 8), finished photos at 100%, two still uploading and one showing Upload failed with a retry icon, and Cancel upload.](/screenshots/web/features/feat-sub-progress-card.png)
 
 While the upload is running, finwave keeps you on this page — links elsewhere in the app don't navigate away until the submission completes or you cancel it.
 

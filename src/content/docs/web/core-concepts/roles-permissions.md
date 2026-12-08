@@ -66,10 +66,11 @@ An administrator can mark a member as a **contributor proxy**. Contributor proxi
 
 ## Adjustable permissions
 
-Several permissions are set **per population** by its administrators under **Administration → Settings → Permissions**. Each row can be switched on or off for each role. The defaults are:
+Several permissions are set **per population** by its administrators under **Administration → Settings → Permissions**. Each row has a checkbox per role. The defaults are:
 
 | Permission | Novice | Expert | Professional | Administrator |
 |---|---|---|---|---|
+| Co-occurrence (see an individual's co-occurrence panel) | ✓ | ✓ | ✓ | ✓ |
 | Create / Edit Annotations (draw, correct and confirm boxes and IDs) | — | — | ✓ | ✓ |
 | Manage Health Concerns | — | — | ✓ | ✓ |
 | Edit Image Information (side, category, quality …) | — | — | ✓ | ✓ |
@@ -78,6 +79,8 @@ Several permissions are set **per population** by its administrators under **Adm
 | Delete Attested Identifications | — | — | — | ✓ |
 | Download Original Image (full-resolution upload) | — | — | — | ✓ |
 | Mark Individuals Missing | — | — | ✓ | ✓ |
+
+![The Permissions matrix in a population's Settings: one row per adjustable permission and a checkbox for each of Administrator, Professional, Expert and Novice.](/screenshots/web/core-concepts/cc-permissions-matrix.png)
 
 The same page also decides which roles can see an individual's **co-occurrence** (who it is seen with). When a population **generalizes coordinates** for privacy, **Settings → General settings** decides which roles still see exact locations (Professionals and Administrators by default).
 

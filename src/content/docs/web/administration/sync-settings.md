@@ -10,7 +10,7 @@ quickRef:
   - "Sources (each off by default): file name (uses alias rules), IPTC caption/keywords, individual's folder (finlaunch only)"
   - "Corroboration threshold 30–100%, default 70%: model match with an attested individual at/above it = model-corroborated, else a suggestion (annotator only, not in the queue)"
   - "Confirm corroborated matches automatically: off by default. Auto-confirm threshold 50–100% (default 95%), Minimum catalog images (default 5)"
-  - "Histogram shows recent identification confidence with both thresholds (after the nightly drift analysis)"
+  - "Histogram shows recent identification confidence with the thresholds as dashed lines (after the nightly drift analysis)"
   - "Threshold changes apply to new identifications only; nothing already processed is revisited"
 ---
 
@@ -51,7 +51,9 @@ When an encounter lists the individuals present -- **attested** in finlaunch, Su
 
 ### Recent identification confidence
 
-A histogram of the model's identification confidence for this population over recent days, with dashed lines for the two thresholds below and the share of recent predictions that reach each. It appears after the nightly drift analysis has run for the population.
+A histogram of the model's identification confidence for this population over recent days, with a dashed line at the corroboration threshold and, when automatic confirmation is on, a second one at the auto-confirm threshold. Each threshold field below says what share of recent predictions reach it. The histogram appears after the nightly drift analysis has run for the population.
+
+![The Automatic identification settings: the auto-tagging switches above the Recent identification confidence histogram, with a dashed line at the corroboration threshold, and the Corroboration threshold field.](/screenshots/web/administration/adm-autoid-histogram.png)
 
 ### Corroboration threshold
 

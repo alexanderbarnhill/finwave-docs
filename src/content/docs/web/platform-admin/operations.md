@@ -43,6 +43,8 @@ quickRef:
 
 The Overview table shows each worker's status, queue depth, jobs in flight, jobs done and failed in the last hour, dead-letter count and last job. Filter it by status, and click a row to open the worker. If a second deployment shares the same queues, **Queue stats from** switches whose queue figures you see. Activity figures always come from this Hub's own job records.
 
+![The Worker Center overview listing background workers with status, queue depth, jobs in flight, jobs done and failed in the last hour, dead-letter count and last job.](/screenshots/web/platform-admin/pa-worker-center.png)
+
 ### One worker
 
 A worker's page shows its queue depth, jobs in flight, jobs done and failed in the last hour, average duration and last job. Below that are its command and results **Queues** (active, scheduled and dead-letter counts) and its **Recent jobs**.

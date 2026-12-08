@@ -72,6 +72,8 @@ Everything else (organization, predation event, observed behaviors, notes, cover
 
 Click **Submit Encounter**. A progress card shows the encounter being saved and then each photo uploading with its own progress bar. If your connection stalls, **Cancel upload** asks whether to keep the photos that already uploaded (as an encounter you can finish later) or discard the whole submission. When everything is in, the card shows **Submission complete!** and a **View Encounter** button.
 
+![The Submission Progress card: Encounter saved ticked, Files (6 of 12) with an overall bar, finished photos at 100%, two photos still uploading with their own bars, and Cancel upload.](/screenshots/web/getting-started/gs-submit-progress.png)
+
 ## 4. Watch the ML pipeline work
 
 After submission, finwave automatically pushes your images through three ML stages:

@@ -43,6 +43,8 @@ Click **New scan** on the workspace, or at the bottom of a population in the sid
 - **File types** (optional) -- type extensions such as `jpg` or `csv` and press Enter. Leave empty to include everything.
 - **Scan subdirectories recursively** -- on by default. Turn it off to index only the top level of each source.
 
+![The New scan drawer with a population, the name 2026 field season, one local folder as a source and the recursive option on.](/screenshots/desktop/discovery/desk-disc-new-scan-drawer.png)
+
 Click **Create and run scan**. The scan runs in the background; you can keep working, and its progress shows on the scan page and in the task center.
 
 ## Supported file types
@@ -78,6 +80,8 @@ After discovery, **What discovery found** has three expandable sections:
 - **Images** -- totals, how many have GPS and a date, the date range and cameras. Expand for a per-file table filtered by **All**, **Has GPS** or **No GPS**.
 - **Spreadsheets** -- each spreadsheet's columns (candidate columns highlighted), sample rows and any read errors.
 - **Folder patterns** -- each pattern's type, value, folder and confidence.
+
+![A scan page after discovery: stage strip, image totals with GPS and dates, spreadsheet and folder pattern sections, and the Generate manifest action.](/screenshots/desktop/discovery/desk-disc-scan-page.png)
 
 :::note
 Large collections (100,000+ images) can take a while to discover. Progress shows the current step, a count and the file being read.

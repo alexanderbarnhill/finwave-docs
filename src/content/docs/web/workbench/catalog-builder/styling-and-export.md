@@ -26,6 +26,8 @@ quickRef:
 
 Open the right panel (`tune` icon in the toolbar) and switch to **Styles** for per-graph appearance controls. Every change takes effect immediately on the canvas, can be undone, and is saved with the graph.
 
+![The Styles tab in the right panel: canvas background colour, node width, height, font size, border width and text max width sliders, fill, border, text and deceased colour pickers, next to the graph on the canvas.](/screenshots/web/workbench/wb-cb-styles-tab.png)
+
 ### Canvas
 
 - **Background** — colour picker for the canvas background. Used as the default background for non-transparent exports.

@@ -29,14 +29,16 @@ Open **Settings** from the sidebar footer. It has five sections:
 - **Storage connections** -- Azure Blob Storage accounts. See [Azure Blob Storage](/desktop/onboarding/azure-storage/).
 - **Appearance** -- **Dark** or **Light** theme, remembered on this machine.
 - **Version and updates** -- version, build, and automatic updates. See [Installation](/desktop/getting-started/installation/#updates).
-- **Privacy and diagnostics** -- anonymous diagnostics and **Send logs**. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
+- **Privacy and diagnostics** -- **Diagnostics (linked to your account)** and **Send logs**. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/).
 
 ## Account
 
-- **Signed in as** -- your name, with links to your finwave **Profile** and **Sign out**.
+- **Signed in as** -- your account's user name (on finwave this is usually your e-mail address), with links to your finwave **Profile** and **Sign out**.
 - **Server** -- the finwave server this build talks to. It is set when finlaunch is built and is not a user setting.
 - **Sync key** -- the key finlaunch uses to sync (see below).
-- **Organization** and **Populations** -- from your finwave memberships. They refresh on every launch; click **Refresh now** to update them immediately.
+- **Organization** and **Populations** -- the organization from your finwave membership, and the populations you chose at setup. They refresh on every launch (a population you leave is removed, one you join is added; ones you left out at setup stay out); click **Refresh now** to update them immediately.
+
+![finlaunch Settings, Account section: signed-in user, server, masked sync key with Valid status, organization and populations.](/screenshots/desktop/sync/desk-syncconf-settings-account.png)
 
 ## The sync key
 
@@ -44,11 +46,13 @@ finlaunch syncs with an API key that is scoped to syncing and belongs to your ac
 
 | Status | Meaning |
 |--------|---------|
-| **Valid** | You can sync |
+| **Valid** | You can sync. **Enter manually** and **Remove** are offered; **Re-provision** is not |
 | **Provisioning…** | finlaunch is fetching the key |
 | **Not provisioned** | No key yet. Click **Re-provision** |
 | **Invalid** | finwave rejected the key. Click **Re-provision** |
 | **Access denied** | finlaunch access is not enabled for your account. Request access; once it's approved, click **Re-provision** |
+
+**Re-provision** appears only when the key isn't valid and isn't being fetched.
 
 ![Sync key states: not provisioned, provisioning, valid, invalid and access denied, with Re-provision moving back to provisioning.](/diagrams/desktop/desk-syncconf-key-states.svg)
 
@@ -56,7 +60,7 @@ If finwave reports the key as revoked, finlaunch discards it and fetches a new o
 
 **Enter manually** is a fallback for when provisioning fails: paste a key and click **Validate and replace**. finlaunch checks it against finwave and ignores surrounding spaces; saving an empty value removes the key so a new one can be fetched.
 
-The workspace's **Connection** panel and the Sync page header also show the key's status.
+The workspace's **Connection** panel (**API key: Ready**) and the Sync page header (**API key ready**) also show the key's status. They call the same key the *API key*; it is the sync key described here.
 
 ## Parallel uploads
 

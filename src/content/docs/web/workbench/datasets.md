@@ -28,7 +28,7 @@ finwave administrators can share a training dataset -- a detector dataset or an 
 
 Sharing also gives you Workbench access, so you can use this page even if you are not a member of any population. In that case the Workbench opens without a population: the switcher at the top of the side menu shows **No population** and the menu lists Datasets (and any [annotation campaigns](/web/workbench/annotation-campaigns/) you are assigned to).
 
-<!-- screenshot: Workbench Datasets page with one shared dataset and the API key section -->
+![The Datasets page in a Workbench with no population: a dataset shared with you with its kind, access-until date and download count, marked No longer available, your downloads, and the Scripted downloads section with an example curl command and the last characters of your API key.](/screenshots/web/workbench/wb-datasets-page.png)
 
 ## Getting there
 

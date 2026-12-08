@@ -48,6 +48,8 @@ Some populations run exports without the approval workflow. In that case only **
 
 **New export** is a form with a summary panel beside it listing what is still missing.
 
+![The New export form with Data source Encounter metadata, Export mode, Date field and date range filled and a purpose entered; the Summary panel and the Requirements checklist on the right.](/screenshots/web/features/feat-export-new-form.png)
+
 ### Source and mode
 
 - **Data source** — **Encounter metadata** (one row per encounter) or **File metadata** (one row per photo)
@@ -103,7 +105,7 @@ Every request appears in the population administrators' **Review queue**. Admini
 - **Decline export** — optionally with a reason; the requester is told and sees the reason
 - **Reopen** — bring back a declined request (it returns to pending review and the requester is notified) or an expired one (the consent window starts again)
 
-Administrators receive an e-mail when a new request arrives, with a link that opens the decision page directly. Population experts receive the e-mail too, but only administrators can decide. Administrators don't see approve/decline on their own export requests.
+Population administrators receive an e-mail when a new request arrives, with a link that opens the decision page directly. Only administrators can decide. Administrators don't see approve/decline on their own export requests.
 
 ### 2. Contributor consent
 
@@ -118,7 +120,7 @@ Contributors respond from **Approvals for my data** or from the e-mail they rece
 
 Contributors can change their decision later (**Edit decision**, **Revoke approval**, **Re-approve**). A change applies to future re-runs; an export that has already finished keeps the decision it ran with.
 
-Contributors who haven't answered receive reminder e-mails. If the population sets an expiry, a request that stays open too long expires; an administrator can reopen it.
+Contributors who haven't answered receive reminder e-mails. If the population sets an expiry, the request drawer shows a **Respond by** date, and a request still open after that date expires; an administrator can reopen it, which starts the window again.
 
 ### Exports by administrators
 
@@ -148,11 +150,13 @@ From the list or drawer you can:
 - **Re-run export** — generate a fresh file with the same scope and the current approvals. Available for 30 days after the original export finished, a limited number of times.
 - **Cancel export** — while the request is open or has failed. This can't be undone.
 
+![My exports with a request drawer open: admin decision Approved, authors Partially approved, export status, the request and research context, and Cancel export and Start export buttons.](/screenshots/web/features/feat-export-my-exports.png)
+
 ## E-mails
 
 | E-mail | Sent to |
 |---|---|
-| New export request to review | Population administrators and experts |
+| New export request to review | Population administrators |
 | Request to approve your data | Contributors who need to approve, after an administrator approves |
 | Reminders | Administrators while review is pending; contributors while their answer is pending |
 | Export declined / reopened | The requester |
@@ -177,6 +181,8 @@ Open it from:
 - **Quick export** on an organization's page (members only) — encounters associated with that organization
 
 The drawer pre-fills the date range with your full submission window and previews how many encounters and images the export will contain. Click **Request export**; you get an e-mail when it is ready. Quick exports follow the same licence rules as every other export.
+
+An organization quick export includes only what you may export without asking anyone: your own encounters, public (CC0) encounters, and encounters private to your organizations. Other members' **Public (attribution required)** encounters are left out, because a quick export doesn't ask contributors for consent; request a regular export to include them. Population administrators get every encounter. The preview counts are taken before these rules, so the file can contain fewer encounters.
 
 ## Related
 

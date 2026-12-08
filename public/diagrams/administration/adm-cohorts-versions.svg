@@ -54,15 +54,15 @@
   <text class="caption" x="38" y="172">Versions</text>
   <rect class="node primary" x="180" y="184" width="264" height="52" rx="8"/>
   <text class="label primary-text" x="194" y="207">Version 3 · 7 cohorts</text>
-  <text class="sub" x="194" y="224">used by new analyses</text>
+  <text class="sub" x="194" y="224">frozen · used by new analyses</text>
   <rect class="node ok" x="374" y="199" width="56" height="22" rx="11"/>
   <text class="sub" x="402" y="214" text-anchor="middle" font-weight="600" fill="#166534">Active</text>
   <rect class="node neutral" x="180" y="254" width="264" height="52" rx="8"/>
   <text class="label" x="194" y="277">Version 2 · 6 cohorts</text>
-  <text class="sub" x="194" y="294">inactive</text>
+  <text class="sub" x="194" y="294">used by 1 analysis · frozen</text>
   <rect class="node neutral" x="180" y="324" width="264" height="52" rx="8"/>
   <text class="label" x="194" y="347">Version 1 · 5 cohorts</text>
-  <text class="sub" x="194" y="364">      Delete: inactive versions only</text>
+  <text class="sub" x="214" y="364">draft (unused): Edit draft or Delete</text>
   <path class="glyph" d="M194,354 h12 M198,354 v-2 h4 v2 M195.5,354 l1,11 h7 l1,-11"/>
   <path class="edge" d="M648,106 L648,136 L312,136 L312,182" marker-end="url(#arrow)"/>
   <text class="edge-label" x="480" y="132" text-anchor="middle">Create version</text>
@@ -83,7 +83,7 @@
   <text class="edge-label" x="484" y="272" text-anchor="middle">records</text>
 
   <!-- edit warning -->
-  <rect class="node warn" x="24" y="408" width="752" height="52" rx="8"/>
-  <text class="label" x="400" y="431" text-anchor="middle">Edit changes a version in place, for every analysis that recorded it</text>
-  <text class="sub" x="400" y="448" text-anchor="middle">To change cohorts that past analyses relied on, create a new version and activate it instead.</text>
+  <rect class="node primary" x="24" y="408" width="752" height="52" rx="8"/>
+  <text class="label primary-text" x="400" y="431" text-anchor="middle">A version that has been active or used by an analysis is frozen</text>
+  <text class="sub" x="400" y="448" text-anchor="middle">To change its cohorts, use New version from this: past analyses keep the version they ran with.</text>
 </svg>

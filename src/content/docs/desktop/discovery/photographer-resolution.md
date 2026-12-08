@@ -28,7 +28,7 @@ Discovery collects photographer names from EXIF and IPTC metadata, spreadsheets 
 
 Open the manifest page and choose the **Photographers** tab. It appears once the preview is ready and lists every name found in the whole manifest, with where it came from and how many encounters use it. The tab's badge shows how many names are still unmapped.
 
-Names that are not mapped hold back their encounters from sync: they start unticked in the review, and the rest of the manifest can still be approved. The approval checklist item **Every photographer maps to a finwave user** shows how many remain. Ticking such an encounter when approving doesn't make it sync: it stays Incomplete until the name is mapped. For every reason an encounter is held back, see [Manifest Editing](/desktop/discovery/manifest-editing/#the-approval-checklist).
+Names that are not mapped hold back their encounters from sync: they start unticked in the review, and the rest of the manifest can still be approved (the tab's intro says "Unresolved names block approval", but only those encounters are held back). The approval checklist item **Every photographer maps to a finwave user** shows how many remain. Ticking such an encounter when approving doesn't make it sync: it stays Incomplete until the name is mapped. For every reason an encounter is held back, see [Manifest Editing](/desktop/discovery/manifest-editing/#the-approval-checklist).
 
 ## Mapping a name
 
@@ -37,6 +37,8 @@ Click **Search users…** on a name to open its options:
 - **Map to an existing finwave user** -- search by name or email and pick the user. Users who are not yet members of the population are marked **Added to the population**; mapping one adds them as a novice.
 - **Or the same person as a photographer being created** -- reuse a new account you already set up for another spelling of the same name.
 - **Or create a new finwave user on sync** -- enter first name, last name and email, then click **Create on sync**. The account is created when the manifest syncs. When finlaunch fills in a provisional email, the user can change it later in their settings.
+
+![The Photographers tab listing names found in the data, with the options to map a name to a user or create one on sync.](/screenshots/desktop/discovery/desk-photog-tab.png)
 
 Use **Not a photographer** for names that are not people (for example a location picked up from a folder name). Encounters that only have that name are treated as having no photographer: they get the default photographer, or are held back if there is none.
 

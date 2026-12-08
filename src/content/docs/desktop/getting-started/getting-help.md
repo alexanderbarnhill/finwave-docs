@@ -35,6 +35,8 @@ In this guide you will learn:
 - **Build info** -- **Settings → Version and updates → Build** shows the exact build; the copy button puts it on the clipboard for a bug report.
 - **Manifest details** -- On a manifest page, **More actions** (⋮) offers **Send rules to finwave** and **Send preview to finwave**, which share the manifest's configuration or encounter list with the finwave team.
 
+![Settings, Privacy and diagnostics: the Send logs control with Last 24 hours selected and a note.](/screenshots/desktop/getting-started/desk-help-send-logs.png)
+
 Sending needs a valid sync key. See [Diagnostics and Support Data](/desktop/it-security/diagnostics/) for what each option contains.
 
 You can reach the team at [info@finwave.io](mailto:info@finwave.io). If finwave itself seems down, check the [status page](/status/).

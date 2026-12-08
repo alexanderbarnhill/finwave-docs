@@ -98,6 +98,8 @@ After running, you'll see, in the same active graph:
 - Each member node re-parented into its group, positioned hierarchically.
 - Living and "kept" deceased members visible; filtered deceased members remain on the canvas but are not inside any group.
 
+![The canvas after Auto-associate & split: individuals grouped into labelled Matriline T049, Matriline T046 and Matriline T137 containers, each laid out top-down by generation, with the deceased matriarch T049 kept as the root.](/screenshots/web/workbench/wb-cb-matrilines-result.png)
+
 You can still:
 
 - Click a group label to select the whole matriline.

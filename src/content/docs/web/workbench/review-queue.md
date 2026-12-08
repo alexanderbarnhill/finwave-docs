@@ -36,7 +36,7 @@ Common use cases include:
 
 Open it from **Workbench → Curate → Review tasks**. The badge on the menu entry shows how many tasks are not yet completed.
 
-<!-- screenshot: Review tasks table with status, progress and creator columns -->
+![The Review tasks list: a table of tasks with statuses Open, In Progress and Completed, progress bars of photos reviewed, the creator and the created date.](/screenshots/web/workbench/wb-rq-task-list.png)
 
 ## The task list
 
@@ -90,6 +90,8 @@ Each card shows the photo, the number of annotations on it, the individuals iden
 1. **Click the photo** to open it in the annotator and do the required work (labelling, verifying or correcting annotations).
 2. **Tick the checkbox** to mark the photo reviewed. The card records who reviewed it. Untick to mark it not reviewed.
 3. **Add notes** if needed: click **Notes** on the card, type, and click away to save. `Esc` cancels.
+
+![A review task open: description, status, creator, progress and assignees on the left; a grid of photo cards on the right, each with an annotation count, the identified individuals, a reviewed checkbox, a View Encounter link and Notes, with reviewed cards showing the reviewer's name.](/screenshots/web/workbench/wb-rq-working-task.png)
 
 The task's progress updates as photos are marked reviewed.
 

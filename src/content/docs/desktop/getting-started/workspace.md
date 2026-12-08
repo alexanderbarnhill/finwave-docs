@@ -41,7 +41,9 @@ The sidebar footer links to **Sync**, the **Activity log** and **Settings**. You
 - **Running now** -- work in progress, with progress bars.
 - **Recent activity** -- the latest entries from the [activity log](/desktop/it-security/audit-log/).
 - **Populations** -- for each population, how many encounters are synced, approved and ready to sync, or still in a draft manifest.
-- **Connection** -- the finwave server, the sync key status, the number of parallel uploads and the number of watched directories.
+- **Connection** -- the finwave server, the sync key status (labelled **API key**, e.g. **Ready**), the number of parallel uploads and the number of watched directories.
+
+![The finlaunch workspace: populations and scans in the sidebar, Needs your attention, Running now and Recent activity on the board, and population and connection panels on the right.](/screenshots/desktop/getting-started/desk-workspace-board.png)
 
 ## The top bar
 

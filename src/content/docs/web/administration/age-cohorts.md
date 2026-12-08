@@ -10,8 +10,8 @@ quickRef:
   - "Every version needs exactly one Unknown fallback — without it, animals with missing data drop out of compositions"
   - "New version: 3-step wizard — Start from (active version or scratch) → Cohorts → Review (note, Activate now)"
   - "Same-sex ranges with both bounds set must not overlap; use open-ended ranges or different sex groups for precedence"
-  - "Activate switches the set used by new composition and SNA runs. Active version can't be deleted"
-  - "Editing a version changes it in place — make a new version instead if past analyses used it"
+  - "Activate switches the set used by new composition and SNA runs"
+  - "A version that has been active or used by an analysis is frozen: use New version from this. Only unused drafts can be edited or deleted"
 ---
 
 ## What you'll learn
@@ -19,7 +19,7 @@ quickRef:
 - What age cohorts are and why every population defines its own
 - How to create a cohort version with the wizard, and how order works
 - Why every cohort set must include an "Unknown" fallback
-- How versions, activation and editing work
+- How versions, activation and freezing work
 - Where cohorts are applied
 
 ## What is an age cohort?
@@ -38,8 +38,10 @@ Open population administration → **Catalog › Individuals** and switch the to
 
 The page shows:
 
-- **Active version** -- the cohorts in use now (#, cohort label and key, sex, age in years, description), with **Edit**. If there is none: "No active age cohorts".
-- **Versions** -- every version with its short id (and an "Active" chip), number of cohorts, when and by whom it was created, and its note. Click a row to open it; the row menu has **Activate**, **Edit** and **Delete**.
+- **Active version** -- the cohorts in use now (#, cohort label and key, sex, age in years, description), with **New version from this**. If there is none: "No active age cohorts".
+- **Versions** -- every version with its short id (and an "Active" chip), number of cohorts, its **Use** ("Used by N analyses", "Pinned by a snapshot", "Frozen" or "Draft"; hover for the reason), when and by whom it was created, and its note. Click a row to open it: a draft opens for editing, a frozen version opens **New version from this**. The row menu has **Activate** (inactive versions), and **New version from this** for a frozen version or **Edit draft** and **Delete** for a draft.
+
+![The Age cohorts view of a population's Individuals page: the active version's cohorts in order with sex and age bounds, and a Versions list with the active version chipped Active.](/screenshots/web/administration/adm-cohorts-page.png)
 
 ## Cohort fields
 
@@ -99,13 +101,15 @@ Every version must include exactly one **Unknown** fallback. It catches individu
 ## Activating, editing and deleting
 
 - **Activate** (row menu) makes a version the set used by every new composition and social network analysis in the population. finwave asks you to confirm.
-- **Edit** opens the same wizard on an existing version and saves your changes **to that version** (**Save changes** or **Save and activate**). The active version can be edited too.
-- **Delete** removes an inactive version after confirmation. The active version can't be deleted -- activate another first.
+- A version is **frozen** once it has been active (even if another version is active now), an analysis has used it, or a comparison snapshot pins it. A frozen version can't be edited or deleted.
+- **New version from this** opens the wizard on the **Cohorts** step, pre-filled with the frozen version's cohorts, and saves them as a new version. **Activate this version now** is on when you start from the active version. Past analyses keep the version they ran with.
+- **Edit draft** opens the wizard on a draft (a version that was never active and nothing uses) and saves your changes to that version (**Save changes** or **Save and activate**).
+- **Delete** removes a draft after confirmation. This cannot be undone.
 
-![The three-step wizard creates a cohort version; one version is active, inactive ones can be activated or deleted, and analyses record the version they used, so edits in place change their meaning.](/diagrams/administration/adm-cohorts-versions.svg)
+![The three-step wizard creates a cohort version; one version is active, analyses record the version they used, and versions that have been active or used are frozen, so changes go into a new version made from them.](/diagrams/administration/adm-cohorts-versions.svg)
 
-:::tip[Keep analyses reproducible]
-Analyses record which cohort version they used. Editing a version changes what that version means for every analysis that used it. To change cohorts that past analyses relied on, create a new version instead and activate it.
+:::tip[Analyses stay reproducible]
+Analyses record which cohort version they used, and that version is frozen from then on, so re-opening an old analysis shows the cohorts it really ran with. To change cohorts, create a new version and activate it.
 :::
 
 ## Where cohorts are applied

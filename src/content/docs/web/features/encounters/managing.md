@@ -27,6 +27,8 @@ Click **Manage** in the encounter's top bar (on phones, the floating tune button
 
 The drawer has three sections: **Administration**, **Maintenance**, and a **Danger zone**. Actions you aren't allowed to run are disabled. While a job runs, the drawer's footer says what is in progress.
 
+![The Manage encounter drawer: Administration (Merge into another encounter, Archival status, Visibility & licence, Switch population), Maintenance actions with Run buttons, and the Danger zone with Delete encounter.](/screenshots/web/features/feat-enc-manage-drawer.png)
+
 ## Administration
 
 ### Merge into another encounter

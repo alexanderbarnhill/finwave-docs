@@ -33,6 +33,8 @@ Header actions:
 - **Sources & rules** -- the data sources, the source trust order, identifier verification and identifier alias rules. See [Sources and rules](#sources-and-rules).
 - **More actions** (⋮) -- switch between versions; **Regenerate preview** (drafts) or **Revert to draft** (approved); **Copy rules as JSON**, **Send rules to finwave**, **Copy preview as JSON**, **Send preview to finwave**; **Export manifest file**; **Delete manifest**.
 
+![The manifest page with header actions, the Before you approve checklist, the manifest summary and the Encounters tab.](/screenshots/desktop/discovery/desk-manedit-manifest-page.png)
+
 When a manifest is first opened, finlaunch builds a **preview** of its encounters. Progress shows on the Encounters tab and in the task center.
 
 ## The approval checklist
@@ -149,9 +151,11 @@ The **Sources & rules** drawer shows:
 
 When the checklist is ready, click **Approve**. **Review before approving** lists every encounter:
 
-- Encounters that are [held back](#why-an-encounter-is-held-back) (missing a date, location or photographer, or with an organization conflict) start unticked; ready encounters are ticked.
+- Encounters that are [held back](#why-an-encounter-is-held-back) (missing a date or location, with no photographer or an unmapped photographer name, or with an organization conflict) start unticked; ready encounters are ticked.
 - **Select all**, **Only ready** and **Include flagged** change the selection; filter by **All**, **Ready** or **Flagged**.
 - Select an encounter to see thumbnails, its fields and their sources, and **Include in sync** or **Hold back from sync**. **Fix fields in the encounter editor** opens the editor.
+
+![Review before approving: ready encounters ticked, flagged ones held back, details of the selected encounter, and the Approve button with the encounter count.](/screenshots/desktop/discovery/desk-manedit-review-before-approving.png)
 
 The footer shows how many encounters will sync and how many are held back. Click **Approve vN with N encounters**. finlaunch approves the version, prepares the encounters for sync and marks the ticked ones to sync. Nothing is uploaded at this point. When it finishes you are back on the manifest page, with a shortcut to **Go to Sync**.
 

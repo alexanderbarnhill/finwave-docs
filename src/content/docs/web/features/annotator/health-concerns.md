@@ -60,6 +60,8 @@ The drawer has two parts.
 
 The Health tab shows the concerns documented on the photo on screen, grouped by individual, with a count of active ones in the tab header. Each concern shows its status, severity, type and body region, subject, notes, who reported it, and a strip of evidence photos. Clicking an evidence photo from another encounter opens that encounter on that photo.
 
+![The annotator Health tab on a photo with no concerns of its own ("1 concern elsewhere in this encounter") and Add Concern, followed by Open concerns from other encounters with Record follow-up buttons.](/screenshots/web/features/feat-ann-health-tab.png)
+
 Each concern has a **History** button showing its timeline: the original report, every follow-up, and every status change, with who made it and when.
 
 If another photo in the encounter has concerns but this one doesn't, the tab says so ("No health concerns on this photo yet (N concerns elsewhere in this encounter)").

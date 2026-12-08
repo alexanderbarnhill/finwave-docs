@@ -29,6 +29,8 @@ quickRef:
 
 The toolbar is split into two rows: a **status row** (graph name, undo/redo, save, lock) and a **menu row** (Build, Layout, Associations, Delete selected, Graph, plus quick actions on the right).
 
+![The Catalog Builder toolbar: the status row with the graph name, undo, redo, save, the green saved cloud icon and the lock indicator, and below it the menu row with Build, Layout, Associations, Delete selected and Graph menus plus quick-action icons.](/screenshots/web/workbench/wb-cb-toolbar.png)
+
 ### Status row
 
 - **Graph name** — click to rename (only available once the graph has been saved at least once; before that the tooltip says *"Save first to rename"*). An "(unsaved)" tag appears next to the name until the first save. A small `edit` icon next to the name reminds you it's clickable. Press `Enter` or the check button to save the new name.
@@ -137,6 +139,8 @@ Below the search box, filter chips dim every node that doesn't match (filters co
 - **YOB ≥** / **YOB ≤** — birth-year range
 
 While a filter is active, a *"N / total match"* count and a **Clear** button appear. Close the overlay with its close button.
+
+![The Find overlay above the canvas with the Female filter on: female individuals stay bright, the rest are dimmed, and a 7 / 13 match count and Clear button appear.](/screenshots/web/workbench/wb-cb-find.png)
 
 ## Tracing a path between two nodes
 

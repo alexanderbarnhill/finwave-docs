@@ -83,4 +83,4 @@ Above the layer list sits a read-only **Study Area** panel ("View only"):
 - **Convex hull** (marked "auto") -- an outline computed from the population's located sightings, with its area in km². It needs at least three sightings with real coordinates.
 - **Overlay layers** -- a toggle per management-area layer, so you can compare your areas with the study area.
 
-![The Management Areas section on a population's administration page, listing two layers (DFO PFMAs and Internal Study Areas) with their area counts and per-layer toggles.](/screenshots/web/management-areas/01-layer-list.png)
+![The Management Area Layers page: a Study Area panel with the drawn boundary, the convex hull and overlay toggles, above two layers, DFO areas and Internal study areas, with their area and encounter counts and Active and Show on encounter map toggles.](/screenshots/web/administration/adm-ma-layer-list.png)

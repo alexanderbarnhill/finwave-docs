@@ -7,7 +7,7 @@ quickRef:
   - "Add from the left 'Add to graph' palette: drag an individual onto the canvas or click it. Right-click canvas → Add individual opens the palette"
   - "Palette search: identifier, nickname, or alt ID. Individuals already on the graph are flagged but can still be added"
   - "Build → Add individual manually… for deceased animals not in finwave (ID/name, sex, birth year). Added as deceased (†), not linked to a record"
-  - "Inspector is read-only for finwave individuals (identity, sex, alt IDs, notes) — edit those on the profile or in population administration"
+  - "Inspector for finwave individuals: only birth/death year are editable (Demographics pencil); identity, sex, alt IDs and notes are edited on the profile or in population administration"
   - "Birth and death year: pencil in the Inspector's Demographics. Saved to the individual's record everywhere, not just the graph"
   - "A death year marks the node deceased: † prefix, deceased styling, birth–death range on the label (e.g. T012 (♀, 2010–2019))"
   - "Lock position via right-click → Lock position. Layout commands skip locked nodes; you can still drag manually"
@@ -33,6 +33,8 @@ To add an individual:
 
 - **Drag** it onto the canvas — the node lands where you drop it, or
 - **Click** it — the node is added to the canvas.
+
+![The Add to graph palette: a searchable list of the population's individuals with nicknames and alternate IDs; individuals already on the graph are greyed out and hovering one shows Already on graph (drag/click to add anyway).](/screenshots/web/workbench/wb-cb-palette.png)
 
 An individual that's already on the graph is flagged as a duplicate (*"Already on graph"*), but you can still add it again if you want a second node.
 
@@ -60,13 +62,15 @@ Select a node and the right panel's **Inspector** tab shows its details.
 
 ### Individuals linked to finwave
 
-For an individual added from the palette, the Inspector is a read-only summary of the individual's record:
+For an individual added from the palette, the Inspector summarises the individual's record. Only birth and death year can be edited here (the pencil in **Demographics**):
 
 - **Identity** — the identifier (with a copy button) and any alternate IDs.
-- **Demographics** — sex, birth year, death year, and status (*Alive* / *Deceased*).
+- **Demographics** — sex, birth year, death year, and status (*Alive* / *Deceased*), with a pencil to edit the years.
 - **Notes** — the individual's notes, if any.
 - **Profile image** — see [Profile Images](/web/workbench/catalog-builder/profile-images/#choosing-the-image-for-one-node).
 - Links to **Open individual profile** and **Edit in population administration** (both open in a new tab).
+
+![The Inspector for a linked individual, L41: identifier with a copy button, demographics with sex, birth year and status Deceased, the profile-image section, and links to Open individual profile and Edit in population administration.](/screenshots/web/workbench/wb-cb-inspector-node.png)
 
 Identity, sex, alternate IDs and notes are edited on the individual's profile or in population administration — not in the builder.
 

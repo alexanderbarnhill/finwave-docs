@@ -38,7 +38,11 @@ The Administrator role gives full control over every population, user and settin
 
 ## The Overview
 
-Open **Administration**. The **Overview** lists every platform tool in groups. The same list appears in the rail on the left of each tool, under a **Platform tools** back link. The rail entry for **Problem Reports** shows how many reports are new.
+Open **Administration**. The **Overview** lists every platform tool in groups. The rail on the left shows the same grouped list under the **Platform Administration** scope switcher, and stays in place when you open a simple tool (such as User Management, Populations or Datasets). The rail entry for **Problem Reports** shows how many reports are new.
+
+Tools with sections of their own -- **ML Center**, **System Settings**, **Usage Metrics**, **Worker Center**, **Problem Reports**, **finlaunch** and **Developer Tools** -- replace the rail with their own sections, under a **← Platform tools** back link that returns to the Overview.
+
+![The platform administration Overview listing the tools in groups, with the same groups in the rail on the left.](/screenshots/web/platform-admin/pa-admin-overview.png)
 
 ### People & Organizations
 

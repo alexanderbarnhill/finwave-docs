@@ -47,7 +47,9 @@ Shared datasets appear in the recipient's **Workbench → Datasets** under "Shar
 
 ## Auditing
 
-Each dataset's detail page lists everyone with access: user, status (Active, Inactive or Revoked), who granted it and when, number of downloads and last download, with **Revoke access** in the row menu.
+Each dataset's detail page lists everyone with access: user, status (Active, Inactive or Revoked), who granted it and when, number of downloads and last download, with **Revoke access** in the row menu. **Active** means downloads work right now. **Inactive** means they are refused: the grant has expired, the person has no valid API key, or the Datasets API is switched off or not granted to them.
+
+![A dataset's detail page: its summary and versions, the access list with the user, status, grant, downloads and last download, and the download history showing when, who, how, what and from which IP address.](/screenshots/web/administration/adm-dsapi-dataset-detail.png)
 
 **Download history** records every download from 25 November 2026 onwards -- when, who, how ("Download in finwave", "Copied link", "API key" or "Administrator"), what was downloaded, and from which IP address -- and can be filtered by person.
 
@@ -98,8 +100,8 @@ Success (`200 OK`):
 }
 ```
 
-- For a single-file export, `downloadUrl` is the link to fetch.
-- For a **manifest export** (identification datasets and registered training data), `downloadUrl` is empty and `manifestJson` holds the manifest, in which each item carries its own pre-signed `Url`.
+- For a single-file export (older zip exports), `downloadUrl` is the link to fetch and `manifestJson` is `null`.
+- For a **manifest export**, `manifestJson` holds the manifest, in which each item carries its own pre-signed `Url`. For identification datasets and registered training data `downloadUrl` is empty. For detector datasets `downloadUrl` still links to the raw manifest file (without item links), so read `manifestJson` whenever it is present.
 
 Error responses:
 
@@ -109,7 +111,7 @@ Error responses:
 | `403` | Key valid but missing the `dataset:download` scope, *or* no grant on this dataset |
 | `404` | Dataset version doesn't exist, *or* the requested format hasn't been exported yet |
 | `410` | Grant has expired, *or* the dataset was unregistered or deleted after it was shared (`DATASET_UNAVAILABLE`) |
-| `503` | Datasets API access is restricted and you have no access to it |
+| `503` | The Datasets API is switched off, or your account does not have the Datasets API feature |
 
 ### `GET /api/datasets-api/{versionId}/manifest` — metadata only
 

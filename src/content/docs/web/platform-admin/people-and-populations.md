@@ -51,6 +51,8 @@ The drawer footer has the actions:
 - **Deactivate** / **Activate.** Deactivating asks for confirmation. The user can't sign in until an administrator activates the account again. This option isn't offered for unclaimed accounts.
 - **Delete.** Removes the user and their account. This cannot be undone, and it asks for confirmation.
 
+![User Management with a user's drawer open, showing account status, activity, population memberships and the Change role, Deactivate and Delete actions.](/screenshots/web/platform-admin/pa-user-drawer.png)
+
 :::caution
 Changing someone's system role to **Administrator** gives them every platform tool described in this section. See [Platform administration overview](/web/platform-admin/#who-has-access).
 :::
@@ -67,10 +69,12 @@ The list has a tab per status, each with a count: **All**, **New**, **In Review*
 
 ### Reviewing an application
 
-The application drawer shows what the applicant submitted: the species, the study area or requested location, the institutional affiliation, the research context, and the expected size and users. Two parts help with the decision:
+The application drawer shows what the applicant submitted, each section only when it was filled in: **Applicant**, **Usage Reason**, **Institutional Affiliation** (with its default licence and permits), **Request Details** (dataset size, photo and animal counts, years of data, existing catalog, expected growth and users), the study area or requested location, **Other Organizations** and the **Applicant's Message**. Below them are any **Reviewer Comments**, the **Admin Notes** and the **Status History**; the actions (**Acknowledge**, **Approve**, **Reject**, **Re-open**) depend on the status. Two parts help with the decision:
 
 - **Study area and overlaps.** A map of the requested area or location with any existing populations it overlaps. If nothing overlaps, the drawer says so. Check this before approving so you don't create a duplicate of an existing population.
 - **Admin Notes.** Internal notes for other platform administrators. The applicant doesn't see them.
+
+![A population application drawer with the applicant, the usage reason, the requested study area on a map with the existing population it overlaps, the applicant's message and admin notes.](/screenshots/web/platform-admin/pa-application-drawer.png)
 
 ### Moving an application through review
 

@@ -64,6 +64,8 @@ The buttons in the top bar depend on your relationship to the organization:
 | A member | **Quick export** (when you have a current population) and a menu with **Leave organization** |
 | An administrator | **Settings**, plus a **Complete profile** link when profile fields are missing |
 
+![An organization profile as seen by one of its administrators: logo, banner, verified badges, description and mission in the left rail; the Populations tab with role chips; and Settings, Quick export and the overflow menu in the top bar.](/screenshots/web/features/feat-org-profile.png)
+
 ## Registering an organization
 
 Any signed-in user can register an organization. Click **Create organization** in the directory (the welcome page links here too). The **Register a new organization** drawer has five sections.

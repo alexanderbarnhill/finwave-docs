@@ -66,6 +66,8 @@ When you confirm your email address, finwave opens a **welcome page** (`/welcome
 - **Submit your first encounter** — goes straight to **Submit Data**.
 - **Find your organization** — browse the organization directory or create one for your team.
 
+![The welcome page: Take the welcome tour, Read the docs, Submit your first encounter and Find your organization cards, with Skip — go to my dashboard at the bottom.](/screenshots/web/getting-started/gs-welcome-page.png)
+
 You can skip the tour at any step and replay it later from the user menu → **Take a tour**.
 
 ## What's next?

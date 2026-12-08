@@ -54,6 +54,8 @@ After a successful draw, the label panel opens at the top of the **Annotate** ta
 - **Category** — chips for the population's enabled categories. Starts as the category you last picked, if the population still has it enabled, otherwise the population's first enabled category
 - **Identifier** — type to search individuals by identifier or alternate ID
 
+![A newly drawn box (dashed, with handles) around a dorsal fin, with the label panel open at the top of the Annotate tab (Side, Category chips, Identifier, Cancel and Save) and the Crop preview showing the outlined fin.](/screenshots/web/features/feat-ann-manual-label.png)
+
 Click **Save** (or press Enter) to commit. **Cancel**, **Esc**, or **Ctrl/Cmd+Z** discards the new box.
 
 ### Registering a new individual

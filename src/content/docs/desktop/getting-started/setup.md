@@ -9,7 +9,7 @@ quickRef:
   - "finlaunch access is switched on per account by a finwave admin. Request it in the app; you get an email when it's decided"
   - "While a request is pending you can close finlaunch; it opens straight into the workspace once access is granted"
   - "Only populations you're a member of are listed. Join more from the web app"
-  - "Memberships refresh on every launch, or with Settings → Account → Refresh now"
+  - "Memberships refresh on every launch or with Settings → Account → Refresh now; your setup choice is kept (left populations drop, newly joined ones are added)"
   - "finlaunch keeps its own long-lived session on this device; signing in elsewhere doesn't sign it out"
 ---
 
@@ -39,6 +39,8 @@ finlaunch access is switched on per account. If your account doesn't have it yet
 1. Optionally add a message for the admins, for example which archive you want to import and roughly how large it is.
 2. Click **Request access**.
 
+![The finlaunch access request screen with a message for the administrators and the Request access button.](/screenshots/desktop/getting-started/desk-setup-request-access.png)
+
 A finwave administrator reviews the request. While it is pending, finlaunch shows **Your request is under review** and checks for a decision every minute; click **Check again** to check right away. You get an email when it is decided, and you can close finlaunch in the meantime: once access is granted, it opens straight into setup or the workspace.
 
 If the request isn't approved, finlaunch shows the reason (if one was given). You can add context and **Submit a new request**.
@@ -51,6 +53,8 @@ When access is granted, finlaunch is issued a sync key for your account automati
 
 finlaunch lists the populations your account is a member of. Select the ones you will sync to and click **Continue with N populations**. Each population gets its own section in the sidebar, with its scans and manifests underneath.
 
+![finlaunch setup screen listing three populations, two selected, with the Continue with 2 populations button.](/screenshots/desktop/getting-started/desk-setup-choose-populations.png)
+
 If a population is missing, join it (or ask its administrator to add you) in the web app. If you aren't a member of any population yet, you can continue and join one later.
 
 ## Step 4: Done
@@ -59,7 +63,7 @@ The **You're set up** screen lists your populations. Click **Open workspace** to
 
 ## Later launches
 
-finlaunch remembers your session and opens straight into the workspace. On each launch it refreshes your organization and population memberships from finwave, so the sidebar follows the populations your account currently belongs to. To refresh without restarting, open **Settings → Account** and click **Refresh now**.
+finlaunch remembers your session and opens straight into the workspace. On each launch it refreshes your organization and population memberships from finwave. The populations you chose at setup are kept: one you are no longer a member of is removed, and one you joined since the last refresh is added. A population you left out at setup stays out. To refresh without restarting, open **Settings → Account** and click **Refresh now**.
 
 To sign out, use the avatar menu in the top-right corner or **Settings → Account → Sign out**. Signing out closes the local database; your scans and manifests stay on the machine for the next sign-in.
 

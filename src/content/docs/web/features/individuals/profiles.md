@@ -5,7 +5,7 @@ sidebar:
   order: 2
 quickRef:
   - "URL: /individuals/{id}. Tabs and filters are in the URL (?view=, ?panel=, ?year=), so links open the same view"
-  - "Layout: record rail (left), Photos / Timeline / Map tabs (centre), inspector panels Health / Co-occurrence / External (right)"
+  - "Layout: record rail (left), Photos / Timeline / Map tabs (centre), inspector panels Health and Co-occurrence, plus External when there are external sightings (right)"
   - "Opens on Photos: one row per body part, a tile per side; '+N' means more photos of that view"
   - "One year filter in the top bar drives the timeline, map and co-occurrence; clicking a bar in the Sightings chart sets it too"
   - "Previous / next buttons in the top bar step through the population's individuals"
@@ -43,7 +43,7 @@ The profile uses the record layout shared with the encounter page:
 - **Top bar** — a back link to **Individuals**, previous / next buttons that step through the population's individuals, the year filter, **Edit details**, **Manage**, and a button to show or hide the inspector.
 - **Record rail** (left) — who this is and the key facts.
 - **Main area** (centre) — the **Photos**, **Timeline** and **Map** tabs.
-- **Inspector** (right) — the **Health**, **Co-occurrence** and **External** panels.
+- **Inspector** (right) — the **Health** and **Co-occurrence** panels, and an **External** panel when the individual has external sightings.
 
 <!-- screenshot: Individual profile showing the record rail, the Photos tab and the inspector -->
 
@@ -154,11 +154,11 @@ If you can't change the individual, the drawer says so.
 | Edit details | Administrator or Professional |
 | Mark as reviewed | Administrator |
 | Mark or clear missing | Population setting (default Administrator and Professional) |
-| Move to another population | Expert, Professional or Administrator; only populations you administer are offered as destinations |
+| Move to another population | Administrator or Professional; the destinations offered are the other populations you belong to |
 | Merge | Administrator or Professional |
 | Remove a profile photo, set a profile image from search | Administrator or Professional |
 | Manage health concerns | Population setting (default Administrator and Professional) |
-| See co-occurrence | Population setting |
+| See co-occurrence | Population setting (default every role) |
 | Edit catalog relationships | Catalog Builder access — see [Catalog Builder](/web/workbench/catalog-builder/) |
 
 ## Related

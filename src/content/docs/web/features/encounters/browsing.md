@@ -33,7 +33,7 @@ A single toolbar sits at the top of the page:
 
 The list loads more encounters automatically as you scroll; there are no page buttons. When the list is sorted by date, encounters are grouped under month headings that show each month's full count, even before all of that month's encounters have loaded. (If months are too sparse to fill a row, the headings are left out.)
 
-<!-- screenshot: Encounters page showing the toolbar and month-grouped encounter cards -->
+![The Encounters page: List View / Map View, Sort by Date with the result count and the filter button, month headings with encounter counts, image cards with animal pills, and the filter drawer open on the right.](/screenshots/web/features/feat-enc-browse-grid.png)
 
 ## Encounter cards
 
@@ -124,6 +124,8 @@ An encounter page has four parts:
   - **Animals** — who labelled the encounter (each contributor's share of confirmed annotations; automatic labelling is credited to "finwave"), the animals identified in it with their evidence tier, and active health concerns with their evidence photos. Use the focus button on an animal to show only its photos in the gallery.
   - **Notes** — encounter notes, plus analyst notes for those allowed to see them.
   - **Comments** — the encounter's discussion thread. See [Comments](/web/features/comments/).
+
+![An encounter page: the top bar with previous/next, Edit details and Manage; the record rail; the photo gallery with its annotation filter, search, Add and Manage; and the inspector on the Animals tab.](/screenshots/web/features/feat-enc-browse-encounter-page.png)
 
 Opening an encounter, including from an e-mail or notification link, switches your active population to the encounter's population.
 

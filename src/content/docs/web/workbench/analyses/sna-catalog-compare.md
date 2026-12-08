@@ -61,12 +61,7 @@ The SNA's kinship overlay uses the **active catalog version** at the moment you 
 
 When the kinship overlay is active, the **Result view** toggle gains a **Kinship check** view. Its **Catalog vs. SNA** report (headed with the catalog version it used) compares each catalog kinship pair against the SNA's community partition and reports per-type recovery:
 
-```
-mother-of   9 / 11 in same community     [▸ 2 mismatches]
-father-of   3 / 4  in same community     [▸ 1 mismatch]
-sibling-of  14 / 18 in same community    [▸ 4 mismatches]
-mate-of     6 / 7  in same community     [▸ 1 mismatch]
-```
+![The Kinship check view: the Catalog vs. SNA report lists, per relationship type (mother of, father of, sibling, mate), how many catalog kin pairs fall in the same SNA community; above it, Show known kinship is on with 12 relationships from the catalog and the kinship edge legend.](/screenshots/web/workbench/an-kinship-check.png)
 
 Each row counts how many pairs of that type land in the *same* SNA community. Click the mismatch counter to expand the offenders — animal A in community 2, animal B in community 5 (animals are shown by the first characters of their internal ID). These are the rows worth investigating: either the catalog claim is incorrect, or the SNA has insufficient data to recover the structure, or the algorithm's choice of communities is genuinely capturing a finer split than the kinship category.
 
