@@ -34,7 +34,7 @@ Other tiers are handled elsewhere:
 - **Attested** records (reported by the contributor, no box yet) need someone to find the animal and draw a box. Work on them in the [annotator](/web/features/annotator/overview/).
 - **Model-suggested** identifications (a box, but nothing corroborating it) are reviewed in the annotator as part of normal encounter review.
 
-Identifications that meet the population's automatic-confirmation rules never reach the queue; see [Automatic confirmation](#automatic-confirmation) below.
+Identifications that meet the population's automatic-confirmation rules are confirmed without review and don't stay in the queue; see [Automatic confirmation](#automatic-confirmation) below.
 
 ![Diagram: attested and model-suggested identifications are handled in the annotator; model-corroborated ones are confirmed automatically when the population's rules are met, otherwise they enter the confirmation queue.](/diagrams/features/feat-cq-tier-routing.svg)
 
@@ -99,11 +99,14 @@ Neither Disputed nor Unverifiable identifications produce image crops. Only Conf
 
 A population can let finwave confirm Model-corroborated identifications without review. An identification is confirmed automatically only when all of these hold:
 
-- automatic promotion is turned on for the population
-- the model's confidence is at or above the population's auto-confirm threshold
-- the individual already has at least the population's minimum number of reference images
+- automatic confirmation is turned on for the population
+- the match's confidence, and the model's own confidence for that fin, are at or above the population's auto-confirm threshold
+- the individual already has at least the population's minimum number of catalog images
+- the model's box for the fin has been saved and the model named this individual for it
 
-These settings are managed by population administrators; see [Sync & Identification Settings](/web/administration/sync-settings/).
+finwave checks these when the match is made and again when the model's box is saved, so a qualifying match is confirmed as soon as both are saved and doesn't stay in the queue. An automatic confirmation does the same as **Confirm**: the box is confirmed and the crop and profile image are created.
+
+These settings are managed by population administrators; see [Automatic Identification](/web/administration/sync-settings/#which-matches-are-confirmed-automatically).
 
 ## Related
 

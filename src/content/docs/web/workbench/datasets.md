@@ -9,7 +9,7 @@ quickRef:
   - "The share e-mail links straight here and highlights the new dataset"
   - "Table: dataset (and version), kind (Detector / Identification), access until, download button"
   - "Download = one click, or pick a format when several are offered. ⋮ menu copies a short-lived download link per format"
-  - "Expired or withdrawn shares show 'No longer available'"
+  - "Row states: Export pending (no download built yet), Access expired (share ended), No longer available (dataset deleted or withdrawn)"
   - "Scripted downloads: X-API-KEY header on GET /api/datasets-api/<id>?format=<Format> returns a short-lived URL"
   - "Show a new key replaces your current key — scripts using the old one stop working. The full key is shown once"
   - "Your downloads lists every download: when, which dataset and format, and how (in finwave, copied link, API key, by an administrator)"
@@ -54,7 +54,13 @@ Click **Download**. If the dataset is offered in more than one format (for examp
 
 To download somewhere else -- for example on a training machine -- open the row's **⋮** menu and choose **Copy ... download link** for the format you want. The link works for a limited time; the confirmation tells you until when.
 
-When a share has expired, been revoked, or the dataset has no downloadable format, the row shows **No longer available**.
+When a dataset can't be downloaded, the row says why:
+
+| State | Meaning |
+|---|---|
+| **Export pending** | The dataset version is shared with you, but no download has been built yet. It appears once an administrator exports it. |
+| **Access expired** | Your share has passed its access-until date. |
+| **No longer available** | The dataset has been deleted or withdrawn. |
 
 ## Scripted downloads
 

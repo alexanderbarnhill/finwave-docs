@@ -1,6 +1,6 @@
 ---
 title: "Automatic Identification"
-description: "Auto-tagging from file names and metadata, corroboration and auto-confirm thresholds for model matches"
+description: "Auto-tagging from file names and metadata, corroboration and auto-confirm thresholds for model matches, and the image size sent to the models"
 sidebar:
   order: 6
 quickRef:
@@ -10,8 +10,10 @@ quickRef:
   - "Sources (each off by default): file name (uses alias rules), IPTC caption/keywords, individual's folder (finlaunch only)"
   - "Corroboration threshold 30–100%, default 70%: model match with an attested individual at/above it = model-corroborated, else a suggestion (annotator only, not in the queue)"
   - "Confirm corroborated matches automatically: off by default. Auto-confirm threshold 50–100% (default 95%), Minimum catalog images (default 5)"
+  - "Auto-confirm needs the match and the model's own confidence at/above the threshold, enough catalog images, and the model's saved box naming that individual"
   - "Histogram shows recent identification confidence with the thresholds as dashed lines (after the nightly drift analysis)"
   - "Threshold changes apply to new identifications only; nothing already processed is revisited"
+  - "Image size sent to the models: Original (default), 1024, 1536, 2048, 3072 or Custom 512–8192 px; Compare with the original samples 2% by default (0–25%)"
 ---
 
 ## What you'll learn
@@ -19,6 +21,7 @@ quickRef:
 - The two ways a photo can get an individual without anyone reviewing it
 - What each setting does and its default
 - How to choose thresholds
+- How to choose the image size sent to the models, and what it costs
 
 ## Where to find these settings
 
@@ -75,6 +78,20 @@ When a match is confirmed automatically:
 2. The photo is cropped into the individual's catalog images, and can become its profile image.
 3. A Confirmed revision is recorded for the model, so automatic confirmations count in the [ML Center](/web/ml-center/overview/) metrics.
 
+This is the same as pressing **Confirm** in the confirmation queue: the box is confirmed, and the crop and profile image are created.
+
+#### Which matches are confirmed automatically
+
+A corroborated match is confirmed automatically only when all of these hold:
+
+- **Confirm corroborated matches automatically** is on for the population.
+- The match's confidence is at or above the **auto-confirm threshold**.
+- The model's own confidence for that fin (its first choice) is also at or above the threshold. When only one individual is attested, the match's confidence can reach 100% even if the model was unsure, so both are checked.
+- The individual has at least **Minimum catalog images**.
+- The model's box for the fin has been saved, and the model named this individual for it. If the match picked a different attested individual than the model's first choice, a person decides.
+
+The match and the model's box are saved separately, usually a few moments apart. finwave checks the rules when the match is made and again when the box is saved, so a match is confirmed as soon as both are there. Matches that don't meet every rule wait in the [confirmation queue](/web/features/confirmation-queue/).
+
 :::tip[Start conservative]
 Leave automatic confirmation off for new populations, or keep the threshold at 95% or higher. Use the histogram and the [ML Center](/web/ml-center/overview/) to judge how the model performs before lowering it.
 :::
@@ -84,6 +101,49 @@ An incorrect automatic confirmation places a wrong image in an individual's cata
 :::
 
 All threshold changes apply to identifications made afterwards. Suggestions and corroborations already recorded, and matches already waiting in the queue, stay as they are.
+
+:::note[Re-checking matches already in the queue]
+A population administrator can have finwave re-check the model-corroborated matches made since a given date against the current rules. There is no button for this in the app yet: it is an API request, `POST /api/populations/<population id>/confirmation-queue/auto-promotion/reevaluate?since=<date>`, made while signed in. By default it is a dry run that only reports what would happen to each match; add `&dryRun=false` to confirm the ones that qualify.
+:::
+
+## Image sent to the models
+
+The inference runners download each photo to detect and identify animals. By default they get the full original. You can send them a smaller image instead: it downloads and runs faster, at some cost to the fin quality check.
+
+Boxes are stored as fractions of the photo, so they land in the same place on the original whichever image the runner saw. Crops, profile images and everything you see in finwave still come from the stored photo.
+
+![Which image the runner gets: if the size is Original, or the photo's longest edge is not larger than the chosen size, the runner gets the original; otherwise it gets a reduced copy (2048 px reuses a copy finwave already stores, other sizes are made once). A sample of reduced photos is also run on the original, only to compare the answers in the running estimate. On any error the original is sent.](/diagrams/administration/adm-autoid-image-size.svg)
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Image size** | Original | Longest edge of the image the runner gets when the original is larger: **Original**, **1024**, **1536**, **2048**, **3072** or **Custom** (512 to 8192 px). Smaller photos are always sent as they are. 2048 px reuses the copy finwave already stores; other sizes are made once per photo and kept |
+| **Compare with the original** | 2% | Share of the photos sent at a reduced size that are also run on the original, only to compare the two answers. The extra run is never stored as a detection or identification and nobody reviews it, but it costs one more runner job per sampled photo. 0 turns it off; at most 25%. Available when a size other than Original is chosen |
+
+The size applies to photos sent for inference after the change. Results already stored are not rerun. If the reduced image can't be made or found, the original is sent.
+
+### Running estimate
+
+The **Running estimate** row covers the last 30 days: how many photos were sent at a reduced size, and how much data the runners downloaded compared with sending every original. For the sampled photos it shows:
+
+| Figure | Meaning |
+|---|---|
+| **Download saved** | Share of bytes the runners didn't download, compared with sending every original |
+| **Compared with the original** | Sampled photos whose run on the original has come back |
+| **Fins also found** | Of the detections on the original, the share also found on the reduced image |
+| **Same individual** | Paired detections where both runs named the same individual first |
+| **In the original's top 5** | Paired detections where the reduced image's individual is among the original's top 5 |
+| **Rejected (reduced / original)** | Detections the fin quality check rejected in each run |
+
+### Choosing a size
+
+In a December 2026 test at 2048 px, compared with the originals:
+
+- detection was unchanged;
+- identification differed by no more than re-encoding the same image does;
+- runners downloaded about 5.7 times less data and processed each photo about 1.7 times faster;
+- but the fin quality check rejected 3 to 7% more fins that were in fact identifiable.
+
+A rejected fin is not identified automatically. If your photographers' originals are much larger than 2048 px and download or runner time matters, 2048 px is a reasonable choice. Keep **Compare with the original** on, and watch **Fins also found**, **Same individual** and **Rejected** in the running estimate, and the [confirmation queue](/web/features/confirmation-queue/). Sizes below 2048 px were not part of the test.
 
 ## Related
 

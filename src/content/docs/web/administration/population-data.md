@@ -7,6 +7,7 @@ quickRef:
   - "Population Data (Analysis & ML): Behavior/Prey distribution, Behavior/Prey by assigner, Catalog export, Export requests"
   - "Data views share filters (period, individuals present, assigners, role) and export CSV, JSON or a printable PDF report"
   - "Export full catalog: encounters, individuals, original photos + annotations, a re-importable data file, Darwin Core occurrences. E-mailed when ready"
+  - "Exported photos are the full-size JPEG: the upload itself, or the upright working copy for HEIC, PNG, TIFF, raw or rotated uploads"
   - "Export requests: every request is reviewed by population administrators first, then contributors whose photos need consent are asked"
   - "Reminder interval 1–90 days (default 7); Stop reminders after 1–365 (default 30); Expire requests after 0–365 (0 = never)"
   - "Training data (finwave Pro): identification (re-ID) crops labelled by individual, as a downloadable manifest"
@@ -47,7 +48,7 @@ Filters are shared between the four views: **Period** (dates or a **Quick period
 
 - **Encounters** -- every encounter with its date, location, photographer and photo records.
 - **Individuals** -- every individual with its profile images, relationships and the encounters it was identified in.
-- **Original photos** -- with their annotations.
+- **Original photos** -- with their annotations. Each is the full-size image: the upload itself for upright JPEGs, and the upright JPEG working copy for HEIC, PNG, TIFF, camera raw or rotated JPEG uploads (see [How your photos are stored](/web/features/encounters/creating/#how-your-photos-are-stored)).
 - **Re-importable data file** -- one structured file that finwave (or your own tools) can read back in.
 - **Darwin Core occurrences** -- a standard occurrence sheet for GBIF, OBIS and other biodiversity portals.
 

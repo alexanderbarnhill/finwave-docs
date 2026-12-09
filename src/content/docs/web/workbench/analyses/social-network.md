@@ -115,7 +115,7 @@ Click a finished job in the job list to show its result (see [Running Analyses](
 ### Toolbar
 
 - **Result view** -- **Graph**, **Mixing matrix** (when the run has cohort data) and **Kinship check** (when Show known kinship is on).
-- **Style** -- Reset styling; **Layout** (Force-directed, Degree-centered, Spring, Circle, Grid); labels and label colours; node colour, size and opacity, or **Color by community**; edge colour, width and opacity; background colour or a transparent background.
+- **Style** -- Reset styling; **Layout** (Force-directed, Degree-centered, Spring, Circle, Grid); labels and label colours; node colour, size and opacity, **Color by community**, or **Color by age cohort** (only when the run used an age cohort version; the two options exclude each other, and with both off nodes use the single node colour); edge colour, width and opacity; background colour or a transparent background.
 - **Compare** -- open the [side-by-side catalog comparison](/web/workbench/analyses/sna-catalog-compare/#side-by-side-compare-view).
 - **Fit graph to view** -- recenter on the full graph.
 - **Export** -- save the graph as **PNG** or **SVG**. Exports have no background.

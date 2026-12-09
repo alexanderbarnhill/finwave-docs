@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 316" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- finwave docs diagram kit: copy this file, keep <defs> and the card, replace the content group. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="315" rx="12"/>
+  <text class="caption" x="24" y="30">which image the inference runner gets</text>
+
+  <rect class="node neutral" x="24" y="92" width="150" height="64" rx="8"/>
+  <text class="label" x="99" y="120" text-anchor="middle">Photo</text>
+  <text class="sub" x="99" y="140" text-anchor="middle">sent for inference</text>
+
+  <rect class="node neutral" x="214" y="88" width="200" height="72" rx="8"/>
+  <text class="label" x="314" y="118" text-anchor="middle">Longest edge larger</text>
+  <text class="label" x="314" y="138" text-anchor="middle">than the image size?</text>
+  <text class="sub" x="314" y="182" text-anchor="middle">on any error, the original is sent</text>
+
+  <rect class="node ok" x="470" y="40" width="306" height="64" rx="8"/>
+  <text class="label" x="623" y="68" text-anchor="middle">Runner gets the original</text>
+  <text class="sub" x="623" y="88" text-anchor="middle">set to Original, or the photo is already small</text>
+
+  <rect class="node primary" x="470" y="136" width="306" height="64" rx="8"/>
+  <text class="label primary-text" x="623" y="164" text-anchor="middle">Runner gets a reduced copy</text>
+  <text class="sub" x="623" y="184" text-anchor="middle">2048 px reuses a stored copy; others made once</text>
+
+  <rect class="node warn" x="470" y="232" width="306" height="64" rx="8"/>
+  <text class="label" x="623" y="260" text-anchor="middle">A sample also runs on the original</text>
+  <text class="sub" x="623" y="280" text-anchor="middle">default 2%, only compared, never stored</text>
+
+  <rect class="node neutral" x="214" y="232" width="200" height="64" rx="8"/>
+  <text class="label" x="314" y="260" text-anchor="middle">Running estimate</text>
+  <text class="sub" x="314" y="280" text-anchor="middle">data saved, agreement rates</text>
+
+  <path class="edge" d="M174,124 H206" marker-end="url(#arrow)"/>
+  <path class="edge" d="M414,110 H440 V72 H462" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="426" y="102" text-anchor="middle">no</text>
+  <path class="edge" d="M414,138 H440 V168 H462" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="424" y="156" text-anchor="middle">yes</text>
+  <path class="edge async" d="M623,200 V224" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M470,264 H422" marker-end="url(#arrow)"/>
+</svg>

@@ -39,7 +39,7 @@ Once approved, you become the population's first administrator and can configure
 
 ## Joining a population
 
-Open the **populations page** (`/populations`) from the population switcher → **Browse all populations**. Every population you are allowed to see is listed as a card with its banner, species, region and numbers of individuals, photos, encounters and contributors. Use the search box (name, species or region) and the species, region and joining filters to narrow the list.
+Open the **populations page** (`/populations`) from the population switcher → **Browse all populations**. Every population you are allowed to see is listed as a card with its banner, species, region and numbers of individuals, photos, encounters and contributors. Use the search box (name, species or region) and the species, region and joining filters to narrow the list. If there is nothing to list, the page says **No populations yet** and offers **Create a new population**; if the list can't be loaded, it says so and offers **Try again**.
 
 ### Card badges and buttons
 
@@ -87,7 +87,7 @@ A population can name **stewards** — the organizations responsible for it — 
 
 Population administrators manage the population from **Administration** in the user menu. The left-hand menu is grouped by task: **Catalog** (individuals, review animals, review tasks, profile analysis), **Data Sources** (catalog onboarding, finlaunch, sighting intelligence), **Maintenance** (caption integrity, deleted encounters), **Analysis & ML** (analysis, population data, ML Center, training data), **Community** (members, requests, news), **Public Page**, and **Configuration** (settings, relationships). Some items need finwave Pro. See [Population Settings](/web/administration/population-settings/).
 
-If you open administration for a population you don't administer, finwave explains your current role and offers to switch population or request administrator access.
+If you open administration for a population you don't administer (for example from a shared link), you see **You don't administer** *population name* with your role in that population, and two buttons: **Switch population** and **Request administrator access**. You can still browse the population's individuals and encounters from the main navigation.
 
 ## How populations connect to the rest of finwave
 

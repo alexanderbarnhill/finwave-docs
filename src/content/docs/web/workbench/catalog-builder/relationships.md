@@ -53,7 +53,7 @@ Your cursor is now bound to the node as the source of an edge — click any othe
 
 ### Bulk layout from identifiers
 
-[Auto-Associate & Split](/web/workbench/catalog-builder/auto-associate-and-split/) groups individuals into matrilines from identifier patterns (like `T049` → `T049A` → `T049A2`). It arranges and groups the nodes but does **not** add mother-of or sibling-of edges to the saved graph — draw those with one of the two methods above.
+[Auto-Associate & Split](/web/workbench/catalog-builder/auto-associate-and-split/) groups individuals into matrilines from identifier patterns (like `T049` → `T049A` → `T049A2`). It also adds the mother-of and sibling-of relationships it infers as [presumed](#presumed-relationships) (dashed) edges, which you accept or delete one by one.
 
 ## What gets stored when you draw an edge
 
@@ -114,6 +114,8 @@ Press **Apply** to commit; **Cancel** to discard.
 ## Presumed relationships
 
 Published ID catalogs often draw an uncertain relationship — a presumed but unconfirmed mother, for example — as a dashed line. Turn on **Presumed / uncertain** for the edge in the Inspector and press **Apply** to do the same. The edge keeps its type (a presumed `mother-of` still has its arrowhead and the Mother colour); only the line style changes. Turn the toggle off to draw it solid again.
+
+Relationships added by [Auto-Associate & Split](/web/workbench/catalog-builder/auto-associate-and-split/#inferred-relationships) start as presumed. Switching the toggle off is how you accept one.
 
 ## Multiple edges between the same pair
 

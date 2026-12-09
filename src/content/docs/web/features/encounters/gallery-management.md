@@ -52,7 +52,7 @@ Click **Add** (or **Add images** on an empty gallery) to open the **Add Images**
 
 Photos upload straight to storage, a few at a time, with a progress bar per file and overall. You can keep working on the encounter: closing the drawer does not cancel the upload, and a strip above the gallery keeps showing progress. Failed files show the reason with a **Retry** button (the strip offers **Retry** for all failures at once, and **Details** reopens the drawer). When everything has settled, choose **Add more** or **Done**.
 
-New photos are processed by the ML pipeline like any other upload.
+New photos are processed by the ML pipeline like any other upload, and stored exactly as uploaded -- see [How your photos are stored](/web/features/encounters/creating/#how-your-photos-are-stored).
 
 ## Selection mode
 

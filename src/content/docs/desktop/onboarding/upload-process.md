@@ -33,7 +33,7 @@ For images on a local or external drive:
 
 1. **Create upload sessions** -- finlaunch asks finwave for an upload session for each image (file name and size), up to 50 files per request. finwave returns a short-lived upload link to its cloud storage for each one.
 2. **Upload** -- finlaunch uploads each file directly to finwave's storage with that link. The timeout scales with file size (60 seconds plus about 10 seconds per MB, up to 10 minutes).
-3. **Commit** -- finlaunch commits the uploaded files. finwave verifies them, saves them to the encounter, creates resized versions and queues analysis.
+3. **Commit** -- finlaunch commits the uploaded files. finwave verifies them, saves them to the encounter exactly as uploaded, creates resized versions and queues analysis. See [How your photos are stored](/web/features/encounters/creating/#how-your-photos-are-stored).
 
 Before each upload, finlaunch checks that the file is still where discovery found it. A moved or renamed file is skipped and reported; the rest of the encounter still uploads.
 

@@ -12,6 +12,7 @@ quickRef:
   - "Pre-cropped photos: ID from the file name (a trailing _left/_r etc. is stripped) or a filename → ID mapping CSV"
   - "Full-scene photos: a detector finds animals; confirm single-animal crops in a grid, multi-animal photos go to a review task"
   - "Each attached photo becomes that slot's profile image, replacing an existing one. Unknown IDs are not attached"
+  - "Previous imports → open an unfinished import → Resume import (draft, detection running) or Resume: confirm crops"
 ---
 
 ## What you'll learn
@@ -106,6 +107,8 @@ If your existing profile images are better than the catalog photos, onboard into
 ## Previous imports
 
 **Previous imports** lists your imports with source (tagged "full-scene" where relevant), slot, status, attached photos (and failures) and date. Open one to see its counts and failure list. You can **Delete draft** on a draft import and **Archive** a completed one.
+
+An unfinished import can be picked up where it stopped: **Resume import** on a draft, or on a full-scene import whose detection is still running, and **Resume: confirm crops** on a full-scene import that is awaiting confirmation (it reloads the crop grid). Closing the page mid-import doesn't lose the detected crops.
 
 ## Related
 

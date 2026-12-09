@@ -37,6 +37,8 @@ The toolbar's save indicator (the cloud icon to the right of the Save button) is
 
 ![State diagram of the save indicator: changes move the graph from saved to pending; autosave after 30 seconds of inactivity, a manual save, Apply or a delete return it to saved; a failed save shows error and a server-side version change shows conflict, resolved by reloading.](/diagrams/workbench/wb-cb-save-states.svg)
 
+Opening a saved graph shows `cloud_done`. Opening or viewing a graph is not a change: if you don't edit it, it stays **saved** and nothing is autosaved.
+
 A small loader appears in the toolbar during the save itself. When a save fails or conflicts, a bar also appears at the bottom of the builder with the reason, a **Retry** button (for errors), and a dismiss button.
 
 ## Autosave
