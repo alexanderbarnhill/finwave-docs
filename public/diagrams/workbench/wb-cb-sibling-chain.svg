@@ -24,19 +24,25 @@
   </defs>
   <rect class="card" x="0.5" y="0.5" width="799" height="295" rx="12"/>
   <rect class="group" style="stroke:#16a34a" x="24" y="24" width="368" height="248" rx="10"/>
-  <text class="caption" x="38" y="44">chain (what finwave computes, then discards)</text>
-  <path d="M208,96 V124 H108 V160 M208,124 V160 M208,124 H308 V160" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+  <text class="caption" x="38" y="44">chain in birth order (what finwave adds)</text>
+  <path class="edge async" d="M208,96 V124 H108 V156" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M208,124 V156" marker-end="url(#arrow)"/>
+  <path class="edge async" d="M208,124 H308 V156" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="258" y="114">presumed mother-of</text>
   <rect class="node neutral" x="164" y="64" width="88" height="32" rx="8"/>
   <text class="label" x="208" y="85" text-anchor="middle">Mother</text>
   <rect class="node neutral" x="84" y="160" width="48" height="32" rx="8"/>
   <text class="label" x="108" y="181" text-anchor="middle">A</text>
+  <text class="sub" x="108" y="210" text-anchor="middle">born 2010</text>
   <rect class="node neutral" x="184" y="160" width="48" height="32" rx="8"/>
   <text class="label" x="208" y="181" text-anchor="middle">B</text>
+  <text class="sub" x="208" y="210" text-anchor="middle">born 2014</text>
   <rect class="node neutral" x="284" y="160" width="48" height="32" rx="8"/>
   <text class="label" x="308" y="181" text-anchor="middle">C</text>
-  <path d="M132,176 H184 M232,176 H284" stroke="#1f6fe6" stroke-width="2.5"/>
-  <text class="label primary-text" x="208" y="236" text-anchor="middle">2 sibling pairs</text>
-  <text class="sub" x="208" y="254" text-anchor="middle">A–B, B–C · not drawn or saved</text>
+  <text class="sub" x="308" y="210" text-anchor="middle">born 2019</text>
+  <path d="M132,176 H184 M232,176 H284" stroke="#1f6fe6" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text class="label primary-text" x="208" y="240" text-anchor="middle">2 presumed sibling edges</text>
+  <text class="sub" x="208" y="258" text-anchor="middle">A–B and B–C, dashed until you accept them</text>
 
   <g opacity="0.75">
   <rect class="group" x="408" y="24" width="368" height="248" rx="10"/>

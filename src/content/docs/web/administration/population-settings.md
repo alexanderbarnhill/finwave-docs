@@ -5,9 +5,9 @@ sidebar:
   order: 1
 quickRef:
   - "Population administration is for population administrators (and platform admins). Opens on an Overview with Needs attention + Recent activity"
-  - "Rail groups: Catalog · Data Sources · Maintenance · Analysis & ML · Community · Public Page · Configuration"
+  - "Rail groups: Catalog, Data Sources, Maintenance, Analysis & ML, Community, Public Page, Configuration"
   - "Pro-locked (lock + upgrade prompt): Review Tasks, Analysis, Population Graphs, News, Public Page, Highlights, Training data"
-  - "Settings groups: General · Annotation · Vocabularies · Automation · ML · Danger Zone"
+  - "Settings groups: General, Annotation, Vocabularies, Automation, ML, Danger Zone"
   - "Details: display/species name, abbreviation, In preparation, Members Only, Require Join Request, identifier sort prefix order"
   - "General settings (autosave): primary hero image category/side, deleted-encounter retention (default 30 days, max 365), location privacy"
   - "Permissions: role × action matrix (annotate, health concerns, image info, encounters, suggest animals, original download…). Saves per checkbox"
@@ -22,7 +22,7 @@ quickRef:
 
 ## Population administration
 
-Open population administration from the administration area's scope switcher (or a population's admin link). Only the population's administrators -- and platform administrators -- can open it; anyone else sees a message explaining they don't administer the population, with an option to request access.
+Open population administration from the administration area's scope switcher (or a population's admin link). Only the population's administrators -- and platform administrators -- can open it; anyone else sees **You don't administer** *population name*, with their role and the options **Switch population** and **Request administrator access**.
 
 It opens on an **Overview**: facts about the population, a **Needs attention** list (animals to review, membership requests, deleted encounters, caption-integrity issues) and **Recent activity** from the last seven days (new encounters, comments, finished analyses, new members). Every item links to the page where you act on it.
 
@@ -115,7 +115,7 @@ Workbench tools have their own matrix: see [Workbench Access](/web/administratio
 
 ### Automation and ML
 
-- **Automatic identification** -- auto-tagging from file names and metadata, and model matching and auto-confirm thresholds. See [Automatic Identification](/web/administration/sync-settings/).
+- **Automatic identification** -- auto-tagging from file names and metadata, model matching and auto-confirm thresholds, and the image size sent to the models. See [Automatic Identification](/web/administration/sync-settings/).
 - **ML settings** -- the **Metric sample threshold** behind the ML Center's Preliminary chip, and co-occurrence fusion (on/off, artifact, weights). See [ML Center Overview](/web/ml-center/overview/).
 
 ### Danger Zone

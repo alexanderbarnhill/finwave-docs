@@ -13,7 +13,7 @@ quickRef:
   - "Tiers only promote upward. To 'demote' you delete and recreate at the correct tier"
   - "Same animal can have multiple tiers per encounter (e.g. Attested + Confirmed) — they merge on promotion"
   - "Confirmation queue (Workbench) lists ModelCorroborated items only"
-  - "Pill icons: Confirmed = verified check, Model-corroborated = sparkle, Attested = person outline; model-suggested records get no pill"
+  - "Pill icons: Confirmed = verified check, Model-corroborated = sparkle, Attested = person outline; model-suggested = light bulb (encounter inspector only)"
 ---
 
 ## What you'll learn
@@ -113,9 +113,10 @@ Animal pills on encounter cards, and the animal list in the encounter page's ins
 |---|---|---|
 | 3 | **Confirmed** | verified check mark (a check in a circle in the encounter page's inspector) |
 | 2 | **Model-corroborated** | sparkle |
+| 1 | **Model-suggested** | light bulb (encounter page's inspector only) |
 | 0 | **Attested** | person outline |
 
-**Model-suggested** (tier 1) identifications get no pill: they are left out of encounter cards and the inspector's animal list, because they are only candidates. You review them box by box in the annotator.
+**Model-suggested** (tier 1) identifications get no pill on encounter cards, because they are only candidates. In the encounter page's inspector, an individual that has a model suggestion but no model-corroborated or confirmed identification is marked with a light bulb. You review suggestions box by box in the annotator.
 
 ![An encounter card with animal pills: confirmed pills with a verified check, J38 and K20 with a sparkle (model-corroborated) and L87 with a person outline (attested); the tooltip on J38 reads "Model corroborated: ML prediction agrees with an attested record, awaiting human review".](/screenshots/web/core-concepts/cc-evidence-tier-pills.png)
 
@@ -125,5 +126,5 @@ When you filter the Encounters page by an individual, that individual's pill is 
 
 - [Confirmation Queue](/web/features/confirmation-queue/) -- reviewing and confirming identifications
 - [Annotations](/web/core-concepts/annotations/) -- how bounding boxes and identifications work
-- [Sync & Identification Settings](/web/administration/sync-settings/) -- configuring auto-confirm thresholds
+- [Automatic Identification](/web/administration/sync-settings/) -- configuring auto-confirm thresholds
 - [Individuals](/web/core-concepts/individuals/) -- individual profiles and sighting history

@@ -247,6 +247,19 @@ If your population has auto-tagging turned on, a photo whose file name or IPTC c
 
 When the card shows **Submission complete!**, click **View Encounter** to open the encounter page. If finalizing fails, you can still view the encounter. Images may take a few moments to finish processing -- the pipeline runs in the background and results appear as they become available. You can follow the analysis status from the encounter list and review results in the [annotator](/web/features/annotator/overview/).
 
+## How your photos are stored
+
+finwave keeps every photo exactly as you uploaded it. What else it stores depends on the file:
+
+| You upload | finwave keeps |
+|---|---|
+| A JPEG that is already upright (most camera and phone photos) | The file itself, byte for byte, with all its metadata. It is also the full-size image you see in finwave. |
+| A JPEG with a rotation tag, a HEIC/HEIF, PNG, WebP or TIFF file, a camera raw file (such as CR2 or NEF, which keep their own extension), or a JPEG with extra data such as a motion photo | The untouched upload, plus an upright JPEG working copy (quality 92) that finwave shows, annotates and identifies. |
+
+From the full-size image finwave also makes smaller copies for display and for the models: the 2048 px copy (JPEG quality 80) and smaller previews and thumbnails (quality 86). Fin crops are saved at quality 92.
+
+The [catalog export](/web/administration/population-data/#catalog-export) contains the full-size image: your upload itself for upright JPEGs, and the upright working copy for other files.
+
 ## Related
 
 - [Encounters](/web/core-concepts/encounters/) -- what encounters represent in finwave
