@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="399" rx="12"/>
+  <rect class="node primary" x="24" y="96" width="120" height="150" rx="8"/>
+  <text class="label primary-text" x="84" y="160" text-anchor="middle">Full scene</text>
+  <text class="label primary-text" x="84" y="178" text-anchor="middle">image</text>
+  <text class="sub" x="84" y="198" text-anchor="middle">the only shared</text>
+  <text class="sub" x="84" y="214" text-anchor="middle">input</text>
+  <text class="caption" x="176" y="30">ONE CHAIN PER ENABLED CATEGORY</text>
+  <text class="caption" x="664" y="30">ANNOTATIONS</text>
+  <text class="sub" x="176" y="56">Dorsal fin (primary)</text>
+  <path class="edge" d="M144,171 C160,171 160,90 174,90" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="176" y="64" width="140" height="52" rx="8"/>
+  <text class="label" x="246" y="86" text-anchor="middle">Detector</text>
+  <text class="sub" x="246" y="104" text-anchor="middle">dorsal fin boxes</text>
+  <path class="edge" d="M316,90 L330,90" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="332" y="64" width="140" height="52" rx="8"/>
+  <text class="label" x="402" y="86" text-anchor="middle">Checks</text>
+  <text class="sub" x="402" y="104" text-anchor="middle">validity, side</text>
+  <path class="edge" d="M472,90 L486,90" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="488" y="64" width="140" height="52" rx="8"/>
+  <text class="label" x="558" y="86" text-anchor="middle">Identifier</text>
+  <text class="sub" x="558" y="104" text-anchor="middle">dorsal fin ID</text>
+  <path class="edge" d="M628,90 L642,90" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="664" y="64" width="112" height="52" rx="8"/>
+  <text class="label primary-text" x="720" y="86" text-anchor="middle">Annotations</text>
+  <text class="sub" x="720" y="104" text-anchor="middle">category, side, ID</text>
+  <text class="sub" x="176" y="152">Eye patch</text>
+  <path class="edge" d="M144,171 C160,171 160,186 174,186" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="176" y="160" width="140" height="52" rx="8"/>
+  <text class="label" x="246" y="182" text-anchor="middle">Detector</text>
+  <text class="sub" x="246" y="200" text-anchor="middle">eye patch boxes</text>
+  <path class="edge" d="M316,186 L330,186" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="332" y="160" width="140" height="52" rx="8"/>
+  <text class="label" x="402" y="182" text-anchor="middle">Checks</text>
+  <text class="sub" x="402" y="200" text-anchor="middle">validity, side</text>
+  <path class="edge" d="M472,186 L486,186" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="488" y="160" width="140" height="52" rx="8"/>
+  <text class="label" x="558" y="182" text-anchor="middle">Identifier</text>
+  <text class="sub" x="558" y="200" text-anchor="middle">eye patch ID</text>
+  <path class="edge" d="M628,186 L642,186" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="664" y="160" width="112" height="52" rx="8"/>
+  <text class="label primary-text" x="720" y="182" text-anchor="middle">Annotations</text>
+  <text class="sub" x="720" y="200" text-anchor="middle">category, side, ID</text>
+  <text class="sub" x="176" y="248">Head</text>
+  <path class="edge" d="M144,171 C160,171 160,282 174,282" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="176" y="256" width="452" height="52" rx="8"/>
+  <text class="label" x="402" y="278" text-anchor="middle">No detector in its slot</text>
+  <text class="sub" x="402" y="296" text-anchor="middle">nothing automatic: this category is annotated by hand</text>
+  <rect class="node warn" x="664" y="256" width="112" height="52" rx="8"/>
+  <text class="label" x="720" y="286" text-anchor="middle">By hand</text>
+  <path class="edge" d="M628,282 L662,282" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="24" y="324" width="752" height="56" rx="8"/>
+  <text class="label" x="400" y="348" text-anchor="middle">Each step runs the model in its slot: the population's own, else the system default</text>
+  <text class="sub" x="400" y="366" text-anchor="middle">identifiers come from the population only · an empty check is skipped · an empty identifier leaves boxes unidentified</text>
+</svg>
