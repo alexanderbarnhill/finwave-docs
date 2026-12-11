@@ -112,19 +112,20 @@ A population administrator can open a version as soon as it is uploaded, but can
 
 ### Deploy is disabled (platform administrators)
 
-In **ML Center → Deployed**, the Deploy button's tooltip says why:
+In **ML Center → Models**, open the model's **Versions** tab. The Deploy button's tooltip says why:
 
 - "Release this version in its review first" or "Waiting for the population's administrators to approve it": only an approved version can be deployed.
 - In the deploy drawer, a runner can't be chosen when it is offline, hasn't been heard from in 7 days, or, for a model stored in a population's own region, isn't approved for that region. Propose it for the region under **Inference workers**, then wait for a population administrator of the region to [approve it](/web/ml-center/runner-regions/).
+- "This version can't be deployed" with "has no annotation category": every model needs the [annotation category](/web/core-concepts/annotation-categories-and-pipelines/) it works on. Set it in the model's **Settings** tab, or run **Assign annotation categories** from the **Maintenance** menu.
 - A newly enrolled runner isn't listed until it is [admitted](/web/platform-admin/ml-center/#admitting-a-runner).
 
 ### Deployed, but a runner doesn't load it
 
-In the deployment's runner table:
+In the model's **Runners** tab:
 
 - **Waiting for owner**: the runner's owner asks before hosting. They accept or decline in [Settings › My runners](/web/getting-started/account-settings/#my-runners).
 - **Declined** or **Withdrawn**: the owner said no; their note is in the status tooltip.
-- **Accepted** but never **Loaded**: check that the runner is live, under **Inference workers**.
+- **Accepted** but never **Loaded**: check that the runner is live, under **Inference workers**. The **Needs you** strip on Models lists deployments no runner has loaded after 15 minutes, and owners who haven't answered for 2 days.
 
 Runners older than 1.1.0 can't unload models: after an end, a withdrawal or a rollback they keep the old model until they update.
 

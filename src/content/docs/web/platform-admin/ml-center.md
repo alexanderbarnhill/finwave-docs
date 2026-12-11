@@ -4,12 +4,12 @@ description: "Managing models, training, inference pipelines, fusion, drift, pub
 sidebar:
   order: 4
 quickRef:
-  - "Rail: Overview; Models (Models, Deployed); Training (Training, Recipes); Inference (Pipeline runs, Performance, Usage, Pipelines, Fusion, Inference workers); Monitoring (Drift, Reports)"
+  - "Rail: Overview; Models; Training (Training, Recipes); Inference (Pipeline runs, Performance, Usage, Pipelines, Fusion, Inference workers); Monitoring (Drift, Reports)"
   - "A training run uploads a model version; nothing reaches a runner until a platform admin deploys an approved version"
-  - "Deployed: the bubble counts versions waiting for the platform check. Check → Release (to the population, or system-wide) or Discard with a note"
+  - "Models: 'Needs you' strip on top; one row per model; click for Versions, Runners, Usage and metrics, Settings. Check → Release (population or system-wide) or Discard with a note"
   - "Released to a population: its admins approve or reject in their ML Center › Model review. System-wide: the release approves it. Scope decides, not model type"
   - "Deploy (approved only): choose who it serves and which admitted runners; owners on Ask must accept. Active deployments: End, Roll back"
-  - "Revoke approval takes a deployed version off the runners. Register N as versions tracks models that predate version tracking"
+  - "One current model per population, annotation category and model type (a slot); deploying fills it. A version without a category can't be deployed"
   - "Inference workers: Live = heartbeat within 5 min; alert after 15 min. New runners are Pending until you Admit them; Suspend empties a runner's manifest"
   - "Regional models go only to runners approved for the region: propose with a basis; a population admin of that region approves, for 12 months"
   - "Test Endpoint and Detect Outputs need a live runner hosting the model; they fail at once if none does"
@@ -35,8 +35,7 @@ Open **Administration → ML Center**. The rail groups the sections:
 | Group | Section | What it is for |
 | --- | --- | --- |
 | | **Overview** | What needs attention, what's running, inference at a glance |
-| Models | **Models** | The registry of inference models, system-wide and per population |
-| Models | **Deployed** | Uploaded model versions, their review, active deployments and what the runners serve |
+| Models | **Models** | Every model with its versions, review, deployments, runners, usage and settings |
 | Training | **Training** | Training runs, their stages, sweeps and metrics |
 | Training | **Recipes** | A builder for training commands |
 | Inference | **Pipeline runs** | Every inference pipeline run, with results and timings |
@@ -68,10 +67,10 @@ Click an item to open the section that deals with it.
 
 A trained model gets to the inference runners in steps. Uploading a model doesn't put it on any runner.
 
-1. **Upload.** A training run's register stage uploads the new version through finwave and records it. Only platform administrators are told: an in-app notification, and a count on **Deployed** in the rail. The population's run page shows "Uploaded, being checked by the platform team".
+1. **Upload.** A training run's register stage uploads the new version through finwave and records it. Only platform administrators are told: an in-app notification, and a count on **Models** in the rail. The population's run page shows "Uploaded, being checked by the platform team".
 2. **Platform check.** A platform administrator opens the version's review and checks it against the deployed model. They **Release** it or **Discard** it with a note (see [Checking a version](#checking-a-version)).
 3. **Population review.** A version released to its population goes to that population's administrators. They get an e-mail and an in-app notification, and approve or reject it with a note in their own ML Center, [Model review](/web/ml-center/model-review/). A version released system-wide is approved by the release.
-4. **Deploy.** A platform administrator deploys the approved version: who it serves and which runners host it (see [Deploying a version](#deploying-a-version)).
+4. **Deploy.** A platform administrator deploys the approved version: who it serves and which runners host it. It becomes the current model of its [slot](#model-slots) (see [Deploying a version](#deploying-a-version)).
 5. **Runner owners.** Each runner's owner has a hosting policy. With **Auto-accept** the runner loads the model within about a minute. With **Ask** the owner accepts or declines in [Settings › My runners](/web/getting-started/account-settings/#my-runners) first.
 
 The scope chosen at release is the only thing that decides who approves a version. A population's detector, side classifier or quality model goes through population review exactly like its identifier. A model of a population that keeps its data in its own region is stored in that region and goes only to runners [approved for the region](#region-approvals).
@@ -86,70 +85,55 @@ API keys can upload a model version but can't release, approve or deploy one, ac
 
 ## Models
 
-The model registry has two groups: **System-Wide Models**, which run across all populations, and **Population-Specific Models**. Turn on **Show inactive** to include inactive models.
+**Models** lists every model once: the registered models, the versions uploaded for them, their deployments and what the runners serve. The rail item shows a count of versions waiting for the platform check. **How models reach runners** in the toolbar opens this page.
+
+### Needs you
+
+A strip at the top lists what needs a platform administrator, one line each. It appears only when something does, shows five items, then **Show all**:
+
+- a version waiting for the platform check, with **Review**;
+- runner owners who haven't answered a deployment for more than 2 days, with **Runners**;
+- a deployed model that no runner has loaded after 15 minutes, with **Runners**;
+- an active model without an annotation category (deploys of it are refused), with **Set category**;
+- a version with a population's administrators for review (status only).
+
+### The model list
+
+Rows are grouped: **System defaults**, then each population, then **Not registered in finwave** (models the runners or the uploaded versions know but that have no model row in finwave). Inside a group, rows are sorted by annotation category, then by model type in pipeline order.
+
+| Column | Shows |
+| --- | --- |
+| **Model** | Display name, with the key (the model's name on the runners) underneath. **Inactive** chip, and a warning when its output fields aren't declared |
+| **Category, type** | The [annotation category](/web/core-concepts/annotation-categories-and-pipelines/) and model type, or **No category** in amber |
+| **Current version** | The version the runners serve, and any version in review |
+| **Runners** | For example "2 of 3 loaded", amber when not every runner has loaded it; "not deployed" or "untracked" |
+| **Annotations**, **Accuracy**, **Last used** | Annotations made, F1 for detectors or accuracy for other models, and the last use |
+
+Search matches names, keys, populations, categories, types and versions. **Show inactive** includes inactive models. A row's menu has **Open**, **Versions**, **Runners**, **Edit**, **Test Endpoint**, **Detect outputs** and **Activate** / **Deactivate**, or **Register** for a model that isn't registered.
 
 **New Model** opens the registration form. It asks for:
 
-- A name and a **URL / Identifier** (the model's name on the runners).
+- A name and a **URL / Identifier** (the model's key on the runners).
 - A population. Leave it blank for a system-wide model.
 - The **Pipeline node type**, which sets the model's input and output contracts.
-- For detectors, the **Detection category**: the annotation category its boxes carry.
+- The **Annotation category**: for a detector, the category its boxes carry (required); for a check or an identifier, the category of the crops it takes.
 - Description and tags.
 - Its output fields.
 
 **Test Endpoint** checks the model before you register it. **Set as active after creation** activates it straight away.
 
-Each model's row menu has these actions:
+### The model drawer
 
-- **Edit**
-- **Test Endpoint.** Runs the model on a picked or random image from its population and shows the raw answer.
-- **Detect Outputs** / **Re-detect Outputs.** Asks a runner for the model's output schema and stores it.
-- **Activate** / **Deactivate**
+Click a model to open its drawer. The header shows its key, whether it is a system default or a population's model, its category and type, the version the runners serve and its runner figure, and when another model is current in its slot. It has four tabs:
 
-### Testing and probing models
+- **Versions.** Every uploaded version with its **Category**, who it **Serves**, **Status** and upload. **Check** (for a version waiting for the platform check) or **Review** opens the review in place; **Deploy** (**Change runners** for a deployed version) opens the deploy drawer. Deploy is enabled only for an approved version.
+- **Runners.** The model's active deployment, with each runner's state, **Review**, **Roll back** and **End**. When the model is in the runners' shared list, **Remove from runners** takes it out.
+- **Usage and metrics.** Aggregate metrics, identification accuracy for identifiers, **Suggestions by version**, usage by population and details.
+- **Settings.** The edit form, and **Test Endpoint**, **Detect outputs** and **Activate** / **Deactivate**. A model that isn't registered offers **Register** instead.
 
-Models live only on enrolled inference runners. They can't be called directly. **Test Endpoint**, **Detect Outputs** and registration each send a job to a **live runner that hosts the model**, on the runners' priority queue, so a test never waits behind a backlog.
+Links to a model open its drawer: `?module=Models&model=<key>&tab=versions&review=<version id>`.
 
-- If no live runner hosts the model, the request fails at once with a message saying so. Deploy an approved version of the model to a runner first. It appears in that runner's heartbeat.
-- The test dialog shows "Waiting for response…" until the runner answers.
-
-![The model registry, enrolled runners reporting their models by heartbeat, the Deployed view that matches the two, and jobs dispatched only to a live runner hosting every model needed.](/diagrams/platform-admin/pa-registry-runners-deployed.svg)
-
-## Deployed
-
-**Deployed** is where model versions are checked and deployed. The rail item shows a count of versions waiting for the platform check. The page starts with a short summary of the review steps, and a warning with the same count when versions are waiting. Then, top to bottom:
-
-### Active deployments
-
-One card per model that is deployed. A deployment is an approved version, who it serves (one population or **Every population**) and the runners chosen for it. Each model has at most one active deployment.
-
-The card shows how many runners are in each state, when and by whom it was deployed, and its note. The runner table lists each runner's **Owner**, **Consent** (**Auto-accept**, **Owner asked** or **Before consent** for models deployed before consent existed), **Status** and **Decided**:
-
-| Status | Meaning |
-| --- | --- |
-| **Waiting for owner** | The owner's hosting policy is Ask and they haven't answered |
-| **Accepted** | The owner accepted (or accepts automatically); the runner loads it at its next refresh |
-| **Loaded** | The runner reports this version |
-| **Declined** / **Withdrawn** | The owner declined it, or withdrew it later |
-| **Removed** | The deployment no longer includes this runner |
-
-- **Review** opens the version's review.
-- **Roll back to** *version* restores the last approved version that served the same population, on the runners that served it, where they are still admitted, running and allowed to hold it. Owners' earlier acceptance is reused unless they withdrew it. The button is disabled when there is no earlier approved version.
-- **End** takes the model off its runners at their next refresh (about a minute), with a reason. The version stays approved and can be deployed again. Populations that route to the model get no results from it until a version is deployed again; their jobs wait.
-
-Runners older than 1.1.0 can't unload a model: an end, a withdrawal or a rollback takes effect on them when they update.
-
-### On the runners
-
-The models in the runners' shared list, with their version (or "unversioned"). **Remove from runners** takes a model out of the list: every enrolled runner drops it on its next refresh, and its uploaded versions stay in finwave.
-
-#### Register as versions
-
-Models put on the runners before version tracking are outside review, consent and rollback. When there are any, **Register N as versions** appears next to the heading. It first checks what would be registered and what is skipped (for example a model whose card is missing), and asks for confirmation. Each model then becomes an approved, deployed version with a deployment to every admitted runner. The runners keep exactly the models they have.
-
-### Uploaded versions
-
-Every version uploaded through finwave, newest first, with its **Population**, **Stored in** (the region, or central) and **Status**:
+#### Version statuses
 
 | Status | Meaning |
 | --- | --- |
@@ -161,11 +145,11 @@ Every version uploaded through finwave, newest first, with its **Population**, *
 | **Not released** | Discarded in the platform check, with a note |
 | **Approval revoked** | Taken back; it can't be deployed again |
 
-The status tooltip shows the latest note. **Check** (for a version waiting for the platform check) or **Review** opens the review. **Deploy** (**Change runners** for a deployed version) is enabled only for an approved version; its tooltip says why otherwise.
+Hover a status to see the latest note.
 
 ### Checking a version
 
-The review drawer compares the version with the deployed version of the same model, or the last approved one. Its sections:
+The review compares the version with the deployed version of the same model, or the last approved one. Its sections:
 
 1. **Decision bar.** Status, the latest decision and note, and the actions.
 2. **Release gate.** What the gate checked (calibration, the exported file, the test split). The gate is a floor, not an approval.
@@ -188,11 +172,64 @@ Later, **Reopen review** brings back a rejected or not-released version, and **R
 **Deploy** opens a drawer:
 
 - **Serves:** *population* **only**, or **Every population** (every population that routes to the model uses it).
+- **Fills:** the [model slot](#model-slots) the version fills, for example "Fills: NKW / Dorsal fin / Identifier", and what it replaces, or that it is the first model for the slot.
 - **Runners:** admitted runners only, starting from the runners serving the model now. Each shows liveness, owner, **Hosting** (**Auto-accept** or **Ask owner**) and runners older than 1.1.0. A runner can't be chosen when it is offline, hasn't been heard from in 7 days, or, for a regionally stored version, isn't approved for that region (or its approval is only proposed, expired or revoked).
 - **Note** (optional). Owners who are asked see it with the request.
 - A summary: how many runners load it at once, how many owners are asked, older runners, and what it replaces (runners not selected drop the model).
 
-**Deploy to N runners** creates the deployment and replaces the model's active one. The older cards below the versions list still show which runners report each model in their heartbeat, with **Register** for a model finwave doesn't know and **Hide**.
+**Deploy to N runners** creates the deployment and replaces the model's active one. A version without an annotation category, or whose category differs from its model row's, can't be deployed: the drawer says **This version can't be deployed** and why. Set the category in the model's **Settings**.
+
+### Active deployments
+
+A deployment is an approved version, who it serves (one population or **Every population**) and the runners chosen for it. Each model has at most one active deployment, on its drawer's **Runners** tab. It shows the slot it fills (**Current**, or **Not current** when another model is current there), and the runner table lists each runner's **Owner**, **Consent** (**Auto-accept**, **Owner asked** or **Before consent**), **Status** and **Decided**:
+
+| Status | Meaning |
+| --- | --- |
+| **Waiting for owner** | The owner's hosting policy is Ask and they haven't answered |
+| **Accepted** | The owner accepted (or accepts automatically); the runner loads it at its next refresh |
+| **Loaded** | The runner reports this version |
+| **Declined** / **Withdrawn** | The owner declined it, or withdrew it later |
+| **Removed** | The deployment no longer includes this runner |
+
+- **Roll back to** *version* restores the last approved version that served the same population, on the runners that served it, where they are still admitted, running and allowed to hold it. Owners' earlier acceptance is reused unless they withdrew it. A model with no earlier version can roll back to the model that was current in its slot before, if that one is still deployed and approved; no runner changes.
+- **End** takes the model off its runners at their next refresh (about a minute), with a reason. The version stays approved and can be deployed again. The slot goes back to the model that was current before, if it is still deployed and approved; otherwise the system default applies, or the category is annotated by hand.
+
+Runners older than 1.1.0 can't unload a model: an end, a withdrawal or a rollback takes effect on them when they update.
+
+### Model slots
+
+A population has at most one current model per annotation category and model type, for example one dorsal fin identifier and one eye patch identifier. That is a **slot**. System defaults (such as FIN_DETECT, VVI_DETECT, FIN_SIDE and the eye patch detector) fill system slots, which apply where a population has no model of its own.
+
+- A deployment to one population fills that population's slot. A deployment to every population fills the system slot, except for a population's own model, which stays in its population's slot.
+- Each change appears in the platform activity and in the activity of the populations concerned, for example "Dorsal fin identifier: NKW_miew_id v2 replaced NKW_old v1".
+
+See [Annotation categories and pipelines](/web/core-concepts/annotation-categories-and-pipelines/) for how pipelines use the slots.
+
+### Maintenance
+
+The **Maintenance** menu in the bar holds one-off jobs. Each first checks what it would do and asks for confirmation, listing what it skips or leaves unset:
+
+- **Register untracked models as versions.** Models put on the runners before version tracking become approved, deployed versions with a deployment to every admitted runner, so review, owner consent and rollback apply to them. The runners keep exactly the models they have.
+- **Assign annotation categories.** Model rows and versions without a category get the one the rules derive from their name, type and population. Rows the rules can't place stay unset.
+- **Create model slots.** Fills each slot with the model its active deployment or model row already serves. A slot two models want is left empty and listed: deploy the model you want there.
+- **Backfill annotation source** and **Archive snapshots & recompute**.
+
+### Testing and probing models
+
+Models live only on enrolled inference runners. They can't be called directly. **Test Endpoint**, **Detect outputs** and registration each send a job to a **live runner that hosts the model**, on the runners' priority queue, so a test never waits behind a backlog.
+
+- If no live runner hosts the model, the request fails at once with a message saying so. Deploy an approved version of the model to a runner first. It appears in that runner's heartbeat.
+- The test dialog shows "Waiting for response…" until the runner answers.
+
+![The model registry, enrolled runners reporting their models by heartbeat, the Models page that matches the two, and jobs dispatched only to a live runner hosting every model needed.](/diagrams/platform-admin/pa-registry-runners-deployed.svg)
+
+## Deployed
+
+Uploaded versions, their review, deployments and what the runners serve are on [Models](#models). Links to the Deployed address, including links in e-mails and notifications, open the right model and review there. See [Checking a version](#checking-a-version), [Deploying a version](#deploying-a-version) and [Active deployments](#active-deployments).
+
+#### Register as versions
+
+Now **Register untracked models as versions** in the [Maintenance](#maintenance) menu.
 
 ## Training
 
@@ -228,7 +265,7 @@ Both have a period picker.
 
 ### Pipelines
 
-**Pipelines** lists populations. Filter them by **Custom pipeline**, **Default pipeline** (the population runs the system default) or **Has inactive versions**. The selected population shows its active pipeline as a graph, the models in it, and the full version history. From here you can activate a version or choose **Open in builder**.
+**Pipelines** lists populations. Filter them by **Custom pipeline**, **Default pipeline** (the population runs the default pipeline, built from its [model slots](/web/core-concepts/annotation-categories-and-pipelines/)) or **Has inactive versions**. The selected population shows its active pipeline as a graph, the models in it, and the full version history. From here you can activate a version or choose **Open in builder**.
 
 #### Pipeline builder
 
@@ -236,6 +273,7 @@ The pipeline builder edits one population's DAG pipeline (`/administration/popul
 
 - Drag nodes from the palette (pipeline nodes, system models and population models). Connect them in connect mode, and set each node's options in the **Node Inspector**.
 - The toolbar shows whether the pipeline is valid. Click the error count to see what's wrong and how to fix it. The pipeline won't run until every issue is cleared.
+- A model step with an annotation category has a **Model** section in the Node Inspector. **Follow the population's model** makes the step run the population's current model for its category and type ("This population's dorsal fin identifier (NKW v2)"), which changes when a new one is deployed. Turned off, the step is **Pinned to** one model and keeps it. When the population has no model for a followed step, the step is skipped and that category is annotated by hand. Only population administrators (and platform administrators) can switch it, after the pipeline is saved.
 - Gate conditions read a model's output fields. A model with no output schema yet can't be used in a gate until you run **Detect Outputs**.
 - **Test** runs the active pipeline against a random population image and shows what each stage produces.
 - **Save** stores your edits. The active switch turns the pipeline on, and every activation is frozen as an immutable version. **History** lists the versions and lets you **Restore this version**.

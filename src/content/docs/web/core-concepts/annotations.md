@@ -36,7 +36,7 @@ Each annotation records:
 
 ![Diagram of an annotation: a bounding box around a dorsal fin on an encounter photo, with call-outs for its location, category, side, linked individual and, for machine boxes, a confidence score.](/diagrams/core-concepts/cc-annotation-anatomy.svg)
 
-Each population chooses which categories it uses, their order, and a **primary category** (for example Dorsal fin for cetaceans, Head for harbor seals). New boxes, model detections and profile images default to the primary category. Administrators set this under **Settings → Categories**.
+Each population chooses which categories it uses, their order, and a **primary category** (for example Dorsal fin for cetaceans, Head for harbor seals). New boxes, model detections and profile images default to the primary category. Administrators set this under **Settings → Categories**. Each enabled category runs its own chain of models; see [Annotation categories and pipelines](/web/core-concepts/annotation-categories-and-pipelines/).
 
 ## Machine vs human annotations
 
