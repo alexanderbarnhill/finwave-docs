@@ -24,7 +24,7 @@ quickRef:
 
 Open population administration from the administration area's scope switcher (or a population's admin link). Only the population's administrators -- and platform administrators -- can open it; anyone else sees **You don't administer** *population name*, with their role and the options **Switch population** and **Request administrator access**.
 
-It opens on an **Overview**: facts about the population, a **Needs attention** list (animals to review, membership requests, deleted encounters, caption-integrity issues) and **Recent activity** from the last seven days (new encounters, comments, finished analyses, new members). Every item links to the page where you act on it.
+It opens on an **Overview**: facts about the population, a **Needs attention** list (animals to review, membership requests, deleted encounters, caption-integrity issues, model versions waiting for your [review](/web/ml-center/model-review/)) and **Recent activity** from the last seven days (new encounters, comments, finished analyses, new members, role changes, and model and runner decisions for the population). Every item links to the page where you act on it.
 
 ![Population administration Overview: the grouped tool rail on the left, a Needs attention list, recent activity and the About and Administrators panels.](/screenshots/web/administration/adm-popadmin-overview.png)
 

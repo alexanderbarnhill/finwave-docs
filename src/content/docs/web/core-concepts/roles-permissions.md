@@ -13,7 +13,7 @@ quickRef:
   - "Professionals + Administrators: edit individuals and profile images, manage members, set analysis status on any encounter"
   - "Administrators only: population administration, settings, vocabularies (prey, behaviors), sync settings, restoring deleted encounters"
   - "Workbench access is a separate per-tool layer (finwave Pro): Professionals get every tool by default, Experts and Novices none"
-  - "A user can hold different roles in different populations or organizations — no spillover"
+  - "Models: platform admins check and deploy; a population-scoped version needs its population admins' approval (ML Center › Model review). Scope decides, not model type"
 ---
 
 ## What you'll learn
@@ -101,6 +101,7 @@ These follow the role and are not adjustable:
 | Add, rename or remove prey and behaviors | — | — | ✓ |
 | Change sync and auto-confirm settings | — | — | ✓ |
 | Review and restore deleted encounters | — | — | ✓ |
+| Approve or reject model versions released to the population, and approve runners for its region | — | — | ✓ |
 | Remove an individual from an encounter completely | — | — | ✓ |
 
 A population's ML Center and analyses are open to its members only. In the app the ML Center sits in population administration, and analyses run from the Workbench, which needs finwave Pro and Workbench access (below).
@@ -108,6 +109,24 @@ A population's ML Center and analyses are open to its members only. In the app t
 :::note
 Non-members cannot open a population's members-only pages. finwave answers "not a member" rather than "not found" so you know to ask for access.
 :::
+
+## Models and runners: who decides what
+
+New identification and detection models reach the inference runners in steps, and each step belongs to a different person. The **scope** a model is released to decides who approves it, never the kind of model: a population's detector, side classifier or quality model goes through the same steps as its identifier.
+
+| Decision | Who makes it |
+|---|---|
+| Upload a new model version (a training run's register stage) | The training machine's API key. Uploading doesn't put the model on any runner |
+| Platform check: **Release** a version or **Discard** it with a note | Platform administrators |
+| Approve or reject a version released **to a population** | That population's administrators, in the population ML Center, [Model review](/web/ml-center/model-review/). Platform administrators can also decide |
+| Approve a version released **system-wide** | Nobody else: the platform administrator's release is the approval |
+| Deploy an approved version, choose its runners, end or roll back a deployment | Platform administrators only |
+| Host a model on a runner | The runner's owner, in [Settings › My runners](/web/getting-started/account-settings/#my-runners): accept automatically, or be asked each time and accept or decline; withdraw later |
+| Admit or suspend a new runner | Platform administrators |
+| Approve a runner for a region whose populations keep their data there | An administrator of a population in that region, in the population ML Center, [Runner regions](/web/ml-center/runner-regions/). With no population in the region, the platform administrator who proposed it |
+| Enroll a runner for a specific population | That population's administrators (or platform administrators) |
+
+API keys can upload a model but can't release, approve, deploy or change a served model's settings, even when the key belongs to a platform administrator. See [How models reach runners](/web/platform-admin/ml-center/#how-models-reach-runners).
 
 ## Workbench access
 

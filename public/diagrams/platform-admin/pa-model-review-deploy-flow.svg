@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" font-family="'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .card{fill:#ffffff;stroke:#d6dde8;stroke-width:1}
+      .node{stroke-width:1.5}
+      .primary{fill:#d6e7ff;stroke:#1f6fe6}
+      .neutral{fill:#f3f4f6;stroke:#9ca3af}
+      .ok{fill:#dcfce7;stroke:#16a34a}
+      .warn{fill:#fef3c7;stroke:#d97706}
+      .bad{fill:#fee2e2;stroke:#dc2626}
+      .group{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:6 4}
+      .edge{fill:none;stroke:#6b7280;stroke-width:1.5}
+      .edge.async{stroke-dasharray:5 4}
+      .label{font-size:14px;font-weight:600;fill:#1c1c1c}
+      .label.primary-text{fill:#0e3f85}
+      .sub{font-size:12px;font-weight:400;fill:#4b5563}
+      .caption{font-size:11px;font-weight:600;letter-spacing:.04em;fill:#6b7280}
+      .edge-label{font-size:12px;fill:#4b5563;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .edge.ok-edge{stroke:#16a34a}
+      .edge.bad-edge{stroke:#dc2626}
+      .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#1c1c1c}
+      .dim{opacity:.5}
+      .glyph{fill:none;stroke:#6b7280;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="799" height="449" rx="12"/>
+  <text class="caption" x="24" y="30">REVIEW</text>
+  <rect class="node primary" x="24" y="44" width="132" height="72" rx="8"/>
+  <text class="label primary-text" x="90" y="70" text-anchor="middle">Upload</text>
+  <text class="sub" x="90" y="88" text-anchor="middle">training run's</text>
+  <text class="sub" x="90" y="104" text-anchor="middle">register stage</text>
+  <path class="edge" d="M156,80 L182,80" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="184" y="44" width="150" height="72" rx="8"/>
+  <text class="label primary-text" x="259" y="70" text-anchor="middle">Platform check</text>
+  <text class="sub" x="259" y="88" text-anchor="middle">platform admins are</text>
+  <text class="sub" x="259" y="104" text-anchor="middle">told; status Uploaded</text>
+  <rect class="node neutral" x="380" y="44" width="170" height="52" rx="8"/>
+  <text class="label" x="465" y="66" text-anchor="middle">Release to population</text>
+  <text class="sub" x="465" y="84" text-anchor="middle">e-mail + notification</text>
+  <rect class="node neutral" x="380" y="110" width="170" height="40" rx="8"/>
+  <text class="label" x="465" y="135" text-anchor="middle">Release system-wide</text>
+  <rect class="node bad" x="380" y="164" width="170" height="52" rx="8"/>
+  <text class="label" x="465" y="186" text-anchor="middle">Discard, with a note</text>
+  <text class="sub" x="465" y="204" text-anchor="middle">Not released</text>
+  <path class="edge" d="M334,70 L378,70" marker-end="url(#arrow)"/>
+  <path class="edge" d="M334,92 C356,92 356,130 378,130" marker-end="url(#arrow)"/>
+  <path class="edge bad-edge" d="M334,108 C350,108 350,190 378,190" marker-end="url(#arrow-bad)"/>
+  <rect class="node warn" x="590" y="44" width="186" height="52" rx="8"/>
+  <text class="label" x="683" y="66" text-anchor="middle">Population review</text>
+  <text class="sub" x="683" y="84" text-anchor="middle">its admins approve or reject</text>
+  <path class="edge" d="M550,70 L588,70" marker-end="url(#arrow)"/>
+  <rect class="node ok" x="590" y="110" width="186" height="40" rx="8"/>
+  <text class="label" x="683" y="135" text-anchor="middle">Approved</text>
+  <path class="edge ok-edge" d="M550,130 L588,130" marker-end="url(#arrow-ok)"/>
+  <path class="edge ok-edge" d="M683,96 L683,108" marker-end="url(#arrow-ok)"/>
+  <text class="edge-label" x="694" y="178">reject, with a note:</text>
+  <text class="edge-label" x="694" y="194">Rejected</text>
+
+  <text class="caption" x="24" y="252">DEPLOY</text>
+  <path class="edge" d="M683,150 L683,236 L124,236 L124,264" marker-end="url(#arrow)"/>
+  <rect class="node primary" x="24" y="266" width="200" height="100" rx="8"/>
+  <text class="label primary-text" x="124" y="290" text-anchor="middle">Deploy</text>
+  <text class="sub" x="124" y="308" text-anchor="middle">platform admins only</text>
+  <text class="sub" x="124" y="324" text-anchor="middle">serves: the population</text>
+  <text class="sub" x="124" y="340" text-anchor="middle">or every population</text>
+  <text class="sub" x="124" y="356" text-anchor="middle">to the runners chosen</text>
+  <path class="edge" d="M224,316 L252,316" marker-end="url(#arrow)"/>
+  <rect class="node neutral" x="254" y="266" width="236" height="100" rx="8"/>
+  <text class="label" x="372" y="290" text-anchor="middle">Each runner's owner</text>
+  <text class="sub" x="372" y="308" text-anchor="middle">Accept automatically: Accepted</text>
+  <text class="sub" x="372" y="324" text-anchor="middle">Ask me each time: Waiting for owner</text>
+  <text class="sub" x="372" y="340" text-anchor="middle">accept or decline, later withdraw,</text>
+  <text class="sub" x="372" y="356" text-anchor="middle">each with a note</text>
+  <path class="edge ok-edge" d="M490,316 L518,316" marker-end="url(#arrow-ok)"/>
+  <rect class="node ok" x="520" y="266" width="256" height="100" rx="8"/>
+  <text class="label" x="648" y="296" text-anchor="middle">Loaded</text>
+  <text class="sub" x="648" y="314" text-anchor="middle">the runner reports this version</text>
+  <text class="sub" x="648" y="330" text-anchor="middle">End or Roll back at any time;</text>
+  <text class="sub" x="648" y="346" text-anchor="middle">revoking the approval removes it</text>
+  <rect class="node warn" x="24" y="384" width="752" height="44" rx="8"/>
+  <text class="label" x="400" y="404" text-anchor="middle">A model stored in a population's own region goes only to runners approved for that region</text>
+  <text class="sub" x="400" y="420" text-anchor="middle">proposed by a platform administrator, approved by one of the region&apos;s population administrators, for 12 months</text>
+</svg>

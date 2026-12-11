@@ -68,7 +68,7 @@ Tools with sections of their own -- **ML Center**, **System Settings**, **Usage 
 
 | Tool | What it does |
 | --- | --- |
-| **ML Center** | Models, deployed models, training, recipes, pipeline runs, pipelines, fusion, inference workers, drift and public reports across all populations. See [Platform ML Center](/web/platform-admin/ml-center/). |
+| **ML Center** | Models, model version review and deployment, training, recipes, pipeline runs, pipelines, fusion, inference workers, drift and public reports across all populations. See [Platform ML Center](/web/platform-admin/ml-center/). |
 | **System Settings** | Platform settings, e-mail translations, static pages, API keys, slug requests and feature gates, plus the platform health overview. See [System Settings](/web/platform-admin/system-settings/). |
 
 ### Monitoring & Support
