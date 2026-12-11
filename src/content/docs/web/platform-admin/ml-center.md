@@ -4,22 +4,24 @@ description: "Managing models, training, inference pipelines, fusion, drift, pub
 sidebar:
   order: 4
 quickRef:
-  - "Administration → ML Center. Rail: Overview; Models (Models, Deployed); Training (Training, Recipes); Inference (Pipeline runs, Performance, Usage, Pipelines, Fusion, Inference workers); Monitoring (Drift, Reports)"
-  - "Overview → Needs attention: failed training runs, deployed models not registered, registered models on no live runner, models missing an output schema, fusion artifact missing"
-  - "Inference runs on enrolled runners. Deployed comes from runner heartbeats; a model with no live runner can't run, be tested or be registered"
-  - "Test Endpoint and Detect Outputs are jobs sent to a live runner that hosts the model; they fail at once if none does"
-  - "Detectors and identifiers need an output schema (Detect Outputs) before pipeline gate conditions can use them"
-  - "Inference workers: Live = heartbeat within 5 min; 'Not heard from' after that; a platform alert opens after 15 min"
-  - "Enroll a runner: mint an enrollment key (shown once, scope worker:enroll), copy the install command, run it on the Linux/macOS host"
-  - "Revoke removes a runner from the pool; re-running the installer with a valid enrollment key enrolls it again"
+  - "Rail: Overview; Models (Models, Deployed); Training (Training, Recipes); Inference (Pipeline runs, Performance, Usage, Pipelines, Fusion, Inference workers); Monitoring (Drift, Reports)"
+  - "A training run uploads a model version; nothing reaches a runner until a platform admin deploys an approved version"
+  - "Deployed: the bubble counts versions waiting for the platform check. Check → Release (to the population, or system-wide) or Discard with a note"
+  - "Released to a population: its admins approve or reject in their ML Center › Model review. System-wide: the release approves it. Scope decides, not model type"
+  - "Deploy (approved only): choose who it serves and which admitted runners; owners on Ask must accept. Active deployments: End, Roll back"
+  - "Revoke approval takes a deployed version off the runners. Register N as versions tracks models that predate version tracking"
+  - "Inference workers: Live = heartbeat within 5 min; alert after 15 min. New runners are Pending until you Admit them; Suspend empties a runner's manifest"
+  - "Regional models go only to runners approved for the region: propose with a basis; a population admin of that region approves, for 12 months"
+  - "Test Endpoint and Detect Outputs need a live runner hosting the model; they fail at once if none does"
   - "Pipelines → Open in builder edits a population's DAG pipeline; each activation is frozen as an immutable version"
 ---
 
 ## What you'll learn
 
 - How the platform ML Center is organized
-- How models, deployed models and inference runners relate
-- How to enroll, monitor and revoke an inference runner
+- How a trained model reaches the inference runners: platform check, population review, deployment and runner owner consent
+- How to deploy, end and roll back a model version
+- How to enroll, admit, monitor and revoke an inference runner, and approve it for a region
 - Where to look when inference is failing
 
 :::note
@@ -34,7 +36,7 @@ Open **Administration → ML Center**. The rail groups the sections:
 | --- | --- | --- |
 | | **Overview** | What needs attention, what's running, inference at a glance |
 | Models | **Models** | The registry of inference models, system-wide and per population |
-| Models | **Deployed** | Models the enrolled inference runners have loaded |
+| Models | **Deployed** | Uploaded model versions, their review, active deployments and what the runners serve |
 | Training | **Training** | Training runs, their stages, sweeps and metrics |
 | Training | **Recipes** | A builder for training commands |
 | Inference | **Pipeline runs** | Every inference pipeline run, with results and timings |
@@ -62,6 +64,26 @@ Each section has a refresh icon in its top bar. The address records the section 
 
 Click an item to open the section that deals with it.
 
+## How models reach runners
+
+A trained model gets to the inference runners in steps. Uploading a model doesn't put it on any runner.
+
+1. **Upload.** A training run's register stage uploads the new version through finwave and records it. Only platform administrators are told: an in-app notification, and a count on **Deployed** in the rail. The population's run page shows "Uploaded, being checked by the platform team".
+2. **Platform check.** A platform administrator opens the version's review and checks it against the deployed model. They **Release** it or **Discard** it with a note (see [Checking a version](#checking-a-version)).
+3. **Population review.** A version released to its population goes to that population's administrators. They get an e-mail and an in-app notification, and approve or reject it with a note in their own ML Center, [Model review](/web/ml-center/model-review/). A version released system-wide is approved by the release.
+4. **Deploy.** A platform administrator deploys the approved version: who it serves and which runners host it (see [Deploying a version](#deploying-a-version)).
+5. **Runner owners.** Each runner's owner has a hosting policy. With **Auto-accept** the runner loads the model within about a minute. With **Ask** the owner accepts or declines in [Settings › My runners](/web/getting-started/account-settings/#my-runners) first.
+
+The scope chosen at release is the only thing that decides who approves a version. A population's detector, side classifier or quality model goes through population review exactly like its identifier. A model of a population that keeps its data in its own region is stored in that region and goes only to runners [approved for the region](#region-approvals).
+
+![How a model version reaches the runners: upload, platform check (release to the population, release system-wide, or discard with a note), the population's review, approval, a deploy by a platform administrator to chosen runners, each owner's consent, and loaded; regional models only go to runners approved for their region.](/diagrams/platform-admin/pa-model-review-deploy-flow.svg)
+
+Every step is recorded in the platform activity, and in the population's activity when the version belongs to a population. When a system-wide model is updated on the runners, every population whose pipeline uses it gets an entry in its recent activity too. See [Roles & Permissions](/web/core-concepts/roles-permissions/#models-and-runners-who-decides-what) for who decides what.
+
+:::note
+API keys can upload a model version but can't release, approve or deploy one, activate a model for a population or change a served model's new-individual threshold, even when the key belongs to a platform administrator. A deploy applies the version's own threshold.
+:::
+
 ## Models
 
 The model registry has two groups: **System-Wide Models**, which run across all populations, and **Population-Specific Models**. Turn on **Show inactive** to include inactive models.
@@ -88,28 +110,99 @@ Each model's row menu has these actions:
 
 Models live only on enrolled inference runners. They can't be called directly. **Test Endpoint**, **Detect Outputs** and registration each send a job to a **live runner that hosts the model**, on the runners' priority queue, so a test never waits behind a backlog.
 
-- If no live runner hosts the model, the request fails at once with a message saying so. Deploy the model to a runner first. It appears in that runner's heartbeat.
+- If no live runner hosts the model, the request fails at once with a message saying so. Deploy an approved version of the model to a runner first. It appears in that runner's heartbeat.
 - The test dialog shows "Waiting for response…" until the runner answers.
 
 ![The model registry, enrolled runners reporting their models by heartbeat, the Deployed view that matches the two, and jobs dispatched only to a live runner hosting every model needed.](/diagrams/platform-admin/pa-registry-runners-deployed.svg)
 
 ## Deployed
 
-**Deployed** lists what the enrolled runners report in their heartbeats, matched against the model registry. Models are grouped by scope (**System models**, **Population-specific models**, **Unregistered in finwave**) and then by role.
+**Deployed** is where model versions are checked and deployed. The rail item shows a count of versions waiting for the platform check. The page starts with a short summary of the review steps, and a warning with the same count when versions are waiting. Then, top to bottom:
 
-- Each model shows how many **live runners** host it, or **No live runner**.
-- If no runner is live, a banner says so. Inference pipeline jobs stay queued until a runner picks them up, but model tests, **Detect Outputs** and registration need a live runner hosting the model and fail at once without one (see [Testing and probing models](#testing-and-probing-models)). The banner's own wording says these wait too; they don't.
-- A model that runners serve but finwave doesn't know has a **Register** button. It opens an inline form with an endpoint test.
-- **Hide** removes a model from the list. Hidden models collect in a **Hidden** group that you can expand.
+### Active deployments
+
+One card per model that is deployed. A deployment is an approved version, who it serves (one population or **Every population**) and the runners chosen for it. Each model has at most one active deployment.
+
+The card shows how many runners are in each state, when and by whom it was deployed, and its note. The runner table lists each runner's **Owner**, **Consent** (**Auto-accept**, **Owner asked** or **Before consent** for models deployed before consent existed), **Status** and **Decided**:
+
+| Status | Meaning |
+| --- | --- |
+| **Waiting for owner** | The owner's hosting policy is Ask and they haven't answered |
+| **Accepted** | The owner accepted (or accepts automatically); the runner loads it at its next refresh |
+| **Loaded** | The runner reports this version |
+| **Declined** / **Withdrawn** | The owner declined it, or withdrew it later |
+| **Removed** | The deployment no longer includes this runner |
+
+- **Review** opens the version's review.
+- **Roll back to** *version* restores the last approved version that served the same population, on the runners that served it, where they are still admitted, running and allowed to hold it. Owners' earlier acceptance is reused unless they withdrew it. The button is disabled when there is no earlier approved version.
+- **End** takes the model off its runners at their next refresh (about a minute), with a reason. The version stays approved and can be deployed again. Populations that route to the model get no results from it until a version is deployed again; their jobs wait.
+
+Runners older than 1.1.0 can't unload a model: an end, a withdrawal or a rollback takes effect on them when they update.
+
+### On the runners
+
+The models in the runners' shared list, with their version (or "unversioned"). **Remove from runners** takes a model out of the list: every enrolled runner drops it on its next refresh, and its uploaded versions stay in finwave.
+
+#### Register as versions
+
+Models put on the runners before version tracking are outside review, consent and rollback. When there are any, **Register N as versions** appears next to the heading. It first checks what would be registered and what is skipped (for example a model whose card is missing), and asks for confirmation. Each model then becomes an approved, deployed version with a deployment to every admitted runner. The runners keep exactly the models they have.
+
+### Uploaded versions
+
+Every version uploaded through finwave, newest first, with its **Population**, **Stored in** (the region, or central) and **Status**:
+
+| Status | Meaning |
+| --- | --- |
+| **Uploaded, awaiting the platform check** | New; a platform administrator checks it |
+| **In the platform check** | A platform administrator has its review open |
+| **Waiting for the population's review** | Released to the population; its administrators decide |
+| **Approved** / **Deployed** | Approved, and on runners when Deployed |
+| **Rejected** | Rejected in the population's review; it can be reopened |
+| **Not released** | Discarded in the platform check, with a note |
+| **Approval revoked** | Taken back; it can't be deployed again |
+
+The status tooltip shows the latest note. **Check** (for a version waiting for the platform check) or **Review** opens the review. **Deploy** (**Change runners** for a deployed version) is enabled only for an approved version; its tooltip says why otherwise.
+
+### Checking a version
+
+The review drawer compares the version with the deployed version of the same model, or the last approved one. Its sections:
+
+1. **Decision bar.** Status, the latest decision and note, and the actions.
+2. **Release gate.** What the gate checked (calibration, the exported file, the test split). The gate is a floor, not an approval.
+3. **What changed in the training data.** Individuals in both, added and removed; photos added, removed and relabelled; new encounters and catalogue imports; where the labels came from; and a **Self-training risk** warning when added photos lean on automatically promoted labels. "Not available" with a reason when the version has no training-data lineage.
+4. **Same-ground evaluation.** The toolkit's comparison on this version's test photos: individuals both models know (this version, the deployed model as served, and the deployed model re-enrolled on the new data), individuals new to this version, and how often the deployed model flags those as new.
+5. **Production acceptance.** For the deployed version (and this one, if it has served): suggestions, accepted, rejected, auto-confirmed, pending.
+6. **Decisions.** The full history.
+
+In the platform check you choose **Release to**:
+
+- **The population:** **Release for population review**. Its administrators are told in the app and by e-mail, and approve or reject it. You can still decide yourself.
+- **System-wide:** **Release system-wide (approve)**. The release is the approval. A version with no population can only be released system-wide.
+
+Or **Discard** it. Discarding needs a note; nobody is notified, and the population's run page and Model review list show "Not released" with your note. A note is optional for Release and Reopen and required for every other decision. Population administrators see your notes on their training run page.
+
+Later, **Reopen review** brings back a rejected or not-released version, and **Revoke approval** (**Revoke and remove from runners** when deployed) takes an approval back.
+
+### Deploying a version
+
+**Deploy** opens a drawer:
+
+- **Serves:** *population* **only**, or **Every population** (every population that routes to the model uses it).
+- **Runners:** admitted runners only, starting from the runners serving the model now. Each shows liveness, owner, **Hosting** (**Auto-accept** or **Ask owner**) and runners older than 1.1.0. A runner can't be chosen when it is offline, hasn't been heard from in 7 days, or, for a regionally stored version, isn't approved for that region (or its approval is only proposed, expired or revoked).
+- **Note** (optional). Owners who are asked see it with the request.
+- A summary: how many runners load it at once, how many owners are asked, older runners, and what it replaces (runners not selected drop the model).
+
+**Deploy to N runners** creates the deployment and replaces the model's active one. The older cards below the versions list still show which runners report each model in their heartbeat, with **Register** for a model finwave doesn't know and **Hide**.
 
 ## Training
 
 **Training** is an inbox of training runs.
 
 - Search the runs and filter them by status (**Running**, **Pending**, **Completed**, **Failed**), type and stage.
-- The selected run shows its stage progress, configuration, metrics, errors and individual runs.
-- For hyperparameter sweeps, it also shows progress, agents, the frontrunner and a trial leaderboard.
-- A finished run whose model is deployed can be registered with **Register in Hub**.
+- The selected run opens with a rail of its stages, each with its state (**Waiting**, **Running**, **Passed**, **Failed**, **Not run**) and duration. Click a stage to see what it does, why, and what it did in this run. **How a run works** explains the whole pipeline and the release gate.
+- One progress bar follows the current stage: sweep trials, training epochs with time left, or the steps of later stages. For a hyperparameter sweep it shows the trial count, how many trials finished or stopped early, whether the search is still exploring at random, the best score so far and the time left, with a second bar labelled **This trial: epoch e of n**. Below it the sweep section lists every trial, with a leaderboard.
+- The header shows **Model:** with where the run's model stands (for example "Uploaded, awaiting the platform check" or "Approved"), and **Review** or **Open review** to open it. The Register stage explains the same status and what happens next.
+- **Details** has the run's details and configuration. A finished run can be registered with **Register in Hub**.
 - You can select runs and delete them.
 
 **Recipes** builds a training command from a task, species, dataset and W&B project. Copy the generated command to run it. Saved recipes are stored in your browser only.
@@ -180,25 +273,48 @@ Each runner shows its liveness:
 
 The strip above the list shows how many runners are live out of those enrolled. You can filter by liveness and search by name.
 
+A runner that isn't admitted shows **Pending** or **Suspended**, and the strip counts the runners **waiting to be admitted**.
+
 A runner that stays silent for **15 minutes** opens a [platform alert](/web/platform-admin/system-settings/#inference-runner-is-offline). A runner silent for more than 7 days is treated as retired and doesn't raise an alert.
 
 ### One runner
 
 Select a runner to see:
 
-- **Runner**: its name, machine and worker IDs, version, when it enrolled, and its last heartbeat.
-- **Health**: whether its inference server is up and ready, and how many models it has loaded.
+- **Runner**: its name, machine and worker IDs, **Runner version**, when it enrolled, and its last heartbeat.
+- **Inference server**: whether it is ready, how many models it has loaded, and **Manifest**, the generation of the model list it last applied.
+- **Hosting**: its admission, owner, **Hosting policy** (**Auto-accept** or **Ask each time**), whether it can unload models (runners older than 1.1.0 can't), and when it last read its model list.
+- **Deployed models**: the active deployments that include it, with its status in each.
+- **Region approvals**: see [Region approvals](#region-approvals).
 - **Advertised models**: every model it reported in its last heartbeat, linked to the registry entry when there is one. Jobs go to a runner that hosts **every** model a pipeline needs.
+
+Each runner reads its own model list from finwave through a signed link. The list holds the active deployments it accepted, and each model in it carries short-lived download links. A revoked runner's link stops working.
+
+### Admitting a runner
+
+A newly enrolled runner is **Pending**: nothing can be deployed to it. **Admit** makes it available when a model is deployed; nothing goes to it until a platform administrator deploys a model and its owner accepts. **Suspend** (with a reason) empties its model list: it gets no new models or updates and can't be chosen until it is admitted again. It keeps what it has loaded. Runners enrolled before admission existed are admitted.
+
+### Region approvals
+
+A model of a population that keeps its data in its own region (for example Norway) goes only to runners approved for that region.
+
+1. Under **Propose for a region**, choose the **Region** and write the **Basis**: who runs the machine, where it is, and the agreement that covers it. Population administrators read it when they decide. Choose **Propose**.
+2. An administrator of a population stored in that region approves it in their population ML Center, [Runner regions](/web/ml-center/runner-regions/). If no population is stored in the region, a platform administrator approves it alone, and the approval says so.
+3. An approval lasts 12 months. Its status is **Proposed**, **Approved**, **Expired** or **Revoked**.
+
+**Turn down** a proposal or **Revoke** an approval with a reason. Revoking takes the region's models off the runner.
 
 ### Enrolling a runner
 
 1. Choose **Enroll a runner**.
 2. Give the enrollment key a **Key name**, which also shows in [API Keys](/web/platform-admin/system-settings/#api-keys), and pick how long it's **Valid for**. Choose **Mint enrollment key**.
 3. **Copy the key now.** It's shown once. The key only lets a machine enroll (scope `worker:enroll`). Each runner then gets its own token, so an expired enrollment key doesn't stop runners that are already enrolled.
-4. Copy the install command and run it on the Linux or macOS machine that will host the models. It downloads the latest published runner release, checks its checksum, writes the runner's configuration with this Hub and the key, and runs the installer. The installer builds the server and worker, enrolls the runner, downloads the models and starts both as services.
-5. The runner appears in the list with its first heartbeat.
+4. Copy the install command and run it on the Linux or macOS machine that will host the models. It downloads the latest published runner release, checks its checksum, writes the runner's configuration with this Hub and the key, and runs the installer. The installer builds the server and worker, enrolls the runner and starts both as services.
+5. The runner appears in the list with its first heartbeat, as **Pending**. [Admit](#admitting-a-runner) it before deploying anything to it.
 
-![Enrolling a runner: mint a one-time key, run the install command on the host, the runner enrolls and its first heartbeat marks it Live; after 5 minutes of silence it is 'Not heard from' and at 15 minutes an alert opens.](/diagrams/platform-admin/pa-runner-enrollment-liveness.svg)
+Enrolling a runner for one specific population needs the administrator role in that population (or platform administrator).
+
+![Enrolling a runner: mint a one-time key, run the install command on the host, the runner enrolls as Pending with no models, and a platform administrator admits it; after 5 minutes of silence it is 'Not heard from' and at 15 minutes an alert opens.](/diagrams/platform-admin/pa-runner-enrollment-liveness.svg)
 
 To **update** a runner, run the command for a newer release on the same machine. It keeps the same machine ID and the same entry in the list.
 
@@ -233,5 +349,8 @@ The thresholds, windows and alerts are set in [System Settings → Drift monitor
 ## Related pages
 
 - [ML Center Overview](/web/ml-center/overview/) (population ML Center)
+- [Model review](/web/ml-center/model-review/) and [Runner regions](/web/ml-center/runner-regions/) (population administrators)
+- [My runners](/web/getting-started/account-settings/#my-runners) (runner owners)
+- [Roles & Permissions](/web/core-concepts/roles-permissions/#models-and-runners-who-decides-what)
 - [System Settings](/web/platform-admin/system-settings/)
 - [Operations and support](/web/platform-admin/operations/)

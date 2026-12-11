@@ -4,7 +4,7 @@ description: "Your profile, password, notification emails, language and personal
 sidebar:
   order: 5
 quickRef:
-  - "Open with user menu → Settings (/settings). Sections: Profile Picture, Profile Information, Password & Security, Notifications, Language, Preferences, Data access"
+  - "Open with user menu → Settings (/settings). Sections: Profile Picture, Profile Information, Password & Security, Notifications, Language, Preferences, Data access, My runners"
   - "Your email is private: others see your name. Turn on 'Show my email on my profile' to show it on your profile page only"
   - "Passwords need at least 8 characters"
   - "Notifications: master Email Notifications switch, then Email and In-App toggles per category"
@@ -12,6 +12,7 @@ quickRef:
   - "Every notification email has an unsubscribe link — no sign-in needed; in-app notifications are not affected"
   - "Preferences: Default License (pre-selected on Submit Data) and Home page after sign-in"
   - "Data access: your API keys (shown in full only once); shared datasets are in Workbench → Datasets"
+  - "My runners (Data): the inference runners you own. Accept deployments automatically or be asked; accept, decline or withdraw models with a note"
 ---
 
 ## What you'll learn
@@ -20,6 +21,7 @@ quickRef:
 - How to choose which notifications reach you by email and in the app
 - How to set your default licence, home page and language
 - Where your API keys are
+- How to answer model hosting requests for the inference runners you own
 
 Open **Settings** from the user menu (top-right). The page has a section menu on the left, grouped into **Account**, **Preferences** and **Data**.
 
@@ -105,6 +107,25 @@ Lists your **API keys**. Scripts and integrations (such as the [datasets API](/w
 The full key value is shown **only once**, in a banner — copy it before you dismiss the banner. Afterwards only the last characters are shown. If you lose a key, use **Reveal** to generate a new value, or **Invalidate** to switch a key off.
 
 Datasets that have been shared with you are in the Workbench under **Datasets**, where you can download them.
+
+### My runners
+
+If you run an inference runner (a machine that hosts finwave's models and runs inference), **My runners** lists each runner you own. Everyone sees the section; without a runner it says **You don't own any runner**. The hosting-request notification opens this section.
+
+Each runner shows whether it is **Live** or **Not heard from**, its last heartbeat and version, and **Pending** (waiting for a platform administrator to admit it) or **Suspended** when it isn't admitted. A runner older than 1.1.0 is marked **Older than 1.1.0**: it can't unload models, so a withdrawal takes effect when it updates.
+
+**When an administrator deploys a model** sets the runner's hosting policy:
+
+- **Accept automatically.** Every deployment from a platform administrator is accepted and loaded within about a minute. You can still withdraw a model.
+- **Ask me each time.** You get a notification, and the model is downloaded only after you accept it here.
+
+**Waiting for your answer** lists each request: the model and version, who it serves, where it is stored, who requested it and when, and their note. Add a note if you like, then **Accept** or **Decline**. A callout at the top counts the requests waiting across your runners.
+
+**Hosted models** lists the models deployed to the runner and their status (**Waiting for owner**, **Accepted**, **Loaded**). **Withdraw** takes a model off the runner at its next refresh; it isn't deployed there again unless you accept a new request. Platform administrators see your answers and notes.
+
+**Region approvals** shows the regions the runner is approved for, and **History** lists declined, withdrawn, removed and ended models.
+
+See [How models reach runners](/web/platform-admin/ml-center/#how-models-reach-runners).
 
 ## Related
 

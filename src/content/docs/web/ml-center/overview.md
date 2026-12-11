@@ -4,8 +4,8 @@ description: "What the population ML Center shows, how metrics are computed, and
 sidebar:
   order: 1
 quickRef:
-  - "Where: population administration → Analysis & ML → ML Center. Sections: Overview, Co-occurrence, Models, History"
-  - "Open to population members (and platform admins); refresh, novelty threshold and config history are admin-only"
+  - "Where: population administration → Analysis & ML → ML Center. Sections: Overview, Co-occurrence, Models, History, Training, Model review, Runner regions"
+  - "Model review: approve or reject new model versions the platform team released to the population. Runner regions: approve runners for a regional population"
   - "Overview: pipeline runs in the last 7 / 30 / 90 days — outcomes, median and P95 run time, per-model calls and timings"
   - "Models: one table per phase (Detection, Classification, Identification). Click a model for every metric and its trends"
   - "Metrics are computed by a background job about once a day; 'Metrics as of' in the top bar shows when"
@@ -18,7 +18,7 @@ quickRef:
 
 - What the ML Center is and who can open it
 - How finwave's ML pipeline processes encounter images in three phases
-- What each ML Center section shows
+- What each ML Center section shows, including training runs, model review and runner regions
 - How metrics are computed and refreshed
 
 ## What is the ML Center?
@@ -29,7 +29,7 @@ The ML Center is a population administration page that shows how your population
 
 Open your population's administration and choose **ML Center** in the **Analysis & ML** group of the left rail. The entry is always there; if no models serve the population, the Models section says "No inference models are deployed for this population."
 
-Any member of the population can open the ML Center (platform administrators can open it for every population). A few actions -- refreshing metrics, setting a model's novelty threshold, and viewing its matching-configuration history -- are limited to population administrators.
+The ML Center is part of population administration, so it is open to the population's administrators (and to platform administrators for every population). The **ML Center** item in the rail shows a count when model versions are waiting for your review.
 
 :::note
 The ML Center's settings (metric sample threshold and co-occurrence fusion) are not on this page. They live in population **Settings › ML settings**.
@@ -49,7 +49,7 @@ Each phase has its own headline metrics: detection models are measured by precis
 
 ## Sections
 
-The ML Center has four sections in its left rail.
+The ML Center has seven sections in its left rail: **Overview**, **Co-occurrence**, **Models**, **History**, **Training**, **Model review** and **Runner regions**.
 
 ### Overview
 
@@ -88,6 +88,18 @@ One table per phase -- **Object Detection**, **Classification**, **Identificatio
 
 Detections rejected by the valid/invalid classifier are no longer reviewed here; they have a standing review task, "Valid/invalid classifier review". Use **Open review tasks** to go there.
 
+### Training
+
+The population's training runs, read-only. A run shows its stages, progress, results and the sections the platform team shared with the population. The header's **Model:** chip says where the run's model stands, for example "Uploaded, being checked by the platform team" or "Sent to you for review", with **Review** or **Open review**.
+
+### Model review
+
+New model versions for the population. The platform team checks each upload first; when they release one to the population, you approve or reject it here with a note. See [Model review](/web/ml-center/model-review/).
+
+### Runner regions
+
+For populations whose data is stored in their own region: approve or revoke the inference runners that may host the population's models. See [Runner regions](/web/ml-center/runner-regions/).
+
 ## How metrics are computed
 
 Metrics are **materialized**, not computed on the fly. A background job aggregates revisions into a snapshot for each model roughly once every 24 hours. This means:
@@ -113,5 +125,7 @@ To recompute now, use the **refresh** icon in the top bar ("Metrics are updated 
 - [Classification Metrics](/web/ml-center/classification-metrics/) -- Side accuracy
 - [Identification Metrics](/web/ml-center/identification-metrics/) -- ID accuracy
 - [Revision Rate](/web/ml-center/revision-rate/) -- Overall correction effort and review coverage
+- [Model review](/web/ml-center/model-review/) -- Approving new model versions
+- [Runner regions](/web/ml-center/runner-regions/) -- Approving runners for a regional population
 - [Automatic identification](/web/administration/sync-settings/) -- Auto-tagging and auto-confirm thresholds
 - [Confirming Annotations](/web/features/annotator/confirming/) -- How reviewing annotations generates metric data

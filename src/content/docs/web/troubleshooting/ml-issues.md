@@ -13,15 +13,17 @@ quickRef:
   - "Debounce queue 'No fusion fires pending' = steady state; confirming an annotation queues one for ~20 s"
   - "Rejected detections are reviewed as a standing review task (Catalog → Review Tasks), no longer in the ML Center"
   - "A model missing entirely (no row) is probably not deployed for this population"
+  - "A new model isn't used yet: uploading isn't deploying. Check its status in ML Center › Model review or on the training run page"
 ---
 
 ## What you'll learn
 
 - How to tell an empty state from a real problem in a population's ML Center
 - When to refresh and when to wait
+- Why a new model isn't used yet, and why a deploy is refused
 - What to capture if something genuinely looks wrong
 
-The population ML Center is in **Administration → Analysis & ML → ML Center**. Its sections are **Overview** (recent inference runs), **Co-occurrence** (fusion), **Models** (per-model metrics and trends) and **History** (recent revisions).
+The population ML Center is in **Administration → Analysis & ML → ML Center**. Its sections are **Overview** (recent inference runs), **Co-occurrence** (fusion), **Models** (per-model metrics and trends), **History** (recent revisions), **Training**, **Model review** and **Runner regions**.
 
 ## Read this first
 
@@ -89,6 +91,42 @@ Each confirmation or ID change pushes the encounter's timer back by 20 seconds, 
 ### Where did Junk Review go?
 
 Detections that gate models reject are no longer reviewed on an ML Center page. They are a standing **review task**: open **Administration → Catalog → Review Tasks** and work through the rejected detections photo by photo. An empty task simply means nothing has been rejected.
+
+## New models and deployment
+
+### A new model isn't being used
+
+A training run uploads its model to finwave, but that doesn't put it on any runner. Check the **Model:** chip on the run's page, or **ML Center → Model review**:
+
+| Status | What happens next |
+|---|---|
+| **Uploaded, being checked by the platform team** | The platform team checks it. Nothing for you to do yet |
+| **Sent to you for review** | A population administrator approves or rejects it with a note. See [Model review](/web/ml-center/model-review/) |
+| **Approved** | A platform administrator deploys it to the runners |
+| **Deployed** | The runners use it |
+| **Not released** or **Rejected** | It won't be deployed. The note says why |
+
+### "Approve" is refused: being checked by the platform team
+
+A population administrator can open a version as soon as it is uploaded, but can only approve or reject it after the platform team releases it to the population. The review says **Being checked by the platform team** until then. You'll be told in the app and by e-mail when it is released.
+
+### Deploy is disabled (platform administrators)
+
+In **ML Center → Deployed**, the Deploy button's tooltip says why:
+
+- "Release this version in its review first" or "Waiting for the population's administrators to approve it": only an approved version can be deployed.
+- In the deploy drawer, a runner can't be chosen when it is offline, hasn't been heard from in 7 days, or, for a model stored in a population's own region, isn't approved for that region. Propose it for the region under **Inference workers**, then wait for a population administrator of the region to [approve it](/web/ml-center/runner-regions/).
+- A newly enrolled runner isn't listed until it is [admitted](/web/platform-admin/ml-center/#admitting-a-runner).
+
+### Deployed, but a runner doesn't load it
+
+In the deployment's runner table:
+
+- **Waiting for owner**: the runner's owner asks before hosting. They accept or decline in [Settings › My runners](/web/getting-started/account-settings/#my-runners).
+- **Declined** or **Withdrawn**: the owner said no; their note is in the status tooltip.
+- **Accepted** but never **Loaded**: check that the runner is live, under **Inference workers**.
+
+Runners older than 1.1.0 can't unload models: after an end, a withdrawal or a rollback they keep the old model until they update.
 
 ## When something genuinely looks wrong
 

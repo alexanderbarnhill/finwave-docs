@@ -56,12 +56,13 @@
   <rect class="node neutral" x="486" y="44" width="136" height="118" rx="8"/>
   <text class="label" x="554" y="92" text-anchor="middle">Runner enrolls</text>
   <text class="sub" x="554" y="109" text-anchor="middle">gets its own token</text>
-  <text class="sub" x="554" y="125" text-anchor="middle">downloads models</text>
+  <text class="sub" x="554" y="125" text-anchor="middle">Pending, no models</text>
   <text class="caption" x="490" y="34">Step 4</text>
   <path class="edge" d="M468,103 L484,103" marker-end="url(#arrow)"/>
   <rect class="node ok" x="640" y="44" width="136" height="118" rx="8"/>
-  <text class="label" x="708" y="100" text-anchor="middle">First heartbeat</text>
-  <text class="sub" x="708" y="117" text-anchor="middle">listed as Live</text>
+  <text class="label" x="708" y="92" text-anchor="middle">Admitted</text>
+  <text class="sub" x="708" y="109" text-anchor="middle">by a platform admin;</text>
+  <text class="sub" x="708" y="125" text-anchor="middle">gets deployed models</text>
   <text class="caption" x="644" y="34">Step 5</text>
   <path class="edge" d="M622,103 L638,103" marker-end="url(#arrow)"/>
 
